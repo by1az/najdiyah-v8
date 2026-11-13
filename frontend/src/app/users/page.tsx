@@ -22,18 +22,18 @@ export default function UserManagementPage() {
       status: 'Active'
     },
     {
-      name: 'Khalid Al-Dossari',
-      nameAr: 'خالد الدوسري',
-      role: 'Field Employee (فاحص ميداني)',
-      email: 'khalid.field@najdiyah.heritage.sa',
+      name: 'Eng. Shouq Al-Anazi',
+      nameAr: 'م. شوق العنزي',
+      role: 'Field Inspector (فاحص ميداني)',
+      email: 'shouq.field@najdiyah.heritage.sa',
       access: 'Mobile Field Inspection Intake, GPS Logging & Offline Sync',
       status: 'Active'
     },
     {
-      name: 'Faisal Al-Ghamdi',
-      nameAr: 'فيصل الغامدي',
-      role: 'Supervisor (مشرف مواقع)',
-      email: 'faisal.ghamdi@najdiyah.heritage.sa',
+      name: 'Eng. Yara Al-Dokheen',
+      nameAr: 'م. يارا الدخين',
+      role: 'Site Supervisor (مشرف مواقع)',
+      email: 'yara.supervisor@najdiyah.heritage.sa',
       access: 'Site Oversight, Monitoring Priorities & Executive Reports',
       status: 'Active'
     },

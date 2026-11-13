@@ -99,23 +99,37 @@ TURAIF_BUILDINGS = [
 
 DEFAULT_USERS = [
     {
-        "username": "inspector_khalid",
-        "email": "khalid.field@najdiyah.heritage.sa",
-        "full_name": "Khalid Al-Dossari",
+        "username": "inspector_shouq",
+        "email": "shouq.field@najdiyah.heritage.sa",
+        "full_name": "Eng. Shouq Al-Anazi",
         "role": "field_employee",
         "password": "Password123!"
     },
     {
-        "username": "specialist_sarah",
+        "username": "inspector_khalid",
+        "email": "khalid.field@najdiyah.heritage.sa",
+        "full_name": "Eng. Shouq Al-Anazi (Legacy alias)",
+        "role": "field_employee",
+        "password": "Password123!"
+    },
+    {
+        "username": "specialist_bayader",
         "email": "bayader.algharbi@najdiyah.heritage.sa",
         "full_name": "Eng. Bayader Al-Gharbi",
         "role": "heritage_specialist",
         "password": "Password123!"
     },
     {
-        "username": "supervisor_faisal",
-        "email": "faisal.ghamdi@najdiyah.heritage.sa",
-        "full_name": "Faisal Al-Ghamdi",
+        "username": "specialist_sarah",
+        "email": "sarah.otaibi@najdiyah.heritage.sa",
+        "full_name": "Eng. Bayader Al-Gharbi (Legacy alias)",
+        "role": "heritage_specialist",
+        "password": "Password123!"
+    },
+    {
+        "username": "supervisor_yara",
+        "email": "yara.supervisor@najdiyah.heritage.sa",
+        "full_name": "Eng. Yara Al-Dokheen",
         "role": "supervisor",
         "password": "Password123!"
     },
