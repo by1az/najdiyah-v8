@@ -2,7 +2,8 @@ import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-STORAGE_DIR = BASE_DIR / "storage"
+STORAGE_PATH = os.getenv("STORAGE_DIR", str(BASE_DIR / "storage"))
+STORAGE_DIR = Path(STORAGE_PATH)
 UPLOAD_DIR = STORAGE_DIR / "uploads"
 PROCESSED_DIR = STORAGE_DIR / "processed"
 REPORT_DIR = STORAGE_DIR / "reports"
@@ -28,8 +29,11 @@ ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", str(60 * 24)))
 
 # CORS Allowed Origins
-raw_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000")
+default_origins = "http://localhost:3000,http://127.0.0.1:3000,https://najdiyah-ksa.netlify.app"
+raw_origins = os.getenv("ALLOWED_ORIGINS", default_origins)
 ALLOWED_ORIGINS = [o.strip() for o in raw_origins.split(",") if o.strip()]
+if "https://najdiyah-ksa.netlify.app" not in ALLOWED_ORIGINS:
+    ALLOWED_ORIGINS.append("https://najdiyah-ksa.netlify.app")
 
 # Site context
 PROJECT_NAME = "NAJDIYAH | نَجْدِيّة"

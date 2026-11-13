@@ -4,7 +4,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from .config import STORAGE_DIR, PROJECT_NAME, SITE_NAME, ALLOWED_ORIGINS
+from sqlalchemy import text
+from .config import STORAGE_DIR, UPLOAD_DIR, PROCESSED_DIR, REPORT_DIR, PROJECT_NAME, SITE_NAME, ALLOWED_ORIGINS
 from .database import init_db, SessionLocal
 from .sample_data.seed_turaif import seed_database
 from .routers import (
@@ -48,6 +49,36 @@ app.include_router(knowledge_router.router)
 app.include_router(review_router.router)
 app.include_router(reports_router.router)
 app.include_router(dataset_review_router.router)
+
+@app.get("/health")
+def health_check():
+    import psutil
+    db_status = "connected"
+    try:
+        db = SessionLocal()
+        db.execute(text("SELECT 1"))
+        db.close()
+    except Exception as e:
+        db_status = f"error: {str(e)}"
+
+    process = psutil.Process(os.getpid())
+    rss_mb = round(process.memory_info().rss / 1024 / 1024, 2)
+
+    storage_writable = all(d.exists() and os.access(d, os.W_OK) for d in [UPLOAD_DIR, PROCESSED_DIR, REPORT_DIR])
+
+    return {
+        "status": "healthy" if db_status == "connected" and storage_writable else "degraded",
+        "service": PROJECT_NAME,
+        "site": SITE_NAME,
+        "environment": os.getenv("ENVIRONMENT", "development"),
+        "database": db_status,
+        "storage": {
+            "root": str(STORAGE_DIR),
+            "writable": storage_writable
+        },
+        "agents_available": 9,
+        "memory_rss_mb": rss_mb
+    }
 
 @app.on_event("startup")
 def on_startup():
