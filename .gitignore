@@ -36,17 +36,35 @@ wheels/
 .coverage
 htmlcov/
 
-# Local databases & uploads
+# Local databases & uploads & generated reports
 *.sqlite3
 *.db
 backend/storage/uploads/*
 !backend/storage/uploads/.gitkeep
 backend/storage/processed/*
 !backend/storage/processed/.gitkeep
+backend/storage/reports/*
+!backend/storage/reports/.gitkeep
 
-# Environment variables
+# Temporary audit artifacts & scrapings
+candidates_*.json
+screened_candidates_*.json
+all_harvested_raw.json
+category_files_raw.json
+curated_expansion_candidates.json
+balanced_expansion_pool_*.json
+agents_audit_evidence.json
+e2e_verification_evidence.json
+pdf_text_extracted.txt
+temp_*.jpg
+
+# Environment variables & secrets
 .env
+.env.*
 .env*.local
+*.pem
+*.key
+*.cert
 
 # IDE & OS
 .vscode/

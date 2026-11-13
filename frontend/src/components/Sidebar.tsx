@@ -19,7 +19,8 @@ import {
   Settings,
   Cpu,
   Sparkles,
-  Activity
+  Activity,
+  ShieldCheck
 } from 'lucide-react';
 
 interface NavItem {
@@ -33,6 +34,7 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { nameEn: 'Live AI Test Lab', nameAr: 'معمل اختبار الذكاء الاصطناعي', href: '/test-lab', icon: Sparkles, highlight: true, badge: 'PRO' },
+  { nameEn: 'Dataset Expert Review', nameAr: 'مراجعة وتجميد البيانات (Phase 2.2)', href: '/dataset-review', icon: ShieldCheck, highlight: true, badge: 'FREEZE' },
   { nameEn: 'Dashboard', nameAr: 'لوحة التحكم والمؤشرات', href: '/', icon: LayoutDashboard },
   { nameEn: 'NAJDIYAH Network', nameAr: 'منظومة نَجْدِيّة الذكية', href: '/network', icon: Cpu, badge: 'CORE' },
   { nameEn: 'Buildings Registry', nameAr: 'سجل المباني والمعالم', href: '/buildings', icon: Building2 },

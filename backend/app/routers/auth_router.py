@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from ..database import get_db, User
 from ..schemas import UserCreate, UserResponse, LoginRequest, TokenResponse
 from ..auth import verify_password, get_password_hash, create_access_token, get_current_user, require_roles
+from ..config import ENVIRONMENT
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication & RBAC"])
 
@@ -14,11 +15,25 @@ def login(credentials: LoginRequest, db: Session = Depends(get_db)):
     if not user.is_active:
         raise HTTPException(status_code=400, detail="Account is deactivated")
 
+    # In production, strictly reject default development accounts and default passwords
+    if ENVIRONMENT == "production":
+        if getattr(user, "is_seed_account", False):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Production security policy: Default development seed accounts are permanently blocked in production mode. Please use an authorized production account."
+            )
+        if credentials.password == "Password123!":
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Production security policy: The default development password cannot be used in production."
+            )
+
     token = create_access_token(data={"sub": user.username, "role": user.role})
     return {
         "access_token": token,
         "token_type": "bearer",
-        "user": user
+        "user": user,
+        "must_change_password": getattr(user, "must_change_password", False)
     }
 
 @router.get("/me", response_model=UserResponse)

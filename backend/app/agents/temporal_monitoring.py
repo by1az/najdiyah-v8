@@ -25,11 +25,8 @@ class TemporalMonitoringAgent(BaseAgent):
         self.bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
 
     def evaluate_image_pair_alignment(self, baseline_path: str, current_path: str) -> Tuple[float, bool]:
-        if not (os.path.exists(baseline_path) and os.path.exists(current_path)):
-            return 0.0, False
-
-        img1 = cv2.imread(baseline_path, cv2.IMREAD_GRAYSCALE)
-        img2 = cv2.imread(current_path, cv2.IMREAD_GRAYSCALE)
+        img1 = self.read_image(baseline_path, cv2.IMREAD_GRAYSCALE)
+        img2 = self.read_image(current_path, cv2.IMREAD_GRAYSCALE)
         if img1 is None or img2 is None:
             return 0.0, False
 

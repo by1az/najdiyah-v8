@@ -1,6 +1,7 @@
 from sqlalchemy.orm import Session
 from ..database import User, Building, Facade, Inspection, DamageDetection, ConservationRecommendation, AuditLog, init_db, SessionLocal
 from ..auth import get_password_hash
+from ..config import ENVIRONMENT
 import json
 
 TURAIF_BUILDINGS = [
@@ -150,19 +151,29 @@ def seed_database(db: Session = None):
         close_at_end = True
 
     try:
-        # Seed Users
-        for u_data in DEFAULT_USERS:
-            existing = db.query(User).filter(User.username == u_data["username"]).first()
-            if not existing:
-                user = User(
-                    username=u_data["username"],
-                    email=u_data["email"],
-                    full_name=u_data["full_name"],
-                    role=u_data["role"],
-                    hashed_password=get_password_hash(u_data["password"])
-                )
-                db.add(user)
-        db.commit()
+        # Seed Users (Strictly prohibited in production mode)
+        if ENVIRONMENT == "production":
+            print("[SECURITY NOTICE] Production mode detected: Skipping default demo user seeding to prevent static credentials.")
+        else:
+            for u_data in DEFAULT_USERS:
+                existing = db.query(User).filter(User.username == u_data["username"]).first()
+                if not existing:
+                    user = User(
+                        username=u_data["username"],
+                        email=u_data["email"],
+                        full_name=u_data["full_name"],
+                        role=u_data["role"],
+                        hashed_password=get_password_hash(u_data["password"]),
+                        is_seed_account=True,
+                        must_change_password=True
+                    )
+                    db.add(user)
+                else:
+                    # Ensure existing development seed accounts are correctly flagged
+                    if not existing.is_seed_account:
+                        existing.is_seed_account = True
+                        existing.must_change_password = True
+            db.commit()
 
         # Seed Buildings & Facades
         for b_data in TURAIF_BUILDINGS:

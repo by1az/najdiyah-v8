@@ -11,9 +11,25 @@ for d in [STORAGE_DIR, UPLOAD_DIR, PROCESSED_DIR, REPORT_DIR]:
     d.mkdir(parents=True, exist_ok=True)
 
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR}/najdiyah.db")
-SECRET_KEY = os.getenv("SECRET_KEY", "najdiyah-heritage-secret-key-at-turaif-2026")
+
+ENVIRONMENT = os.getenv("ENVIRONMENT", "development").lower().strip()
+DEFAULT_DEV_SECRET = "najdiyah-heritage-secret-key-at-turaif-2026"
+SECRET_KEY = os.getenv("SECRET_KEY", DEFAULT_DEV_SECRET)
+
+if ENVIRONMENT == "production":
+    if SECRET_KEY == DEFAULT_DEV_SECRET or len(SECRET_KEY) < 32:
+        raise ValueError(
+            "CRITICAL SECURITY CONFIGURATION ERROR: "
+            "In production mode, SECRET_KEY must be provided via environment variable "
+            "and must be at least 32 characters long."
+        )
+
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24
+ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", str(60 * 24)))
+
+# CORS Allowed Origins
+raw_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000")
+ALLOWED_ORIGINS = [o.strip() for o in raw_origins.split(",") if o.strip()]
 
 # Site context
 PROJECT_NAME = "NAJDIYAH | نَجْدِيّة"

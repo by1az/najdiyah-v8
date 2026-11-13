@@ -15,6 +15,7 @@ class UserCreate(UserBase):
 class UserResponse(UserBase):
     id: int
     is_active: bool
+    must_change_password: Optional[bool] = False
     created_at: datetime
     class Config:
         from_attributes = True
@@ -23,6 +24,7 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: str
     user: UserResponse
+    must_change_password: Optional[bool] = False
 
 class LoginRequest(BaseModel):
     username: str

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Logo } from './Logo';
 import { offlineStorage } from '../lib/api';
 import { useLanguage } from '../lib/LanguageContext';
@@ -11,12 +12,26 @@ import {
   ShieldCheck, 
   RefreshCw,
   Languages,
-  Sparkles
+  Sparkles,
+  LogIn,
+  LogOut,
+  UserCheck
 } from 'lucide-react';
 
+interface AuthUser {
+  id: number;
+  username: string;
+  full_name: string;
+  role: string;
+  email: string;
+}
+
 export const Navbar: React.FC = () => {
+  const router = useRouter();
   const [isOnline, setIsOnline] = useState(true);
   const [offlineCount, setOfflineCount] = useState(0);
+  const [currentUser, setCurrentUser] = useState<AuthUser | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
   const { language, toggleLanguage, t, isRTL } = useLanguage();
 
   useEffect(() => {
@@ -32,12 +47,43 @@ export const Navbar: React.FC = () => {
     checkDrafts();
     const interval = setInterval(checkDrafts, 5000);
 
+    // Fetch verified session profile
+    fetchSession();
+
     return () => {
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
       clearInterval(interval);
     };
   }, []);
+
+  const fetchSession = async () => {
+    setAuthLoading(true);
+    try {
+      const res = await fetch('/api/auth/me');
+      if (res.ok) {
+        const data = await res.json();
+        setCurrentUser(data.user);
+      } else {
+        setCurrentUser(null);
+      }
+    } catch (err) {
+      setCurrentUser(null);
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      setCurrentUser(null);
+      router.push('/login');
+      router.refresh();
+    } catch (err) {
+      console.error('Logout error', err);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-40 bg-najdi-cream/95 backdrop-blur-md border-b border-najdi-border shadow-sm">
@@ -103,20 +149,37 @@ export const Navbar: React.FC = () => {
             )}
           </div>
 
-          {/* User Profile Pill */}
-          <div className="flex items-center gap-2 pl-2 border-l border-najdi-border">
-            <div className="w-8 h-8 rounded-full bg-najdi-green text-white flex items-center justify-center font-bold text-xs shadow-inner">
-              BG
+          {/* User Profile / Login Button */}
+          {currentUser ? (
+            <div className="flex items-center gap-2 pl-2 border-l border-najdi-border">
+              <div className="w-8 h-8 rounded-full bg-najdi-green text-white flex items-center justify-center font-bold text-xs shadow-inner uppercase">
+                {currentUser.username.substring(0, 2)}
+              </div>
+              <div className="hidden lg:flex flex-col text-right">
+                <span className="text-xs font-semibold text-najdi-dark leading-none">
+                  {currentUser.full_name}
+                </span>
+                <span className="text-[10px] text-najdi-brown font-medium">
+                  {currentUser.role}
+                </span>
+              </div>
+              <button
+                onClick={handleLogout}
+                className="p-1.5 text-slate-500 hover:text-red-600 rounded-lg transition"
+                title="تسجيل الخروج"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
             </div>
-            <div className="hidden lg:flex flex-col text-left">
-              <span className="text-xs font-semibold text-najdi-dark leading-none">
-                {isRTL ? 'م. بيادر الغربي' : 'Eng. Bayader Al-Gharbi'}
-              </span>
-              <span className="text-[10px] text-najdi-brown font-medium">
-                {t('status.specialist')}
-              </span>
-            </div>
-          </div>
+          ) : (
+            <Link
+              href="/login"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white shadow-xs transition"
+            >
+              <LogIn className="w-3.5 h-3.5" />
+              <span>تسجيل الدخول</span>
+            </Link>
+          )}
         </div>
       </div>
     </header>

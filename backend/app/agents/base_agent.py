@@ -1,6 +1,44 @@
+import os
+import cv2
+import numpy as np
 from abc import ABC, abstractmethod
 from datetime import datetime, timezone
 from typing import Dict, Any, Optional
+
+def safe_imread(file_path: str, flags: int = cv2.IMREAD_COLOR) -> Optional[np.ndarray]:
+    """
+    Unicode-safe image reader for Windows and cross-platform environments.
+    Bypasses OpenCV C++ path limitations on Arabic / non-ASCII characters.
+    """
+    if not file_path or not os.path.exists(file_path):
+        return None
+    try:
+        with open(file_path, "rb") as f:
+            file_bytes = np.frombuffer(f.read(), dtype=np.uint8)
+            return cv2.imdecode(file_bytes, flags)
+    except Exception:
+        return None
+
+def safe_imwrite(file_path: str, img: np.ndarray, ext: str = ".jpg") -> bool:
+    """
+    Unicode-safe image writer for Windows and cross-platform environments.
+    Bypasses OpenCV C++ path limitations on Arabic / non-ASCII characters.
+    """
+    if img is None:
+        return False
+    try:
+        os.makedirs(os.path.dirname(os.path.abspath(file_path)), exist_ok=True)
+        _, file_ext = os.path.splitext(file_path)
+        if file_ext.lower() in [".jpg", ".jpeg", ".png", ".webp", ".bmp"]:
+            ext = file_ext.lower()
+        success, encoded = cv2.imencode(ext, img)
+        if not success:
+            return False
+        with open(file_path, "wb") as f:
+            f.write(encoded.tobytes())
+        return True
+    except Exception:
+        return False
 
 class BaseAgent(ABC):
     """
@@ -29,6 +67,12 @@ class BaseAgent(ABC):
         self.last_execution_time: Optional[str] = None
         self.execution_count: int = 0
         self.last_error: Optional[str] = None
+
+    def read_image(self, file_path: str, flags: int = cv2.IMREAD_COLOR) -> Optional[np.ndarray]:
+        return safe_imread(file_path, flags)
+
+    def write_image(self, file_path: str, img: np.ndarray, ext: str = ".jpg") -> bool:
+        return safe_imwrite(file_path, img, ext)
 
     def mark_processing(self):
         self.status = "Processing"

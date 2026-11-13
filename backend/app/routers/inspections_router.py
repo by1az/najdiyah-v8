@@ -114,3 +114,94 @@ def rerun_pipeline(
     db.refresh(insp)
     return insp
 
+@router.post("/analyze-direct")
+def analyze_direct_photo(
+    file: UploadFile = File(...),
+    building_id: Optional[int] = Form(1),
+    facade_id: Optional[int] = Form(None),
+    notes: Optional[str] = Form(None),
+    db: Session = Depends(get_db)
+):
+    """
+    Direct, instant photo analysis executing the actual multi-agent preservation pipeline.
+    Does not require prior authentication, making it accessible for live interactive test labs.
+    """
+    file_ext = os.path.splitext(file.filename)[1].lower()
+    if file_ext not in [".jpg", ".jpeg", ".png", ".webp"]:
+        raise HTTPException(status_code=400, detail="Invalid image format. Allowed: .jpg, .jpeg, .png, .webp")
+
+    unique_filename = f"{uuid.uuid4().hex}_{file.filename}"
+    saved_path = str(UPLOAD_DIR / unique_filename)
+    with open(saved_path, "wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
+
+    # 1. Agent 2: SITR (Privacy Protection Agent)
+    privacy_res = orchestrator.sitr.process({"image_path": saved_path})
+    privacy_path = privacy_res.get("privacy_image_path", saved_path)
+
+    # 2. Agent 3: MI’YAR (Image Quality Agent)
+    quality_res = orchestrator.miyar.process({"privacy_image_path": privacy_path})
+    q_data = quality_res.get("quality_analysis", {})
+
+    # Quality Gate
+    if not q_data.get("suitable_for_inference", True):
+        return {
+            "status": "Requires Additional Inspection",
+            "pipeline_stopped": True,
+            "quality_analysis": q_data,
+            "privacy_analysis": privacy_res,
+            "detections": [],
+            "recommendations": [],
+            "reason": f"Quality Gate Rejection: {q_data.get('recommendation')}"
+        }
+
+    # 3. Agent 4: BASEERAH (Damage Detection Agent)
+    detection_res = orchestrator.baseerah.process({"privacy_image_path": privacy_path})
+    raw_detections = detection_res.get("detections", [])
+
+    # 4. Agent 5: MIZAN (Damage Analysis Agent)
+    analysis_res = orchestrator.mizan.process({"detections": raw_detections})
+    analyzed_detections = analysis_res.get("analyzed_detections", [])
+
+    # 5. Agent 6: RIWAQ (Conservation Knowledge Agent)
+    cons_res = orchestrator.riwaq.process({"analyzed_detections": analyzed_detections})
+    recommendations = cons_res.get("recommendations", [])
+
+    # 6. Agent 7: DALEEL (Facade Elevation Schematic)
+    building = db.query(Building).filter(Building.id == building_id).first() if building_id else None
+    building_code = building.code if building else "TURAIF-SALWA-01"
+    facade_name = "North Royal Courtyard Wall"
+    if facade_id and building:
+        facade_obj = db.query(Facade).filter(Facade.id == facade_id).first()
+        if facade_obj:
+            facade_name = facade_obj.name
+
+    schematic = orchestrator.daleel.generate_facade_schematic(
+        building_code=building_code,
+        facade_name=facade_name,
+        detections=analyzed_detections
+    )
+
+    mask_path = detection_res.get("composite_mask_path")
+    mask_url = f"/storage/processed/{os.path.basename(mask_path)}" if mask_path else None
+    privacy_url = f"/storage/processed/{os.path.basename(privacy_path)}" if privacy_path else None
+
+    return {
+        "status": "Success",
+        "pipeline_stopped": False,
+        "is_sound_wall": detection_res.get("is_sound_wall", False),
+        "wall_condition_classification": detection_res.get("wall_condition_classification"),
+        "wall_condition_classification_ar": detection_res.get("wall_condition_classification_ar"),
+        "quality_analysis": q_data,
+        "privacy_analysis": privacy_res,
+        "privacy_image_url": privacy_url,
+        "mask_image_url": mask_url,
+        "detections_count": len(analyzed_detections),
+        "detections": analyzed_detections,
+        "recommendations_count": len(recommendations),
+        "recommendations": recommendations,
+        "facade_schematic": schematic,
+        "model_architecture": detection_res.get("model_type"),
+        "scientific_transparency": detection_res.get("scientific_transparency")
+    }
+

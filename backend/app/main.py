@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from .config import STORAGE_DIR, PROJECT_NAME, SITE_NAME
+from .config import STORAGE_DIR, PROJECT_NAME, SITE_NAME, ALLOWED_ORIGINS
 from .database import init_db, SessionLocal
 from .sample_data.seed_turaif import seed_database
 from .routers import (
@@ -15,7 +15,8 @@ from .routers import (
     maps_router,
     knowledge_router,
     review_router,
-    reports_router
+    reports_router,
+    dataset_review_router
 )
 
 app = FastAPI(
@@ -24,12 +25,12 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# CORS configuration for Next.js frontend
+# CORS configuration hardened for specified frontend origins
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
 
@@ -46,6 +47,7 @@ app.include_router(maps_router.router)
 app.include_router(knowledge_router.router)
 app.include_router(review_router.router)
 app.include_router(reports_router.router)
+app.include_router(dataset_review_router.router)
 
 @app.on_event("startup")
 def on_startup():

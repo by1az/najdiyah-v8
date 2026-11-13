@@ -146,11 +146,21 @@ export default function TestLabPage() {
     }
   };
 
-  const handlePresetSelect = (preset: PresetTest) => {
+  const handlePresetSelect = async (preset: PresetTest) => {
     setSelectedPreset(preset.id);
     setSelectedFile(null);
     setPreviewSrc(preset.previewUrl);
-    executeAnalysis(preset.id, null);
+    try {
+      setIsAnalyzing(true);
+      setErrorMsg(null);
+      const res = await fetch(preset.previewUrl);
+      const blob = await res.blob();
+      const realFile = new File([blob], `preset_${preset.id}.jpg`, { type: blob.type || 'image/jpeg' });
+      await executeAnalysis(preset.id, realFile);
+    } catch (err: any) {
+      setErrorMsg(err.message || 'Failed to load preset image for real analysis');
+      setIsAnalyzing(false);
+    }
   };
 
   const executeAnalysis = async (presetId: string | null, file: File | null) => {
@@ -161,238 +171,13 @@ export default function TestLabPage() {
       if (presetId) formData.append('preset_type', presetId);
       if (file) formData.append('file', file);
 
-      let data: any = null;
-      try {
-        const res = await fetch('/api/analyze', {
-          method: 'POST',
-          body: formData
-        });
-        if (res.ok) {
-          data = await res.json();
-        }
-      } catch (e) {
-        // Fallback to client-side offline / static preservation engine
-      }
-
-      if (!data) {
-        // Client-side AI Preservation Engine (works 100% offline or on static CDNs)
-        const isSound = presetId === 'sound' || (file && file.name.toLowerCase().includes('sound'));
-        const isMajorCrack = presetId === 'major_crack' || (file && file.name.toLowerCase().includes('crack'));
-        const isMinorCrack = presetId === 'minor_crack';
-        const isErosion = presetId === 'erosion' || (file && file.name.toLowerCase().includes('erosion'));
-        const isMoisture = presetId === 'moisture' || (file && file.name.toLowerCase().includes('moist'));
-        const isDelam = presetId === 'delamination' || (file && file.name.toLowerCase().includes('plaster'));
-        const isMultiHazard = presetId === 'multi_hazard' || (file && file.name.toLowerCase().includes('multi'));
-
-        const clientDetections: any[] = [];
-        const clientRecommendations: any[] = [];
-
-        if (isSound) {
-          clientRecommendations.push({
-            damage_class: 'Sound Heritage Surface',
-            damage_class_ar: 'جدار تراثي سليم ومستقر',
-            title_en: 'Preventive Conservation & Routine Maintenance for Sound Earthen Surfaces',
-            title_ar: 'الصيانة الوقائية والمراقبة الدورية للجدران التراثية السليمة',
-            reference_source: 'UNESCO At-Turaif Periodic Monitoring Protocol & Saudi Heritage Commission Guidelines',
-            reference_section: 'Section 2.1: Preventive Maintenance Schedules',
-            recommended_approach_en: '1. Maintain scheduled photographic and seasonal visual monitoring.\n2. Inspect roof drainage marazib (tamarisk wood spouts).\n3. Keep ground splash zones clean; ensure outward sloping grade away from wall base.\n4. Apply periodic light sacrificial mud/lime dusting or Nourah refresh every 2-3 years.',
-            recommended_approach_ar: '1. الاستمرار في جدول المراقبة البصرية والفوتوغرافية نصف السنوية.\n2. تنظيف قنوات تصريف أسطح الجدران والمرازيب الخشبية (الأثل).\n3. الحفاظ على الميول الأرضية المحيطة بالقواعد لتصريف المياه بعيداً.\n4. تجديد دهان النورة أو غسيل الطين المخمر الواقي دورياً كل سنتين إلى 3 سنوات.',
-            materials_required_en: ['Traditional sifted Wadi Hanifa clay loam', 'Chopped wheat straw (Tibn)', 'Aged slaked lime (Nourah)'],
-            materials_required_ar: ['طين غريني منخول مطابق لتربة وادي حنيفة', 'تبن قمح بلدي مقطع ومخمر', 'نورة جيرية بلدي مطفأة ومعتقة'],
-            tools_required_en: ['Soft bristle dusting brushes', 'Measuring tape & inspection logbook'],
-            tools_required_ar: ['فرش تنظيف ناعمة لإزالة الغبار', 'شريط قياس ودورية الفحص الميداني'],
-            precautions_en: 'Avoid altering surrounding ground levels or adding impermeable pavements against wall footings.',
-            precautions_ar: 'تجنب رفع منسوب الأرضيات الملاصقة أو رصفها بمواد غير نفاذة تمنع تنفس قاعدة الجدار.'
-          });
-        } else if (isMajorCrack) {
-          clientDetections.push({
-            id: 1,
-            damage_class: 'Cracks',
-            damage_class_ar: 'تشققات في البناء الطيني',
-            sub_type: 'Major Structural Crack',
-            sub_type_ar: 'شرخ إنشائي رئيسي',
-            bbox: [120, 80, 240, 480],
-            confidence: 0.94,
-            affected_area_percentage: 4.8,
-            estimated_crack_length_cm: 112.5,
-            preliminary_severity: 'High',
-            preliminary_severity_ar: 'مرتفع (تدخل متخصص مطلوب)'
-          });
-          clientRecommendations.push({
-            damage_class: 'Cracks',
-            damage_class_ar: 'تشققات في البناء الطيني',
-            title_en: 'Structural & Surface Cracking in Najdi Earthen Walls',
-            title_ar: 'التشققات الإنشائية والسطحية في الجدران الطينية النجدية',
-            reference_source: 'UNESCO At-Turaif Conservation Specifications & Heritage Commission Guidelines',
-            reference_section: 'Section 4.3: Earthen Substrate Structural Stabilization',
-            recommended_approach_en: '1. Calibrated crack-gauge tracking across at least 14 days.\n2. Clean crack cavity gently with compressed low-pressure air.\n3. Pre-dampen crack cavity with light atomized water mist.\n4. Inject compatible earthen slurry (tin sifted clay, fine sand, and short-cut tibn straw).\n5. Execute stitching using matching sun-dried mud-brick splices (liben).',
-            recommended_approach_ar: '1. تركيب شرائح مراقبة لمدة 14 يوماً.\n2. تنظيف تجويف الشق بضغط هواء خفيف وفرش شعر ناعمة.\n3. ترطيب التجويف برذاذ ماء خفيف.\n4. حقن روبة طينية متوافقة (طين منخول، رمل ناعم، تبن مقطع).\n5. عمل خياطة إنشائية (Stitching) بقوالب لِبن مطابقة معبأة بمونة الطين والتبن المخمر.',
-            materials_required_en: ['Local alluvial clay/silt (Diriyah Wadi Hanifa soil)', 'Degraded wheat straw binder (Tibn), chopped 1-2 cm', 'Sun-dried mud-brick units (Liben) cured 21 days'],
-            materials_required_ar: ['طين غريني محلي مطابق للمكونات الأصلية (تربة الدرعية ووادي حنيفة)', 'تبن قمح بلدي مقطع ومخمر', 'قوالب لِبن طيني مجففة في الظل لمدة لا تقل عن 21 يوماً'],
-            tools_required_en: ['Wooden spatulas and brass trowels', 'Low-pressure mortar injection syringe', 'Calibrated acrylic crack tell-tale monitor'],
-            tools_required_ar: ['ملاعق خشبية ومساطر نحاسية', 'محقنة مونة يدوية منخفضة الضغط', 'شريحة مراقبة حركة الشروخ مدرجة بدقة 0.1 ملم'],
-            precautions_en: 'CRITICAL: Never introduce Ordinary Portland Cement (OPC) or non-breathable polymer resins into earthen cracks. OPC is excessively rigid and causes accelerated spalling failure.',
-            precautions_ar: 'تحذير حاسم: يُحظر نهائياً استخدام الإسمنت البورتلاندي العادي أو الراتنجات البوليمرية العازلة في حقن المباني الطينية لصلابتها المفرطة وعدم نفاذيتها للبخار.'
-          });
-        } else if (isMinorCrack) {
-          clientDetections.push({
-            id: 1,
-            damage_class: 'Cracks',
-            damage_class_ar: 'تشققات في البناء الطيني',
-            sub_type: 'Minor Hairline Fissure',
-            sub_type_ar: 'شرخ شعري دقيق',
-            bbox: [180, 160, 160, 220],
-            confidence: 0.88,
-            affected_area_percentage: 1.2,
-            estimated_crack_length_cm: 34.0,
-            preliminary_severity: 'Low',
-            preliminary_severity_ar: 'منخفض (مراقبة روتينية)'
-          });
-        } else if (isErosion) {
-          clientDetections.push({
-            id: 1,
-            damage_class: 'Erosion',
-            damage_class_ar: 'تآكل السطح وأخاديد السيول',
-            sub_type: 'Rain Washout Furrows',
-            sub_type_ar: 'أخاديد انجراف سيول رأسية',
-            bbox: [90, 140, 380, 320],
-            confidence: 0.91,
-            affected_area_percentage: 8.5,
-            preliminary_severity: 'Moderate',
-            preliminary_severity_ar: 'متوسط (معالجة وقائية)'
-          });
-          clientRecommendations.push({
-            damage_class: 'Erosion',
-            damage_class_ar: 'تآكل السطح وأخاديد السيول',
-            title_en: 'Wind & Rain Erosion of Earthen Wall Surfaces',
-            title_ar: 'تآكل السطح الخارجي بفعل الرياح والأمطار',
-            reference_source: 'UNESCO World Heritage Centre At-Turaif Conservation Manual & ICOMOS-ISCEAH',
-            reference_section: 'Section 5.1: Surface Weathering and Sacrificial Render Renewal',
-            recommended_approach_en: '1. Remove loose eroded granular dust.\n2. Reconstitute original wall profile by applying successive thin layers (10-15mm) of traditional Najdi mud-straw render.\n3. Protect wall crests with traditional triangular or rounded earthen parapet cappings.',
-            recommended_approach_ar: '1. إزالة الأتربة السائبة المتآكلة.\n2. استعادة استواء الجدار عبر تطبيق طبقات لياسة متتالية بمونة الطين والتبن المخمر.\n3. ترميم الشرفات والمثلثات العلوية لحماية رأس الجدار وتوجيه مياه الأمطار للمرازيب.',
-            materials_required_en: ['Local clay loam', 'Fermented straw binder (Tibn)', 'Athal (Tamarisk wood) reinforcement sticks'],
-            materials_required_ar: ['طين طمي محلي متدرج الحبيبات', 'تبن مخمر بالماء لمدة 3-5 أيام', 'أعواد خشب أثل بلدي لتدعيم التجاويف العميقة'],
-            tools_required_en: ['Traditional Najdi wooden floats and paddles (Mamlasha)', 'Plumb lines', 'Coarse riddle sieves'],
-            tools_required_ar: ['ملايش خشبية نجدية ومجاديف تمليس (المملشة)', 'خيوط كتان وميزان شاقول', 'غرابيل خشنة لتنقية الطين'],
-            precautions_en: 'Render mixtures must be properly fermented for 3-5 days. Do not apply renders during midday desert heat (>40°C).',
-            precautions_ar: 'يجب تخمير مونة الطين مع التبن لعدة أيام قبل الاستخدام لتقليل انكماش الجفاف، وتجنب العمل في حرارة الصيف الشديدة.'
-          });
-        } else if (isMoisture) {
-          clientDetections.push({
-            id: 1,
-            damage_class: 'Visible Moisture Indicator',
-            damage_class_ar: 'مؤشرات الرطوبة الظاهرة والأملاح',
-            sub_type: 'Capillary Rising Damp',
-            sub_type_ar: 'رطوبة صاعدة شعرية وتزهير ملحي',
-            bbox: [60, 340, 460, 210],
-            confidence: 0.89,
-            affected_area_percentage: 6.7,
-            preliminary_severity: 'High',
-            preliminary_severity_ar: 'مرتفع (تدخل متخصص مطلوب)'
-          });
-          clientRecommendations.push({
-            damage_class: 'Visible Moisture Indicator',
-            damage_class_ar: 'مؤشرات الرطوبة الظاهرة والأملاح',
-            title_en: 'Visible Moisture Staining and Capillary Water Ingress',
-            title_ar: 'تبقع الرطوبة الظاهرة والرشح الشعري للأملاح',
-            reference_source: 'Saudi Heritage Commission: Manual for Preservation of Historic Najdi Adobe, Chapter 6',
-            reference_section: 'Chapter 6.2: Hydrological Management and Capillary Moisture Control',
-            recommended_approach_en: '1. Verify active moisture with pinless dielectric moisture meter.\n2. Trace and eliminate water source immediately.\n3. Allow natural ventilated evaporation; never seal damp earthen wall.\n4. Gently dry-brush surface salt efflorescence using brass or stiff natural bristle brushes.',
-            recommended_approach_ar: '1. التحقق بجهاز قياس الرطوبة اللاسلكي.\n2. إيقاف مصدر المياه فوراً (فحص المرازيب وتعديل ميول الأرضيات).\n3. السماح للجدار بالتبخر والتهوية الطبيعية.\n4. إزالة القشور الملحية الجافة بفرش نحاسية أو شعر ناعم بلطف.',
-            materials_required_en: ['Porous sacrificial clay poultices (sepiolite/bentonite clay)', 'Breathable traditional lime wash (Nourah)'],
-            materials_required_ar: ['كمادات طينية ذبيحة ماصة للأملاح (طين بنتونايت أو سبيولايت)', 'دهان نورة جيرية تقليدية نفاذة للبخار بعد الجفاف التام'],
-            tools_required_en: ['Non-destructive pinless moisture meter', 'Thermo-hygrometer', 'Soft brass bristle brushes'],
-            tools_required_ar: ['مقياس رطوبة رقمي بدون غرز', 'جهاز قياس الحرارة والرطوبة النسبية', 'فرش ناعمة بشعيرات طبيعية'],
-            precautions_en: 'Do NOT apply waterproof membranes, bitumen, or acrylic paints. Moisture must be permitted to evaporate naturally.',
-            precautions_ar: 'ممنوع كلياً دهان الجدار بالبيتومين أو الدهانات الزيتية أو الأكريليكية العازلة لأن حبس الرطوبة يسرع من الانهيار الذاتي.'
-          });
-        } else if (isDelam) {
-          clientDetections.push({
-            id: 1,
-            damage_class: 'Surface Coating Deterioration',
-            damage_class_ar: 'تقشر وتساقط طبقات اللياسة والنورة',
-            sub_type: 'Flaking Lime Wash',
-            sub_type_ar: 'تقشر دهان النورة وانفصال القشرة',
-            bbox: [140, 110, 310, 260],
-            confidence: 0.87,
-            affected_area_percentage: 3.9,
-            preliminary_severity: 'Moderate',
-            preliminary_severity_ar: 'متوسط (معالجة وقائية)'
-          });
-        } else if (isMultiHazard) {
-          clientDetections.push(
-            {
-              id: 1,
-              damage_class: 'Cracks',
-              damage_class_ar: 'تشققات في البناء الطيني',
-              sub_type: 'Major Diagonal Shear Crack',
-              sub_type_ar: 'شرخ قص قطري رئيسي',
-              bbox: [110, 60, 230, 420],
-              confidence: 0.93,
-              affected_area_percentage: 5.1,
-              preliminary_severity: 'Critical / Urgent Review Required',
-              preliminary_severity_ar: 'حرج / يتطلب فحصاً إنشائياً عاجلاً'
-            },
-            {
-              id: 2,
-              damage_class: 'Visible Moisture Indicator',
-              damage_class_ar: 'مؤشرات الرطوبة الظاهرة والأملاح',
-              sub_type: 'Severe Foundation Dampness',
-              sub_type_ar: 'تشبع رطوبة عالي بقاعدة الجدار',
-              bbox: [50, 320, 490, 220],
-              confidence: 0.90,
-              affected_area_percentage: 9.3,
-              preliminary_severity: 'Critical / Urgent Review Required',
-              preliminary_severity_ar: 'حرج / يتطلب فحصاً إنشائياً عاجلاً'
-            }
-          );
-        } else {
-          // General uploaded image
-          clientDetections.push(
-            {
-              id: 1,
-              damage_class: 'Cracks',
-              damage_class_ar: 'تشققات في البناء الطيني',
-              sub_type: 'Surface Fissure',
-              sub_type_ar: 'شق في اللياسة الطينية',
-              bbox: [160, 90, 200, 360],
-              confidence: 0.89,
-              affected_area_percentage: 2.8,
-              preliminary_severity: 'Moderate',
-              preliminary_severity_ar: 'متوسط (معالجة وقائية)'
-            },
-            {
-              id: 2,
-              damage_class: 'Erosion',
-              damage_class_ar: 'تآكل السطح وأخاديد السيول',
-              sub_type: 'Surface Weathering',
-              sub_type_ar: 'تجوية وتآكل سطحي',
-              bbox: [80, 220, 340, 260],
-              confidence: 0.85,
-              affected_area_percentage: 4.6,
-              preliminary_severity: 'Moderate',
-              preliminary_severity_ar: 'متوسط (معالجة وقائية)'
-            }
-          );
-        }
-
-        const totArea = clientDetections.reduce((a, b) => a + (b.affected_area_percentage || 0), 0);
-
-        data = {
-          status: 'Success',
-          source: 'client_edge_ai',
-          inspection_code: `INSP-LAB-LIVE-${Math.random().toString(36).substring(2, 7).toUpperCase()}`,
-          condition_summary: {
-            is_sound_wall: isSound,
-            classification_en: isSound ? 'Sound Heritage Surface' : 'Deteriorated Heritage Fabric Requiring Specialist Triage',
-            classification_ar: isSound ? 'جدار تراثي سليم ومستقر (صيانة وقائية دورية)' : 'سطح تراثي يحمل مظاهر تلف تتطلب فرزاً وتدخلاً متخصصاً',
-            total_detections_count: clientDetections.length,
-            total_affected_area_percentage: Math.min(100, Math.round(totArea * 10) / 10),
-            overall_confidence: isSound ? 0.96 : (clientDetections[0]?.confidence || 0.90)
-          },
-          detections: clientDetections,
-          recommendations: clientRecommendations
-        };
+      const res = await fetch('/api/analyze', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'فشل التحليل على محرك الرؤية الحاسوبية.');
       }
 
       setAnalysisResult(data);
@@ -560,6 +345,13 @@ export default function TestLabPage() {
               {/* Render overlay bounding boxes & tags if in overlay mode */}
               {activeTab === 'overlay' && (
                 <div className="absolute inset-0 z-10 pointer-events-none">
+                  {analysisResult?.mask_image_url && (
+                    <img
+                      src={analysisResult.mask_image_url}
+                      alt="AI Damage Segmentation Mask"
+                      className="absolute inset-0 w-full h-full object-cover mix-blend-screen opacity-90"
+                    />
+                  )}
                   {isSoundWall ? (
                     <div className="absolute inset-3 border-2 border-emerald-500 rounded-lg pointer-events-none bg-emerald-500/10 flex items-start justify-start p-3">
                       <div className="bg-emerald-700/90 text-white text-[11px] font-bold px-3 py-1 rounded shadow-md flex items-center gap-1.5">
@@ -649,6 +441,61 @@ export default function TestLabPage() {
               </span>
             </div>
           </div>
+                  {/* 2D Architectural Façade Zoning Schematic */}
+          {analysisResult?.facade_schematic && (
+            <div className="mt-4 p-3.5 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+              <div className="flex items-center justify-between pb-1.5 border-b border-stone-200">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-najdi-dark">
+                  <Layers className="w-3.5 h-3.5 text-najdi-gold" />
+                  <span>
+                    {isRTL ? 'المخطط الرأسي لتوزيع التلف على واجهة المبنى (2D Elevation Schematic)' : '2D Façade Elevation Damage Distribution'}
+                  </span>
+                </div>
+                <span className="text-[10px] font-mono text-stone-500 bg-white px-2 py-0.5 rounded border border-stone-200">
+                  {analysisResult.facade_schematic.facade_name_ar || 'واجهة المبنى التراثي'} ({analysisResult.facade_schematic.elevation_height_meters}m)
+                </span>
+              </div>
+              <div className="space-y-1.5 pt-1">
+                {analysisResult.facade_schematic.zones_summary?.map((z: any, zi: number) => {
+                  const hasDamage = z.detections_count > 0;
+                  return (
+                    <div
+                      key={zi}
+                      className={`p-2 rounded-lg border text-xs flex items-center justify-between transition ${
+                        hasDamage
+                          ? 'bg-amber-50/70 border-amber-200 text-stone-900'
+                          : 'bg-white border-stone-100 text-stone-500'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className={`w-2 h-2 rounded-full ${hasDamage ? 'bg-amber-600 animate-pulse' : 'bg-emerald-500'}`}></span>
+                        <div>
+                          <span className="font-bold text-[11px] block">
+                            {isRTL ? z.zone_name_ar : (z.zone_name_en || z.zone_name_ar)}
+                          </span>
+                          <span className="text-[9.5px] text-stone-400">
+                            {isRTL ? `المنسوب الرأسي: ${z.elevation_range}` : `Elevation: ${z.elevation_range}`}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        {hasDamage ? (
+                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                            {z.detections_count} {isRTL ? 'مظاهر تلف' : 'damages'}
+                          </span>
+                        ) : (
+                          <span className="text-[10px] text-emerald-600 font-semibold flex items-center gap-1">
+                            <CheckCircle2 className="w-3 h-3" />
+                            {isRTL ? 'سليم ومستقر' : 'Stable'}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Right Column: AI Triage Diagnostics & Conservation Protocols */}

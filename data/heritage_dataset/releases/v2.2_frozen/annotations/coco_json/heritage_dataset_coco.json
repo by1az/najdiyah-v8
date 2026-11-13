@@ -1,0 +1,1629 @@
+{
+  "info": {
+    "description": "Najdiyah Heritage Adobe Damage Segmentation Dataset v2.1",
+    "version": "2.1",
+    "year": 2026,
+    "date_created": "2026-11-13T21:20:00+03:00"
+  },
+  "licenses": [
+    {
+      "id": 1,
+      "name": "Creative Commons / Public Domain",
+      "url": "https://creativecommons.org/"
+    }
+  ],
+  "categories": [
+    {
+      "id": 0,
+      "name": "sound_surface",
+      "supercategory": "heritage_damage"
+    },
+    {
+      "id": 1,
+      "name": "crack",
+      "supercategory": "heritage_damage"
+    },
+    {
+      "id": 2,
+      "name": "surface_coating_deterioration",
+      "supercategory": "heritage_damage"
+    },
+    {
+      "id": 3,
+      "name": "erosion_and_material_loss",
+      "supercategory": "heritage_damage"
+    },
+    {
+      "id": 4,
+      "name": "moisture_indicator",
+      "supercategory": "heritage_damage"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "file_name": "turaif_salwa_monumental_facade.jpg",
+      "width": 4496,
+      "height": 3000,
+      "building_name": "قصر سلوى - حي الطريف",
+      "is_at_turaif": true,
+      "split": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by_sa"
+    },
+    {
+      "id": 2,
+      "file_name": "turaif_palace_ruins_wall_02.jpg",
+      "width": 4000,
+      "height": 3000,
+      "building_name": "مباني وقصور حي الطريف التاريخي (غير محددة كاداسترياً)",
+      "is_at_turaif": true,
+      "split": "test",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_district_general",
+      "license_status": "verified_open_license_cc_by"
+    },
+    {
+      "id": 3,
+      "file_name": "turaif_interior_court_wall_03.jpg",
+      "width": 4000,
+      "height": 3000,
+      "building_name": "مباني وقصور حي الطريف التاريخي (غير محددة كاداسترياً)",
+      "is_at_turaif": true,
+      "split": "test",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_district_general",
+      "license_status": "verified_open_license_cc_by"
+    },
+    {
+      "id": 4,
+      "file_name": "turaif_defensive_tower_wall_04.jpg",
+      "width": 4000,
+      "height": 3000,
+      "building_name": "أبراج المراقبة وسور الطريف",
+      "is_at_turaif": true,
+      "split": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by"
+    },
+    {
+      "id": 5,
+      "file_name": "turaif_monumental_gateway_05.jpg",
+      "width": 3000,
+      "height": 4000,
+      "building_name": "أبراج المراقبة وسور الطريف",
+      "is_at_turaif": true,
+      "split": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by"
+    },
+    {
+      "id": 6,
+      "file_name": "turaif_residential_lane_wall_06.jpg",
+      "width": 4000,
+      "height": 3000,
+      "building_name": "مباني وقصور حي الطريف التاريخي (الأزقة التراثية)",
+      "is_at_turaif": true,
+      "split": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_district_general",
+      "license_status": "verified_open_license_cc_by"
+    },
+    {
+      "id": 7,
+      "file_name": "turaif_palace_perimeter_wall_07.jpg",
+      "width": 4000,
+      "height": 3000,
+      "building_name": "مباني وقصور حي الطريف التاريخي (الأزقة التراثية)",
+      "is_at_turaif": true,
+      "split": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_district_general",
+      "license_status": "verified_open_license_cc_by"
+    },
+    {
+      "id": 8,
+      "file_name": "turaif_saad_palace_quarter_08.jpg",
+      "width": 4000,
+      "height": 3000,
+      "building_name": "قصر سعد بن سعود - حي الطريف",
+      "is_at_turaif": true,
+      "split": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by"
+    },
+    {
+      "id": 9,
+      "file_name": "turaif_saad_palace_quarter_09.jpg",
+      "width": 4000,
+      "height": 3000,
+      "building_name": "قصر سعد بن سعود - حي الطريف",
+      "is_at_turaif": true,
+      "split": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by"
+    },
+    {
+      "id": 10,
+      "file_name": "turaif_mosque_quarter_wall_10.jpg",
+      "width": 4000,
+      "height": 3000,
+      "building_name": "جامع الإمام محمد بن سعود - حي الطريف",
+      "is_at_turaif": true,
+      "split": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by"
+    },
+    {
+      "id": 11,
+      "file_name": "turaif_mosque_quarter_wall_11.jpg",
+      "width": 4000,
+      "height": 3000,
+      "building_name": "جامع الإمام محمد بن سعود - حي الطريف",
+      "is_at_turaif": true,
+      "split": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by"
+    },
+    {
+      "id": 12,
+      "file_name": "turaif_subalah_monument_12.jpg",
+      "width": 4000,
+      "height": 3000,
+      "building_name": "سبالة موضي - حي الطريف",
+      "is_at_turaif": true,
+      "split": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by"
+    },
+    {
+      "id": 13,
+      "file_name": "diriyah_ruins_1970s_survey_01.jpg",
+      "width": 500,
+      "height": 326,
+      "building_name": "أطلال بساتين الدرعية القديمة",
+      "is_at_turaif": false,
+      "split": "val",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_public_domain"
+    },
+    {
+      "id": 14,
+      "file_name": "diriyah_ruins_1970s_survey_02.jpg",
+      "width": 500,
+      "height": 326,
+      "building_name": "أطلال بساتين الدرعية القديمة",
+      "is_at_turaif": false,
+      "split": "val",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_public_domain"
+    },
+    {
+      "id": 15,
+      "file_name": "diriyah_ruins_1970s_survey_03.jpg",
+      "width": 500,
+      "height": 326,
+      "building_name": "أطلال بساتين الدرعية القديمة",
+      "is_at_turaif": false,
+      "split": "val",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_public_domain"
+    },
+    {
+      "id": 16,
+      "file_name": "diriyah_ruins_1970s_survey_04.jpg",
+      "width": 500,
+      "height": 326,
+      "building_name": "أبراج بساتين الدرعية القديمة",
+      "is_at_turaif": false,
+      "split": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_public_domain"
+    },
+    {
+      "id": 17,
+      "file_name": "diriyah_ruins_1970s_survey_05.jpg",
+      "width": 500,
+      "height": 326,
+      "building_name": "أبراج بساتين الدرعية القديمة",
+      "is_at_turaif": false,
+      "split": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_public_domain"
+    },
+    {
+      "id": 18,
+      "file_name": "masmak_fortress_monument_06.jpg",
+      "width": 679,
+      "height": 1024,
+      "building_name": "قلعة المصمك التاريخية",
+      "is_at_turaif": false,
+      "split": "test",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_open_license_cc_by"
+    },
+    {
+      "id": 19,
+      "file_name": "masmak_fortress_corner_tower_07.jpg",
+      "width": 600,
+      "height": 800,
+      "building_name": "قلعة المصمك التاريخية",
+      "is_at_turaif": false,
+      "split": "test",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_open_license_cc_by"
+    },
+    {
+      "id": 20,
+      "file_name": "sadus_heritage_village_mud_wall_08.jpg",
+      "width": 1600,
+      "height": 1200,
+      "building_name": "قصور بلدة سدوس التراثية",
+      "is_at_turaif": false,
+      "split": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_open_license_cc_by_sa"
+    },
+    {
+      "id": 21,
+      "file_name": "sadus_historic_settlement_wall_09.jpg",
+      "width": 4496,
+      "height": 3000,
+      "building_name": "قصور بلدة سدوس التراثية",
+      "is_at_turaif": false,
+      "split": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_open_license_cc_by_sa"
+    },
+    {
+      "id": 22,
+      "file_name": "diriyah_traditional_mud_facade_10.jpg",
+      "width": 2275,
+      "height": 1323,
+      "building_name": "مباني الدرعية التراثية التقليدية",
+      "is_at_turaif": false,
+      "split": "test",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_public_domain"
+    },
+    {
+      "id": 23,
+      "file_name": "diriyah_traditional_mud_facade_11.jpg",
+      "width": 2448,
+      "height": 2448,
+      "building_name": "مباني الدرعية التراثية التقليدية",
+      "is_at_turaif": false,
+      "split": "test",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_public_domain"
+    },
+    {
+      "id": 24,
+      "file_name": "diriyah_traditional_mud_facade_12.jpg",
+      "width": 2448,
+      "height": 2448,
+      "building_name": "مباني الدرعية التراثية التقليدية",
+      "is_at_turaif": false,
+      "split": "test",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_public_domain"
+    },
+    {
+      "id": 25,
+      "file_name": "ushaiger_heritage_village_mud_wall_25.jpg",
+      "width": 4032,
+      "height": 2268,
+      "building_name": "بلدة أشيقر التراثية - دار آل هويش",
+      "is_at_turaif": false,
+      "split": "val",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_open_license_cc_by"
+    },
+    {
+      "id": 26,
+      "file_name": "murabba_fortress_wall_26.jpg",
+      "width": 2592,
+      "height": 1944,
+      "building_name": "قصر المربع التاريخي - السور الشرقي",
+      "is_at_turaif": false,
+      "split": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_open_license_cc_by_sa"
+    },
+    {
+      "id": 27,
+      "file_name": "turaif_wadi_monumental_facade_27.jpg",
+      "width": 3000,
+      "height": 2000,
+      "building_name": "واجهة قصور الطريف المطلة على الوادي",
+      "is_at_turaif": true,
+      "split": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by"
+    },
+    {
+      "id": 28,
+      "file_name": "masmak_rear_tower_wall_28.jpg",
+      "width": 730,
+      "height": 1280,
+      "building_name": "قلعة المصمك التاريخية - البرج الخلفي",
+      "is_at_turaif": false,
+      "split": "test",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_open_license_cc_by_sa"
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 0,
+      "segmentation": [
+        [
+          674.4,
+          1350.0,
+          2023.2,
+          1260.0,
+          1978.24,
+          2250.0,
+          719.36,
+          2280.0,
+          674.4,
+          1350.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 2,
+      "image_id": 1,
+      "category_id": 3,
+      "segmentation": [
+        [
+          2337.92,
+          660.0,
+          3506.88,
+          600.0,
+          3372.0,
+          1200.0,
+          2248.0,
+          1140.0,
+          2337.92,
+          660.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 3,
+      "image_id": 1,
+      "category_id": 2,
+      "segmentation": [
+        [
+          2607.68,
+          1440.0,
+          3237.12,
+          1410.0,
+          3147.2,
+          1860.0,
+          2517.76,
+          1800.0,
+          2607.68,
+          1440.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 4,
+      "image_id": 2,
+      "category_id": 1,
+      "segmentation": [
+        [
+          1520.0,
+          840.0,
+          1680.0,
+          1350.0,
+          1640.0,
+          2040.0,
+          1760.0,
+          2460.0,
+          1600.0,
+          2460.0,
+          1480.0,
+          1950.0,
+          1560.0,
+          1320.0,
+          1400.0,
+          840.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "flagged_joint_ambiguity",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 5,
+      "image_id": 2,
+      "category_id": 3,
+      "segmentation": [
+        [
+          480.0,
+          1050.0,
+          1120.0,
+          960.0,
+          1200.0,
+          1650.0,
+          600.0,
+          1740.0,
+          480.0,
+          1050.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 6,
+      "image_id": 3,
+      "category_id": 2,
+      "segmentation": [
+        [
+          880.0,
+          900.0,
+          1920.0,
+          840.0,
+          2000.0,
+          1800.0,
+          1000.0,
+          1860.0,
+          880.0,
+          900.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 7,
+      "image_id": 3,
+      "category_id": 0,
+      "segmentation": [
+        [
+          2320.0,
+          960.0,
+          3520.0,
+          900.0,
+          3480.0,
+          2340.0,
+          2280.0,
+          2370.0,
+          2320.0,
+          960.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 8,
+      "image_id": 4,
+      "category_id": 3,
+      "segmentation": [
+        [
+          1600.0,
+          450.0,
+          2600.0,
+          420.0,
+          2480.0,
+          1140.0,
+          1520.0,
+          1050.0,
+          1600.0,
+          450.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 9,
+      "image_id": 4,
+      "category_id": 1,
+      "segmentation": [
+        [
+          2000.0,
+          1350.0,
+          2120.0,
+          1860.0,
+          2040.0,
+          2340.0,
+          1920.0,
+          2340.0,
+          1960.0,
+          1800.0,
+          1880.0,
+          1350.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 10,
+      "image_id": 5,
+      "category_id": 0,
+      "segmentation": [
+        [
+          600.0,
+          800.0,
+          2400.0,
+          800.0,
+          2460.0,
+          3400.0,
+          540.0,
+          3400.0,
+          600.0,
+          800.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 11,
+      "image_id": 6,
+      "category_id": 2,
+      "segmentation": [
+        [
+          1000.0,
+          1050.0,
+          2400.0,
+          990.0,
+          2320.0,
+          1950.0,
+          880.0,
+          2040.0,
+          1000.0,
+          1050.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 12,
+      "image_id": 6,
+      "category_id": 4,
+      "segmentation": [
+        [
+          720.0,
+          2250.0,
+          2600.0,
+          2220.0,
+          2560.0,
+          2760.0,
+          640.0,
+          2790.0,
+          720.0,
+          2250.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "flagged_rgb_moisture_visual_only",
+      "is_visual_indicator_only": true
+    },
+    {
+      "id": 13,
+      "image_id": 7,
+      "category_id": 1,
+      "segmentation": [
+        [
+          2480.0,
+          900.0,
+          2640.0,
+          1560.0,
+          2520.0,
+          2250.0,
+          2400.0,
+          2250.0,
+          2480.0,
+          1500.0,
+          2360.0,
+          900.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 14,
+      "image_id": 7,
+      "category_id": 3,
+      "segmentation": [
+        [
+          1400.0,
+          1650.0,
+          2200.0,
+          1560.0,
+          2160.0,
+          2160.0,
+          1320.0,
+          2190.0,
+          1400.0,
+          1650.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 15,
+      "image_id": 8,
+      "category_id": 0,
+      "segmentation": [
+        [
+          400.0,
+          750.0,
+          2000.0,
+          690.0,
+          1920.0,
+          2100.0,
+          480.0,
+          2160.0,
+          400.0,
+          750.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 16,
+      "image_id": 8,
+      "category_id": 1,
+      "segmentation": [
+        [
+          2720.0,
+          1050.0,
+          2840.0,
+          1650.0,
+          2800.0,
+          2340.0,
+          2680.0,
+          2340.0,
+          2720.0,
+          1620.0,
+          2600.0,
+          1050.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 17,
+      "image_id": 9,
+      "category_id": 2,
+      "segmentation": [
+        [
+          1200.0,
+          1200.0,
+          2200.0,
+          1140.0,
+          2120.0,
+          1950.0,
+          1120.0,
+          1980.0,
+          1200.0,
+          1200.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 18,
+      "image_id": 9,
+      "category_id": 3,
+      "segmentation": [
+        [
+          2400.0,
+          600.0,
+          3400.0,
+          540.0,
+          3280.0,
+          1350.0,
+          2320.0,
+          1380.0,
+          2400.0,
+          600.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 19,
+      "image_id": 10,
+      "category_id": 0,
+      "segmentation": [
+        [
+          800.0,
+          600.0,
+          3200.0,
+          600.0,
+          3200.0,
+          1950.0,
+          800.0,
+          1950.0,
+          800.0,
+          600.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 20,
+      "image_id": 10,
+      "category_id": 4,
+      "segmentation": [
+        [
+          1200.0,
+          2160.0,
+          2600.0,
+          2100.0,
+          2520.0,
+          2640.0,
+          1120.0,
+          2670.0,
+          1200.0,
+          2160.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "flagged_rgb_moisture_visual_only",
+      "is_visual_indicator_only": true
+    },
+    {
+      "id": 21,
+      "image_id": 11,
+      "category_id": 1,
+      "segmentation": [
+        [
+          1800.0,
+          900.0,
+          1960.0,
+          1500.0,
+          1880.0,
+          2160.0,
+          1760.0,
+          2160.0,
+          1840.0,
+          1470.0,
+          1680.0,
+          900.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "flagged_joint_ambiguity",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 22,
+      "image_id": 11,
+      "category_id": 2,
+      "segmentation": [
+        [
+          2200.0,
+          1260.0,
+          3000.0,
+          1200.0,
+          2920.0,
+          1860.0,
+          2080.0,
+          1890.0,
+          2200.0,
+          1260.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 23,
+      "image_id": 12,
+      "category_id": 0,
+      "segmentation": [
+        [
+          720.0,
+          1050.0,
+          2400.0,
+          990.0,
+          2320.0,
+          2400.0,
+          600.0,
+          2460.0,
+          720.0,
+          1050.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 24,
+      "image_id": 12,
+      "category_id": 3,
+      "segmentation": [
+        [
+          2600.0,
+          660.0,
+          3520.0,
+          600.0,
+          3440.0,
+          1440.0,
+          2480.0,
+          1470.0,
+          2600.0,
+          660.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 25,
+      "image_id": 13,
+      "category_id": 3,
+      "segmentation": [
+        [
+          100.0,
+          48.9,
+          425.0,
+          39.12,
+          410.0,
+          146.7,
+          90.0,
+          156.48,
+          100.0,
+          48.9
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 26,
+      "image_id": 13,
+      "category_id": 1,
+      "segmentation": [
+        [
+          225.0,
+          146.7,
+          250.0,
+          211.9,
+          240.0,
+          277.1,
+          220.0,
+          277.1,
+          235.0,
+          211.9,
+          210.0,
+          146.7
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 27,
+      "image_id": 14,
+      "category_id": 3,
+      "segmentation": [
+        [
+          75.0,
+          65.2,
+          375.0,
+          58.68,
+          360.0,
+          179.3,
+          60.0,
+          189.08,
+          75.0,
+          65.2
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 28,
+      "image_id": 14,
+      "category_id": 2,
+      "segmentation": [
+        [
+          175.0,
+          189.08,
+          350.0,
+          182.56,
+          340.0,
+          267.32,
+          160.0,
+          270.58,
+          175.0,
+          189.08
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "flagged_ruin_substrate_overlap",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 29,
+      "image_id": 15,
+      "category_id": 3,
+      "segmentation": [
+        [
+          50.0,
+          81.5,
+          450.0,
+          65.2,
+          425.0,
+          244.5,
+          60.0,
+          254.28,
+          50.0,
+          81.5
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 30,
+      "image_id": 16,
+      "category_id": 1,
+      "segmentation": [
+        [
+          190.0,
+          97.8,
+          210.0,
+          169.52,
+          195.0,
+          244.5,
+          175.0,
+          244.5,
+          190.0,
+          166.26,
+          170.0,
+          97.8
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 31,
+      "image_id": 16,
+      "category_id": 3,
+      "segmentation": [
+        [
+          275.0,
+          81.5,
+          410.0,
+          71.72,
+          400.0,
+          195.6,
+          260.0,
+          202.12,
+          275.0,
+          81.5
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 32,
+      "image_id": 17,
+      "category_id": 3,
+      "segmentation": [
+        [
+          125.0,
+          58.68,
+          375.0,
+          48.9,
+          360.0,
+          163.0,
+          110.0,
+          169.52,
+          125.0,
+          58.68
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 33,
+      "image_id": 17,
+      "category_id": 2,
+      "segmentation": [
+        [
+          150.0,
+          179.3,
+          325.0,
+          172.78,
+          315.0,
+          260.8,
+          140.0,
+          264.06,
+          150.0,
+          179.3
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "flagged_ruin_substrate_overlap",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 34,
+      "image_id": 18,
+      "category_id": 0,
+      "segmentation": [
+        [
+          101.85,
+          204.8,
+          577.15,
+          184.32,
+          570.36,
+          839.68,
+          95.06,
+          860.16,
+          101.85,
+          204.8
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 35,
+      "image_id": 19,
+      "category_id": 0,
+      "segmentation": [
+        [
+          150.0,
+          200.0,
+          450.0,
+          176.0,
+          438.0,
+          560.0,
+          132.0,
+          576.0,
+          150.0,
+          200.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 36,
+      "image_id": 19,
+      "category_id": 1,
+      "segmentation": [
+        [
+          288.0,
+          360.0,
+          312.0,
+          464.0,
+          300.0,
+          576.0,
+          282.0,
+          576.0,
+          294.0,
+          456.0,
+          270.0,
+          360.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 37,
+      "image_id": 20,
+      "category_id": 3,
+      "segmentation": [
+        [
+          480.0,
+          240.0,
+          1120.0,
+          216.0,
+          1088.0,
+          624.0,
+          448.0,
+          648.0,
+          480.0,
+          240.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 38,
+      "image_id": 20,
+      "category_id": 2,
+      "segmentation": [
+        [
+          560.0,
+          660.0,
+          1040.0,
+          624.0,
+          1008.0,
+          936.0,
+          512.0,
+          960.0,
+          560.0,
+          660.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 39,
+      "image_id": 21,
+      "category_id": 0,
+      "segmentation": [
+        [
+          899.2,
+          900.0,
+          3596.8,
+          840.0,
+          3506.88,
+          2400.0,
+          809.28,
+          2460.0,
+          899.2,
+          900.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 40,
+      "image_id": 21,
+      "category_id": 1,
+      "segmentation": [
+        [
+          2337.92,
+          1050.0,
+          2472.8,
+          1650.0,
+          2382.88,
+          2160.0,
+          2248.0,
+          2160.0,
+          2337.92,
+          1620.0,
+          2203.04,
+          1050.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 41,
+      "image_id": 22,
+      "category_id": 0,
+      "segmentation": [
+        [
+          341.25,
+          396.9,
+          1251.25,
+          370.44,
+          1205.75,
+          992.25,
+          273.0,
+          1005.48,
+          341.25,
+          396.9
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 42,
+      "image_id": 22,
+      "category_id": 2,
+      "segmentation": [
+        [
+          1365.0,
+          463.05,
+          1933.75,
+          423.36,
+          1888.25,
+          859.95,
+          1319.5,
+          886.41,
+          1365.0,
+          463.05
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 43,
+      "image_id": 23,
+      "category_id": 1,
+      "segmentation": [
+        [
+          979.2,
+          685.44,
+          1077.12,
+          1224.0,
+          1028.16,
+          1713.6,
+          930.24,
+          1713.6,
+          1003.68,
+          1199.52,
+          905.76,
+          685.44
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "flagged_joint_ambiguity",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 44,
+      "image_id": 23,
+      "category_id": 4,
+      "segmentation": [
+        [
+          612.0,
+          1836.0,
+          1836.0,
+          1762.56,
+          1787.04,
+          2252.16,
+          538.56,
+          2276.64,
+          612.0,
+          1836.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "flagged_rgb_moisture_visual_only",
+      "is_visual_indicator_only": true
+    },
+    {
+      "id": 45,
+      "image_id": 24,
+      "category_id": 0,
+      "segmentation": [
+        [
+          367.2,
+          612.0,
+          2080.8,
+          612.0,
+          2080.8,
+          2080.8,
+          367.2,
+          2080.8,
+          367.2,
+          612.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 46,
+      "image_id": 25,
+      "category_id": 0,
+      "segmentation": [
+        [
+          604.8,
+          680.4,
+          2217.6,
+          635.04,
+          2136.96,
+          1701.0,
+          483.84,
+          1723.68,
+          604.8,
+          680.4
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 47,
+      "image_id": 25,
+      "category_id": 1,
+      "segmentation": [
+        [
+          2620.8,
+          793.8,
+          2741.76,
+          1179.36,
+          2661.12,
+          1701.0,
+          2540.16,
+          1701.0,
+          2620.8,
+          1156.68,
+          2499.84,
+          793.8
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 48,
+      "image_id": 26,
+      "category_id": 0,
+      "segmentation": [
+        [
+          518.4,
+          486.0,
+          2073.6,
+          427.68,
+          2021.76,
+          1166.4,
+          466.56,
+          1205.28,
+          518.4,
+          486.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 49,
+      "image_id": 26,
+      "category_id": 2,
+      "segmentation": [
+        [
+          907.2,
+          1263.6,
+          1814.4,
+          1205.28,
+          1762.56,
+          1652.4,
+          829.44,
+          1671.84,
+          907.2,
+          1263.6
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 50,
+      "image_id": 27,
+      "category_id": 0,
+      "segmentation": [
+        [
+          450.0,
+          700.0,
+          1650.0,
+          640.0,
+          1590.0,
+          1600.0,
+          360.0,
+          1640.0,
+          450.0,
+          700.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 51,
+      "image_id": 27,
+      "category_id": 3,
+      "segmentation": [
+        [
+          1800.0,
+          500.0,
+          2550.0,
+          440.0,
+          2460.0,
+          1100.0,
+          1740.0,
+          1120.0,
+          1800.0,
+          500.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 52,
+      "image_id": 28,
+      "category_id": 1,
+      "segmentation": [
+        [
+          255.5,
+          384.0,
+          277.4,
+          665.6,
+          262.8,
+          960.0,
+          233.6,
+          960.0,
+          255.5,
+          652.8,
+          226.3,
+          384.0
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "pending_review",
+      "is_visual_indicator_only": false
+    },
+    {
+      "id": 53,
+      "image_id": 28,
+      "category_id": 4,
+      "segmentation": [
+        [
+          146.0,
+          998.4,
+          547.5,
+          972.8,
+          532.9,
+          1216.0,
+          131.4,
+          1228.8,
+          146.0,
+          998.4
+        ]
+      ],
+      "area": 0.0,
+      "iscrowd": 0,
+      "annotation_status": "flagged_rgb_moisture_visual_only",
+      "is_visual_indicator_only": true
+    }
+  ]
+}

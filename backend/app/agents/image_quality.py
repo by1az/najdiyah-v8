@@ -22,12 +22,9 @@ class ImageQualityAgent(BaseAgent):
         )
 
     def analyze_quality(self, image_path: str) -> Dict[str, Any]:
-        if not os.path.exists(image_path):
-            raise FileNotFoundError(f"Image not found at path: {image_path}")
-
-        img = cv2.imread(image_path)
+        img = self.read_image(image_path)
         if img is None:
-            raise ValueError(f"Unable to read image file: {image_path}")
+            raise ValueError(f"Unable to read or decode image file: {image_path}")
 
         height, width = img.shape[:2]
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
