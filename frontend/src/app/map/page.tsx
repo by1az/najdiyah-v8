@@ -1,0 +1,216 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import { api } from '../../lib/api';
+import { DamageLegend } from '../../components/DamageLegend';
+import { Badge } from '../../components/Badge';
+import {
+  MapPin,
+  Filter,
+  Layers,
+  ArrowRight,
+  ShieldAlert,
+  Camera,
+  RefreshCw
+} from 'lucide-react';
+
+const HeritageMapInner = dynamic(
+  () => import('../../components/HeritageMapInner').then((mod) => mod.HeritageMapInner),
+  { ssr: false, loading: () => <div className="h-[550px] flex items-center justify-center bg-najdi-cream/50 text-xs text-najdi-muted">Loading At-Turaif GIS Map...</div> }
+);
+
+export default function DamageMapPage() {
+  const [geoJsonData, setGeoJsonData] = useState<any>(null);
+  const [categoryFilter, setCategoryFilter] = useState<string>('');
+  const [severityFilter, setSeverityFilter] = useState<string>('');
+  const [selectedEntity, setSelectedEntity] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+
+  const fetchMapData = async (cat?: string, sev?: string) => {
+    try {
+      setLoading(true);
+      const data = await api.getGeoJson(cat, sev);
+      setGeoJsonData(data);
+    } catch (err) {
+      console.error('Failed to load map GeoJSON:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchMapData(categoryFilter, severityFilter);
+  }, [categoryFilter, severityFilter]);
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-5 rounded-xl border border-najdi-border shadow-sm">
+        <div>
+          <div className="flex items-center gap-2">
+            <MapPin className="w-5 h-5 text-najdi-green" />
+            <h1 className="text-xl font-bold text-najdi-dark">
+              دَليل | DALEEL — Heritage GIS Damage Map (وكيل الخرائط التراثية)
+            </h1>
+          </div>
+          <p className="text-xs text-najdi-muted mt-1">
+            منظومة الخرائط التراثية الجغرافية لحي الطريف التاريخي — إشراف دَليل | DALEEL مع إحداثيات WGS84 وإسقاطات الفحص الميداني
+          </p>
+        </div>
+
+        <Link
+          href="/inspect"
+          className="inline-flex items-center gap-2 bg-najdi-green hover:bg-najdi-dark text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm"
+        >
+          <Camera className="w-4 h-4 text-najdi-gold" />
+          <span>New Inspection At Coordinates</span>
+        </Link>
+      </div>
+
+      {/* Filter Toolbar */}
+      <div className="bg-white p-4 rounded-xl border border-najdi-border shadow-sm flex flex-wrap items-center justify-between gap-4 text-xs">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-1.5 font-bold text-najdi-dark">
+            <Filter className="w-4 h-4 text-najdi-brown" />
+            <span>Map Layers:</span>
+          </div>
+
+          {/* Category Filter */}
+          <select
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value)}
+            className="p-2 bg-najdi-cream rounded-lg border border-najdi-border font-medium text-xs focus:outline-none"
+          >
+            <option value="">All Damage Categories</option>
+            <option value="Cracks">Cracks (شروخ وتصدعات)</option>
+            <option value="Visible Moisture Indicator">Visible Moisture Indicator (مؤشرات رطوبة)</option>
+            <option value="Erosion">Erosion (تعرية)</option>
+            <option value="Loss of Earthen Material">Loss of Earthen Material (فقدان مادة الطين)</option>
+            <option value="Surface Coating Deterioration">Surface Coating Deterioration (تدهور الطلاء)</option>
+          </select>
+
+          {/* Severity Filter */}
+          <select
+            value={severityFilter}
+            onChange={(e) => setSeverityFilter(e.target.value)}
+            className="p-2 bg-najdi-cream rounded-lg border border-najdi-border font-medium text-xs focus:outline-none"
+          >
+            <option value="">All Severity Priorities</option>
+            <option value="Critical / Urgent Review Required">Critical / Urgent Priority</option>
+            <option value="High">High Priority</option>
+            <option value="Moderate">Moderate Priority</option>
+            <option value="Low">Low Priority</option>
+          </select>
+
+          {(categoryFilter || severityFilter) && (
+            <button
+              onClick={() => {
+                setCategoryFilter('');
+                setSeverityFilter('');
+              }}
+              className="text-najdi-brown hover:underline font-semibold text-[11px]"
+            >
+              Reset Filters
+            </button>
+          )}
+        </div>
+
+        <div className="text-najdi-muted text-[11px]">
+          Mapped Features: <b>{geoJsonData?.features?.length || 0}</b> Active Georeferenced Elements
+        </div>
+      </div>
+
+      {/* Map Display & Legend Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        {/* Map Container */}
+        <div className="lg:col-span-3 bg-white rounded-xl border border-najdi-border p-2 shadow-sm min-h-[550px] relative">
+          <HeritageMapInner geoJsonData={geoJsonData} onMarkerSelect={(p) => setSelectedEntity(p)} />
+        </div>
+
+        {/* Legend & Selected Feature Inspector */}
+        <div className="space-y-4 lg:col-span-1">
+          <DamageLegend compact={false} />
+
+          {selectedEntity ? (
+            <div className="bg-white rounded-xl border border-najdi-border p-4 shadow-sm text-xs space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-najdi-border">
+                <span className="font-bold text-najdi-dark uppercase tracking-wider text-[11px]">
+                  Feature Inspector
+                </span>
+                <span className="text-[10px] text-najdi-muted font-mono">
+                  {selectedEntity.entity_type}
+                </span>
+              </div>
+
+              {selectedEntity.entity_type === 'damage_record' ? (
+                <>
+                  <div>
+                    <span className="text-najdi-muted block text-[10px]">Damage Category</span>
+                    <span className="font-bold text-sm text-najdi-dark">{selectedEntity.damage_class}</span>
+                  </div>
+
+                  <div>
+                    <span className="text-najdi-muted block text-[10px]">Building &amp; Inspection</span>
+                    <span className="font-semibold text-gray-800">
+                      {selectedEntity.building_name} ({selectedEntity.inspection_code})
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-najdi-muted block text-[10px]">Severity</span>
+                      <Badge variant="severity" value={selectedEntity.severity} />
+                    </div>
+                    <div>
+                      <span className="text-najdi-muted block text-[10px]">Affected Area</span>
+                      <span className="font-bold text-najdi-dark">{selectedEntity.affected_area_percentage}%</span>
+                    </div>
+                  </div>
+
+                  <Link
+                    href={`/analysis?id=${selectedEntity.inspection_id}`}
+                    className="block w-full text-center bg-najdi-green hover:bg-najdi-dark text-white font-semibold text-xs py-2 rounded-lg transition-colors mt-2"
+                  >
+                    View Multi-Agent Analysis
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <div>
+                    <span className="text-najdi-muted block text-[10px]">Monument Name</span>
+                    <span className="font-bold text-sm text-najdi-dark">{selectedEntity.name_en}</span>
+                    <span className="text-xs text-najdi-brown font-semibold block">{selectedEntity.name_ar}</span>
+                  </div>
+
+                  <div>
+                    <span className="text-najdi-muted block text-[10px]">Building Code</span>
+                    <span className="font-mono text-gray-800 font-bold">{selectedEntity.code}</span>
+                  </div>
+
+                  <div>
+                    <span className="text-najdi-muted block text-[10px]">Conservation Status</span>
+                    <Badge variant="status" value={selectedEntity.condition} />
+                  </div>
+
+                  <Link
+                    href={`/inspect?buildingId=${selectedEntity.building_id}`}
+                    className="block w-full text-center bg-najdi-gold hover:bg-amber-500 text-najdi-dark font-bold text-xs py-2 rounded-lg transition-colors mt-2"
+                  >
+                    Inspect Monument
+                  </Link>
+                </>
+              )}
+            </div>
+          ) : (
+            <div className="bg-white rounded-xl border border-najdi-border p-6 shadow-sm text-center text-xs text-najdi-muted">
+              Click any monument 🏛️ or damage pinpoint on the map to inspect its metadata and photograph.
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+

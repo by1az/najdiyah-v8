@@ -1,0 +1,143 @@
+import os
+import cv2
+import numpy as np
+import pytest
+from app.agents.field_intelligence import FieldIntelligenceAgent
+from app.agents.privacy_protection import PrivacyProtectionAgent
+from app.agents.image_quality import ImageQualityAgent
+from app.agents.damage_detection import DamageDetectionAgent
+from app.agents.damage_analysis import DamageAnalysisAgent
+from app.agents.conservation_knowledge import ConservationKnowledgeAgent
+from app.agents.heritage_mapping import HeritageMappingAgent
+from app.agents.temporal_monitoring import TemporalMonitoringAgent
+from app.agents.expert_review import ExpertReviewAgent
+from app.config import UPLOAD_DIR
+
+@pytest.fixture
+def sample_earthen_image(tmp_path):
+    """Generates a synthetic earthen wall test image with a crack, damp zone, and simulated face."""
+    # Earthen wall background (warm ochre/sand: BGR ~ 140, 180, 210)
+    img = np.full((600, 800, 3), (140, 180, 210), dtype=np.uint8)
+    # Add texture noise
+    noise = np.random.randint(-15, 15, (600, 800, 3), dtype=np.int16)
+    img = np.clip(img.astype(np.int16) + noise, 0, 255).astype(np.uint8)
+
+    # 1. Dark fissure / crack across the center
+    cv2.line(img, (200, 150), (450, 480), (30, 40, 50), thickness=4)
+    cv2.line(img, (320, 310), (480, 360), (35, 45, 55), thickness=3)
+
+    # 2. Moisture zone at lower quadrant (darker, saturated)
+    cv2.ellipse(img, (600, 480), (120, 70), 0, 0, 360, (60, 90, 110), -1)
+
+    # 3. Simulated human face zone in corner
+    cv2.circle(img, (100, 100), 40, (180, 200, 240), -1)
+
+    img_path = str(tmp_path / "test_wall.jpg")
+    cv2.imwrite(img_path, img)
+    return img_path
+
+def test_field_intelligence_agent():
+    agent = FieldIntelligenceAgent()
+    res = agent.process({
+        "building_id": 1,
+        "building_code": "TURAIF-SALWA-01",
+        "notes": "Field test inspection",
+        "gps_lat": 24.7342,
+        "gps_lng": 46.5746
+    })
+    assert res["status"] == "Intake Registered"
+    assert "INSP-SALWA-01-" in res["inspection_code"]
+    assert res["gps_coordinates"]["has_gps"] is True
+
+def test_privacy_protection_agent(sample_earthen_image):
+    agent = PrivacyProtectionAgent()
+    res = agent.process({"image_path": sample_earthen_image})
+    assert res["status"] == "Success"
+    assert os.path.exists(res["privacy_image_path"])
+
+def test_image_quality_agent(sample_earthen_image):
+    agent = ImageQualityAgent()
+    res = agent.process({"privacy_image_path": sample_earthen_image})
+    assert res["status"] == "Success"
+    analysis = res["quality_analysis"]
+    assert "score" in analysis
+    assert analysis["classification"] in ["Excellent", "Acceptable", "Poor", "Unusable"]
+    assert "metrics" in analysis
+
+def test_damage_detection_agent(sample_earthen_image):
+    agent = DamageDetectionAgent()
+    res = agent.process({"privacy_image_path": sample_earthen_image})
+    assert res["status"] == "Success"
+    assert "detections" in res
+    assert os.path.exists(res["composite_mask_path"])
+
+def test_damage_analysis_agent():
+    agent = DamageAnalysisAgent()
+    sample_dets = [
+        {"damage_class": "Cracks", "confidence": 0.88, "affected_area_percentage": 1.5, "bbox": [100, 100, 150, 300]},
+        {"damage_class": "Visible Moisture Indicator", "confidence": 0.85, "affected_area_percentage": 6.2, "bbox": [500, 400, 200, 150]}
+    ]
+    res = agent.process({"detections": sample_dets})
+    assert res["status"] == "Success"
+    analyzed = res["analyzed_detections"]
+    assert len(analyzed) == 2
+    assert any(d["compound_hazard_overlap"] for d in analyzed)
+    assert any(d["preliminary_severity"] in ["High", "Critical / Urgent Review Required"] for d in analyzed)
+
+def test_conservation_knowledge_agent():
+    agent = ConservationKnowledgeAgent()
+    sample_analyzed = [
+        {"damage_class": "Cracks"},
+        {"damage_class": "Visible Moisture Indicator"}
+    ]
+    res = agent.process({"analyzed_detections": sample_analyzed})
+    assert res["status"] == "Success"
+    recs = res["recommendations"]
+    assert len(recs) == 2
+    # Verify UNESCO / Saudi Heritage compliance and precautions
+    for r in recs:
+        assert "reference_source" in r
+        assert "materials_required" in r
+        assert "precautions" in r
+        prec_lower = r["precautions"].lower()
+        assert "never" in prec_lower or "do not" in prec_lower or "cement" in prec_lower
+
+def test_heritage_mapping_agent():
+    agent = HeritageMappingAgent()
+    buildings = [{"id": 1, "code": "TURAIF-SALWA-01", "name_en": "Salwa Palace", "name_ar": "قصر سلوى", "lat": 24.7342, "lng": 46.5746}]
+    inspections = [{
+        "id": 10,
+        "inspection_code": "INSP-001",
+        "building_name": "Salwa Palace",
+        "gps_lat": 24.7342,
+        "gps_lng": 46.5746,
+        "detections": [{"id": 1, "damage_class": "Cracks", "preliminary_severity": "Moderate"}]
+    }]
+    res = agent.process({"buildings": buildings, "inspections": inspections})
+    assert res["status"] == "Success"
+    geojson = res["geojson"]
+    assert geojson["type"] == "FeatureCollection"
+    assert len(geojson["features"]) == 2 # 1 building + 1 damage point
+
+def test_temporal_monitoring_agent(sample_earthen_image):
+    agent = TemporalMonitoringAgent()
+    # Baseline vs self
+    baseline = {"id": 1, "privacy_image_path": sample_earthen_image, "created_at": "2026-01-01", "detections": [{"affected_area_percentage": 2.0}]}
+    current = {"id": 2, "privacy_image_path": sample_earthen_image, "created_at": "2026-06-01", "detections": [{"affected_area_percentage": 2.8}]}
+    res = agent.process({"baseline_inspection": baseline, "current_inspection": current})
+    assert res["status"] == "Success"
+    assert "comparison" in res
+    assert res["comparison"]["is_comparable"] is True
+
+def test_expert_review_agent():
+    agent = ExpertReviewAgent()
+    res = agent.process({
+        "inspection_id": 101,
+        "reviewer_name": "Dr. Sarah Al-Otaibi",
+        "action": "approve",
+        "notes": "Verified against UNESCO At-Turaif conservation dossier."
+    })
+    review = res["review_result"]
+    assert review["new_inspection_status"] == "Approved"
+    assert review["reviewer"] == "Dr. Sarah Al-Otaibi"
+    assert review["audit_entry"]["action"] == "specialist_approve"

@@ -1,0 +1,130 @@
+export interface User {
+  id: number;
+  username: string;
+  email: string;
+  full_name: string;
+  role: 'field_employee' | 'heritage_specialist' | 'supervisor' | 'admin';
+  is_active: boolean;
+}
+
+export interface Facade {
+  id: number;
+  building_id: number;
+  name: string;
+  orientation: string;
+  material_type: string;
+  notes?: string;
+}
+
+export interface Building {
+  id: number;
+  code: string;
+  name_en: string;
+  name_ar: string;
+  district: string;
+  lat: number;
+  lng: number;
+  architectural_description?: string;
+  current_condition: string;
+  responsible_specialist: string;
+  created_at: string;
+  facades?: Facade[];
+}
+
+export interface DamageDetection {
+  id: number;
+  inspection_id: number;
+  damage_class: string;
+  confidence: number;
+  bbox?: string;
+  mask_path?: string;
+  affected_area_percentage: number;
+  estimated_crack_length_cm?: number;
+  preliminary_severity: 'Low' | 'Moderate' | 'High' | 'Critical / Urgent Review Required';
+  is_uncertain: boolean;
+  specialist_corrected: boolean;
+  specialist_notes?: string;
+  created_at: string;
+}
+
+export interface ConservationRecommendation {
+  id: number;
+  inspection_id: number;
+  damage_class: string;
+  damage_description: string;
+  possible_causes: string;
+  recommended_approach: string;
+  materials_required: string;
+  tools_required: string;
+  precautions: string;
+  specialist_intervention_condition: string;
+  reference_source: string;
+  reference_section?: string;
+  confidence: number;
+  limitations?: string;
+  approved_by_specialist: boolean;
+  created_at: string;
+}
+
+export interface Inspection {
+  id: number;
+  inspection_code: string;
+  building_id: number;
+  facade_id?: number;
+  inspector_id?: number;
+  status: string;
+  notes?: string;
+  gps_lat?: number;
+  gps_lng?: number;
+  original_image_path?: string;
+  privacy_image_path?: string;
+  faces_detected_count: number;
+  quality_score?: number;
+  quality_classification?: string;
+  quality_details?: string;
+  specialist_review_notes?: string;
+  reviewed_by?: string;
+  reviewed_at?: string;
+  created_at: string;
+  updated_at: string;
+  detections: DamageDetection[];
+  recommendations: ConservationRecommendation[];
+  building?: Building;
+}
+
+export interface DashboardStats {
+  total_buildings: number;
+  total_inspections: number;
+  inspections_awaiting_review: number;
+  total_damages_detected: number;
+  damage_by_category: Record<string, number>;
+  high_priority_cases: number;
+  critical_defects_count?: number;
+  critical_deteriorations?: number;
+  total_facades?: number;
+  average_image_quality_score?: number;
+  face_anonymization_rate?: number;
+  recent_inspections: Array<{
+    id: number;
+    code: string;
+    building_name: string;
+    building_name_ar: string;
+    status: string;
+    date: string;
+    quality: string;
+  }>;
+  is_demo_data: boolean;
+}
+
+export interface AuditLog {
+  id: number;
+  entity_type: string;
+  entity_id: number;
+  action: string;
+  performed_by: string;
+  previous_state?: string;
+  new_state?: string;
+  remarks?: string;
+  timestamp: string;
+}
+
