@@ -104,3 +104,4 @@ echo [..] جاري إيقاف الخوادم بأمان...
 taskkill /FI "WINDOWTITLE eq NAJDIYAH Backend*" /T /F >nul 2>&1
 taskkill /FI "WINDOWTITLE eq NAJDIYAH Frontend*" /T /F >nul 2>&1
 echo [تم] تم إيقاف جميع الخوادم بنجاح.
+
