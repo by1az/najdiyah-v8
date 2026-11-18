@@ -2,13 +2,13 @@ from typing import Dict, Any, List, Optional, Tuple
 from .base_agent import BaseAgent
 
 COLOR_LEGEND = {
-    "Cracks": "#E63946",
-    "Visible Moisture Indicator": "#1D3557",
-    "Erosion": "#E76F51",
-    "Loss of Earthen Material": "#C85A17",
-    "Surface Coating Deterioration": "#E9C46A",
-    "Sound Heritage Surface": "#2A9D8F",
-    "Reviewed and Resolved": "#2A9D8F"
+    "Cracks": "#E63946",                           # Red - التشققات
+    "Visible Moisture Indicator": "#2563EB",        # Blue - آثار الرطوبة
+    "Erosion": "#9333EA",                          # Purple - التآكل والتفتت السطحي
+    "Loss of Earthen Material": "#7C3AED",          # Purple variant - فقدان المادة والتجويف
+    "Surface Coating Deterioration": "#F97316",    # Orange - تساقط الطلاء واللياسة
+    "Sound Heritage Surface": "#10B981",            # Green - سليم
+    "Reviewed and Resolved": "#10B981"              # Green - معتمد
 }
 
 ARCHITECTURAL_ZONES = [

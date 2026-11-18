@@ -209,6 +209,7 @@ class MasterOrchestrator:
         # Persist detections in DB
         db.query(DamageDetection).filter(DamageDetection.inspection_id == inspection.id).delete()
         for d in analyzed_detections:
+            zone_str = d.get("analytical_zone", {}).get("name_ar") if isinstance(d.get("analytical_zone"), dict) else d.get("analytical_zone")
             det_record = DamageDetection(
                 inspection_id=inspection.id,
                 damage_class=d["damage_class"],
@@ -219,7 +220,12 @@ class MasterOrchestrator:
                 estimated_crack_length_cm=d.get("estimated_crack_length_cm"),
                 preliminary_severity=d["preliminary_severity"],
                 is_uncertain=d.get("is_uncertain", False),
-                specialist_notes=f"Compound hazard overlap: {d.get('compound_hazard_overlap', False)}"
+                specialist_notes=f"Compound hazard overlap: {d.get('compound_hazard_overlap', False)}",
+                region_id=d.get("region_id"),
+                analytical_zone=zone_str,
+                initial_ai_class=d["damage_class"],
+                initial_severity=d["preliminary_severity"],
+                review_status="pending"
             )
             db.add(det_record)
         db.commit()

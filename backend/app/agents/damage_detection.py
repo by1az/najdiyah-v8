@@ -363,12 +363,12 @@ class DamageDetectionAgent(BaseAgent):
         h, w = original_img.shape[:2]
 
         color_map = {
-            "Cracks": (40, 40, 235),                    # Red in BGR
-            "Visible Moisture Indicator": (220, 80, 20), # Blue in BGR
-            "Erosion": (40, 140, 240),                  # Orange in BGR
-            "Loss of Earthen Material": (20, 80, 200),   # Dark Orange
-            "Surface Coating Deterioration": (40, 215, 235), # Yellow
-            "Sound Heritage Surface": (143, 157, 42)     # Emerald Green
+            "Cracks": (40, 40, 235),                     # Red in BGR (#E63946)
+            "Visible Moisture Indicator": (235, 99, 37), # Blue in BGR (#2563EB)
+            "Erosion": (234, 51, 147),                   # Purple in BGR (#9333EA)
+            "Loss of Earthen Material": (237, 58, 124),  # Deep Purple in BGR (#7C3AED)
+            "Surface Coating Deterioration": (22, 115, 249), # Orange in BGR (#F97316)
+            "Sound Heritage Surface": (129, 185, 16)     # Green in BGR (#10B981)
         }
 
         if is_sound or len(detections) == 0:

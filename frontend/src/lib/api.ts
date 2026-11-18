@@ -100,6 +100,19 @@ export const api = {
 
   getReportDownloadUrl(inspectionId: number) {
     return `${API_BASE}/api/reports/generate/${inspectionId}`;
+  },
+
+  // Specialist Benchmark & Evaluation
+  async getEvaluationMetrics() {
+    const res = await fetch(`${API_BASE}/api/evaluation/metrics`);
+    if (!res.ok) throw new Error('Failed to fetch evaluation metrics');
+    return res.json();
+  },
+
+  async getInspectionBenchmark(inspectionId: number) {
+    const res = await fetch(`${API_BASE}/api/evaluation/inspection/${inspectionId}`);
+    if (!res.ok) throw new Error('Failed to fetch inspection benchmark');
+    return res.json();
   }
 };
 

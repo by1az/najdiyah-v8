@@ -106,6 +106,11 @@ class DamageDetection(Base):
     is_uncertain = Column(Boolean, default=False)
     specialist_corrected = Column(Boolean, default=False)
     specialist_notes = Column(Text, nullable=True)
+    region_id = Column(String(20), nullable=True) # e.g. D-01
+    analytical_zone = Column(String(150), nullable=True) # e.g. Upper, Middle, Lower
+    initial_ai_class = Column(String(80), nullable=True) # AI initial prediction for specialist audit
+    initial_severity = Column(String(40), nullable=True) # AI initial severity
+    review_status = Column(String(30), default="pending") # pending, accepted, rejected, modified
     created_at = Column(DateTime, default=datetime.utcnow)
 
     inspection = relationship("Inspection", back_populates="detections")
@@ -158,6 +163,21 @@ class AuditLog(Base):
 
 def init_db():
     Base.metadata.create_all(bind=engine)
+    # Check and add columns dynamically for SQLite if they don't exist
+    from sqlalchemy import text
+    with engine.connect() as conn:
+        for col, col_type in [
+            ("region_id", "VARCHAR(20)"),
+            ("analytical_zone", "VARCHAR(150)"),
+            ("initial_ai_class", "VARCHAR(80)"),
+            ("initial_severity", "VARCHAR(40)"),
+            ("review_status", "VARCHAR(30) DEFAULT 'pending'")
+        ]:
+            try:
+                conn.execute(text(f"ALTER TABLE damage_detections ADD COLUMN {col} {col_type};"))
+                conn.commit()
+            except Exception:
+                pass
 
 def get_db():
     db = SessionLocal()

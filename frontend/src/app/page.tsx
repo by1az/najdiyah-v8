@@ -183,6 +183,58 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      {/* 12-Step Jury & Specialist Demonstration Journey */}
+      <div className="bg-white p-6 rounded-2xl border border-najdi-border shadow-xs space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-najdi-border/60 pb-3">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-amber-600" />
+            <h2 className="text-sm font-bold text-najdi-dark uppercase tracking-wider">
+              {isRTL
+                ? 'مسار رحلة العرض التفاعلي أمام لجنة التحكيم والمختصين (12 مرحلة متكاملة)'
+                : '12-Step Interactive Jury & Specialist Demonstration Roadmap'}
+            </h2>
+          </div>
+          <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+            {isRTL ? 'جاهز للعرض الميداني في حي الطريف' : 'Ready for At-Turaif Field Demonstration'}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+          {[
+            { step: '1', titleAr: 'الرئيسية والمؤشرات', titleEn: 'Home & Metrics', href: '/', badge: 'Dashboard' },
+            { step: '2', titleAr: 'اختيار مبنى بالطريف', titleEn: 'Select Monument', href: '/buildings', badge: 'Turaif' },
+            { step: '3', titleAr: 'رفع الصور وتصنيفها', titleEn: 'Multi-photo Intake', href: '/inspect', badge: 'RASD' },
+            { step: '4', titleAr: 'طمس الوجوه بالذكاء', titleEn: 'Face Anonymization', href: '/inspect', badge: 'SITR' },
+            { step: '5', titleAr: 'فحص جودة الصورة', titleEn: 'Quality Gating', href: '/inspect', badge: 'MIYAR' },
+            { step: '6', titleAr: 'كشف أنواع التلف', titleEn: 'Multi-scale CV', href: '/analysis', badge: 'BASEERAH' },
+            { step: '7', titleAr: 'ترقيم وتقسيم المناطق', titleEn: 'Indexed Zones', href: '/analysis', badge: 'MIZAN' },
+            { step: '8', titleAr: 'اقتراح المواد والأدوات', titleEn: 'UNESCO Materials', href: '/analysis', badge: 'RIWAQ' },
+            { step: '9', titleAr: 'الخريطة الموحدة', titleEn: 'Unified Color Map', href: '/map', badge: 'DALEEL' },
+            { step: '10', titleAr: 'مراجعة المختص والتعديل', titleEn: 'Specialist Studio', href: '/review', badge: 'ITQAN' },
+            { step: '11', titleAr: 'تقييم الدقة والمطابقة', titleEn: 'Specialist Benchmark', href: '/evaluation', badge: 'EVAL' },
+            { step: '12', titleAr: 'اعتماد التقرير (PDF)', titleEn: 'Signed PDF Report', href: '/reports', badge: 'PDF' },
+          ].map((item) => (
+            <Link
+              key={item.step}
+              href={item.href}
+              className="p-3 rounded-xl bg-najdi-cream/40 hover:bg-najdi-cream border border-najdi-border/70 hover:border-najdi-green transition-all flex flex-col justify-between group"
+            >
+              <div className="flex items-center justify-between">
+                <span className="w-5 h-5 rounded-full bg-najdi-dark text-white text-[10px] font-bold flex items-center justify-center">
+                  {item.step}
+                </span>
+                <span className="text-[9px] font-mono text-najdi-brown font-semibold bg-white px-1.5 py-0.5 rounded border border-najdi-border">
+                  {item.badge}
+                </span>
+              </div>
+              <span className="font-bold text-najdi-dark text-[11.5px] mt-2 block group-hover:text-najdi-green transition-colors">
+                {isRTL ? item.titleAr : item.titleEn}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+
       {/* Main Content Split: Agent Network Topology & Damage Triage Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left (2 cols): 9-Agent Pipeline Topology & Live Visualizer */}

@@ -20,7 +20,8 @@ import {
   Cpu,
   Sparkles,
   Activity,
-  ShieldCheck
+  ShieldCheck,
+  Scale
 } from 'lucide-react';
 
 interface NavItem {
@@ -45,6 +46,7 @@ const navItems: NavItem[] = [
   { nameEn: 'Conservation Guidance', nameAr: 'توصيات الترميم (رِواق)', href: '/conservation', icon: BookOpen },
   { nameEn: 'Historical Monitoring', nameAr: 'المراقبة الزمنية (وَصْل)', href: '/monitoring', icon: History },
   { nameEn: 'Specialist Review', nameAr: 'مراجعة المختص (إتْقان)', href: '/review', icon: CheckCircle2, badge: 'Active' },
+  { nameEn: 'Specialist Benchmark', nameAr: 'المقارنة مع تقييم المختصين', href: '/evaluation', icon: Scale, highlight: true, badge: 'EVAL' },
   { nameEn: 'Reports & Analytics', nameAr: 'التقارير والتوثيق', href: '/reports', icon: FileText },
   { nameEn: 'Knowledge Base', nameAr: 'قاعدة المعرفة التراثية', href: '/knowledge', icon: Library },
   { nameEn: 'User Management', nameAr: 'إدارة المستخدمين', href: '/users', icon: Users },

@@ -44,6 +44,11 @@ export interface DamageDetection {
   is_uncertain: boolean;
   specialist_corrected: boolean;
   specialist_notes?: string;
+  region_id?: string;
+  analytical_zone?: string;
+  initial_ai_class?: string;
+  initial_severity?: string;
+  review_status?: 'pending' | 'accepted' | 'rejected' | 'modified';
   created_at: string;
 }
 

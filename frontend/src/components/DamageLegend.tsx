@@ -1,12 +1,12 @@
 import React from 'react';
 
 export const DAMAGE_COLORS = [
-  { name: 'Cracks', nameAr: 'شروخ وتصدعات', color: '#E63946', desc: 'Structural and surface fissures' },
-  { name: 'Visible Moisture Indicator', nameAr: 'مؤشر رطوبة ظاهر', color: '#1D3557', desc: 'Capillary dampness & surface staining' },
-  { name: 'Erosion', nameAr: 'تعرية بفعل الرياح والأمطار', color: '#E76F51', desc: 'Surface weathering & wash grooves' },
-  { name: 'Loss of Earthen Material', nameAr: 'فقدان مادة الطين', color: '#C85A17', desc: 'Voids, hollows, and detached mudbricks' },
-  { name: 'Surface Coating Deterioration', nameAr: 'تدهور الطلاء ولياسة الطين', color: '#E9C46A', desc: 'Flaking plaster or detached Nourah wash' },
-  { name: 'Reviewed and Resolved', nameAr: 'تمت المراجعة والمعالجة', color: '#2A9D8F', desc: 'Verified and addressed by specialist' },
+  { name: 'Cracks', nameAr: 'التشققات والشروخ', color: '#E63946', desc: 'Structural and surface fissures | شروخ إنشائية وشعرية' },
+  { name: 'Surface Coating Deterioration', nameAr: 'تساقط الطلاء أو الطبقات السطحية', color: '#F97316', desc: 'Flaking plaster or detached Nourah wash | تقشر وانفصال اللياسة والنورة' },
+  { name: 'Visible Moisture Indicator', nameAr: 'آثار الرطوبة على الجدران', color: '#2563EB', desc: 'Capillary dampness & surface staining | رطوبة صاعدة وتبقعات سطحية' },
+  { name: 'Erosion', nameAr: 'التآكل أو التفتت السطحي', color: '#9333EA', desc: 'Surface weathering & wash grooves | تآكل بفعل الرياح والأمطار وتجوية' },
+  { name: 'Loss of Earthen Material', nameAr: 'تدهور وتجويف المادة الطينية', color: '#7C3AED', desc: 'Voids, hollows, and detached mudbricks | فجوات غائرة في بدن الجدار' },
+  { name: 'Reviewed and Resolved', nameAr: 'معتمد بعد مراجعة المختص', color: '#10B981', desc: 'Verified and approved by specialist | حالة معتمدة هندسياً' },
 ];
 
 export const DamageLegend: React.FC<{ compact?: boolean }> = ({ compact = false }) => {

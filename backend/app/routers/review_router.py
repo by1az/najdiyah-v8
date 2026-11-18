@@ -1,4 +1,5 @@
 from datetime import datetime
+import json
 from typing import List, Optional, Dict, Any
 from fastapi import APIRouter, Depends, HTTPException, Body
 from sqlalchemy.orm import Session
@@ -39,16 +40,50 @@ def submit_specialist_review(
     if action_data.corrected_detections:
         for c in action_data.corrected_detections:
             det_id = c.get("id")
-            if det_id:
+            if det_id and det_id > 0:
                 det = db.query(DamageDetection).filter(DamageDetection.id == det_id).first()
                 if det:
-                    if "damage_class" in c:
+                    # Save initial AI values if not saved
+                    if not det.initial_ai_class:
+                        det.initial_ai_class = det.damage_class
+                    if not det.initial_severity:
+                        det.initial_severity = det.preliminary_severity
+
+                    if "damage_class" in c and c["damage_class"] != det.damage_class:
                         det.damage_class = c["damage_class"]
-                    if "preliminary_severity" in c:
+                        det.specialist_corrected = True
+                    if "preliminary_severity" in c and c["preliminary_severity"] != det.preliminary_severity:
                         det.preliminary_severity = c["preliminary_severity"]
+                        det.specialist_corrected = True
+                    if "bbox" in c and c["bbox"]:
+                        det.bbox = json.dumps(c["bbox"]) if isinstance(c["bbox"], list) else c["bbox"]
+                        det.specialist_corrected = True
                     if "specialist_notes" in c:
                         det.specialist_notes = c["specialist_notes"]
-                    det.specialist_corrected = True
+                    if "review_status" in c:
+                        det.review_status = c["review_status"]
+                        det.specialist_corrected = True
+            elif not det_id or det_id < 0:
+                # Add new detection manually registered by heritage specialist
+                new_det = DamageDetection(
+                    inspection_id=insp.id,
+                    damage_class=c.get("damage_class", "Cracks"),
+                    confidence=1.0,
+                    bbox=json.dumps(c.get("bbox", [50, 50, 100, 100])) if isinstance(c.get("bbox"), list) else c.get("bbox", "[50, 50, 100, 100]"),
+                    mask_path=insp.detections[0].mask_path if insp.detections else None,
+                    affected_area_percentage=c.get("affected_area_percentage", 1.0),
+                    estimated_crack_length_cm=c.get("estimated_crack_length_cm", 25.0),
+                    preliminary_severity=c.get("preliminary_severity", "Moderate"),
+                    is_uncertain=False,
+                    specialist_corrected=True,
+                    specialist_notes=c.get("specialist_notes", "رصد يدوي مضاف بواسطة المختص أثناء الفحص الميداني"),
+                    region_id=c.get("region_id", f"D-EXP-{len(insp.detections) + 1}"),
+                    analytical_zone=c.get("analytical_zone", "تحديد مباشر من المختص"),
+                    initial_ai_class="None (Manual Specialist Discovery)",
+                    initial_severity=c.get("preliminary_severity", "Moderate"),
+                    review_status="accepted"
+                )
+                db.add(new_det)
 
     # If approved, mark conservation recommendations as approved
     if action_data.action == "approve":

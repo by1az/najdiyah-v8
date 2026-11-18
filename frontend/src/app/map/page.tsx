@@ -16,12 +16,15 @@ import {
   RefreshCw
 } from 'lucide-react';
 
+import { useLanguage } from '../../lib/LanguageContext';
+
 const HeritageMapInner = dynamic(
   () => import('../../components/HeritageMapInner').then((mod) => mod.HeritageMapInner),
   { ssr: false, loading: () => <div className="h-[550px] flex items-center justify-center bg-najdi-cream/50 text-xs text-najdi-muted">Loading At-Turaif GIS Map...</div> }
 );
 
 export default function DamageMapPage() {
+  const { language, isRTL } = useLanguage();
   const [geoJsonData, setGeoJsonData] = useState<any>(null);
   const [categoryFilter, setCategoryFilter] = useState<string>('');
   const [severityFilter, setSeverityFilter] = useState<string>('');
@@ -83,12 +86,12 @@ export default function DamageMapPage() {
             onChange={(e) => setCategoryFilter(e.target.value)}
             className="p-2 bg-najdi-cream rounded-lg border border-najdi-border font-medium text-xs focus:outline-none"
           >
-            <option value="">All Damage Categories</option>
-            <option value="Cracks">Cracks (شروخ وتصدعات)</option>
-            <option value="Visible Moisture Indicator">Visible Moisture Indicator (مؤشرات رطوبة)</option>
-            <option value="Erosion">Erosion (تعرية)</option>
-            <option value="Loss of Earthen Material">Loss of Earthen Material (فقدان مادة الطين)</option>
-            <option value="Surface Coating Deterioration">Surface Coating Deterioration (تدهور الطلاء)</option>
+            <option value="">{isRTL ? 'كافة أنواع التلف' : 'All Damage Categories'}</option>
+            <option value="Cracks">{isRTL ? 'التشققات والشروخ (أحمر)' : 'Cracks (#E63946)'}</option>
+            <option value="Surface Coating Deterioration">{isRTL ? 'تساقط الطلاء أو الطبقات السطحية (برتقالي)' : 'Surface Coating / Plaster (#F97316)'}</option>
+            <option value="Visible Moisture Indicator">{isRTL ? 'آثار الرطوبة على الجدران (أزرق)' : 'Visible Moisture Indicator (#2563EB)'}</option>
+            <option value="Erosion">{isRTL ? 'التآكل أو التفتت السطحي (بنفسجي)' : 'Erosion (#9333EA)'}</option>
+            <option value="Loss of Earthen Material">{isRTL ? 'تدهور وتجويف المادة الطينية (بنفسجي)' : 'Loss of Earthen Material (#7C3AED)'}</option>
           </select>
 
           {/* Severity Filter */}

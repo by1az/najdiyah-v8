@@ -17,7 +17,8 @@ from .routers import (
     knowledge_router,
     review_router,
     reports_router,
-    dataset_review_router
+    dataset_review_router,
+    evaluation_router
 )
 
 app = FastAPI(
@@ -49,6 +50,7 @@ app.include_router(knowledge_router.router)
 app.include_router(review_router.router)
 app.include_router(reports_router.router)
 app.include_router(dataset_review_router.router)
+app.include_router(evaluation_router.router)
 
 @app.get("/health")
 def health_check():

@@ -19,17 +19,48 @@ class DamageAnalysisAgent(BaseAgent):
             icon_name="Scale"
         )
 
-    def analyze_detections(self, detections: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    def analyze_detections(self, detections: List[Dict[str, Any]], frame_height: int = 1000) -> List[Dict[str, Any]]:
         analyzed = []
         has_moisture = any(d.get("damage_class") == "Visible Moisture Indicator" for d in detections)
         has_cracks = any(d.get("damage_class") == "Cracks" for d in detections)
         has_material_loss = any(d.get("damage_class") == "Loss of Earthen Material" for d in detections)
 
-        for d in detections:
+        class_translations = {
+            "Cracks": {"ar": "التشققات والشروخ", "color": "#E63946"},
+            "Surface Coating Deterioration": {"ar": "تساقط الطلاء أو الطبقات السطحية", "color": "#F97316"},
+            "Visible Moisture Indicator": {"ar": "آثار الرطوبة على الجدران", "color": "#2563EB"},
+            "Erosion": {"ar": "التآكل أو التفتت السطحي", "color": "#9333EA"},
+            "Loss of Earthen Material": {"ar": "تدهور وتجويف المادة الطينية", "color": "#7C3AED"},
+            "Sound Heritage Surface": {"ar": "جدار تراثي سليم ومستقر", "color": "#10B981"}
+        }
+
+        for idx, d in enumerate(detections):
             cls_name = d.get("damage_class", "Unknown")
+            trans = class_translations.get(cls_name, {"ar": cls_name, "color": "#E63946"})
+            cls_ar = d.get("damage_class_ar") or trans["ar"]
             area_pct = d.get("affected_area_percentage", 1.0)
             confidence = d.get("confidence", 0.80)
             bbox = d.get("bbox", [0, 0, 100, 100])
+
+            # Analytical zoning based on normalized vertical coordinate
+            y = bbox[1] if len(bbox) > 1 else 0
+            bh = bbox[3] if len(bbox) > 3 else 100
+            y_center = (y + bh / 2.0)
+            # Estimate normalized height if frame_height not passed accurately
+            norm_y = min(1.0, max(0.0, y_center / max(frame_height, 1)))
+
+            if norm_y < 0.33:
+                zone_id = "upper"
+                zone_ar = "الجزء العلوي (تتويج الجدار والشرفات ومرازيب الأثل)"
+                zone_en = "Upper Zone (Wall Parapet, Crenellations & Spouts)"
+            elif norm_y <= 0.66:
+                zone_id = "mid"
+                zone_ar = "الجزء الأوسط (بدن الجدار الطيني والأعتاب)"
+                zone_en = "Middle Zone (Main Mudbrick Wall Body & Openings)"
+            else:
+                zone_id = "lower"
+                zone_ar = "الجزء السفلي (منسوب القواعد الحجرية والرطوبة الصاعدة)"
+                zone_en = "Lower Zone (Stone Foundation & Capillary Level)"
 
             estimated_crack_length = None
             if cls_name == "Cracks":
@@ -76,13 +107,22 @@ class DamageAnalysisAgent(BaseAgent):
                 is_uncertain = True
 
             analyzed.append({
+                "region_id": f"D-{idx+1:02d}",
                 "damage_class": cls_name,
+                "damage_class_ar": cls_ar,
+                "color": trans["color"],
                 "confidence": confidence,
                 "bbox": bbox,
                 "affected_area_percentage": area_pct,
                 "estimated_crack_length_cm": estimated_crack_length,
                 "preliminary_severity": severity,
                 "is_uncertain": is_uncertain,
+                "analytical_zone": {
+                    "id": zone_id,
+                    "name_ar": zone_ar,
+                    "name_en": zone_en,
+                    "normalized_y": round(norm_y, 2)
+                },
                 "compound_hazard_overlap": has_moisture and (has_cracks or has_material_loss),
                 "severity_disclaimer": "Preliminary inspection priority category for specialist triage only; does NOT constitute a structural stability declaration."
             })

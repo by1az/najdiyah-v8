@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { api, offlineStorage, OfflineDraft } from '../../lib/api';
 import { Building, Facade, Inspection } from '../../types';
+import { useLanguage } from '../../lib/LanguageContext';
 import {
   Camera,
   Upload,
@@ -16,12 +17,38 @@ import {
   ArrowRight,
   ShieldCheck,
   Sparkles,
-  FileText
+  FileText,
+  Plus,
+  Image as ImageIcon,
+  Compass,
+  Layers,
+  BookOpen
 } from 'lucide-react';
+
+interface QueuedPhoto {
+  id: string;
+  file: File;
+  previewUrl: string;
+  facadeOrientation: string;
+  architecturalElement: string;
+  notes: string;
+}
+
+const ARCHITECTURAL_ELEMENTS = [
+  { id: 'full_facade', nameAr: 'واجهة رئيسية كاملة (Full Elevation)', nameEn: 'Full Facade' },
+  { id: 'stone_base', nameAr: 'أساس ورداء حجري سفلي (Stone Plinth / Base)', nameEn: 'Stone Base' },
+  { id: 'mid_wall', nameAr: 'بدن جدار طيني وشروخ (Mid Mudbrick Wall)', nameEn: 'Mid Wall' },
+  { id: 'parapet', nameAr: 'شرفات وتتويج الجدار (Parapet & Crenellations)', nameEn: 'Parapet' },
+  { id: 'openings', nameAr: 'فتحات ونوافذ مثلثة (Triangular Openings / Windows)', nameEn: 'Openings' },
+  { id: 'doors', nameAr: 'بوابات وأعتاب خشبية من الأثل (Portals & Lintels)', nameEn: 'Portals' },
+  { id: 'drainage', nameAr: 'مرازيب أثل ومصارف مياه (Roof Spouts / Marazib)', nameEn: 'Roof Spouts' },
+  { id: 'plaster_detail', nameAr: 'تفاصيل لياسة ونورة مقربة (Plaster Close-up)', nameEn: 'Plaster Detail' },
+];
 
 function InspectContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { language, isRTL } = useLanguage();
 
   const [buildings, setBuildings] = useState<Building[]>([]);
   const [selectedBuildingId, setSelectedBuildingId] = useState<number | ''>('');
@@ -31,15 +58,14 @@ function InspectContent() {
   const [gps, setGps] = useState<{ lat: number; lng: number } | null>(null);
   const [gpsLoading, setGpsLoading] = useState(false);
 
-  // File state
-  const [file, setFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  // Multi-photo queue state for Diriyah field visit
+  const [photoQueue, setPhotoQueue] = useState<QueuedPhoto[]>([]);
+  const [activePhotoIndex, setActivePhotoIndex] = useState<number>(0);
 
   // Pipeline execution & submission state
   const [submitting, setSubmitting] = useState(false);
   const [pipelineStep, setPipelineStep] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
-  const [createdInspection, setCreatedInspection] = useState<Inspection | null>(null);
 
   // Offline queue state
   const [offlineDrafts, setOfflineDrafts] = useState<OfflineDraft[]>([]);
@@ -118,24 +144,40 @@ function InspectContent() {
     );
   };
 
-  // File selection
+  // Handle file additions (supports multiple files)
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const selected = e.target.files?.[0];
-    if (selected) {
-      setFile(selected);
-      const url = URL.createObjectURL(selected);
-      setPreviewUrl(url);
+    const selectedFiles = e.target.files;
+    if (selectedFiles && selectedFiles.length > 0) {
+      const newItems: QueuedPhoto[] = Array.from(selectedFiles).map((f) => ({
+        id: `p_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+        file: f,
+        previewUrl: URL.createObjectURL(f),
+        facadeOrientation: 'North (شمالية)',
+        architecturalElement: 'full_facade',
+        notes: '',
+      }));
+      setPhotoQueue((prev) => [...prev, ...newItems]);
+      setError(null);
+    }
+  };
+
+  const removePhotoFromQueue = (index: number) => {
+    setPhotoQueue((prev) => prev.filter((_, i) => i !== index));
+    if (activePhotoIndex >= photoQueue.length - 1) {
+      setActivePhotoIndex(Math.max(0, photoQueue.length - 2));
     }
   };
 
   // Save as offline draft
   const handleSaveOfflineDraft = () => {
-    if (!selectedBuildingId || !file) {
-      alert('Please select a building and capture/upload a photograph first.');
+    if (!selectedBuildingId || photoQueue.length === 0) {
+      alert('Please select a building and capture at least one photograph first.');
       return;
     }
 
     const b = buildings.find((b) => b.id === selectedBuildingId);
+    const primary = photoQueue[activePhotoIndex] || photoQueue[0];
+
     const reader = new FileReader();
     reader.onloadend = () => {
       const base64 = reader.result as string;
@@ -144,23 +186,20 @@ function InspectContent() {
         buildingId: Number(selectedBuildingId),
         buildingName: b?.name_en || 'At-Turaif Wall',
         facadeId: selectedFacadeId ? Number(selectedFacadeId) : undefined,
-        notes,
+        notes: `${notes} [Element: ${primary.architecturalElement}]`,
         gpsLat: gps?.lat,
         gpsLng: gps?.lng,
-        imagePreview: previewUrl || '',
+        imagePreview: primary.previewUrl,
         fileBase64: base64,
-        fileName: file.name,
-        fileType: file.type,
+        fileName: primary.file.name,
+        fileType: primary.file.type,
         timestamp: new Date().toISOString(),
       };
       offlineStorage.saveDraft(draft);
       setOfflineDrafts(offlineStorage.getDrafts());
-      alert('Inspection saved to offline draft queue! You can synchronize it when back in network coverage.');
-      setFile(null);
-      setPreviewUrl(null);
-      setNotes('');
+      alert(isRTL ? 'تم حفظ الفحص في طابور المسودات غير المتصلة!' : 'Inspection saved to offline draft queue!');
     };
-    reader.readAsDataURL(file);
+    reader.readAsDataURL(primary.file);
   };
 
   // Synchronize offline drafts
@@ -201,40 +240,46 @@ function InspectContent() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedBuildingId) {
-      setError('Please select a heritage building.');
+      setError(isRTL ? 'يرجى اختيار المبنى التراثي أولاً.' : 'Please select a heritage building.');
       return;
     }
-    if (!file) {
-      setError('Please take or upload a photograph of the wall.');
+    if (photoQueue.length === 0) {
+      setError(isRTL ? 'يرجى التقاط أو رفع صورة واحدة على الأقل للجدار.' : 'Please take or upload at least one photograph.');
       return;
     }
+
+    const currentPhoto = photoQueue[activePhotoIndex] || photoQueue[0];
 
     try {
       setSubmitting(true);
       setError(null);
-      setPipelineStep('رَصْد | RASD (وكيل الفحص الميداني): تسجيل الفحص وإحداثيات الموقع...');
+      setPipelineStep('رَصْد | RASD (وكيل الفحص الميداني): تسجيل الفحص وإحداثيات الموقع وتصنيف العنصر المعماري...');
 
       const formData = new FormData();
       formData.append('building_id', selectedBuildingId.toString());
       if (selectedFacadeId) formData.append('facade_id', selectedFacadeId.toString());
-      if (notes) formData.append('notes', notes);
+      
+      const enrichedNotes = `${notes || ''} [العنصر: ${currentPhoto.architecturalElement} | الواجهة: ${currentPhoto.facadeOrientation}]`.trim();
+      formData.append('notes', enrichedNotes);
+
       if (gps?.lat) formData.append('gps_lat', gps.lat.toString());
       if (gps?.lng) formData.append('gps_lng', gps.lng.toString());
-      formData.append('file', file);
+      formData.append('file', currentPhoto.file);
 
-      setPipelineStep('نَواة | NAJDIYAH CORE يوجه: سِتْر | SITR (حماية الخصوصية) ثم مِعْيار | MI’YAR (جودة الصور)...');
+      setPipelineStep('نَواة | NAJDIYAH CORE يوجه: سِتْر | SITR (حماية الخصوصية وطمس الوجوه) ثم مِعْيار | MI’YAR (جودة الصور)...');
       const result = await api.submitInspection(formData);
-      setCreatedInspection(result);
+
       if (typeof window !== 'undefined') {
         try {
           localStorage.setItem('najdiyah_latest_inspection', JSON.stringify(result));
         } catch {}
       }
-      setPipelineStep('اكتمل التحليل عبر بَصيرة | BASEERAH ومِيزان | MIZAN! جاري الانتقال...');
+
+      setPipelineStep('اكتمل التحليل عبر بَصيرة | BASEERAH ورِواق | RIWAQ! جاري فتح الخريطة البصرية...');
 
       setTimeout(() => {
         router.push(`/analysis?id=${result.id}`);
-      }, 1200);
+      }, 1000);
     } catch (err: any) {
       console.error('Submission error:', err);
       setError(err.message || 'Failed to submit inspection.');
@@ -243,18 +288,30 @@ function InspectContent() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6">
+    <div className="max-w-4xl mx-auto space-y-6">
       {/* Title */}
-      <div className="bg-white p-5 rounded-xl border border-najdi-border shadow-sm">
-        <div className="flex items-center gap-2">
-          <Camera className="w-5 h-5 text-najdi-green" />
-          <h1 className="text-xl font-bold text-najdi-dark">
-            Field Inspection Intake • رَصْد | RASD (وكيل الفحص الميداني)
-          </h1>
+      <div className="bg-white p-5 rounded-xl border border-najdi-border shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div className="flex items-center gap-2">
+            <Camera className="w-5 h-5 text-najdi-green" />
+            <h1 className="text-xl font-bold text-najdi-dark">
+              {isRTL
+                ? 'استقبال الفحص الميداني والتصوير • رَصْد | RASD (حي الطريف بالدرعية)'
+                : 'Field Inspection Intake • RASD (At-Turaif District)'}
+            </h1>
+          </div>
+          <p className="text-xs text-najdi-muted mt-1">
+            {isRTL
+              ? 'جاهزية كاملة لزيارة حي الطريف الميدانية: دعم عدة صور للمبنى الواحد، وتصنيف حسب الواجهة والعنصر المعماري'
+              : 'Multi-image capture, facade orientation, architectural element categorization, and pre-analysis preview'}
+          </p>
         </div>
-        <p className="text-xs text-najdi-muted mt-1">
-          Mobile-first photographic capture, GPS logging, and offline synchronization for At-Turaif earthen walls
-        </p>
+
+        {/* Quick Link to Diriyah Field Guide */}
+        <div className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-300 text-amber-900 px-3 py-1.5 rounded-lg text-xs font-semibold">
+          <BookOpen className="w-4 h-4 text-amber-700" />
+          <span>{isRTL ? 'دليل التصوير الميداني جاهز' : 'Field Guide Ready'}</span>
+        </div>
       </div>
 
       {/* Offline Queue Bar */}
@@ -302,49 +359,56 @@ function InspectContent() {
         )}
 
         {/* 1. Target Building Selection */}
-        <div>
-          <label className="block text-xs font-bold text-najdi-dark uppercase tracking-wider mb-1.5">
-            1. Select Heritage Building (المبنى التراثي) *
-          </label>
-          <select
-            value={selectedBuildingId}
-            onChange={handleBuildingChange}
-            required
-            className="w-full text-xs p-2.5 bg-najdi-cream rounded-lg border border-najdi-border focus:ring-1 focus:ring-najdi-green focus:outline-none"
-          >
-            <option value="">-- Choose a registered monument in At-Turaif --</option>
-            {buildings.map((b) => (
-              <option key={b.id} value={b.id}>
-                {b.name_en} ({b.name_ar}) - {b.code}
-              </option>
-            ))}
-          </select>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-bold text-najdi-dark uppercase tracking-wider mb-1.5">
+              {isRTL ? '1. اختيار المبنى أو المعلم التراثي في الطريف *' : '1. Select Heritage Building *'}
+            </label>
+            <select
+              value={selectedBuildingId}
+              onChange={handleBuildingChange}
+              required
+              className="w-full text-xs p-2.5 bg-najdi-cream rounded-lg border border-najdi-border focus:ring-1 focus:ring-najdi-green focus:outline-none"
+            >
+              <option value="">{isRTL ? '-- اختر معلماً مسجلاً في حي الطريف --' : '-- Choose a registered monument in At-Turaif --'}</option>
+              {buildings.map((b) => (
+                <option key={b.id} value={b.id}>
+                  {b.name_en} ({b.name_ar}) - {b.code}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* 2. Specific Façade / Wall */}
+          <div>
+            <label className="block text-xs font-bold text-najdi-dark uppercase tracking-wider mb-1.5">
+              {isRTL ? '2. تحديد الواجهة أو الجدار' : '2. Façade or Wall'}
+            </label>
+            <select
+              value={selectedFacadeId}
+              onChange={(e) => setSelectedFacadeId(e.target.value ? parseInt(e.target.value) : '')}
+              className="w-full text-xs p-2.5 bg-najdi-cream rounded-lg border border-najdi-border focus:ring-1 focus:ring-najdi-green focus:outline-none"
+            >
+              <option value="">{isRTL ? '-- واجهة عامة أو جدار محدد --' : '-- General Elevation / Unspecified Wall --'}</option>
+              {facades.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.name} ({f.orientation})
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
-        {/* 2. Specific Façade / Wall */}
-        <div>
-          <label className="block text-xs font-bold text-najdi-dark uppercase tracking-wider mb-1.5">
-            2. Façade or Wall (الواجهة أو الجدار)
-          </label>
-          <select
-            value={selectedFacadeId}
-            onChange={(e) => setSelectedFacadeId(e.target.value ? parseInt(e.target.value) : '')}
-            className="w-full text-xs p-2.5 bg-najdi-cream rounded-lg border border-najdi-border focus:ring-1 focus:ring-najdi-green focus:outline-none"
-          >
-            <option value="">-- General Elevation / Unspecified Wall --</option>
-            {facades.map((f) => (
-              <option key={f.id} value={f.id}>
-                {f.name} ({f.orientation} Orientation)
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* 3. Photographic Capture & Upload */}
-        <div>
-          <label className="block text-xs font-bold text-najdi-dark uppercase tracking-wider mb-2">
-            3. Photograph of Deteriorated Wall (صورة الجدار) *
-          </label>
+        {/* 3. Multi-Photo Intake Gallery */}
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <label className="text-xs font-bold text-najdi-dark uppercase tracking-wider">
+              {isRTL ? '3. صور المبنى والتفاصيل المعمارية (دعم صور متعددة) *' : '3. Building Photographs & Architecture Details *'}
+            </label>
+            <span className="text-[11px] text-najdi-muted font-medium">
+              {photoQueue.length} {isRTL ? 'صور مجهزة' : 'photos queued'}
+            </span>
+          </div>
 
           <input
             type="file"
@@ -357,52 +421,134 @@ function InspectContent() {
           <input
             type="file"
             accept="image/jpeg,image/png,image/webp"
+            multiple
             ref={fileInputRef}
             onChange={handleFileChange}
             className="hidden"
           />
 
-          {previewUrl ? (
-            <div className="relative rounded-lg overflow-hidden border border-najdi-border max-h-80 bg-black flex items-center justify-center">
-              <img src={previewUrl} alt="Inspection wall preview" className="max-h-80 object-contain w-full" />
-              <div className="absolute bottom-3 right-3 flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFile(null);
-                    setPreviewUrl(null);
-                  }}
-                  className="bg-black/70 hover:bg-black text-white text-xs px-3 py-1.5 rounded-md backdrop-blur-sm shadow font-medium"
-                >
-                  Change Photo
-                </button>
+          {/* Capture Action Buttons */}
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => cameraInputRef.current?.click()}
+              className="flex items-center justify-center gap-2 p-3.5 border-2 border-dashed border-najdi-green/40 hover:border-najdi-green bg-najdi-green/5 hover:bg-najdi-green/10 rounded-xl transition-all cursor-pointer"
+            >
+              <Camera className="w-5 h-5 text-najdi-green" />
+              <div className="text-left">
+                <span className="text-xs font-bold text-najdi-dark block">{isRTL ? 'التقاط بالكاميرا الميدانية' : 'Capture via Camera'}</span>
+                <span className="text-[10px] text-najdi-muted block">{isRTL ? 'كاميرا الجهاز المباشرة' : 'Device Rear Camera'}</span>
               </div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => cameraInputRef.current?.click()}
-                className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-najdi-green/40 hover:border-najdi-green bg-najdi-green/5 hover:bg-najdi-green/10 rounded-xl transition-all group"
-              >
-                <div className="w-12 h-12 rounded-full bg-najdi-green text-white flex items-center justify-center shadow-md mb-2 group-hover:scale-105 transition-transform">
-                  <Camera className="w-6 h-6 text-najdi-gold" />
-                </div>
-                <span className="text-xs font-bold text-najdi-dark">Take Photo</span>
-                <span className="text-[10px] text-najdi-muted">Device Rear Camera</span>
-              </button>
+            </button>
 
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-najdi-border hover:border-najdi-brown bg-najdi-cream/30 hover:bg-najdi-cream/70 rounded-xl transition-all group"
-              >
-                <div className="w-12 h-12 rounded-full bg-najdi-sand/30 text-najdi-brown flex items-center justify-center shadow-sm mb-2 group-hover:scale-105 transition-transform">
-                  <Upload className="w-6 h-6" />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="flex items-center justify-center gap-2 p-3.5 border-2 border-dashed border-najdi-border hover:border-najdi-brown bg-najdi-cream/30 hover:bg-najdi-cream/70 rounded-xl transition-all cursor-pointer"
+            >
+              <Upload className="w-5 h-5 text-najdi-brown" />
+              <div className="text-left">
+                <span className="text-xs font-bold text-najdi-dark block">{isRTL ? 'رفع صور أو ألبوم (متعدد)' : 'Upload Multiple Photos'}</span>
+                <span className="text-[10px] text-najdi-muted block">{isRTL ? 'JPG, PNG, WebP' : 'Batch Photo Selection'}</span>
+              </div>
+            </button>
+          </div>
+
+          {/* Pre-Analysis Preview Gallery & Categorization */}
+          {photoQueue.length > 0 && (
+            <div className="space-y-3 pt-2">
+              <span className="text-[11px] font-bold text-stone-700 block">
+                {isRTL ? 'معاينة الصور قبل التحليل وتصنيف العناصر:' : 'Pre-Analysis Preview & Architectural Tagging:'}
+              </span>
+
+              {/* Thumbnails Strip */}
+              <div className="flex gap-2.5 overflow-x-auto pb-2">
+                {photoQueue.map((item, idx) => {
+                  const isActive = idx === activePhotoIndex;
+                  return (
+                    <div
+                      key={item.id}
+                      onClick={() => setActivePhotoIndex(idx)}
+                      className={`relative shrink-0 w-24 h-24 rounded-lg overflow-hidden border-2 cursor-pointer transition-all ${
+                        isActive ? 'border-najdi-green ring-2 ring-najdi-green/30' : 'border-stone-200 opacity-80 hover:opacity-100'
+                      }`}
+                    >
+                      <img src={item.previewUrl} alt="Thumbnail" className="w-full h-full object-cover" />
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          removePhotoFromQueue(idx);
+                        }}
+                        className="absolute top-1 right-1 bg-black/70 hover:bg-red-700 text-white rounded-full p-1"
+                        title="Remove"
+                      >
+                        <Trash2 className="w-3 h-3" />
+                      </button>
+                      <span className="absolute bottom-0 inset-x-0 bg-black/60 text-white text-[9px] text-center py-0.5 font-mono">
+                        #{idx + 1}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Active Photo Inspector & Architectural Element Tagging */}
+              {photoQueue[activePhotoIndex] && (
+                <div className="p-4 bg-najdi-cream/50 rounded-xl border border-najdi-border grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                  <div className="h-44 bg-stone-900 rounded-lg overflow-hidden flex items-center justify-center">
+                    <img
+                      src={photoQueue[activePhotoIndex].previewUrl}
+                      alt="Active Preview"
+                      className="max-h-44 w-auto object-contain"
+                    />
+                  </div>
+
+                  <div className="md:col-span-2 space-y-3 text-xs">
+                    <div>
+                      <label className="font-bold text-najdi-dark block mb-1">
+                        {isRTL ? 'تصنيف العنصر المعماري في الصورة:' : 'Architectural Element in this Photo:'}
+                      </label>
+                      <select
+                        value={photoQueue[activePhotoIndex].architecturalElement}
+                        onChange={(e) => {
+                          const updated = [...photoQueue];
+                          updated[activePhotoIndex].architecturalElement = e.target.value;
+                          setPhotoQueue(updated);
+                        }}
+                        className="w-full p-2 bg-white border border-najdi-border rounded font-semibold text-xs"
+                      >
+                        {ARCHITECTURAL_ELEMENTS.map((elem) => (
+                          <option key={elem.id} value={elem.id}>
+                            {elem.nameAr}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="font-bold text-najdi-dark block mb-1">
+                        {isRTL ? 'اتجاه الواجهة (Orientation):' : 'Facade Orientation:'}
+                      </label>
+                      <select
+                        value={photoQueue[activePhotoIndex].facadeOrientation}
+                        onChange={(e) => {
+                          const updated = [...photoQueue];
+                          updated[activePhotoIndex].facadeOrientation = e.target.value;
+                          setPhotoQueue(updated);
+                        }}
+                        className="w-full p-2 bg-white border border-najdi-border rounded font-semibold text-xs"
+                      >
+                        <option value="North (شمالية)">North (الواجهة الشمالية)</option>
+                        <option value="South (جنوبية)">South (الواجهة الجنوبية)</option>
+                        <option value="East (شرقية)">East (الواجهة الشرقية)</option>
+                        <option value="West (غربية)">West (الواجهة الغربية)</option>
+                        <option value="Courtyard (فناء داخلي)">Interior Courtyard (الفناء الداخلي)</option>
+                      </select>
+                    </div>
+                  </div>
                 </div>
-                <span className="text-xs font-bold text-najdi-dark">Upload Image</span>
-                <span className="text-[10px] text-najdi-muted">JPG, PNG, or WebP</span>
-              </button>
+              )}
             </div>
           )}
         </div>
@@ -411,16 +557,16 @@ function InspectContent() {
         <div>
           <div className="flex items-center justify-between mb-1.5">
             <label className="text-xs font-bold text-najdi-dark uppercase tracking-wider">
-              4. GPS Geolocation Coordinates (الإحداثيات الجغرافية)
+              {isRTL ? '4. إحداثيات الموقع الجغرافي (GPS WGS84)' : '4. GPS Geolocation Coordinates'}
             </label>
             <button
               type="button"
               onClick={handleAcquireGps}
               disabled={gpsLoading}
-              className="text-xs text-najdi-green font-semibold hover:underline flex items-center gap-1"
+              className="text-xs text-najdi-green font-semibold hover:underline flex items-center gap-1 cursor-pointer"
             >
               <MapPin className="w-3.5 h-3.5 text-najdi-gold" />
-              <span>{gpsLoading ? 'Acquiring GPS...' : 'Acquire Current GPS'}</span>
+              <span>{gpsLoading ? 'Acquiring GPS...' : (isRTL ? 'تسجيل إحداثيات الموقع الحالية' : 'Acquire Current GPS')}</span>
             </button>
           </div>
 
@@ -431,7 +577,7 @@ function InspectContent() {
               </span>
             ) : (
               <span className="text-najdi-muted">
-                No GPS logged yet. (Defaults to registered monument coordinates if skipped).
+                {isRTL ? 'لم تُحدد إحداثيات مباشرة؛ سيتم اعتماد إحداثيات المعلم الموثقة في حي الطريف.' : 'Defaults to registered monument coordinates.'}
               </span>
             )}
             <CheckCircle2 className={`w-4 h-4 ${gps ? 'text-emerald-600' : 'text-gray-300'}`} />
@@ -441,13 +587,13 @@ function InspectContent() {
         {/* 5. Field Notes */}
         <div>
           <label className="block text-xs font-bold text-najdi-dark uppercase tracking-wider mb-1.5">
-            5. Field Inspector Observations (ملاحظات الفاحص الميداني)
+            {isRTL ? '5. ملاحظات الفاحص الميداني (اختياري)' : '5. Field Inspector Observations'}
           </label>
           <textarea
-            rows={3}
+            rows={2}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="e.g. Fissures observed below the north parapet following recent rain runoff. Plaster detachment near foundation stone base..."
+            placeholder={isRTL ? 'مثال: رصد تشققات نافذة في مداميك الطين أسفل المرزاب إثر جريان مياه الأمطار الأخير...' : 'Observations...'}
             className="w-full text-xs p-3 bg-najdi-cream rounded-lg border border-najdi-border focus:ring-1 focus:ring-najdi-green focus:outline-none"
           />
         </div>
@@ -457,7 +603,7 @@ function InspectContent() {
           <div className="p-4 bg-najdi-dark text-white rounded-xl space-y-2 animate-pulse">
             <div className="flex items-center gap-2 text-xs font-bold text-najdi-gold">
               <Sparkles className="w-4 h-4" />
-              <span>Master Orchestrator Pipeline Running:</span>
+              <span>{isRTL ? 'منظومة نَجْدِيّة الذكية تنفذ مسار العمل المتسلسل:' : 'Pipeline Running:'}</span>
             </div>
             <p className="text-xs font-mono text-gray-200">{pipelineStep}</p>
           </div>
@@ -467,21 +613,21 @@ function InspectContent() {
         <div className="flex flex-col sm:flex-row gap-3 pt-2">
           <button
             type="submit"
-            disabled={submitting}
-            className="flex-1 bg-najdi-green hover:bg-najdi-dark text-white font-bold text-xs py-3 px-5 rounded-lg shadow-md flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+            disabled={submitting || photoQueue.length === 0}
+            className="flex-1 bg-najdi-green hover:bg-najdi-dark text-white font-bold text-xs py-3.5 px-5 rounded-lg shadow-md flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
           >
             <Sparkles className="w-4 h-4 text-najdi-gold" />
-            <span>{submitting ? 'Processing Multi-Agent AI...' : 'Submit Inspection & Run AI Pipeline'}</span>
+            <span>{submitting ? 'Processing Multi-Agent AI...' : (isRTL ? 'بدء التحليل بالذكاء الاصطناعي وعرض الخريطة' : 'Start AI Analysis & View Map')}</span>
           </button>
 
           <button
             type="button"
             onClick={handleSaveOfflineDraft}
-            disabled={submitting}
-            className="bg-najdi-cream hover:bg-najdi-sand/30 text-najdi-dark border border-najdi-border font-semibold text-xs py-3 px-4 rounded-lg flex items-center justify-center gap-1.5 transition-colors"
+            disabled={submitting || photoQueue.length === 0}
+            className="bg-najdi-cream hover:bg-najdi-sand/30 text-najdi-dark border border-najdi-border font-semibold text-xs py-3.5 px-4 rounded-lg flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
             <WifiOff className="w-4 h-4 text-najdi-brown" />
-            <span>Save Offline Draft</span>
+            <span>{isRTL ? 'حفظ كمسودة غير متصلة' : 'Save Offline Draft'}</span>
           </button>
         </div>
       </form>

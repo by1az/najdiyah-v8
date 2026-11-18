@@ -79,6 +79,11 @@ class DamageDetectionResponse(BaseModel):
     is_uncertain: bool
     specialist_corrected: bool
     specialist_notes: Optional[str] = None
+    region_id: Optional[str] = None
+    analytical_zone: Optional[str] = None
+    initial_ai_class: Optional[str] = None
+    initial_severity: Optional[str] = None
+    review_status: Optional[str] = "pending"
     created_at: datetime
     class Config:
         from_attributes = True
