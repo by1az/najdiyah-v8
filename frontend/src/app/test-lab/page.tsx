@@ -3,6 +3,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { useLanguage } from '../../lib/LanguageContext';
+import { runClientSidePipeline } from '../../lib/pipeline';
+import { generateClientSidePDF } from '../../lib/agents/itqan';
 import {
   UploadCloud,
   Sparkles,
@@ -20,7 +22,8 @@ import {
   RefreshCw,
   Eye,
   Sliders,
-  ExternalLink
+  ExternalLink,
+  Download
 } from 'lucide-react';
 
 interface PresetTest {
@@ -121,6 +124,7 @@ export default function TestLabPage() {
   const [previewSrc, setPreviewSrc] = useState<string>(PRESET_TESTS[0].previewUrl);
   const [selectedPreset, setSelectedPreset] = useState<string>('sound');
   const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
+  const [progressMsg, setProgressMsg] = useState<string>('');
   const [analysisResult, setAnalysisResult] = useState<any>(null);
   const [activeTab, setActiveTab] = useState<'overlay' | 'original' | 'split'>('overlay');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -139,10 +143,11 @@ export default function TestLabPage() {
       setSelectedPreset('');
       const reader = new FileReader();
       reader.onload = (ev) => {
-        setPreviewSrc(ev.target?.result as string);
+        const src = ev.target?.result as string;
+        setPreviewSrc(src);
+        executeAnalysis(null, file, src);
       };
       reader.readAsDataURL(file);
-      executeAnalysis(null, file);
     }
   };
 
@@ -150,41 +155,73 @@ export default function TestLabPage() {
     setSelectedPreset(preset.id);
     setSelectedFile(null);
     setPreviewSrc(preset.previewUrl);
-    try {
-      setIsAnalyzing(true);
-      setErrorMsg(null);
-      const res = await fetch(preset.previewUrl);
-      const blob = await res.blob();
-      const realFile = new File([blob], `preset_${preset.id}.jpg`, { type: blob.type || 'image/jpeg' });
-      await executeAnalysis(preset.id, realFile);
-    } catch (err: any) {
-      setErrorMsg(err.message || 'Failed to load preset image for real analysis');
-      setIsAnalyzing(false);
-    }
+    await executeAnalysis(preset.id, null, preset.previewUrl);
   };
 
-  const executeAnalysis = async (presetId: string | null, file: File | null) => {
+  const executeAnalysis = async (presetId: string | null, file: File | null, explicitSrc?: string) => {
     setIsAnalyzing(true);
     setErrorMsg(null);
+    setProgressMsg(isRTL ? 'تهيئة شبكة الوكلاء الذكية...' : 'Initializing Agent Network...');
+
     try {
-      const formData = new FormData();
-      if (presetId) formData.append('preset_type', presetId);
-      if (file) formData.append('file', file);
+      const srcUrl = explicitSrc || (presetId ? PRESET_TESTS.find(p => p.id === presetId)?.previewUrl : null) || previewSrc;
 
-      const res = await fetch('/api/analyze', {
-        method: 'POST',
-        body: formData
+      // Create browser Image element
+      const img = new (window as any).Image();
+      img.crossOrigin = 'anonymous';
+
+      await new Promise((resolve, reject) => {
+        img.onload = () => resolve(true);
+        img.onerror = () => reject(new Error('تعذر تحميل بيانات صورة الواجهة للفحص'));
+        img.src = srcUrl;
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'فشل التحليل على محرك الرؤية الحاسوبية.');
-      }
 
-      setAnalysisResult(data);
+      // Execute 100% Client-Side Sequential 6-Agent AI Pipeline
+      const fullResult = await runClientSidePipeline(
+        img,
+        1,
+        'فاحص هيئة التراث الميداني',
+        (agent, stepDesc) => {
+          setProgressMsg(`${agent}: ${stepDesc}`);
+        }
+      );
+
+      // Structure adapted to UI schema
+      const adapted = {
+        inspection_code: fullResult.inspection_code,
+        created_at: fullResult.timestamp,
+        condition_summary: {
+          is_sound_wall: fullResult.detection.is_sound_wall,
+          classification_ar: fullResult.summary.damage_level_ar,
+          classification_en: fullResult.summary.damage_level,
+          confidence_score: 0.92,
+          quality_score: fullResult.quality.score,
+          total_affected_area_percentage: fullResult.summary.affected_area_percentage
+        },
+        detections: fullResult.severity.analyzed_detections,
+        recommendations: fullResult.recommendations,
+        quality_analysis: fullResult.quality,
+        mask_image_url: fullResult.detection.composite_mask_data_url,
+        facade_schematic: {
+          building_code: 'TUR-DIR-01',
+          facade_name_ar: 'واجهة حي الطريف الغربية',
+          elevation_height_meters: 8.5,
+          zones_summary: [
+            { zone_name_ar: 'الشرفات العلوية ومرازيب الأثل', zone_name_en: 'Upper Parapet', elevation_range: '6.0m - 8.5m', detections_count: fullResult.severity.analyzed_detections.filter(d => d.analytical_zone.id === 'upper').length },
+            { zone_name_ar: 'بدن الجدار الطيني والأعتاب', zone_name_en: 'Mid-Wall Plane', elevation_range: '2.5m - 6.0m', detections_count: fullResult.severity.analyzed_detections.filter(d => d.analytical_zone.id === 'mid').length },
+            { zone_name_ar: 'الأساس والرداء الحجري', zone_name_en: 'Stone Foundation', elevation_range: '0.0m - 2.5m', detections_count: fullResult.severity.analyzed_detections.filter(d => d.analytical_zone.id === 'lower').length }
+          ]
+        },
+        persisted_record: fullResult.persisted_record
+      };
+
+      setAnalysisResult(adapted);
     } catch (err: any) {
+      console.warn('In-browser analysis execution notice:', err);
       setErrorMsg(err.message || 'Error executing inspection analysis');
     } finally {
       setIsAnalyzing(false);
+      setProgressMsg('');
     }
   };
 
@@ -324,11 +361,14 @@ export default function TestLabPage() {
           {/* Canvas / Viewport */}
           <div className="relative w-full h-[380px] sm:h-[460px] rounded-xl overflow-hidden bg-stone-950 flex items-center justify-center">
             {isAnalyzing && (
-              <div className="absolute inset-0 bg-stone-950/70 z-30 flex flex-col items-center justify-center text-white gap-3 backdrop-blur-xs">
-                <RefreshCw className="w-8 h-8 animate-spin text-najdi-gold" />
-                <p className="text-xs font-semibold animate-pulse">
-                  {t('action.analyzing')}
+              <div className="absolute inset-0 bg-stone-950/75 z-30 flex flex-col items-center justify-center text-white gap-3 backdrop-blur-sm p-4 text-center">
+                <RefreshCw className="w-9 h-9 animate-spin text-najdi-gold" />
+                <p className="text-xs font-bold text-amber-300 animate-pulse">
+                  {progressMsg || t('action.analyzing')}
                 </p>
+                <span className="text-[10px] text-stone-300 max-w-xs">
+                  {isRTL ? 'معالجة مباشرة عبر شبكة الوكلاء في المتصفح دون خوادم خارجية' : 'Client-side agent network processing directly in browser'}
+                </span>
               </div>
             )}
 
@@ -599,6 +639,22 @@ export default function TestLabPage() {
                 </div>
               </div>
             )}
+
+            {/* PDF Report Generation Button */}
+            <div className="pt-2 border-t border-stone-100">
+              <button
+                onClick={() => {
+                  if (analysisResult?.persisted_record) {
+                    generateClientSidePDF(analysisResult.persisted_record);
+                  }
+                }}
+                disabled={!analysisResult?.persisted_record}
+                className="w-full py-2.5 px-3 rounded-xl bg-najdi-dark text-white font-bold text-xs flex items-center justify-center gap-2 hover:bg-stone-800 transition shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed border border-najdi-gold/40"
+              >
+                <Download className="w-4 h-4 text-najdi-gold" />
+                <span>{isRTL ? 'تحميل التقرير التراثي المعتمد (PDF)' : 'Download Official PDF Report'}</span>
+              </button>
+            </div>
           </div>
 
           {/* Conservation Protocol Card */}

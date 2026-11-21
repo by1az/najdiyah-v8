@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "code": "TURAIF-SALWA-01",
+    "name_en": "Salwa Palace (Qasr Salwa)",
+    "name_ar": "قصر سلوى",
+    "district": "At-Turaif District, Diriyah",
+    "lat": 24.7342,
+    "lng": 46.5746,
+    "architectural_description": "The largest palace in At-Turaif and seat of the first Saudi State government. Comprises monumental five-story earthen structures, limestone rubble base courses, decorative triangular crenellations (shurfat), and traditional palm-trunk ceiling joists.",
+    "current_condition": "Fair",
+    "responsible_specialist": "Eng. Bayader Al-Gharbi",
+    "created_at": "2026-11-13 15:49:25.967924"
+  },
+  {
+    "id": 2,
+    "code": "TURAIF-SAAD-02",
+    "name_en": "Saad bin Saud Palace",
+    "name_ar": "قصر سعد بن سعود",
+    "district": "At-Turaif District, Diriyah",
+    "lat": 24.7338,
+    "lng": 46.5752,
+    "architectural_description": "Exemplary Najdi courtyard palace known for its monumental hypostyle portico, round earthen-limestone pillars, and intricate interior Nourah lime plaster mouldings.",
+    "current_condition": "Good",
+    "responsible_specialist": "Eng. Tariq Al-Husseini",
+    "created_at": "2026-11-13 15:49:25.973889"
+  },
+  {
+    "id": 3,
+    "code": "TURAIF-MOUDHI-03",
+    "name_en": "Subalah of Moudhi",
+    "name_ar": "سبالة موضي",
+    "district": "At-Turaif District, Diriyah",
+    "lat": 24.7332,
+    "lng": 46.5741,
+    "architectural_description": "Historic two-story charity endowment hospice built by Moudhi bint Abi Wahtan, wife of Imam Muhammad bin Saud. Features thick thermal mud walls, narrow ventilation slits, and inner earthen lightwells.",
+    "current_condition": "Deteriorated",
+    "responsible_specialist": "Eng. Bayader Al-Gharbi",
+    "created_at": "2026-11-13 15:49:25.977919"
+  },
+  {
+    "id": 4,
+    "code": "TURAIF-BATH-04",
+    "name_en": "At-Turaif Historic Bathhouse (Hammam)",
+    "name_ar": "حمام طريف التاريخي",
+    "district": "At-Turaif District, Diriyah",
+    "lat": 24.7345,
+    "lng": 46.5758,
+    "architectural_description": "Traditional earthen public bathhouse incorporating hydraulic lime plaster, hypocaust heating channels, and dome apertures glazed for natural illumination.",
+    "current_condition": "Fair",
+    "responsible_specialist": "Eng. Tariq Al-Husseini",
+    "created_at": "2026-11-13 15:49:25.979937"
+  },
+  {
+    "id": 5,
+    "code": "TURAIF-OMAR-05",
+    "name_en": "Prince Omar bin Saud Palace",
+    "name_ar": "قصر الأمير عمر بن سعود",
+    "district": "At-Turaif District, Diriyah",
+    "lat": 24.733,
+    "lng": 46.576,
+    "architectural_description": "Imposing residence exhibiting classic Najdi earthen defensive architecture with tapered walls, corner towers, and timber lintels constructed of desert tamarisk (athal).",
+    "current_condition": "Fair",
+    "responsible_specialist": "Eng. Bayader Al-Gharbi",
+    "created_at": "2026-11-13 15:49:25.984834"
+  },
+  {
+    "id": 6,
+    "code": "TURAIF-MOSQUE-06",
+    "name_en": "Imam Mohammad bin Saud Mosque",
+    "name_ar": "جامع الإمام محمد بن سعود",
+    "district": "At-Turaif District, Diriyah",
+    "lat": 24.7339,
+    "lng": 46.574,
+    "architectural_description": "Grand congregational mosque characterized by a spacious hypostyle prayer hall, stone column drums clad in earthen render, and a stepped minaret base.",
+    "current_condition": "Good",
+    "responsible_specialist": "Eng. Tariq Al-Husseini",
+    "created_at": "2026-11-13 15:49:25.988643"
+  }
+]
