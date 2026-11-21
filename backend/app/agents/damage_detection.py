@@ -8,7 +8,7 @@ from ..config import PROCESSED_DIR, BASE_DIR
 
 class DamageDetectionAgent(BaseAgent):
     """
-    AGENT 4: بَصيرة | BASEERAH
+    AGENT 3: بَصيرة | BASEERAH
     Damage Detection Agent | وكيل اكتشاف التلف
     Specialized multi-scale computer vision and deep segmentation engine for earthen
     and masonry heritage architecture (At-Turaif District, Diriyah).
@@ -488,3 +488,7 @@ class DamageDetectionAgent(BaseAgent):
             "composite_mask_path": mask_path,
             "scientific_transparency": "Identifies genuine defects while filtering natural horizontal mud-brick joints and cast shadows. Field specialist verification required."
         }
+
+
+# Six-agent network name for this agent (see app/agents/__init__.py)
+BaseerahAgent = DamageDetectionAgent

@@ -3,8 +3,8 @@ from .base_agent import BaseAgent
 
 class DamageAnalysisAgent(BaseAgent):
     """
-    AGENT 5: مِيزان | MIZAN
-    Damage Analysis Agent | وكيل تحليل التلف
+    Capability module of AGENT 4: مِيزان | MIZAN (see mizan.py)
+    Damage Severity Analysis | وحدة تحليل التلف وتقدير الشدة
     Quantifies damage boundaries, computes surface percentage, estimates crack metrics,
     evaluates multi-hazard compound overlap (e.g. moisture + erosion), and assigns
     preliminary inspection severity priority (NOT a structural engineering declaration).
@@ -13,8 +13,8 @@ class DamageAnalysisAgent(BaseAgent):
         super().__init__(
             arabic_name="مِيزان",
             english_name="MIZAN",
-            technical_role="Damage Analysis Agent",
-            arabic_role="وكيل تحليل التلف",
+            technical_role="Damage Severity Analysis Module",
+            arabic_role="وحدة تحليل التلف وتقدير الشدة",
             description="Evaluates spatial geometry, metric scale, multi-hazard overlap, and preliminary severity priority.",
             icon_name="Scale"
         )

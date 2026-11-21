@@ -6,10 +6,11 @@ from sqlalchemy.orm import Session
 from ..database import get_db, Inspection, DamageDetection, ConservationRecommendation, AuditLog, User
 from ..schemas import SpecialistReviewAction, AuditLogResponse
 from ..auth import get_current_user, require_roles
-from ..agents.expert_review import ExpertReviewAgent
+from ..orchestrator import najdiyah_orchestrator
 
 router = APIRouter(prefix="/api/review", tags=["Specialist Review & Audit Trail"])
-expert_review_agent = ExpertReviewAgent()
+# إتْقان | ITQAN owns specialist review
+expert_review_agent = najdiyah_orchestrator.itqan
 
 @router.post("/{inspection_id}/action")
 def submit_specialist_review(

@@ -4,8 +4,8 @@ from .base_agent import BaseAgent
 
 class ExpertReviewAgent(BaseAgent):
     """
-    AGENT 9: إتْقان | ITQAN
-    Expert Review Agent | وكيل مراجعة المختص
+    Capability module of AGENT 6: إتْقان | ITQAN (see itqan.py)
+    Specialist Review Module | وحدة مراجعة المختص
     Enforces the core principle: 'AI assists heritage specialists. It does not replace
     professional conservation judgment.' Manages specialist overrides, approves or
     rejects conservation recommendations, and records an immutable audit trail.
@@ -14,8 +14,8 @@ class ExpertReviewAgent(BaseAgent):
         super().__init__(
             arabic_name="إتْقان",
             english_name="ITQAN",
-            technical_role="Expert Review Agent",
-            arabic_role="وكيل مراجعة المختص",
+            technical_role="Specialist Review Module",
+            arabic_role="وحدة مراجعة المختص",
             description="Facilitates specialist verification, classification overrides, recommendation approval, and audit trails.",
             icon_name="CheckSquare"
         )

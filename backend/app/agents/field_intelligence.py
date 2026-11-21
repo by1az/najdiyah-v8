@@ -5,16 +5,17 @@ from .base_agent import BaseAgent
 
 class FieldIntelligenceAgent(BaseAgent):
     """
-    AGENT 1: رَصْد | RASD
-    Field Intelligence Agent | وكيل الفحص الميداني
+    Capability module of AGENT 1: رَصْد | RASD (see rasd.py)
+    Field Intake Module | وحدة الاستقبال الميداني
     Coordinates mobile field inspections, metadata intake, GPS logging, and offline synchronization.
+    Kept as an importable class for backward compatibility; RasdAgent wraps it.
     """
     def __init__(self):
         super().__init__(
             arabic_name="رَصْد",
             english_name="RASD",
-            technical_role="Field Intelligence Agent",
-            arabic_role="وكيل الفحص الميداني",
+            technical_role="Field Intake Module",
+            arabic_role="وحدة الاستقبال الميداني",
             description="Coordinates mobile field inspections, photographic capture, GPS coordinate logging, and offline synchronization.",
             icon_name="Camera"
         )

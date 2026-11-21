@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 from ..database import get_db, Inspection, Building
-from ..reports.pdf_generator import generate_inspection_pdf
+from ..orchestrator import najdiyah_orchestrator
 
 router = APIRouter(prefix="/api/reports", tags=["PDF Reports & Export"])
 
@@ -62,7 +62,8 @@ def generate_and_download_report(inspection_id: int, db: Session = Depends(get_d
         "recommendations": recommendations_data
     }
 
-    pdf_path = generate_inspection_pdf(payload)
+    # إتْقان | ITQAN issues the unified conservation report
+    pdf_path = najdiyah_orchestrator.itqan.generate_report(payload)
 
     if not os.path.exists(pdf_path):
         raise HTTPException(status_code=500, detail="Failed to generate PDF document")

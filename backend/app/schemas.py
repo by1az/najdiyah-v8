@@ -191,3 +191,54 @@ class DashboardStats(BaseModel):
     recent_inspections: List[Dict[str, Any]]
     is_demo_data: bool = False
 
+# NAJDIYAH Intelligence Network schemas (/api/agents/)
+# Extra fields are allowed so the response stays a superset of what the frontend already reads.
+class AgentCapability(BaseModel):
+    key: str
+    name_en: str
+    name_ar: str
+    technical_role: Optional[str] = None
+    description: Optional[str] = None
+    execution_status: Optional[str] = None
+    execution_count: Optional[int] = None
+    last_execution_time: Optional[str] = None
+    class Config:
+        extra = "allow"
+
+class AgentInfo(BaseModel):
+    id: int
+    full_identity: str
+    arabic_name: str
+    english_name: str
+    technical_role: str
+    arabic_role: str
+    description: str
+    icon_name: str
+    execution_status: str
+    execution_count: int
+    last_execution_time: Optional[str] = None
+    last_error: Optional[str] = None
+    capabilities: List[AgentCapability] = []
+    class Config:
+        extra = "allow"
+
+class OrchestratorInfo(BaseModel):
+    full_identity: str
+    arabic_name: str
+    english_name: str
+    technical_role: str
+    arabic_role: str
+    execution_status: str
+    total_pipelines_executed: int
+    last_pipeline_run: Optional[str] = None
+    pending_specialist_reviews: int
+    class Config:
+        extra = "allow"
+
+class NetworkTopology(BaseModel):
+    network_name: str
+    orchestrator: OrchestratorInfo
+    agents_count: int
+    agents: List[AgentInfo]
+    class Config:
+        extra = "allow"

@@ -214,3 +214,7 @@ class PrivacyProtectionAgent(BaseAgent):
                 "privacy_image_path": image_path,
                 "privacy_verified": False
             }
+
+
+# Six-agent network name for this agent (see app/agents/__init__.py)
+SitrAgent = PrivacyProtectionAgent

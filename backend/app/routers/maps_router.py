@@ -2,10 +2,11 @@ from typing import Optional
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from ..database import get_db, Building, Inspection, DamageDetection
-from ..agents.heritage_mapping import HeritageMappingAgent
+from ..orchestrator import najdiyah_orchestrator
 
 router = APIRouter(prefix="/api/maps", tags=["Heritage GIS & Spatial Damage Mapping"])
-mapping_agent = HeritageMappingAgent()
+# إتْقان | ITQAN owns heritage mapping (GeoJSON + facade schematics)
+mapping_agent = najdiyah_orchestrator.itqan
 
 @router.get("/geojson")
 def get_heritage_map_geojson(
@@ -59,6 +60,6 @@ def get_heritage_map_geojson(
                 "detections": det_list
             })
 
-    result = mapping_agent.process({"buildings": b_dicts, "inspections": insp_dicts})
+    result = mapping_agent.build_map({"buildings": b_dicts, "inspections": insp_dicts})
     return result["geojson"]
 

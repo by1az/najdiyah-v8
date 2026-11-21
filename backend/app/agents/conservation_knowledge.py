@@ -4,7 +4,7 @@ from ..knowledge_base.at_turaif_data import search_knowledge_base
 
 class ConservationKnowledgeAgent(BaseAgent):
     """
-    AGENT 6: رِواق | RIWAQ
+    AGENT 5: رِواق | RIWAQ
     Conservation Knowledge Agent | وكيل المعرفة والترميم
     Executes Retrieval-Augmented Generation (RAG) against verified UNESCO At-Turaif
     and Saudi Heritage Commission earthen preservation standards, plus global heritage stone/brick typologies.
@@ -180,3 +180,7 @@ class ConservationKnowledgeAgent(BaseAgent):
         except Exception as e:
             self.mark_failed(str(e))
             raise
+
+
+# Six-agent network name for this agent (see app/agents/__init__.py)
+RiwaqAgent = ConservationKnowledgeAgent

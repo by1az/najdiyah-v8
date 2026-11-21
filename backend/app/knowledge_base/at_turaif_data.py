@@ -677,6 +677,10 @@ def search_knowledge_base(query: str = "", damage_class: str = None) -> list:
     query_lower = query.strip().lower() if query else ""
     class_lower = damage_class.strip().lower() if damage_class else ""
 
+    # No filter at all (page first load / "All Protocols"): return every documented entry
+    if not query_lower and not class_lower:
+        return list(CONSERVATION_KNOWLEDGE_ENTRIES)
+
     class_aliases = {
         "sound heritage surface": ["sound", "سليم", "صيانة وقائية", "نظيف", "sound heritage surface", "جدار سليم"],
         "جدار تراثي سليم ومستقر": ["sound", "سليم", "صيانة وقائية", "sound heritage surface", "جدار سليم"],

@@ -8,10 +8,10 @@ from ..database import get_db, Inspection, Building, Facade, User, AuditLog
 from ..schemas import InspectionResponse
 from ..config import UPLOAD_DIR
 from ..auth import get_current_user
-from ..orchestrator import MasterOrchestrator
+from ..orchestrator import MasterOrchestrator, najdiyah_orchestrator
 
 router = APIRouter(prefix="/api/inspections", tags=["Field Inspections & Pipeline"])
-orchestrator = MasterOrchestrator()
+orchestrator = najdiyah_orchestrator
 
 @router.get("/", response_model=List[InspectionResponse])
 def list_inspections(
@@ -66,8 +66,8 @@ def submit_field_inspection(
         gps_lat = building.lat
         gps_lng = building.lng
 
-    # Agent 1 (Field Intelligence) generates inspection code and intake
-    intake_data = orchestrator.field_agent.process({
+    # Agent 1: رَصْد | RASD (field intake) generates the inspection code
+    intake_data = orchestrator.rasd.register_intake({
         "building_id": building.id,
         "building_code": building.code,
         "facade_id": facade_id,
@@ -135,12 +135,12 @@ def analyze_direct_photo(
     with open(saved_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
-    # 1. Agent 2: SITR (Privacy Protection Agent)
+    # 1. Agent 2: سِتْر | SITR (privacy protection)
     privacy_res = orchestrator.sitr.process({"image_path": saved_path})
     privacy_path = privacy_res.get("privacy_image_path", saved_path)
 
-    # 2. Agent 3: MI’YAR (Image Quality Agent)
-    quality_res = orchestrator.miyar.process({"privacy_image_path": privacy_path})
+    # 2. Agent 1: رَصْد | RASD (image quality gate)
+    quality_res = orchestrator.rasd.assess_quality({"privacy_image_path": privacy_path})
     q_data = quality_res.get("quality_analysis", {})
 
     # Quality Gate
@@ -155,19 +155,19 @@ def analyze_direct_photo(
             "reason": f"Quality Gate Rejection: {q_data.get('recommendation')}"
         }
 
-    # 3. Agent 4: BASEERAH (Damage Detection Agent)
+    # 3. Agent 3: بَصيرة | BASEERAH (damage detection)
     detection_res = orchestrator.baseerah.process({"privacy_image_path": privacy_path})
     raw_detections = detection_res.get("detections", [])
 
-    # 4. Agent 5: MIZAN (Damage Analysis Agent)
-    analysis_res = orchestrator.mizan.process({"detections": raw_detections})
+    # 4. Agent 4: مِيزان | MIZAN (damage severity analysis)
+    analysis_res = orchestrator.mizan.analyze_damage({"detections": raw_detections})
     analyzed_detections = analysis_res.get("analyzed_detections", [])
 
-    # 5. Agent 6: RIWAQ (Conservation Knowledge Agent)
+    # 5. Agent 5: رِواق | RIWAQ (conservation knowledge)
     cons_res = orchestrator.riwaq.process({"analyzed_detections": analyzed_detections})
     recommendations = cons_res.get("recommendations", [])
 
-    # 6. Agent 7: DALEEL (Facade Elevation Schematic)
+    # 6. Agent 6: إتْقان | ITQAN (facade elevation schematic, mapping capability)
     building = db.query(Building).filter(Building.id == building_id).first() if building_id else None
     building_code = building.code if building else "TURAIF-SALWA-01"
     facade_name = "North Royal Courtyard Wall"
@@ -176,7 +176,7 @@ def analyze_direct_photo(
         if facade_obj:
             facade_name = facade_obj.name
 
-    schematic = orchestrator.daleel.generate_facade_schematic(
+    schematic = orchestrator.itqan.generate_facade_schematic(
         building_code=building_code,
         facade_name=facade_name,
         detections=analyzed_detections

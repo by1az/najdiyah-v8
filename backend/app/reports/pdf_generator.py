@@ -138,7 +138,7 @@ def generate_inspection_pdf(inspection_data: dict, output_filename: str = None) 
             Paragraph("<b>Assigned Specialist:</b>", body_style), Paragraph(specialist, body_style)
         ],
         [
-            Paragraph("<b>Image Quality (مِعْيار | MI’YAR):</b>", body_style), Paragraph(f"{quality_score}/100 (Pass)", body_style),
+            Paragraph("<b>Image Quality (رَصْد | RASD):</b>", body_style), Paragraph(f"{quality_score}/100 (Pass)", body_style),
             Paragraph("<b>Privacy Anonymization (سِتْر | SITR):</b>", body_style), Paragraph(f"Active ({faces_detected} faces blurred - PDPL)", body_style)
         ]
     ]

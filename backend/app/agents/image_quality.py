@@ -6,17 +6,17 @@ from .base_agent import BaseAgent
 
 class ImageQualityAgent(BaseAgent):
     """
-    AGENT 3: مِعْيار | MI’YAR
-    Image Quality Agent | وكيل جودة الصور
+    Capability module of AGENT 1: رَصْد | RASD (see rasd.py), formerly the separate MI’YAR agent
+    Image Quality Gate | بوابة جودة الصور
     Evaluates photographic suitability for earthen heritage inspection using
     Laplacian sharpness, contrast distribution, exposure extremes, and resolution checks.
     """
     def __init__(self):
         super().__init__(
-            arabic_name="مِعْيار",
-            english_name="MI’YAR",
-            technical_role="Image Quality Agent",
-            arabic_role="وكيل جودة الصور",
+            arabic_name="رَصْد",
+            english_name="RASD",
+            technical_role="Image Quality Gate Module",
+            arabic_role="وحدة بوابة جودة الصور",
             description="Evaluates image sharpness, illumination, exposure extremes, and geometric clarity before AI inference.",
             icon_name="CheckCircle"
         )

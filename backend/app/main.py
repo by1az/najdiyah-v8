@@ -38,6 +38,24 @@ app.add_middleware(
 
 # Mount storage directory for image previews and mask inspection
 STORAGE_DIR.mkdir(parents=True, exist_ok=True)
+
+
+@app.get("/storage/{filename}", include_in_schema=False)
+def storage_flat_lookup(filename: str):
+    """The frontend requests images as /storage/<file>, while the pipeline saves them
+    under storage/processed, storage/uploads or storage/reports. Resolve the bare
+    file name in those folders (sub-paths keep going to the static mount below)."""
+    from fastapi import HTTPException
+    from fastapi.responses import FileResponse
+    if "/" in filename or "\\" in filename or ".." in filename:
+        raise HTTPException(status_code=404)
+    for folder in (STORAGE_DIR, PROCESSED_DIR, UPLOAD_DIR, REPORT_DIR):
+        candidate = (folder / filename).resolve()
+        if candidate.is_file() and STORAGE_DIR.resolve() in candidate.parents:
+            return FileResponse(str(candidate))
+    raise HTTPException(status_code=404, detail="File not found")
+
+
 app.mount("/storage", StaticFiles(directory=str(STORAGE_DIR)), name="storage")
 
 # Include Routers
@@ -78,7 +96,7 @@ def health_check():
             "root": str(STORAGE_DIR),
             "writable": storage_writable
         },
-        "agents_available": 9,
+        "agents_available": 6,
         "memory_rss_mb": rss_mb
     }
 

@@ -16,6 +16,17 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ar" dir="rtl">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap"
+        />
+        <link rel="stylesheet" href="/__theme/theme.css" />
+        <script src="/__theme/dict.js"></script>
+        <script src="/__theme/kdict.js"></script>
+        <script src="/__theme/theme.js" defer></script>
+      </head>
       <body className="min-h-screen bg-najdi-cream flex flex-col text-slate-800 font-sans antialiased selection:bg-najdi-gold/20">
         <LanguageProvider>
           <Navbar />

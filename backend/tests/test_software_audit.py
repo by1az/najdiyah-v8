@@ -62,31 +62,32 @@ def create_synthetic_heritage_test_image(add_face=True, blur=False, overexposed=
 
 
 def test_audit_agent_identities_and_topology():
-    """Verify Master Orchestrator and all 9 agent identities and configurations"""
+    """Verify Master Orchestrator and all 6 agent identities and configurations"""
     topo = najdiyah_orchestrator.get_network_topology()
     assert topo["orchestrator"]["full_identity"] == "نَواة | NAJDIYAH CORE"
-    assert len(topo["agents"]) == 9
-    
+    assert len(topo["agents"]) == 6
+    assert topo["agents_count"] == 6
+
     expected_agents = [
-        ("رَصْد", "RASD"),
-        ("سِتْر", "SITR"),
-        ("مِعْيار", "MI’YAR"),
-        ("بَصيرة", "BASEERAH"),
-        ("مِيزان", "MIZAN"),
-        ("رِواق", "RIWAQ"),
-        ("دَليل", "DALEEL"),
-        ("وَصْل", "WASL"),
-        ("إتْقان", "ITQAN")
+        ("رَصْد", "RASD", {"intake", "quality"}),
+        ("سِتْر", "SITR", None),
+        ("بَصيرة", "BASEERAH", None),
+        ("مِيزان", "MIZAN", {"severity", "temporal"}),
+        ("رِواق", "RIWAQ", None),
+        ("إتْقان", "ITQAN", {"review", "mapping", "report"})
     ]
-    for idx, (ar, en) in enumerate(expected_agents):
+    for idx, (ar, en, caps) in enumerate(expected_agents):
         agent = topo["agents"][idx]
+        assert agent["id"] == idx + 1
         assert agent["arabic_name"] == ar
         assert agent["english_name"] == en
+        if caps is not None:
+            assert {c["key"] for c in agent["capabilities"]} == caps
         assert agent["execution_status"] in ["Operational", "Awaiting input", "Processing", "Requires specialist review", "Failed", "Not yet configured"]
 
 
 def test_audit_full_e2e_real_processing(tmp_path):
-    """Verify that an actual photographic matrix executes through all 9 agents"""
+    """Verify that an actual photographic matrix executes through the six-agent pipeline"""
     db = SessionLocal()
     try:
         # Create genuine image
@@ -112,7 +113,7 @@ def test_audit_full_e2e_real_processing(tmp_path):
         db.add(inspection)
         db.commit()
 
-        # Step 2-9: Run full pipeline via Orchestrator (نَواة | NAJDIYAH CORE)
+        # Steps 1-7: Run full pipeline via Orchestrator (نَواة | NAJDIYAH CORE)
         orch = MasterOrchestrator()
         result = orch.run_pipeline(inspection.id, db)
 
@@ -122,6 +123,9 @@ def test_audit_full_e2e_real_processing(tmp_path):
         assert result["detections_count"] >= 1
         assert result["recommendations_count"] >= 1
         assert len(result["pipeline_log"]) >= 6
+        six_agents = {"RASD", "SITR", "BASEERAH", "MIZAN", "RIWAQ", "ITQAN"}
+        assert {step["agent_en"] for step in result["pipeline_log"]} <= six_agents
+        assert all(1 <= step["agent_id"] <= 6 for step in result["pipeline_log"])
 
         # Verify DB Records
         db_insp = db.query(Inspection).filter(Inspection.id == inspection.id).first()

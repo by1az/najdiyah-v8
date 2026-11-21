@@ -107,3 +107,69 @@ class BaseAgent(ABC):
     def process(self, context: Dict[str, Any]) -> Dict[str, Any]:
         """Execute agent task and return structured JSON dictionary."""
         pass
+
+
+class CompositeAgent(BaseAgent):
+    """
+    Base class for a NAJDIYAH agent that groups several capability modules.
+
+    Each capability module is an existing BaseAgent implementation (for example the
+    image quality gate inside رَصْد | RASD). The composite agent delegates the actual
+    computation to the module unchanged and keeps one execution state for the agent
+    as a whole, so the network topology reports six agents with live status.
+    """
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # key -> (module instance, short English label, short Arabic label)
+        self.capabilities: Dict[str, Any] = {}
+
+    def register_capability(self, key: str, module: BaseAgent, label_en: str, label_ar: str) -> BaseAgent:
+        self.capabilities[key] = {"module": module, "label_en": label_en, "label_ar": label_ar}
+        return module
+
+    def run_capability(self, key: str, method: str, *args, **kwargs) -> Any:
+        """Calls `method` on a capability module and mirrors its execution state on this agent."""
+        module = self.capabilities[key]["module"]
+        before = (module.execution_count, module.last_execution_time)
+        self.mark_processing()
+        try:
+            result = getattr(module, method)(*args, **kwargs)
+        except Exception as e:
+            self.mark_failed(str(e))
+            raise
+        if (module.execution_count, module.last_execution_time) == before:
+            # Helper method that does not track state itself (e.g. schematic generation)
+            self.mark_completed("Operational")
+        elif module.status == "Failed":
+            self.mark_failed(module.last_error or "Capability module failed")
+        else:
+            self.mark_completed(module.status if module.status != "Processing" else "Operational")
+        return result
+
+    def stamp_identity(self, result: Dict[str, Any], capability: str) -> Dict[str, Any]:
+        """Labels a module result with this agent's identity and the capability that produced it."""
+        if isinstance(result, dict):
+            result["agent"] = self.full_identity
+            result["agent_en"] = self.english_name
+            result["agent_ar"] = self.arabic_name
+            result["technical_role"] = self.technical_role
+            result["arabic_role"] = self.arabic_role
+            result["capability"] = capability
+        return result
+
+    def get_info(self) -> Dict[str, Any]:
+        info = super().get_info()
+        info["capabilities"] = [
+            {
+                "key": key,
+                "name_en": cap["label_en"],
+                "name_ar": cap["label_ar"],
+                "technical_role": cap["module"].technical_role,
+                "description": cap["module"].description,
+                "execution_status": cap["module"].status,
+                "execution_count": cap["module"].execution_count,
+                "last_execution_time": cap["module"].last_execution_time,
+            }
+            for key, cap in self.capabilities.items()
+        ]
+        return info

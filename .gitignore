@@ -72,3 +72,4 @@ temp_*.jpg
 .DS_Store
 Thumbs.db
 *.log
+*.tsbuildinfo

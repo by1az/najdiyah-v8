@@ -6,18 +6,18 @@ from .base_agent import BaseAgent
 
 class TemporalMonitoringAgent(BaseAgent):
     """
-    AGENT 8: وَصْل | WASL
-    Temporal Monitoring Agent | وكيل المراقبة الزمنية
+    Capability module of AGENT 4: مِيزان | MIZAN (see mizan.py), formerly the separate WASL agent
+    Temporal Change Monitoring | وحدة رصد التغير الزمني
     Aligns multi-temporal photographs of identical earthen facades using ORB feature
     keypoint matching and RANSAC homography estimation. Quantifies crack and erosion
     expansion over time and rejects non-comparable photo pairs with low matching confidence.
     """
     def __init__(self):
         super().__init__(
-            arabic_name="وَصْل",
-            english_name="WASL",
-            technical_role="Temporal Monitoring Agent",
-            arabic_role="وكيل المراقبة الزمنية",
+            arabic_name="مِيزان",
+            english_name="MIZAN",
+            technical_role="Temporal Monitoring Module",
+            arabic_role="وحدة رصد التغير الزمني",
             description="Aligns multi-temporal facade photographs via keypoint homography and calculates deterioration evolution rate.",
             icon_name="History"
         )

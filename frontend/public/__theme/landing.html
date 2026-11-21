@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نجديّة | Najdiyah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{--night:#1F3B2E;--night2:#2B4A3B;--clay:#B5652F;--gold:#D6A24E;--sand:#F4ECDF;--sand2:#E9DCC6;--card:#FFFDF8;--line:#E4D6C0;--palm:#4C7A5C;--ink:#2A1E16;--muted:#6E5A49;
+--crenel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='14'%3E%3Cpath d='M0 14 L9 2 L18 14Z' fill='%23B5652F'/%3E%3Cpath d='M18 14 L27 2 L36 14Z' fill='%23D6A24E'/%3E%3Cpath d='M36 14 L45 2 L54 14Z' fill='%234C7A5C'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100vw}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Tajawal",system-ui,sans-serif;color:var(--ink);background:var(--sand) url(/__theme/bg.jpg) center/cover fixed}
+a{color:inherit;text-decoration:none}
+[data-en]{display:none!important}html[lang=en] [data-en]{display:revert!important}html[lang=en] [data-ar]{display:none!important}
+.top{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:18px;padding:12px 40px;background:#1F3B2E;color:#fff}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:var(--crenel) repeat-x;background-size:54px 14px}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Aref Ruqaa",serif;font-weight:700;font-size:28px;color:var(--gold)}
+.brand img{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold)}
+.top nav{display:flex;gap:8px;flex:1;justify-content:center}.top nav a{border:1.5px solid rgba(214,162,78,.45);background:rgba(255,255,255,.05);border-radius:999px;padding:8px 18px;font-weight:800;font-size:15px}.top nav a:hover{background:rgba(214,162,78,.18)}.top nav a.on{background:linear-gradient(90deg,#D6A24E,#E3B866);color:var(--night);border-color:transparent}
+.pill{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 16px;background:none;color:#fff;font:700 14px "Tajawal";cursor:pointer}
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:30px;padding:120px 7vw 80px;color:#fff;
+background:linear-gradient(90deg,rgba(18,36,28,.25),rgba(18,36,28,.88) 62%),url(/__theme/hero.jpg) center/cover}
+html[lang=en] .hero{background:linear-gradient(270deg,rgba(18,36,28,.25),rgba(18,36,28,.88) 62%),url(/__theme/hero.jpg) center/cover}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:var(--crenel) repeat-x;background-size:62px 16px}
+.kicker{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(214,162,78,.6);color:var(--gold);border-radius:999px;padding:6px 16px;font-weight:700;font-size:14px;background:rgba(31,59,46,.45)}
+h1{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:clamp(70px,10vw,140px);line-height:1.05;margin:18px 0 6px;color:var(--gold);text-shadow:0 6px 30px rgba(0,0,0,.35)}
+html[lang=en] h1{font-family:"Tajawal";font-weight:800;letter-spacing:6px;font-size:clamp(52px,7vw,96px)}
+.tag{font-size:clamp(22px,2.4vw,32px);font-weight:800;margin:0 0 14px}
+.lead{font-size:18px;line-height:1.9;max-width:640px;color:#EFE6D6;margin:0 0 30px}
+.lead b{color:var(--gold)}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 26px;font-weight:800;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.gold{background:linear-gradient(90deg,#D6A24E,#E9BE6A);color:var(--night);box-shadow:0 12px 30px -12px rgba(214,162,78,.9)}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.06)}
+.mascot{position:relative;justify-self:center;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.mascot .halo{width:min(30vw,380px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(214,162,78,.35),rgba(31,59,46,.15) 60%,transparent 70%);display:grid;place-items:center;animation:bob 4s ease-in-out infinite}
+.mascot img{width:86%;filter:drop-shadow(0 25px 30px rgba(0,0,0,.45))}
+.say{position:relative;order:-1;background:var(--card);color:var(--ink);border:1.5px solid var(--gold);border-radius:18px;padding:12px 18px;max-width:280px;font-weight:700;font-size:15px;line-height:1.6;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.say::after{content:"";position:absolute;bottom:-9px;left:50%;width:16px;height:16px;background:var(--card);border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:translateX(-50%) rotate(45deg)}.say b{font-family:"Aref Ruqaa";color:var(--clay);font-size:19px;display:block}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+section{padding:70px 7vw 80px}
+.h2{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:44px;color:var(--clay);margin:0 0 8px;text-align:center}
+html[lang=en] .h2{font-family:"Tajawal";font-weight:800;font-size:38px}
+.sub{text-align:center;color:var(--muted);font-size:17px;margin:0 0 46px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:-60px 7vw 0;position:relative;z-index:5}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;box-shadow:0 18px 40px -24px rgba(107,74,43,.6)}
+.stat b{display:block;font-size:40px;color:var(--night);font-weight:800}.stat span{color:var(--muted);font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.steps::before{content:"";position:absolute;top:44px;left:12%;right:12%;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 18px)}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px 24px;text-align:center;box-shadow:0 14px 34px -24px rgba(107,74,43,.6);transition:transform .2s}
+.step:hover{transform:translateY(-4px)}
+.step .n{width:58px;height:58px;margin:-56px auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--clay);color:#fff;font-weight:800;font-size:22px;border:5px solid var(--sand)}
+.step:nth-child(2) .n,.step:nth-child(3) .n{background:var(--palm)}.step:nth-child(4) .n{background:#8A6A45}
+.step h3{margin:0 0 8px;font-size:20px;color:var(--night)}.step p{margin:0 0 14px;color:var(--muted);line-height:1.7}
+.step a{font-weight:800;color:var(--clay)}
+.agents{background:linear-gradient(180deg,var(--night),#16291F);color:var(--sand);position:relative}
+.agents .h2{color:var(--gold)}.agents .sub{color:#CBB99D}
+.core{display:flex;flex-direction:column;align-items:center;margin-bottom:34px}
+.core img{width:150px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
+.core b{font-family:"Aref Ruqaa";font-size:30px;color:var(--gold)}.core span{color:#CBB99D}
+.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.ag{background:rgba(255,255,255,.04);border:1px solid rgba(214,162,78,.35);border-radius:18px;padding:18px 12px;text-align:center;transition:background .2s}
+.ag:hover{background:rgba(214,162,78,.1)}
+.ag img{width:96px}.ag b{display:block;font-family:"Aref Ruqaa";font-size:24px;color:#fff;margin-top:4px}
+html[lang=en] .ag b{font-family:"Tajawal";font-weight:800;font-size:19px}
+.ag > span{font-size:13.5px;color:#CBB99D;line-height:1.6;display:block;margin-top:4px}.ag b span,.ag i span{font-size:inherit;color:inherit;margin:0}
+.ag i{font-style:normal;display:inline-block;margin-top:8px;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;color:#fff}
+.agents{background:linear-gradient(180deg,var(--night),#16291F);color:var(--sand);position:relative}
+.agents .h2{color:var(--gold)}.agents .sub{color:#CBB99D}
+.core{display:flex;flex-direction:column;align-items:center}
+.core img{width:170px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
+.core b{font-family:"Aref Ruqaa";font-size:32px;color:var(--gold)}.core > span{color:#CBB99D}
+.bus{height:34px;margin:10px 8.3% 0;border:2px dashed rgba(214,162,78,.6);border-bottom:0;border-radius:14px 14px 0 0;position:relative}
+.bus::before{content:"";position:absolute;left:50%;top:-12px;height:12px;border-left:2px dashed rgba(214,162,78,.6)}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:-2px}
+.ag{position:relative;background:rgba(255,255,255,.05);border:1.5px solid rgba(214,162,78,.35);border-top-width:4px;border-radius:18px;padding:18px 12px 16px;text-align:center;transition:transform .2s,background .2s}
+.ag:hover{transform:translateY(-6px);background:rgba(214,162,78,.1)}
+.ag.p1{border-top-color:#D4793F}.ag.p2{border-top-color:#5FA37E}.ag.p3{border-top-color:#C8A06A}
+.ag:not(:last-child)::after{content:"←";position:absolute;top:44%;inset-inline-end:-15px;color:var(--gold);font-weight:800;font-size:18px}
+html[lang=en] .ag:not(:last-child)::after{content:"→"}
+.ag em{position:absolute;top:10px;inset-inline-start:12px;font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--night);font-weight:800;font-size:13px}
+.ag img{width:112px}.ag b{display:block;font-family:"Aref Ruqaa";font-size:28px;color:#fff;margin-top:2px}
+html[lang=en] .ag b{font-family:"Tajawal";font-weight:800;font-size:19px}
+.ag small{display:block;font-size:14px;color:#D9CBB4;line-height:1.6;margin-top:4px}
+.legend{display:flex;justify-content:center;gap:22px;margin-top:22px;font-weight:700;color:#CBB99D}
+.legend > span::before{content:"";display:inline-block;width:22px;height:8px;border-radius:4px;margin-inline-end:8px;vertical-align:middle}
+.l1::before{background:#D4793F}.l2::before{background:#5FA37E}.l3::before{background:#C8A06A}
+@media(max-width:1000px){.flow{grid-template-columns:repeat(3,1fr)}.ag::after{display:none}.bus{display:none}}
+.foot{text-align:center;padding:40px 7vw;color:var(--muted);font-size:14px}
+.foot .btn{margin-top:14px}
+@media(max-width:1000px){.hero{grid-template-columns:1fr}.mascot{display:none}.stats,.steps{grid-template-columns:1fr 1fr}.grid6{grid-template-columns:repeat(3,1fr)}.top nav{display:none}}
+
+/* layout polish: compact single-row nav, centred hero */
+.top{padding:10px max(24px,calc((100vw - 1240px)/2))!important}
+.top nav{flex-wrap:nowrap!important;gap:6px!important;overflow:hidden}
+.top nav a{padding:6px 14px!important;font-size:14px!important;white-space:nowrap}
+.brand{font-size:24px!important;flex:none}.pill{flex:none}
+.hero{min-height:88vh!important;grid-template-columns:1fr 360px!important;gap:48px!important;padding:110px max(24px,calc((100vw - 1240px)/2)) 70px!important}
+.hero > div:first-child{max-width:680px;justify-self:end}
+html[lang=en] .hero > div:first-child{justify-self:start}
+.mascot .halo{width:300px!important}
+.lead{font-size:17px!important}
+@media(max-width:1100px){.top nav a{padding:5px 10px!important;font-size:13px!important}.hero{grid-template-columns:1fr!important}.mascot{display:none!important}.hero > div:first-child{justify-self:center}}
+h1{margin:14px 0 30px!important;line-height:1.15!important}.tag{margin-bottom:18px!important}
+@media(max-width:760px){
+ .top{flex-wrap:wrap!important;padding:8px 10px!important;gap:6px!important;justify-content:space-between}
+ .brand{font-size:20px!important}.brand img{width:34px;height:34px}
+ .top nav{display:flex!important;order:3;width:100%;flex:1 1 100%!important;flex-wrap:wrap!important;justify-content:center;gap:5px!important;overflow:visible}
+ .top nav a{padding:5px 10px!important;font-size:12.5px!important}
+ .pill{padding:4px 12px;font-size:12px}
+ .hero{min-height:auto!important;padding:150px 18px 60px!important;gap:20px!important}
+ h1{font-size:64px!important;margin:10px 0 18px!important}
+ .tag{font-size:20px!important}.lead{font-size:15px!important}
+ .ctas{flex-direction:column}.btn{justify-content:center}
+ section{padding:50px 16px}.h2{font-size:32px}
+ .flow{grid-template-columns:1fr 1fr!important;gap:12px!important}.ag img{width:84px!important}.ag b{font-size:22px!important}.core img{width:130px!important}.legend{flex-wrap:wrap;gap:10px 16px}
+ .steps{grid-template-columns:1fr!important;gap:40px}.steps::before{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/home"><img src="/__theme/robot_core.png" alt=""><span data-ar>نجديّة</span><span data-en>Najdiyah</span></a>
+  <nav>
+    <a class="on" href="/home"><span data-ar>الرئيسية</span><span data-en>Home</span></a>
+    <a href="/inspect"><span data-ar>الفحص</span><span data-en>Inspection</span></a>
+    <a href="/map"><span data-ar>المتابعة</span><span data-en>Monitoring</span></a>
+    <a href="/conservation"><span data-ar>الترميم</span><span data-en>Conservation</span></a>
+    <a href="/buildings"><span data-ar>المعالم</span><span data-en>Monuments</span></a>
+    <a href="/"><span data-ar>الإدارة</span><span data-en>Admin</span></a>
+  </nav>
+  <button class="pill" id="lang"><span data-ar>English</span><span data-en>العربية</span></button>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="kicker"><span data-ar>حي الطريف • الدرعية • موقع تراث عالمي</span><span data-en>At-Turaif • Diriyah • UNESCO World Heritage</span></span>
+    <h1><span data-ar>نجديّة</span><span data-en>NAJDIYAH</span></h1>
+    <p class="tag"><span data-ar>تحمي إرث الماضي بذكاء المستقبل</span><span data-en>Protecting the past with the intelligence of the future</span></p>
+    <p class="lead"><span data-ar>منصة <b>ذكاء اصطناعي وكيلي</b> لرصد أضرار الجدران الطينية: صوّر الجدار، فتتولى ستة وكلاء أذكياء اكتشاف التلف وتقدير خطورته واقتراح المعالجة، ويبقى القرار للمختص.</span><span data-en>An <b>agentic AI</b> platform for mud-wall damage: photograph a wall, and six AI agents detect the damage, rate its severity and suggest a treatment, while the specialist keeps the final say.</span></p>
+    <div class="ctas">
+      <a class="btn gold" href="/inspect"><span data-ar>ابدأ فحصاً جديداً</span><span data-en>Start an inspection</span> ←</a>
+      <a class="btn ghost" href="/"><span data-ar>لوحة المؤشرات</span><span data-en>Dashboard</span></a>
+    </div>
+  </div>
+  <div class="mascot">
+    <div class="halo"><img src="/__theme/robot_core_cut.png" alt=""></div>
+    <div class="say"><b><span data-ar>مرحباً بك</span><span data-en>Welcome</span></b><span data-ar>سأرافقك خطوة بخطوة من التقاط الصورة حتى التقرير.</span><span data-en>I'll guide you step by step, from the photo to the report.</span></div>
+  </div>
+</section>
+
+
+<section class="agents" id="agents">
+  <h2 class="h2"><span data-ar>وكلاء نجديّة</span><span data-en>Najdiyah's AI agents</span></h2>
+  <p class="sub"><span data-ar>نواة نجديّة تنسق ستة وكلاء ذكاء اصطناعي، يعمل كل منهم باستقلالية ويسلّم نتيجته للتالي</span><span data-en>Najdiyah Core orchestrates six autonomous AI agents, each handing its result to the next</span></p>
+  <div class="core"><img src="/__theme/robot_core_cut.png" alt=""><b><span data-ar>نواة نجديّة</span><span data-en>Najdiyah Core</span></b><span><span data-ar>المنسق الرئيسي للوكلاء</span><span data-en>Master orchestrator</span></span></div>
+  <div class="bus"></div>
+  <div class="flow">
+    <div class="ag p1"><em>1</em><img src="/__theme/robot_clay.png" alt=""><b><span data-ar>رصد</span><span data-en>RASD</span></b><small><span data-ar>يستقبل الصورة ويتحقق من جودتها</span><span data-en>Takes the photo and checks its quality</span></small></div>
+    <div class="ag p1"><em>2</em><img src="/__theme/robot_clay.png" alt=""><b><span data-ar>سِتر</span><span data-en>SITR</span></b><small><span data-ar>يطمس الوجوه لحماية الخصوصية</span><span data-en>Blurs faces to protect privacy</span></small></div>
+    <div class="ag p2"><em>3</em><img src="/__theme/robot_palm.png" alt=""><b><span data-ar>بصيرة</span><span data-en>BASEERAH</span></b><small><span data-ar>يكتشف التشققات والرطوبة والتآكل</span><span data-en>Detects cracks, moisture and erosion</span></small></div>
+    <div class="ag p2"><em>4</em><img src="/__theme/robot_palm.png" alt=""><b><span data-ar>ميزان</span><span data-en>MIZAN</span></b><small><span data-ar>يقدّر الخطورة ويقارن بالفحوص السابقة</span><span data-en>Rates severity and compares over time</span></small></div>
+    <div class="ag p3"><em>5</em><img src="/__theme/robot_brown.png" alt=""><b><span data-ar>رواق</span><span data-en>RIWAQ</span></b><small><span data-ar>يقترح معالجة موثقة المصدر</span><span data-en>Suggests a sourced treatment</span></small></div>
+    <div class="ag p3"><em>6</em><img src="/__theme/robot_brown.png" alt=""><b><span data-ar>إتقان</span><span data-en>ITQAN</span></b><small><span data-ar>يحيل النتائج للمختص ويصدر التقرير</span><span data-en>Routes to the specialist and issues the report</span></small></div>
+  </div>
+  <div class="legend"><span class="l1"><span data-ar>الجمع والتهيئة</span><span data-en>Intake</span></span><span class="l2"><span data-ar>التحليل</span><span data-en>Analysis</span></span><span class="l3"><span data-ar>المعالجة والاعتماد</span><span data-en>Treatment & approval</span></span></div>
+  <div style="text-align:center;margin-top:26px"><a class="btn gold" href="/network"><span data-ar>شاهد الوكلاء أثناء العمل</span><span data-en>See the agents at work</span></a></div>
+</section>
+<section id="how">
+  <h2 class="h2"><span data-ar>أربع خطوات فقط</span><span data-en>Just four steps</span></h2>
+  <p class="sub"><span data-ar>من صورة الجدار إلى تقرير معتمد</span><span data-en>From a wall photo to an approved report</span></p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3><span data-ar>صوّر الجدار</span><span data-en>Capture</span></h3><p><span data-ar>اختر المعلم والواجهة والتقط الصورة بالجوال</span><span data-en>Pick the monument and wall, take a photo</span></p><a href="/inspect"><span data-ar>ابدأ ←</span><span data-en>Start →</span></a></div>
+    <div class="step"><div class="n">2</div><h3><span data-ar>التحليل الذكي</span><span data-en>AI analysis</span></h3><p><span data-ar>الوكلاء يكتشفون التشققات والرطوبة والتآكل</span><span data-en>Agents detect cracks, moisture and erosion</span></p><a href="/analysis"><span data-ar>شاهد ←</span><span data-en>View →</span></a></div>
+    <div class="step"><div class="n">3</div><h3><span data-ar>مراجعة المختص</span><span data-en>Specialist review</span></h3><p><span data-ar>يراجع النتائج ويعدّل ويعتمد خطة الترميم</span><span data-en>Checks, adjusts and approves the plan</span></p><a href="/review"><span data-ar>راجع ←</span><span data-en>Review →</span></a></div>
+    <div class="step"><div class="n">4</div><h3><span data-ar>التقرير</span><span data-en>Report</span></h3><p><span data-ar>تقرير رسمي موحد وخريطة للأضرار</span><span data-en>An official report and damage map</span></p><a href="/reports"><span data-ar>نزّل ←</span><span data-en>Download →</span></a></div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const get=()=>{try{return localStorage.getItem("najdiyah_locale")||"ar"}catch(e){return "ar"}};
+  const set=(l)=>{document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";try{localStorage.setItem("najdiyah_locale",l)}catch(e){}};
+  set(get());
+  document.getElementById("lang").onclick=()=>set(document.documentElement.lang==="ar"?"en":"ar");
+  fetch("/api/buildings/dashboard/stats").then(r=>r.json()).then(d=>{
+    const pick=(...k)=>{for(const x of k){if(d[x]!==undefined)return d[x]}return "—"};
+    document.getElementById("s1").textContent=pick("total_buildings","buildings","buildings_count");
+    document.getElementById("s2").textContent=pick("total_inspections","inspections","inspections_count");
+    document.getElementById("s3").textContent=pick("inspections_awaiting_review","pending_review");
+  }).catch(()=>{});
+})();
+</script>
+</body>
+</html>
