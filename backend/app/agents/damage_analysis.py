@@ -116,6 +116,13 @@ class DamageAnalysisAgent(BaseAgent):
                 "affected_area_percentage": area_pct,
                 "estimated_crack_length_cm": estimated_crack_length,
                 "preliminary_severity": severity,
+                "preliminary_severity_ar": {
+                    "Critical / Urgent Review Required": "حرج / يتطلب تدخلاً عاجلاً",
+                    "High": "مرتفع",
+                    "Moderate": "متوسط",
+                    "Low": "منخفض",
+                    "Requires Specialist Re-inspection": "يتطلب إعادة فحص تخصصي"
+                }.get(severity, severity),
                 "is_uncertain": is_uncertain,
                 "analytical_zone": {
                     "id": zone_id,
