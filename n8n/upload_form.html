@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نجدية | تشغيل الوكلاء الستة</title>
+<style>
+  :root { --ink:#2b2118; --mud:#a0703f; --sand:#f6efe4; --line:#d9c7ad; --ok:#1b4332; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Tahoma, "Segoe UI", sans-serif; background:var(--sand); color:var(--ink); }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { margin: 0 0 4px; font-size: 26px; color: var(--mud); }
+  p.sub { margin: 0 0 20px; color:#6b5a48; }
+  form { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; display:grid; gap:12px; }
+  label { font-weight:bold; font-size:14px; }
+  input, select { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; direction:ltr; text-align:left; }
+  button { background:var(--mud); color:#fff; border:0; border-radius:8px; padding:11px; font:inherit; font-weight:bold; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  #status { margin:16px 0 8px; font-weight:bold; }
+  #status.ok { color:var(--ok); } #status.bad { color:var(--bad); }
+  .agents { display:grid; gap:8px; margin:8px 0 16px; }
+  .agent { background:#fff; border:1px solid var(--line); border-right:5px solid var(--mud); border-radius:8px; padding:8px 12px; font-size:14px; }
+  pre { background:#1e1a16; color:#f3e9da; padding:14px; border-radius:10px; overflow:auto; direction:ltr; text-align:left; font-size:12px; max-height:480px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>نَجْدِيّة | NAJDIYAH</h1>
+  <p class="sub">ارفع صورة جدار طيني نجدي لتمر على الوكلاء الستة في سير عمل n8n</p>
+  <form id="f">
+    <div>
+      <label for="url">رابط الويب هوك (Production URL من عقدة Webhook)</label>
+      <input id="url" required value="http://localhost:5678/webhook/najdiyah-inspect">
+    </div>
+    <div>
+      <label for="file">صورة الجدار</label>
+      <input id="file" type="file" accept=".jpg,.jpeg,.png,.webp" required>
+    </div>
+    <div>
+      <label for="decision">قرار المختص في خطوة إتقان</label>
+      <select id="decision">
+        <option value="approve">approve | اعتماد</option>
+        <option value="request_inspection">request_inspection | طلب فحص إضافي</option>
+        <option value="reject">reject | رفض</option>
+      </select>
+    </div>
+    <button id="go" type="submit">تشغيل الوكلاء</button>
+  </form>
+  <div id="status"></div>
+  <div class="agents" id="agents"></div>
+  <pre id="out" hidden></pre>
+</main>
+<script>
+const f = document.getElementById('f');
+f.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('go'), st = document.getElementById('status');
+  const out = document.getElementById('out'), list = document.getElementById('agents');
+  const fd = new FormData();
+  fd.append('file', document.getElementById('file').files[0]);
+  fd.append('decision', document.getElementById('decision').value);
+  btn.disabled = true; st.className = ''; st.textContent = 'جارٍ التحليل...'; list.innerHTML = ''; out.hidden = true;
+  try {
+    const res = await fetch(document.getElementById('url').value.trim(), { method: 'POST', body: fd });
+    const data = await res.json();
+    out.textContent = JSON.stringify(data, null, 2); out.hidden = false;
+    if (res.status === 422) {
+      st.className = 'bad'; st.textContent = 'رصد: ' + (data.message_ar || 'يرجى إعادة التصوير');
+    } else {
+      st.className = data.urgent_alert && data.urgent_alert.raised ? 'bad' : 'ok';
+      st.textContent = (data.urgent_alert && data.urgent_alert.raised ? data.urgent_alert.message_ar + ' | ' : '') + 'الحالة النهائية: ' + data.final_status;
+      (data.agents || []).forEach(a => {
+        const d = document.createElement('div'); d.className = 'agent';
+        const rest = Object.assign({}, a); delete rest.step; delete rest.agent;
+        d.textContent = a.step + ' ' + a.agent + ': ' + JSON.stringify(rest);
+        list.appendChild(d);
+      });
+    }
+  } catch (err) {
+    st.className = 'bad'; st.textContent = 'تعذر الاتصال بالويب هوك: ' + err.message;
+  } finally { btn.disabled = false; }
+});
+</script>
+</body>
+</html>

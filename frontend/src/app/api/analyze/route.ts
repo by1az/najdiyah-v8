@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { retrieveConservationGuidance } from '../../../lib/agents/riwaq';
 
 export async function POST(req: NextRequest) {
   try {
@@ -24,7 +23,7 @@ export async function POST(req: NextRequest) {
         forwardForm.append('notes', 'Analysis via NAJDIYAH API');
 
         const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 2000);
+        const timeout = setTimeout(() => controller.abort(), 60000);
         const fastApiRes = await fetch(`${backendUrl}/api/inspections/analyze-direct`, {
           method: 'POST',
           body: forwardForm,
@@ -44,42 +43,15 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Default Netlify Edge / Serverless Intelligence response
-    const sampleClass = presetType === 'major_crack' || presetType === 'minor_crack' ? 'Cracks'
-      : presetType === 'moisture' ? 'Visible Moisture Indicator'
-      : presetType === 'erosion' ? 'Erosion'
-      : presetType === 'delamination' ? 'Surface Coating Deterioration'
-      : 'Sound Heritage Surface';
-
-    const guidance = retrieveConservationGuidance(sampleClass);
-
-    return NextResponse.json({
-      source: 'netlify_native_engine',
-      inspection_code: `INSP-NET-${Date.now().toString().slice(-4)}`,
-      condition_summary: {
-        is_sound_wall: sampleClass === 'Sound Heritage Surface',
-        classification_ar: sampleClass === 'Sound Heritage Surface' ? 'جدار تراثي سليم ومستقر' : 'سطح تراثي يحتاج إلى تدخل ومعالجة',
-        classification_en: sampleClass === 'Sound Heritage Surface' ? 'Sound Heritage Surface' : 'Deteriorated Surface Requiring Triage',
-        confidence_score: 0.94,
-        quality_score: 95.0
+    // No simulated results: if the analysis engine is unavailable, say so clearly.
+    return NextResponse.json(
+      {
+        error: 'محرك التحليل غير متاح حالياً، ويمكن التحليل مباشرة من المتصفح في صفحة المعمل',
+        error_en: 'Analysis engine unavailable. Use the in-browser analysis in the AI Lab.',
+        backend_status: backendUrl ? 'unreachable' : 'not_configured'
       },
-      detections: sampleClass === 'Sound Heritage Surface' ? [] : [
-        {
-          damage_class: sampleClass,
-          damage_class_ar: guidance.damage_class_ar,
-          confidence: 0.88,
-          affected_area_percentage: 3.5,
-          preliminary_severity: 'Moderate',
-          preliminary_severity_ar: 'متوسط',
-          analytical_zone: {
-            id: 'mid',
-            name_ar: 'بدن الجدار الطيني والأعتاب',
-            name_en: 'Mid-Wall Masonry Plane'
-          }
-        }
-      ],
-      recommendations: [guidance]
-    });
+      { status: 503 }
+    );
 
   } catch (err: any) {
     return NextResponse.json(

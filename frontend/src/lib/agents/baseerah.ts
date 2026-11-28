@@ -4,7 +4,7 @@
  * Identifies cracks, moisture, erosion, material loss, and delamination while filtering natural joints & shadows.
  */
 
-import { loadYoloModel, preprocessImageToFloat32Tensor } from '../ai/onnx-infer';
+import { runDamageModel } from '../ai/onnx-infer';
 
 export interface DetectionRegion {
   id?: string;
@@ -28,6 +28,8 @@ export interface BaseerahResult {
   total_detections_found: number;
   detections: DetectionRegion[];
   composite_mask_data_url: string;
+  /** 'trained_model' when the Najdiyah YOLO model ran, 'image_heuristics' otherwise */
+  engine: 'trained_model' | 'image_heuristics';
 }
 
 const COLOR_MAP: Record<string, string> = {
@@ -52,18 +54,33 @@ export async function detectHeritageDamages(
 
   if (onProgress) onProgress('جاري فحص النسيج التراثي واستخراج أنماط التدهور...');
 
-  // Try loading ONNX session in background
-  try {
-    await loadYoloModel(onProgress);
-  } catch (e) {
-    console.log('Running native heritage CV engine...');
-  }
-
+  // 1) Trained Najdiyah damage model (real confidences from the network)
+  let engine: BaseerahResult['engine'] = 'image_heuristics';
+  const modelDetections = await runDamageModel(sourceCanvas).catch(() => null);
   // Pixel data analysis for morphological heritage defects
   const imgData = ctx.getImageData(0, 0, width, height);
   const data = imgData.data;
 
   const detections: DetectionRegion[] = [];
+
+  if (modelDetections) {
+    engine = 'trained_model';
+    for (const m of modelDetections) {
+      const [x, y, w, h] = m.bbox;
+      detections.push({
+        id: `D-${detections.length + 1}`,
+        damage_class: m.label.en,
+        damage_class_ar: m.label.ar,
+        bbox: [Math.round(x), Math.round(y), Math.round(w), Math.round(h)],
+        confidence: Math.round(m.confidence * 100) / 100,
+        affected_area_percentage: Math.round(((w * h) / totalPixels) * 1000) / 10,
+        is_uncertain: m.confidence < 0.5,
+        uncertainty_note: m.confidence < 0.5 ? 'Low confidence, specialist confirmation needed' : undefined,
+        uncertainty_note_ar: m.confidence < 0.5 ? 'ثقة منخفضة، يحتاج تأكيد المختص' : undefined,
+        color: COLOR_MAP[m.label.en] || '#E63946'
+      });
+    }
+  }
 
   // Compute Sobel & color variance across spatial blocks
   const blockSize = Math.max(32, Math.floor(Math.min(width, height) / 20));
@@ -75,7 +92,7 @@ export async function detectHeritageDamages(
   let erosionBlocks = 0;
   let delamBlocks = 0;
 
-  for (let r = 0; r < rows; r++) {
+  for (let r = 0; r < (engine === 'trained_model' ? 0 : rows); r++) {
     for (let c = 0; c < cols; c++) {
       const bx = c * blockSize;
       const by = r * blockSize;
@@ -127,7 +144,9 @@ export async function detectHeritageDamages(
             sub_type: 'Structural Crack',
             sub_type_ar: 'شرخ إنشائي',
             bbox: [bx, by, detW, detH],
-            confidence: 0.88,
+            confidence: Math.min(0.7, Math.round((0.35 + (avgGrad - 28) / 100) * 100) / 100),
+            is_uncertain: true,
+            uncertainty_note_ar: 'تقدير تقريبي من تحليل الصورة، يحتاج تأكيد المختص',
             affected_area_percentage: Math.round(((detW * detH) / totalPixels) * 1000) / 10,
             color: COLOR_MAP['Cracks']
           });
@@ -147,7 +166,9 @@ export async function detectHeritageDamages(
             sub_type: 'Capillary Moisture',
             sub_type_ar: 'رطوبة صاعدة بالقرب من المنسوب الحجري',
             bbox: [bx, by, detW, detH],
-            confidence: 0.84,
+            confidence: Math.min(0.65, Math.round((0.3 + (85 - avgLum) / 200) * 100) / 100),
+            is_uncertain: true,
+            uncertainty_note_ar: 'تقدير تقريبي من تحليل الصورة، يحتاج تأكيد المختص',
             affected_area_percentage: Math.round(((detW * detH) / totalPixels) * 1000) / 10,
             color: COLOR_MAP['Visible Moisture Indicator']
           });
@@ -167,7 +188,9 @@ export async function detectHeritageDamages(
             sub_type: 'Surface Erosion Furrow',
             sub_type_ar: 'أخاديد تجوية ونحر سطحي',
             bbox: [bx, by, detW, detH],
-            confidence: 0.86,
+            confidence: Math.min(0.65, Math.round((0.3 + (avgGrad - 36) / 120) * 100) / 100),
+            is_uncertain: true,
+            uncertainty_note_ar: 'تقدير تقريبي من تحليل الصورة، يحتاج تأكيد المختص',
             affected_area_percentage: Math.round(((detW * detH) / totalPixels) * 1000) / 10,
             color: COLOR_MAP['Erosion']
           });
@@ -244,6 +267,7 @@ export async function detectHeritageDamages(
     wall_condition_classification_ar: is_sound_wall ? 'جدار تراثي سليم ومستقر' : 'سطح تراثي يحتاج إلى تدخل ومعالجة',
     total_detections_found: detections.length,
     detections,
-    composite_mask_data_url
+    composite_mask_data_url,
+    engine
   };
 }
