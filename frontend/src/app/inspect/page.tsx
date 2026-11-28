@@ -55,6 +55,7 @@ function InspectContent() {
   const [facades, setFacades] = useState<Facade[]>([]);
   const [selectedFacadeId, setSelectedFacadeId] = useState<number | ''>('');
   const [notes, setNotes] = useState('');
+  const [visibleWidthM, setVisibleWidthM] = useState('');
   const [gps, setGps] = useState<{ lat: number; lng: number } | null>(null);
   const [gpsLoading, setGpsLoading] = useState(false);
 
@@ -265,8 +266,9 @@ function InspectContent() {
       if (gps?.lat) formData.append('gps_lat', gps.lat.toString());
       if (gps?.lng) formData.append('gps_lng', gps.lng.toString());
       formData.append('file', currentPhoto.file);
+      if (visibleWidthM && Number(visibleWidthM) > 0) formData.append('visible_width_m', visibleWidthM);
 
-      setPipelineStep('نَواة | NAJDIYAH CORE يوجه: سِتْر | SITR (حماية الخصوصية وطمس الوجوه) ثم مِعْيار | MI’YAR (جودة الصور)...');
+      setPipelineStep('نَواة | NAJDIYAH CORE يشغّل الوكلاء الستة في المتصفح: رَصْد (الجودة) ثم سِتْر (طمس الوجوه) ثم بَصيرة ومِيزان ورِواق وإتْقان...');
       const result = await api.submitInspection(formData);
 
       if (typeof window !== 'undefined') {
@@ -596,6 +598,27 @@ function InspectContent() {
             placeholder={isRTL ? 'مثال: رصد تشققات نافذة في مداميك الطين أسفل المرزاب إثر جريان مياه الأمطار الأخير...' : 'Observations...'}
             className="w-full text-xs p-3 bg-najdi-cream rounded-lg border border-najdi-border focus:ring-1 focus:ring-najdi-green focus:outline-none"
           />
+        </div>
+
+        {/* 6. Optional scale reference for MIZAN measurements */}
+        <div>
+          <label className="block text-xs font-bold text-najdi-dark uppercase tracking-wider mb-1.5">
+            {isRTL ? '6. مرجع القياس: عرض الجزء الظاهر من الجدار في الصورة بالمتر (اختياري)' : '6. Scale reference: real width of the wall visible in the photo, metres (optional)'}
+          </label>
+          <input
+            type="number"
+            min="0"
+            step="0.1"
+            value={visibleWidthM}
+            onChange={(e) => setVisibleWidthM(e.target.value)}
+            placeholder={isRTL ? 'مثال: 4.5' : 'e.g. 4.5'}
+            className="w-full text-xs p-3 bg-najdi-cream rounded-lg border border-najdi-border focus:ring-1 focus:ring-najdi-green focus:outline-none"
+          />
+          <p className="text-[11px] text-najdi-muted mt-1">
+            {isRTL
+              ? 'عند إدخاله يحسب مِيزان أطوال الشقوق بالسنتيمتر تقريبياً، وبدونه تظهر الأطوال نسبة إلى أبعاد الصورة'
+              : 'With it, MIZAN converts crack lengths to approximate centimetres; without it, lengths are relative to the photo.'}
+          </p>
         </div>
 
         {/* Pipeline Execution Display */}

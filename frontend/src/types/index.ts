@@ -42,6 +42,7 @@ export interface DamageDetection {
   estimated_crack_length_cm?: number;
   preliminary_severity: 'Low' | 'Moderate' | 'High' | 'Critical / Urgent Review Required';
   is_uncertain: boolean;
+  is_supervised_ai?: boolean;
   specialist_corrected: boolean;
   specialist_notes?: string;
   region_id?: string;

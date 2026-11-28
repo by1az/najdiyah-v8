@@ -204,12 +204,12 @@ export default function DashboardPage() {
             { step: '1', titleAr: 'الرئيسية والمؤشرات', titleEn: 'Home & Metrics', href: '/', badge: 'Dashboard' },
             { step: '2', titleAr: 'اختيار مبنى بالطريف', titleEn: 'Select Monument', href: '/buildings', badge: 'Turaif' },
             { step: '3', titleAr: 'رفع الصور وتصنيفها', titleEn: 'Multi-photo Intake', href: '/inspect', badge: 'RASD' },
-            { step: '4', titleAr: 'طمس الوجوه بالذكاء', titleEn: 'Face Anonymization', href: '/inspect', badge: 'SITR' },
-            { step: '5', titleAr: 'فحص جودة الصورة', titleEn: 'Quality Gating', href: '/inspect', badge: 'MIYAR' },
+            { step: '4', titleAr: 'فحص جودة الصورة', titleEn: 'Quality Gating', href: '/inspect', badge: 'RASD' },
+            { step: '5', titleAr: 'طمس الوجوه بالذكاء', titleEn: 'Face Anonymization', href: '/inspect', badge: 'SITR' },
             { step: '6', titleAr: 'كشف أنواع التلف', titleEn: 'Multi-scale CV', href: '/analysis', badge: 'BASEERAH' },
             { step: '7', titleAr: 'ترقيم وتقسيم المناطق', titleEn: 'Indexed Zones', href: '/analysis', badge: 'MIZAN' },
             { step: '8', titleAr: 'اقتراح المواد والأدوات', titleEn: 'UNESCO Materials', href: '/analysis', badge: 'RIWAQ' },
-            { step: '9', titleAr: 'الخريطة الموحدة', titleEn: 'Unified Color Map', href: '/map', badge: 'DALEEL' },
+            { step: '9', titleAr: 'الخريطة الموحدة', titleEn: 'Unified Color Map', href: '/map', badge: 'ITQAN' },
             { step: '10', titleAr: 'مراجعة المختص والتعديل', titleEn: 'Specialist Studio', href: '/review', badge: 'ITQAN' },
             { step: '11', titleAr: 'تقييم الدقة والمطابقة', titleEn: 'Specialist Benchmark', href: '/evaluation', badge: 'EVAL' },
             { step: '12', titleAr: 'اعتماد التقرير (PDF)', titleEn: 'Signed PDF Report', href: '/reports', badge: 'PDF' },
@@ -237,13 +237,13 @@ export default function DashboardPage() {
 
       {/* Main Content Split: Agent Network Topology & Damage Triage Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left (2 cols): 9-Agent Pipeline Topology & Live Visualizer */}
+        {/* Left (2 cols): 6-Agent Pipeline Topology & Live Visualizer */}
         <div className="lg:col-span-2 space-y-6">
           <div className="bg-white p-6 rounded-2xl border border-najdi-border shadow-xs">
             <div className="flex items-center justify-between pb-4 border-b border-najdi-border/60">
               <div>
                 <h2 className="text-sm font-bold text-najdi-dark tracking-wide uppercase">
-                  {isRTL ? 'منظومة نَجْدِيّة الذكية — شبكة الوكلاء التسعة' : 'NAJDIYAH Intelligence Network — 9 Specialized Agents'}
+                  {isRTL ? 'منظومة نَجْدِيّة الذكية — الوكلاء الستة' : 'NAJDIYAH Intelligence Network — 6 Specialized Agents'}
                 </h2>
                 <p className="text-xs text-najdi-muted mt-0.5">
                   {isRTL ? 'تحت إشراف وتنسيق: نَواة | NAJDIYAH CORE (المنسق الرئيسي للوكلاء)' : 'Coordinated by نَواة | NAJDIYAH CORE (Master Orchestrator)'}

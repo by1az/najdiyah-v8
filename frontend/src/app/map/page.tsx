@@ -55,11 +55,11 @@ export default function DamageMapPage() {
           <div className="flex items-center gap-2">
             <MapPin className="w-5 h-5 text-najdi-green" />
             <h1 className="text-xl font-bold text-najdi-dark">
-              دَليل | DALEEL — Heritage GIS Damage Map (وكيل الخرائط التراثية)
+              إتْقان | ITQAN — خريطة التلف التراثية (Heritage Damage Map)
             </h1>
           </div>
           <p className="text-xs text-najdi-muted mt-1">
-            منظومة الخرائط التراثية الجغرافية لحي الطريف التاريخي — إشراف دَليل | DALEEL مع إحداثيات WGS84 وإسقاطات الفحص الميداني
+            مواقع المعالم ونتائج الفحص المحفوظة، ومواضع التلف حول كل معلم إرشادية ما لم تُسجل إحداثيات GPS للفحص
           </p>
         </div>
 

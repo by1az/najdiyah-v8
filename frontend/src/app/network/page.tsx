@@ -28,7 +28,7 @@ export default function NetworkPage() {
             </h1>
           </div>
           <p className="text-xs text-najdi-muted mt-1">
-            Nine specialized AI agents orchestrated by <b>نَواة | NAJDIYAH CORE</b> for holistic At-Turaif earthen preservation
+            ستة وكلاء ذكاء اصطناعي ينسقهم <b>نَواة | NAJDIYAH CORE</b>، ويعملون بالكامل داخل المتصفح
           </p>
         </div>
 
@@ -53,62 +53,30 @@ export default function NetworkPage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          {/* Phase A: Intake & Gating */}
-          <div className="p-4 rounded-xl border border-najdi-border bg-najdi-cream/30 space-y-2">
-            <div className="flex items-center justify-between font-bold text-najdi-brown uppercase tracking-wider text-[10px]">
-              <span>Phase 1: Field Intake &amp; Gating</span>
-              <span>Agents 1 - 3</span>
-            </div>
-            <div className="space-y-1.5 pt-1">
-              <div className="p-2 bg-white rounded border border-najdi-border font-medium">
-                <b>1. رَصْد | RASD:</b> Smartphone field capture, GPS coordinate intake &amp; offline queue.
-              </div>
-              <div className="p-2 bg-white rounded border border-najdi-border font-medium">
-                <b>2. سِتْر | SITR:</b> Local face detection and selective Gaussian blurring (Saudi PDPL).
-              </div>
-              <div className="p-2 bg-white rounded border border-najdi-border font-medium">
-                <b>3. مِعْيار | MI’YAR:</b> Laplacian blur, exposure extremes, and resolution quality gating.
-              </div>
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs" dir="rtl">
+          <div className="p-3 rounded-xl border border-najdi-border bg-najdi-cream/30">
+            <b className="text-najdi-dark">{'1. رَصْد | RASD'}</b>
+            <p className="mt-1 text-gray-700 leading-relaxed">{'استقبال الفحص الميداني وإحداثيات الموقع، ثم بوابة جودة الصورة (الحدة والتعريض والتباين والدقة). الصورة غير الصالحة توقف التحليل ويطلب إعادة التصوير.'}</p>
           </div>
-
-          {/* Phase B: Detection & Analysis */}
-          <div className="p-4 rounded-xl border border-najdi-border bg-najdi-cream/30 space-y-2">
-            <div className="flex items-center justify-between font-bold text-najdi-green uppercase tracking-wider text-[10px]">
-              <span>Phase 2: Vision &amp; Reasoning</span>
-              <span>Agents 4 - 6</span>
-            </div>
-            <div className="space-y-1.5 pt-1">
-              <div className="p-2 bg-white rounded border border-najdi-border font-medium">
-                <b>4. بَصيرة | BASEERAH:</b> Ridge morphology, HSV moisture indicators &amp; texture erosion.
-              </div>
-              <div className="p-2 bg-white rounded border border-najdi-border font-medium">
-                <b>5. مِيزان | MIZAN:</b> Surface area %, crack metric estimation &amp; preliminary severity triage.
-              </div>
-              <div className="p-2 bg-white rounded border border-najdi-border font-medium">
-                <b>6. رِواق | RIWAQ:</b> Semantic RAG retrieval over UNESCO At-Turaif and Saudi restoration standards.
-              </div>
-            </div>
+          <div className="p-3 rounded-xl border border-najdi-border bg-najdi-cream/30">
+            <b className="text-najdi-dark">{'2. سِتْر | SITR'}</b>
+            <p className="mt-1 text-gray-700 leading-relaxed">{'كشف الأشخاص في الصورة بنموذج YOLOv8n وطمس منطقة الرأس داخل المتصفح قبل أي تحليل أو حفظ (نظام حماية البيانات الشخصية).'}</p>
           </div>
-
-          {/* Phase C: Spatial, Temporal & Review */}
-          <div className="p-4 rounded-xl border border-najdi-border bg-najdi-cream/30 space-y-2">
-            <div className="flex items-center justify-between font-bold text-najdi-dark uppercase tracking-wider text-[10px]">
-              <span>Phase 3: Spatial, Temporal &amp; Sign-Off</span>
-              <span>Agents 7 - 9</span>
-            </div>
-            <div className="space-y-1.5 pt-1">
-              <div className="p-2 bg-white rounded border border-najdi-border font-medium">
-                <b>7. دَليل | DALEEL:</b> PostGIS GeoJSON mapping with standardized damage color palette.
-              </div>
-              <div className="p-2 bg-white rounded border border-najdi-border font-medium">
-                <b>8. وَصْل | WASL:</b> Longitudinal ORB keypoint alignment and defect progression delta %.
-              </div>
-              <div className="p-2 bg-white rounded border border-najdi-border font-medium">
-                <b>9. إتْقان | ITQAN:</b> Specialist classification override, recommendation approval &amp; audit logging.
-              </div>
-            </div>
+          <div className="p-3 rounded-xl border border-najdi-border bg-najdi-cream/30">
+            <b className="text-najdi-dark">{'3. بَصيرة | BASEERAH'}</b>
+            <p className="mt-1 text-gray-700 leading-relaxed">{'تشغيل نموذج نجديّة المدرّب V5 داخل المتصفح بعتبات معايرة على بيانات التحقق، واستبعاد المربعات الواقعة على السماء أو النباتات.'}</p>
+          </div>
+          <div className="p-3 rounded-xl border border-najdi-border bg-najdi-cream/30">
+            <b className="text-najdi-dark">{'4. مِيزان | MIZAN'}</b>
+            <p className="mt-1 text-gray-700 leading-relaxed">{'قياس امتداد التلف والمساحة المتأثرة وتحديد الخطورة الأولية، بالسنتيمتر عند توفر مرجع قياس وإلا نسبة إلى الصورة، والمقارنة الزمنية بين الفحوص.'}</p>
+          </div>
+          <div className="p-3 rounded-xl border border-najdi-border bg-najdi-cream/30">
+            <b className="text-najdi-dark">{'5. رِواق | RIWAQ'}</b>
+            <p className="mt-1 text-gray-700 leading-relaxed">{'استرجاع إرشادات الترميم من مراجع اليونسكو وهيئة التراث مع المواد التقليدية والتحذيرات، ومنع الأسمنت البورتلاندي.'}</p>
+          </div>
+          <div className="p-3 rounded-xl border border-najdi-border bg-najdi-cream/30">
+            <b className="text-najdi-dark">{'6. إتْقان | ITQAN'}</b>
+            <p className="mt-1 text-gray-700 leading-relaxed">{'إحالة كل نتيجة لمراجعة المختص واعتمادها أو تعديلها أو رفضها، وسجل تدقيق، وطبقة الخريطة، والتقرير الموحد بصيغة PDF.'}</p>
           </div>
         </div>
       </div>

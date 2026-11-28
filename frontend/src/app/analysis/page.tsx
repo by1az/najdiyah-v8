@@ -154,9 +154,8 @@ function AnalysisContent() {
         {selectedInspection && (
           <div className="flex items-center gap-2">
             <a
-              href={api.getReportDownloadUrl(selectedInspection.id)}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#"
+              onClick={(e) => { e.preventDefault(); api.downloadReport(selectedInspection.id).catch((err) => alert(err.message)); }}
               className="inline-flex items-center gap-1.5 bg-najdi-cream hover:bg-najdi-sand/30 text-najdi-dark border border-najdi-border text-xs font-semibold px-3 py-2 rounded-lg transition-colors"
             >
               <Download className="w-3.5 h-3.5 text-najdi-brown" />
@@ -476,9 +475,11 @@ function AnalysisContent() {
                   <div className="absolute top-4 left-4 bg-najdi-dark/85 backdrop-blur-sm text-white border border-white/20 text-[10px] font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                     <span>
-                      {isRTL
-                        ? `سِتْر | طمس وجوه الأشخاص نشط (${selectedInspection.faces_detected_count} وجه محمي)`
-                        : `SITR: Privacy Filter Active (${selectedInspection.faces_detected_count} faces anonymized)`}
+                      {(selectedInspection as any).privacy?.verification_passed
+                        ? (isRTL
+                          ? `سِتْر | تم فحص الصورة وطمس ${selectedInspection.faces_detected_count} منطقة`
+                          : `SITR: checked, ${selectedInspection.faces_detected_count} regions anonymised`)
+                        : (isRTL ? 'سِتْر | صورة أرشيفية منشورة لم تمر على وكيل الخصوصية' : 'SITR: published archive photo, not processed')}
                     </span>
                   </div>
 
@@ -495,7 +496,7 @@ function AnalysisContent() {
                 <div className="px-5 py-3 border-t border-najdi-border bg-najdi-cream/30 flex flex-wrap items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-4">
                     <span>
-                      <b className="text-najdi-dark">{isRTL ? 'مؤشر جودة الصورة (مِعْيار):' : 'Quality Score:'}</b>{' '}
+                      <b className="text-najdi-dark">{isRTL ? 'مؤشر جودة الصورة (رَصْد):' : 'Quality Score:'}</b>{' '}
                       <span className="text-emerald-700 font-bold">{selectedInspection.quality_score ?? 90}/100</span>
                     </span>
                     <span>
@@ -558,7 +559,7 @@ function AnalysisContent() {
                     <div>
                       <span className="text-[10px] text-najdi-muted block">{isRTL ? 'الأبعاد التقديرية' : 'Metric'}</span>
                       <span className="font-bold text-najdi-dark">
-                        {selectedDetection.estimated_crack_length_cm ? `~${selectedDetection.estimated_crack_length_cm} سم` : (isRTL ? 'مساحة سطحية' : 'Surface Area')}
+                        {selectedDetection.estimated_crack_length_cm ? `≈ ${selectedDetection.estimated_crack_length_cm} سم` : (selectedDetection as any).crack_extent_pct != null ? `${(selectedDetection as any).crack_extent_pct}% من قطر الصورة (دون مرجع قياس)` : (isRTL ? 'مساحة سطحية' : 'Surface Area')}
                       </span>
                     </div>
                     <div>

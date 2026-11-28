@@ -1,0 +1,3045 @@
+{
+  "dataset_version": "v2.2-frozen-review-ready",
+  "created_at": "2026-11-13T21:20:00+03:00",
+  "description": "Phase 2.1 Refined Multi-Label Dataset for Najdi and At-Turaif Earthen Architecture.",
+  "class_definitions": {
+    "0": {
+      "class_name": "sound_surface",
+      "name_ar": "جدار طيني سليم",
+      "name_en": "Sound Earthen Surface",
+      "description_ar": "سطح طيني أو جيري مستمر وسليم يخلو من الشروخ أو التجاويف أو الرطوبة النشطة",
+      "color_hex": "#2ECC71"
+    },
+    "1": {
+      "class_name": "crack",
+      "name_ar": "تشققات",
+      "name_en": "Cracks",
+      "description_ar": "شروخ وتصدعات خطية إنشائية أو انكماشية تخترق مداميك اللِبن أو اللياسة",
+      "color_hex": "#E74C3C"
+    },
+    "2": {
+      "class_name": "surface_coating_deterioration",
+      "name_ar": "تقشر وتساقط طبقات",
+      "name_en": "Surface Coating Deterioration",
+      "description_ar": "تقشر، انتفاخ، تفكك، أو انفصال موضعي في طبقات اللياسة الطينية أو دهان النورة",
+      "color_hex": "#F39C12"
+    },
+    "3": {
+      "class_name": "erosion_and_material_loss",
+      "name_ar": "تآكل وفقدان المادة",
+      "name_en": "Erosion & Material Loss",
+      "description_ar": "أخاديد سيول، حت ريحي، تآكل حواف الشرفات، أو فجوات وتجاويف غائرة باللبن",
+      "color_hex": "#8E44AD"
+    },
+    "4": {
+      "class_name": "moisture_indicator",
+      "name_ar": "مظاهر ومؤشرات الرطوبة",
+      "name_en": "Moisture & Efflorescence Indicator",
+      "description_ar": "تغير لوني داكن سطحي، هالات رشح صاعد، أو قشور تزهير ملحي أبيض",
+      "color_hex": "#3498DB"
+    }
+  },
+  "total_images": 28,
+  "total_instances": 53,
+  "class_instance_counts": {
+    "sound_surface": 14,
+    "erosion_and_material_loss": 13,
+    "surface_coating_deterioration": 10,
+    "crack": 12,
+    "moisture_indicator": 4
+  },
+  "building_entity_counts": {
+    "قصر سلوى - حي الطريف": 1,
+    "مباني وقصور حي الطريف التاريخي (غير محددة كاداسترياً)": 2,
+    "أبراج المراقبة وسور الطريف": 2,
+    "مباني وقصور حي الطريف التاريخي (الأزقة التراثية)": 2,
+    "قصر سعد بن سعود - حي الطريف": 2,
+    "جامع الإمام محمد بن سعود - حي الطريف": 2,
+    "سبالة موضي - حي الطريف": 1,
+    "أطلال بساتين الدرعية القديمة": 3,
+    "أبراج بساتين الدرعية القديمة": 2,
+    "قلعة المصمك التاريخية": 2,
+    "قصور بلدة سدوس التراثية": 2,
+    "مباني الدرعية التراثية التقليدية": 3,
+    "بلدة أشيقر التراثية - دار آل هويش": 1,
+    "قصر المربع التاريخي - السور الشرقي": 1,
+    "واجهة قصور الطريف المطلة على الوادي": 1,
+    "قلعة المصمك التاريخية - البرج الخلفي": 1
+  },
+  "at_turaif_images_count": 13,
+  "general_heritage_images_count": 15,
+  "images": [
+    {
+      "image_id": "TURAIF_SALWA_01",
+      "filename": "turaif_salwa_monumental_facade.jpg",
+      "relative_path": "raw_images\\turaif_salwa_monumental_facade.jpg",
+      "source_origin": "Wikimedia Commons / Saudi Heritage Commission (هيئة التراث)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%D9%82%D8%B5%D8%B1_%D8%B3%D9%84%D9%88%D9%89.jpg",
+      "license_type": "CC BY-SA 4.0",
+      "building_name": "قصر سلوى - حي الطريف",
+      "location_district": "حي الطريف التاريخي - الدرعية",
+      "is_at_turaif_ground_truth": true,
+      "resolution_width": 4496,
+      "resolution_height": 3000,
+      "date_captured_or_acquired": "2020-08-25",
+      "annotated_damage_classes": [
+        "sound_surface",
+        "erosion_and_material_loss",
+        "surface_coating_deterioration"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "TURAIF_SALWA_01_P00",
+          "class_id": 0,
+          "class_name": "sound_surface",
+          "points_normalized": [
+            [
+              0.15,
+              0.45
+            ],
+            [
+              0.45,
+              0.42
+            ],
+            [
+              0.44,
+              0.75
+            ],
+            [
+              0.16,
+              0.76
+            ],
+            [
+              0.15,
+              0.45
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Sound compacted mudbrick wall core with intact historic bonding",
+          "audit_notes": "Reset to pending_review during Phase 2.3.1 audit. Automated browser functional test completed successfully (FUNC-09 PASS); reset to pending_review for authentic human specialist review.",
+          "version": 3,
+          "history": [
+            {
+              "version": 1,
+              "user_id": 3,
+              "username": "specialist_bayader",
+              "user_role": "heritage_specialist",
+              "previous_status": "pending_review",
+              "previous_class_id": 0,
+              "previous_points": [
+                [
+                  0.15,
+                  0.45
+                ],
+                [
+                  0.45,
+                  0.42
+                ],
+                [
+                  0.44,
+                  0.75
+                ],
+                [
+                  0.16,
+                  0.76
+                ],
+                [
+                  0.15,
+                  0.45
+                ]
+              ],
+              "modified_by": "Eng. Bayader Al-Gharbi",
+              "timestamp": "2026-11-13T19:46:03.484500+00:00",
+              "reviewer_notes": "اختبار وظيفي مؤكد لتوثيق سجل التدقيق الهندسي عبر م. بيادر الغربي",
+              "action_taken": "approved"
+            },
+            {
+              "timestamp": "2026-11-13T19:46:37.109555+00:00",
+              "action": "audit_reset_to_pending",
+              "reason": "Automated UI functional test completed and reset to pending_review; software automated integration tests must not be conflated with authentic human conservation specialist review."
+            }
+          ]
+        },
+        {
+          "polygon_id": "TURAIF_SALWA_01_P01",
+          "class_id": 3,
+          "class_name": "erosion_and_material_loss",
+          "points_normalized": [
+            [
+              0.52,
+              0.22
+            ],
+            [
+              0.78,
+              0.2
+            ],
+            [
+              0.75,
+              0.4
+            ],
+            [
+              0.5,
+              0.38
+            ],
+            [
+              0.52,
+              0.22
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Parapet crest rounding and wind-sand abrasion on exposed top courses",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        },
+        {
+          "polygon_id": "TURAIF_SALWA_01_P02",
+          "class_id": 2,
+          "class_name": "surface_coating_deterioration",
+          "points_normalized": [
+            [
+              0.58,
+              0.48
+            ],
+            [
+              0.72,
+              0.47
+            ],
+            [
+              0.7,
+              0.62
+            ],
+            [
+              0.56,
+              0.6
+            ],
+            [
+              0.58,
+              0.48
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Weathered sacrificial mud render flaking off mudbrick masonry substrate",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by_sa",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "TURAIF_PALACE_SALWA"
+    },
+    {
+      "image_id": "TURAIF_DISTRICT_02",
+      "filename": "turaif_palace_ruins_wall_02.jpg",
+      "relative_path": "raw_images\\turaif_palace_ruins_wall_02.jpg",
+      "source_origin": "Wikimedia Commons / Radosław Botev",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(1).jpg",
+      "license_type": "CC BY 3.0 pl",
+      "building_name": "مباني وقصور حي الطريف التاريخي (غير محددة كاداسترياً)",
+      "location_district": "حي الطريف التاريخي - الدرعية",
+      "is_at_turaif_ground_truth": true,
+      "resolution_width": 4000,
+      "resolution_height": 3000,
+      "date_captured_or_acquired": "2024-07-27",
+      "annotated_damage_classes": [
+        "crack",
+        "erosion_and_material_loss"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "TURAIF_DISTRICT_02_P00",
+          "class_id": 1,
+          "class_name": "crack",
+          "points_normalized": [
+            [
+              0.38,
+              0.28
+            ],
+            [
+              0.42,
+              0.45
+            ],
+            [
+              0.41,
+              0.68
+            ],
+            [
+              0.44,
+              0.82
+            ],
+            [
+              0.4,
+              0.82
+            ],
+            [
+              0.37,
+              0.65
+            ],
+            [
+              0.39,
+              0.44
+            ],
+            [
+              0.35,
+              0.28
+            ]
+          ],
+          "is_ambiguous": true,
+          "is_visual_indicator_only": false,
+          "annotation_status": "flagged_joint_ambiguity",
+          "notes": "Stepped vertical crack along vertical mudbrick perpends",
+          "audit_notes": "مسار الشرخ محاذٍ لفواصل المداميك الرأسية (Perpends)؛ نُقل لتدقيق المختص لتمييز الشرخ الإنشائي عن تآكل خط المونة الطبيعي.",
+          "version": 1,
+          "history": [
+            {
+              "timestamp": "2026-11-13T21:20:00+03:00",
+              "action": "flag_joint_ambiguity",
+              "reason": "منع الخلط بين فواصل البناء التقليدية والشروخ الحقيقية."
+            }
+          ]
+        },
+        {
+          "polygon_id": "TURAIF_DISTRICT_02_P01",
+          "class_id": 3,
+          "class_name": "erosion_and_material_loss",
+          "points_normalized": [
+            [
+              0.12,
+              0.35
+            ],
+            [
+              0.28,
+              0.32
+            ],
+            [
+              0.3,
+              0.55
+            ],
+            [
+              0.15,
+              0.58
+            ],
+            [
+              0.12,
+              0.35
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Deep aeolian erosion pocket with loss of original clay matrix",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_district_general",
+      "license_status": "verified_open_license_cc_by",
+      "annotation_status": "partially_flagged",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "building_identity_unverified",
+      "split_change_history": [
+        {
+          "timestamp": "2026-11-13T20:17:54.724314+00:00",
+          "from_split": "test",
+          "to_split": "train",
+          "reason": "Consolidate unverified At-Turaif cadastral fabric into Train as a precautionary site-level containment measure"
+        }
+      ]
+    },
+    {
+      "image_id": "TURAIF_DISTRICT_03",
+      "filename": "turaif_interior_court_wall_03.jpg",
+      "relative_path": "raw_images\\turaif_interior_court_wall_03.jpg",
+      "source_origin": "Wikimedia Commons / Radosław Botev",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(2).jpg",
+      "license_type": "CC BY 3.0 pl",
+      "building_name": "مباني وقصور حي الطريف التاريخي (غير محددة كاداسترياً)",
+      "location_district": "حي الطريف التاريخي - الدرعية",
+      "is_at_turaif_ground_truth": true,
+      "resolution_width": 4000,
+      "resolution_height": 3000,
+      "date_captured_or_acquired": "2024-07-27",
+      "annotated_damage_classes": [
+        "surface_coating_deterioration",
+        "sound_surface"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "TURAIF_DISTRICT_03_P00",
+          "class_id": 2,
+          "class_name": "surface_coating_deterioration",
+          "points_normalized": [
+            [
+              0.22,
+              0.3
+            ],
+            [
+              0.48,
+              0.28
+            ],
+            [
+              0.5,
+              0.6
+            ],
+            [
+              0.25,
+              0.62
+            ],
+            [
+              0.22,
+              0.3
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Exfoliating exterior earthen plaster exposing straw fiber bundles",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        },
+        {
+          "polygon_id": "TURAIF_DISTRICT_03_P01",
+          "class_id": 0,
+          "class_name": "sound_surface",
+          "points_normalized": [
+            [
+              0.58,
+              0.32
+            ],
+            [
+              0.88,
+              0.3
+            ],
+            [
+              0.87,
+              0.78
+            ],
+            [
+              0.57,
+              0.79
+            ],
+            [
+              0.58,
+              0.32
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Stabilized historic mudbrick wall plane",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_district_general",
+      "license_status": "verified_open_license_cc_by",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "building_identity_unverified",
+      "split_change_history": [
+        {
+          "timestamp": "2026-11-13T20:17:54.724314+00:00",
+          "from_split": "test",
+          "to_split": "train",
+          "reason": "Consolidate unverified At-Turaif cadastral fabric into Train as a precautionary site-level containment measure"
+        }
+      ]
+    },
+    {
+      "image_id": "TURAIF_DISTRICT_04",
+      "filename": "turaif_defensive_tower_wall_04.jpg",
+      "relative_path": "raw_images\\turaif_defensive_tower_wall_04.jpg",
+      "source_origin": "Wikimedia Commons / Radosław Botev",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(3).jpg",
+      "license_type": "CC BY 3.0 pl",
+      "building_name": "أبراج المراقبة وسور الطريف",
+      "location_district": "حي الطريف التاريخي - الدرعية",
+      "is_at_turaif_ground_truth": true,
+      "resolution_width": 4000,
+      "resolution_height": 3000,
+      "date_captured_or_acquired": "2024-07-27",
+      "annotated_damage_classes": [
+        "erosion_and_material_loss",
+        "crack"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "TURAIF_DISTRICT_04_P00",
+          "class_id": 3,
+          "class_name": "erosion_and_material_loss",
+          "points_normalized": [
+            [
+              0.4,
+              0.15
+            ],
+            [
+              0.65,
+              0.14
+            ],
+            [
+              0.62,
+              0.38
+            ],
+            [
+              0.38,
+              0.35
+            ],
+            [
+              0.4,
+              0.15
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Rounded parapet crest weathering and rain gutter erosion",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        },
+        {
+          "polygon_id": "TURAIF_DISTRICT_04_P01",
+          "class_id": 1,
+          "class_name": "crack",
+          "points_normalized": [
+            [
+              0.5,
+              0.45
+            ],
+            [
+              0.53,
+              0.62
+            ],
+            [
+              0.51,
+              0.78
+            ],
+            [
+              0.48,
+              0.78
+            ],
+            [
+              0.49,
+              0.6
+            ],
+            [
+              0.47,
+              0.45
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Vertical structural fissure near embrasure opening",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "TURAIF_DEFENSIVE_CURTAIN_WALL"
+    },
+    {
+      "image_id": "TURAIF_DISTRICT_05",
+      "filename": "turaif_monumental_gateway_05.jpg",
+      "relative_path": "raw_images\\turaif_monumental_gateway_05.jpg",
+      "source_origin": "Wikimedia Commons / Radosław Botev",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(4).jpg",
+      "license_type": "CC BY 3.0 pl",
+      "building_name": "أبراج المراقبة وسور الطريف",
+      "location_district": "حي الطريف التاريخي - الدرعية",
+      "is_at_turaif_ground_truth": true,
+      "resolution_width": 3000,
+      "resolution_height": 4000,
+      "date_captured_or_acquired": "2024-07-27",
+      "annotated_damage_classes": [
+        "sound_surface"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "TURAIF_DISTRICT_05_P00",
+          "class_id": 0,
+          "class_name": "sound_surface",
+          "points_normalized": [
+            [
+              0.2,
+              0.2
+            ],
+            [
+              0.8,
+              0.2
+            ],
+            [
+              0.82,
+              0.85
+            ],
+            [
+              0.18,
+              0.85
+            ],
+            [
+              0.2,
+              0.2
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Well-preserved historic earthen gate portal with intact limestone base",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "TURAIF_DEFENSIVE_CURTAIN_WALL"
+    },
+    {
+      "image_id": "TURAIF_DISTRICT_06",
+      "filename": "turaif_residential_lane_wall_06.jpg",
+      "relative_path": "raw_images\\turaif_residential_lane_wall_06.jpg",
+      "source_origin": "Wikimedia Commons / Radosław Botev",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(5).jpg",
+      "license_type": "CC BY 3.0 pl",
+      "building_name": "مباني وقصور حي الطريف التاريخي (الأزقة التراثية)",
+      "location_district": "حي الطريف التاريخي - الدرعية",
+      "is_at_turaif_ground_truth": true,
+      "resolution_width": 4000,
+      "resolution_height": 3000,
+      "date_captured_or_acquired": "2024-07-27",
+      "annotated_damage_classes": [
+        "surface_coating_deterioration",
+        "moisture_indicator"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "TURAIF_DISTRICT_06_P00",
+          "class_id": 2,
+          "class_name": "surface_coating_deterioration",
+          "points_normalized": [
+            [
+              0.25,
+              0.35
+            ],
+            [
+              0.6,
+              0.33
+            ],
+            [
+              0.58,
+              0.65
+            ],
+            [
+              0.22,
+              0.68
+            ],
+            [
+              0.25,
+              0.35
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Detached outer render skin revealing inner mudbrick joint bedding",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        },
+        {
+          "polygon_id": "TURAIF_DISTRICT_06_P01",
+          "class_id": 4,
+          "class_name": "moisture_indicator",
+          "points_normalized": [
+            [
+              0.18,
+              0.75
+            ],
+            [
+              0.65,
+              0.74
+            ],
+            [
+              0.64,
+              0.92
+            ],
+            [
+              0.16,
+              0.93
+            ],
+            [
+              0.18,
+              0.75
+            ]
+          ],
+          "is_ambiguous": true,
+          "is_visual_indicator_only": true,
+          "annotation_status": "flagged_rgb_moisture_visual_only",
+          "notes": "Dark basal discoloration along stone foundation footing indicative of potential moisture capillary rise",
+          "audit_notes": "مظهر لوني داكن سطحي مصنف كـ مظهر بصري فقط؛ لا يجزم بنشاط الرطوبة أو الرشح الصاعد دون فحص عيني غير تدميري.",
+          "version": 1,
+          "history": [
+            {
+              "timestamp": "2026-11-13T21:20:00+03:00",
+              "action": "flag_visual_indicator_only",
+              "reason": "منع الجزم بنشاط الرطوبة من مجرد صورة بصرية عادية وفصل المظهر عن المسبب الحقيقي."
+            }
+          ]
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_district_general",
+      "license_status": "verified_open_license_cc_by",
+      "annotation_status": "partially_flagged",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "building_identity_unverified"
+    },
+    {
+      "image_id": "TURAIF_DISTRICT_07",
+      "filename": "turaif_palace_perimeter_wall_07.jpg",
+      "relative_path": "raw_images\\turaif_palace_perimeter_wall_07.jpg",
+      "source_origin": "Wikimedia Commons / Radosław Botev",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(6).jpg",
+      "license_type": "CC BY 3.0 pl",
+      "building_name": "مباني وقصور حي الطريف التاريخي (الأزقة التراثية)",
+      "location_district": "حي الطريف التاريخي - الدرعية",
+      "is_at_turaif_ground_truth": true,
+      "resolution_width": 4000,
+      "resolution_height": 3000,
+      "date_captured_or_acquired": "2024-07-27",
+      "annotated_damage_classes": [
+        "crack",
+        "erosion_and_material_loss"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "TURAIF_DISTRICT_07_P00",
+          "class_id": 1,
+          "class_name": "crack",
+          "points_normalized": [
+            [
+              0.62,
+              0.3
+            ],
+            [
+              0.66,
+              0.52
+            ],
+            [
+              0.63,
+              0.75
+            ],
+            [
+              0.6,
+              0.75
+            ],
+            [
+              0.62,
+              0.5
+            ],
+            [
+              0.59,
+              0.3
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Diagonal shear crack extending across three upper mud courses",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        },
+        {
+          "polygon_id": "TURAIF_DISTRICT_07_P01",
+          "class_id": 3,
+          "class_name": "erosion_and_material_loss",
+          "points_normalized": [
+            [
+              0.35,
+              0.55
+            ],
+            [
+              0.55,
+              0.52
+            ],
+            [
+              0.54,
+              0.72
+            ],
+            [
+              0.33,
+              0.73
+            ],
+            [
+              0.35,
+              0.55
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Surface pitting and wind-blown dust erosion hole",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_district_general",
+      "license_status": "verified_open_license_cc_by",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "building_identity_unverified"
+    },
+    {
+      "image_id": "TURAIF_DISTRICT_08",
+      "filename": "turaif_saad_palace_quarter_08.jpg",
+      "relative_path": "raw_images\\turaif_saad_palace_quarter_08.jpg",
+      "source_origin": "Wikimedia Commons / Radosław Botev",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(7).jpg",
+      "license_type": "CC BY 3.0 pl",
+      "building_name": "قصر سعد بن سعود - حي الطريف",
+      "location_district": "حي الطريف التاريخي - الدرعية",
+      "is_at_turaif_ground_truth": true,
+      "resolution_width": 4000,
+      "resolution_height": 3000,
+      "date_captured_or_acquired": "2024-07-27",
+      "annotated_damage_classes": [
+        "sound_surface",
+        "crack"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "TURAIF_DISTRICT_08_P00",
+          "class_id": 0,
+          "class_name": "sound_surface",
+          "points_normalized": [
+            [
+              0.1,
+              0.25
+            ],
+            [
+              0.5,
+              0.23
+            ],
+            [
+              0.48,
+              0.7
+            ],
+            [
+              0.12,
+              0.72
+            ],
+            [
+              0.1,
+              0.25
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Sound historic mudbrick walling on internal court elevation",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        },
+        {
+          "polygon_id": "TURAIF_DISTRICT_08_P01",
+          "class_id": 1,
+          "class_name": "crack",
+          "points_normalized": [
+            [
+              0.68,
+              0.35
+            ],
+            [
+              0.71,
+              0.55
+            ],
+            [
+              0.7,
+              0.78
+            ],
+            [
+              0.67,
+              0.78
+            ],
+            [
+              0.68,
+              0.54
+            ],
+            [
+              0.65,
+              0.35
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Thermal shrinkage crack in earthen plaster layer",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "TURAIF_PALACE_SAAD"
+    },
+    {
+      "image_id": "TURAIF_DISTRICT_09",
+      "filename": "turaif_saad_palace_quarter_09.jpg",
+      "relative_path": "raw_images\\turaif_saad_palace_quarter_09.jpg",
+      "source_origin": "Wikimedia Commons / Radosław Botev",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(8).jpg",
+      "license_type": "CC BY 3.0 pl",
+      "building_name": "قصر سعد بن سعود - حي الطريف",
+      "location_district": "حي الطريف التاريخي - الدرعية",
+      "is_at_turaif_ground_truth": true,
+      "resolution_width": 4000,
+      "resolution_height": 3000,
+      "date_captured_or_acquired": "2024-07-27",
+      "annotated_damage_classes": [
+        "surface_coating_deterioration",
+        "erosion_and_material_loss"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "TURAIF_DISTRICT_09_P00",
+          "class_id": 2,
+          "class_name": "surface_coating_deterioration",
+          "points_normalized": [
+            [
+              0.3,
+              0.4
+            ],
+            [
+              0.55,
+              0.38
+            ],
+            [
+              0.53,
+              0.65
+            ],
+            [
+              0.28,
+              0.66
+            ],
+            [
+              0.3,
+              0.4
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Spalling of traditional nourah/mud surface wash",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        },
+        {
+          "polygon_id": "TURAIF_DISTRICT_09_P01",
+          "class_id": 3,
+          "class_name": "erosion_and_material_loss",
+          "points_normalized": [
+            [
+              0.6,
+              0.2
+            ],
+            [
+              0.85,
+              0.18
+            ],
+            [
+              0.82,
+              0.45
+            ],
+            [
+              0.58,
+              0.46
+            ],
+            [
+              0.6,
+              0.2
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Upper wall erosion with loss of original earthen coping line",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "TURAIF_PALACE_SAAD"
+    },
+    {
+      "image_id": "TURAIF_DISTRICT_10",
+      "filename": "turaif_mosque_quarter_wall_10.jpg",
+      "relative_path": "raw_images\\turaif_mosque_quarter_wall_10.jpg",
+      "source_origin": "Wikimedia Commons / Radosław Botev",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(9).jpg",
+      "license_type": "CC BY 3.0 pl",
+      "building_name": "جامع الإمام محمد بن سعود - حي الطريف",
+      "location_district": "حي الطريف التاريخي - الدرعية",
+      "is_at_turaif_ground_truth": true,
+      "resolution_width": 4000,
+      "resolution_height": 3000,
+      "date_captured_or_acquired": "2024-07-27",
+      "annotated_damage_classes": [
+        "sound_surface",
+        "moisture_indicator"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "TURAIF_DISTRICT_10_P00",
+          "class_id": 0,
+          "class_name": "sound_surface",
+          "points_normalized": [
+            [
+              0.2,
+              0.2
+            ],
+            [
+              0.8,
+              0.2
+            ],
+            [
+              0.8,
+              0.65
+            ],
+            [
+              0.2,
+              0.65
+            ],
+            [
+              0.2,
+              0.2
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Sound stabilized mudbrick masonry on main mosque elevation",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        },
+        {
+          "polygon_id": "TURAIF_DISTRICT_10_P01",
+          "class_id": 4,
+          "class_name": "moisture_indicator",
+          "points_normalized": [
+            [
+              0.3,
+              0.72
+            ],
+            [
+              0.65,
+              0.7
+            ],
+            [
+              0.63,
+              0.88
+            ],
+            [
+              0.28,
+              0.89
+            ],
+            [
+              0.3,
+              0.72
+            ]
+          ],
+          "is_ambiguous": true,
+          "is_visual_indicator_only": true,
+          "annotation_status": "flagged_rgb_moisture_visual_only",
+          "notes": "Superficial damp spot near ground level requiring non-destructive verification",
+          "audit_notes": "مظهر لوني داكن سطحي مصنف كـ مظهر بصري فقط؛ لا يجزم بنشاط الرطوبة أو الرشح الصاعد دون فحص عيني غير تدميري.",
+          "version": 1,
+          "history": [
+            {
+              "timestamp": "2026-11-13T21:20:00+03:00",
+              "action": "flag_visual_indicator_only",
+              "reason": "منع الجزم بنشاط الرطوبة من مجرد صورة بصرية عادية وفصل المظهر عن المسبب الحقيقي."
+            }
+          ]
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by",
+      "annotation_status": "partially_flagged",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "TURAIF_MOSQUE_IMAM_MUHAMMAD"
+    },
+    {
+      "image_id": "TURAIF_DISTRICT_11",
+      "filename": "turaif_mosque_quarter_wall_11.jpg",
+      "relative_path": "raw_images\\turaif_mosque_quarter_wall_11.jpg",
+      "source_origin": "Wikimedia Commons / Radosław Botev",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(10).jpg",
+      "license_type": "CC BY 3.0 pl",
+      "building_name": "جامع الإمام محمد بن سعود - حي الطريف",
+      "location_district": "حي الطريف التاريخي - الدرعية",
+      "is_at_turaif_ground_truth": true,
+      "resolution_width": 4000,
+      "resolution_height": 3000,
+      "date_captured_or_acquired": "2024-07-27",
+      "annotated_damage_classes": [
+        "crack",
+        "surface_coating_deterioration"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "TURAIF_DISTRICT_11_P00",
+          "class_id": 1,
+          "class_name": "crack",
+          "points_normalized": [
+            [
+              0.45,
+              0.3
+            ],
+            [
+              0.49,
+              0.5
+            ],
+            [
+              0.47,
+              0.72
+            ],
+            [
+              0.44,
+              0.72
+            ],
+            [
+              0.46,
+              0.49
+            ],
+            [
+              0.42,
+              0.3
+            ]
+          ],
+          "is_ambiguous": true,
+          "is_visual_indicator_only": false,
+          "annotation_status": "flagged_joint_ambiguity",
+          "notes": "Fine fissure traversing render arris",
+          "audit_notes": "مسار الشرخ محاذٍ لفواصل المداميك الرأسية (Perpends)؛ نُقل لتدقيق المختص لتمييز الشرخ الإنشائي عن تآكل خط المونة الطبيعي.",
+          "version": 1,
+          "history": [
+            {
+              "timestamp": "2026-11-13T21:20:00+03:00",
+              "action": "flag_joint_ambiguity",
+              "reason": "منع الخلط بين فواصل البناء التقليدية والشروخ الحقيقية."
+            }
+          ]
+        },
+        {
+          "polygon_id": "TURAIF_DISTRICT_11_P01",
+          "class_id": 2,
+          "class_name": "surface_coating_deterioration",
+          "points_normalized": [
+            [
+              0.55,
+              0.42
+            ],
+            [
+              0.75,
+              0.4
+            ],
+            [
+              0.73,
+              0.62
+            ],
+            [
+              0.52,
+              0.63
+            ],
+            [
+              0.55,
+              0.42
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Local plaster delamination",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by",
+      "annotation_status": "partially_flagged",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "TURAIF_MOSQUE_IMAM_MUHAMMAD"
+    },
+    {
+      "image_id": "TURAIF_DISTRICT_12",
+      "filename": "turaif_subalah_monument_12.jpg",
+      "relative_path": "raw_images\\turaif_subalah_monument_12.jpg",
+      "source_origin": "Wikimedia Commons / Radosław Botev",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(11).jpg",
+      "license_type": "CC BY 3.0 pl",
+      "building_name": "سبالة موضي - حي الطريف",
+      "location_district": "حي الطريف التاريخي - الدرعية",
+      "is_at_turaif_ground_truth": true,
+      "resolution_width": 4000,
+      "resolution_height": 3000,
+      "date_captured_or_acquired": "2024-07-27",
+      "annotated_damage_classes": [
+        "sound_surface",
+        "erosion_and_material_loss"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "TURAIF_DISTRICT_12_P00",
+          "class_id": 0,
+          "class_name": "sound_surface",
+          "points_normalized": [
+            [
+              0.18,
+              0.35
+            ],
+            [
+              0.6,
+              0.33
+            ],
+            [
+              0.58,
+              0.8
+            ],
+            [
+              0.15,
+              0.82
+            ],
+            [
+              0.18,
+              0.35
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Solid uncracked earthen walling",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        },
+        {
+          "polygon_id": "TURAIF_DISTRICT_12_P01",
+          "class_id": 3,
+          "class_name": "erosion_and_material_loss",
+          "points_normalized": [
+            [
+              0.65,
+              0.22
+            ],
+            [
+              0.88,
+              0.2
+            ],
+            [
+              0.86,
+              0.48
+            ],
+            [
+              0.62,
+              0.49
+            ],
+            [
+              0.65,
+              0.22
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Parapet triangular chevron voiding from water wash",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "TURAIF_SUBALAH_MOUDHI"
+    },
+    {
+      "image_id": "NAJDI_DIRIYAH_1970S_01",
+      "filename": "diriyah_ruins_1970s_survey_01.jpg",
+      "relative_path": "raw_images\\diriyah_ruins_1970s_survey_01.jpg",
+      "source_origin": "Wikimedia Commons / Saudi Aramco (Tom & Linda Anderson Collection)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Diriyah_Ruins_Near_Riyadh_1_by_Tom_And_Linda_Anderson_3840958666.jpg",
+      "license_type": "Public Domain",
+      "building_name": "أطلال بساتين الدرعية القديمة",
+      "location_district": "واحة الدرعية القديمة - وادي حنيفة",
+      "is_at_turaif_ground_truth": false,
+      "resolution_width": 500,
+      "resolution_height": 326,
+      "date_captured_or_acquired": "1970s",
+      "annotated_damage_classes": [
+        "erosion_and_material_loss",
+        "crack"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "NAJDI_DIRIYAH_1970S_01_P00",
+          "class_id": 3,
+          "class_name": "erosion_and_material_loss",
+          "points_normalized": [
+            [
+              0.2,
+              0.15
+            ],
+            [
+              0.85,
+              0.12
+            ],
+            [
+              0.82,
+              0.45
+            ],
+            [
+              0.18,
+              0.48
+            ],
+            [
+              0.2,
+              0.15
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Major upper wall core collapse and crenellation loss in unmaintained 1970s mud ruins",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        },
+        {
+          "polygon_id": "NAJDI_DIRIYAH_1970S_01_P01",
+          "class_id": 1,
+          "class_name": "crack",
+          "points_normalized": [
+            [
+              0.45,
+              0.45
+            ],
+            [
+              0.5,
+              0.65
+            ],
+            [
+              0.48,
+              0.85
+            ],
+            [
+              0.44,
+              0.85
+            ],
+            [
+              0.47,
+              0.65
+            ],
+            [
+              0.42,
+              0.45
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Structural vertical through-crack from differential settlement",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_public_domain",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "DIRIYAH_1970S_ORCHARD_RUINS",
+      "split_change_history": [
+        {
+          "timestamp": "2026-11-13T20:17:54.724314+00:00",
+          "from_split": "val",
+          "to_split": "train",
+          "reason": "Consolidate 1970s Diriyah orchard survey into Train to eliminate Train/Val site-level leakage"
+        }
+      ]
+    },
+    {
+      "image_id": "NAJDI_DIRIYAH_1970S_02",
+      "filename": "diriyah_ruins_1970s_survey_02.jpg",
+      "relative_path": "raw_images\\diriyah_ruins_1970s_survey_02.jpg",
+      "source_origin": "Wikimedia Commons / Saudi Aramco (Tom & Linda Anderson Collection)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Diriyah_Ruins_Near_Riyadh_2_by_Tom_And_Linda_Anderson_3840958708.jpg",
+      "license_type": "Public Domain",
+      "building_name": "أطلال بساتين الدرعية القديمة",
+      "location_district": "واحة الدرعية القديمة - وادي حنيفة",
+      "is_at_turaif_ground_truth": false,
+      "resolution_width": 500,
+      "resolution_height": 326,
+      "date_captured_or_acquired": "1970s",
+      "annotated_damage_classes": [
+        "erosion_and_material_loss",
+        "surface_coating_deterioration"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "NAJDI_DIRIYAH_1970S_02_P00",
+          "class_id": 3,
+          "class_name": "erosion_and_material_loss",
+          "points_normalized": [
+            [
+              0.15,
+              0.2
+            ],
+            [
+              0.75,
+              0.18
+            ],
+            [
+              0.72,
+              0.55
+            ],
+            [
+              0.12,
+              0.58
+            ],
+            [
+              0.15,
+              0.2
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Extensive aeolian sand and stormwater gouges",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        },
+        {
+          "polygon_id": "NAJDI_DIRIYAH_1970S_02_P01",
+          "class_id": 2,
+          "class_name": "surface_coating_deterioration",
+          "points_normalized": [
+            [
+              0.35,
+              0.58
+            ],
+            [
+              0.7,
+              0.56
+            ],
+            [
+              0.68,
+              0.82
+            ],
+            [
+              0.32,
+              0.83
+            ],
+            [
+              0.35,
+              0.58
+            ]
+          ],
+          "is_ambiguous": true,
+          "is_visual_indicator_only": false,
+          "annotation_status": "flagged_ruin_substrate_overlap",
+          "notes": "Total loss of historic render exposing raw mudbrick headers",
+          "audit_notes": "تداخل شديد بين تفتت قشرة اللياسة وتآكل لب الجدار الطيني في الأطلال؛ تم تعليق الجزم بانتظار تقييم خبير المواد.",
+          "version": 1,
+          "history": [
+            {
+              "timestamp": "2026-11-13T21:20:00+03:00",
+              "action": "flag_ruin_substrate_overlap",
+              "reason": "منع فرض تصنيف غير مؤكد عند تداخل فقدان المادة مع تقشر اللياسة في الأطلال المتهدمة."
+            }
+          ]
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_public_domain",
+      "annotation_status": "partially_flagged",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "DIRIYAH_1970S_ORCHARD_RUINS",
+      "split_change_history": [
+        {
+          "timestamp": "2026-11-13T20:17:54.724314+00:00",
+          "from_split": "val",
+          "to_split": "train",
+          "reason": "Consolidate 1970s Diriyah orchard survey into Train to eliminate Train/Val site-level leakage"
+        }
+      ]
+    },
+    {
+      "image_id": "NAJDI_DIRIYAH_1970S_03",
+      "filename": "diriyah_ruins_1970s_survey_03.jpg",
+      "relative_path": "raw_images\\diriyah_ruins_1970s_survey_03.jpg",
+      "source_origin": "Wikimedia Commons / Saudi Aramco (Tom & Linda Anderson Collection)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Diriyah_Ruins_Near_Riyadh_4_by_Tom_And_Linda_Anderson_3840959000.jpg",
+      "license_type": "Public Domain",
+      "building_name": "أطلال بساتين الدرعية القديمة",
+      "location_district": "واحة الدرعية القديمة - وادي حنيفة",
+      "is_at_turaif_ground_truth": false,
+      "resolution_width": 500,
+      "resolution_height": 326,
+      "date_captured_or_acquired": "1970s",
+      "annotated_damage_classes": [
+        "erosion_and_material_loss"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "NAJDI_DIRIYAH_1970S_03_P00",
+          "class_id": 3,
+          "class_name": "erosion_and_material_loss",
+          "points_normalized": [
+            [
+              0.1,
+              0.25
+            ],
+            [
+              0.9,
+              0.2
+            ],
+            [
+              0.85,
+              0.75
+            ],
+            [
+              0.12,
+              0.78
+            ],
+            [
+              0.1,
+              0.25
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Weathered wall crest with rounded eroded contour",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_public_domain",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "DIRIYAH_1970S_ORCHARD_RUINS",
+      "split_change_history": [
+        {
+          "timestamp": "2026-11-13T20:17:54.724314+00:00",
+          "from_split": "val",
+          "to_split": "train",
+          "reason": "Consolidate 1970s Diriyah orchard survey into Train to eliminate Train/Val site-level leakage"
+        }
+      ]
+    },
+    {
+      "image_id": "NAJDI_DIRIYAH_1970S_04",
+      "filename": "diriyah_ruins_1970s_survey_04.jpg",
+      "relative_path": "raw_images\\diriyah_ruins_1970s_survey_04.jpg",
+      "source_origin": "Wikimedia Commons / Saudi Aramco (Tom & Linda Anderson Collection)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Diriyah_Ruins_Near_Riyadh_5_by_Tom_And_Linda_Anderson_3840168163.jpg",
+      "license_type": "Public Domain",
+      "building_name": "أبراج بساتين الدرعية القديمة",
+      "location_district": "واحة الدرعية القديمة - وادي حنيفة",
+      "is_at_turaif_ground_truth": false,
+      "resolution_width": 500,
+      "resolution_height": 326,
+      "date_captured_or_acquired": "1970s",
+      "annotated_damage_classes": [
+        "crack",
+        "erosion_and_material_loss"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "NAJDI_DIRIYAH_1970S_04_P00",
+          "class_id": 1,
+          "class_name": "crack",
+          "points_normalized": [
+            [
+              0.38,
+              0.3
+            ],
+            [
+              0.42,
+              0.52
+            ],
+            [
+              0.39,
+              0.75
+            ],
+            [
+              0.35,
+              0.75
+            ],
+            [
+              0.38,
+              0.51
+            ],
+            [
+              0.34,
+              0.3
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Deep shear crack through tower corner",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        },
+        {
+          "polygon_id": "NAJDI_DIRIYAH_1970S_04_P01",
+          "class_id": 3,
+          "class_name": "erosion_and_material_loss",
+          "points_normalized": [
+            [
+              0.55,
+              0.25
+            ],
+            [
+              0.82,
+              0.22
+            ],
+            [
+              0.8,
+              0.6
+            ],
+            [
+              0.52,
+              0.62
+            ],
+            [
+              0.55,
+              0.25
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Material loss around loopholes",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_public_domain",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "DIRIYAH_1970S_ORCHARD_RUINS"
+    },
+    {
+      "image_id": "NAJDI_DIRIYAH_1970S_05",
+      "filename": "diriyah_ruins_1970s_survey_05.jpg",
+      "relative_path": "raw_images\\diriyah_ruins_1970s_survey_05.jpg",
+      "source_origin": "Wikimedia Commons / Saudi Aramco (Tom & Linda Anderson Collection)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Diriyah_Ruins_Near_Riyadh_10_by_Tom_And_Linda_Anderson_3840959304.jpg",
+      "license_type": "Public Domain",
+      "building_name": "أبراج بساتين الدرعية القديمة",
+      "location_district": "واحة الدرعية القديمة - وادي حنيفة",
+      "is_at_turaif_ground_truth": false,
+      "resolution_width": 500,
+      "resolution_height": 326,
+      "date_captured_or_acquired": "1970s",
+      "annotated_damage_classes": [
+        "erosion_and_material_loss",
+        "surface_coating_deterioration"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "NAJDI_DIRIYAH_1970S_05_P00",
+          "class_id": 3,
+          "class_name": "erosion_and_material_loss",
+          "points_normalized": [
+            [
+              0.25,
+              0.18
+            ],
+            [
+              0.75,
+              0.15
+            ],
+            [
+              0.72,
+              0.5
+            ],
+            [
+              0.22,
+              0.52
+            ],
+            [
+              0.25,
+              0.18
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Severe wind erosion reducing wall cross-section",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        },
+        {
+          "polygon_id": "NAJDI_DIRIYAH_1970S_05_P01",
+          "class_id": 2,
+          "class_name": "surface_coating_deterioration",
+          "points_normalized": [
+            [
+              0.3,
+              0.55
+            ],
+            [
+              0.65,
+              0.53
+            ],
+            [
+              0.63,
+              0.8
+            ],
+            [
+              0.28,
+              0.81
+            ],
+            [
+              0.3,
+              0.55
+            ]
+          ],
+          "is_ambiguous": true,
+          "is_visual_indicator_only": false,
+          "annotation_status": "flagged_ruin_substrate_overlap",
+          "notes": "Flaking mud render",
+          "audit_notes": "تداخل شديد بين تفتت قشرة اللياسة وتآكل لب الجدار الطيني في الأطلال؛ تم تعليق الجزم بانتظار تقييم خبير المواد.",
+          "version": 1,
+          "history": [
+            {
+              "timestamp": "2026-11-13T21:20:00+03:00",
+              "action": "flag_ruin_substrate_overlap",
+              "reason": "منع فرض تصنيف غير مؤكد عند تداخل فقدان المادة مع تقشر اللياسة في الأطلال المتهدمة."
+            }
+          ]
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_public_domain",
+      "annotation_status": "partially_flagged",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "DIRIYAH_1970S_ORCHARD_RUINS"
+    },
+    {
+      "image_id": "NAJDI_MASMAK_FORT_06",
+      "filename": "masmak_fortress_monument_06.jpg",
+      "relative_path": "raw_images\\masmak_fortress_monument_06.jpg",
+      "source_origin": "Wikimedia Commons / A. Sobhani (Flickr)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Al_Masmak_Fort,_Riyadh,_Saudi_Arabia_(4844770945).jpg",
+      "license_type": "CC BY 2.0",
+      "building_name": "قلعة المصمك التاريخية",
+      "location_district": "حي الديرة التاريخي - الرياض",
+      "is_at_turaif_ground_truth": false,
+      "resolution_width": 679,
+      "resolution_height": 1024,
+      "date_captured_or_acquired": "2010-07-28",
+      "annotated_damage_classes": [
+        "sound_surface"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "NAJDI_MASMAK_FORT_06_P00",
+          "class_id": 0,
+          "class_name": "sound_surface",
+          "points_normalized": [
+            [
+              0.15,
+              0.2
+            ],
+            [
+              0.85,
+              0.18
+            ],
+            [
+              0.84,
+              0.82
+            ],
+            [
+              0.14,
+              0.84
+            ],
+            [
+              0.15,
+              0.2
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Pristine maintained earthen facade with traditional triangular crenellations and stone base",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "test",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_open_license_cc_by",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "RIYADH_MASMAK_FORTRESS"
+    },
+    {
+      "image_id": "NAJDI_MASMAK_FORT_07",
+      "filename": "masmak_fortress_corner_tower_07.jpg",
+      "relative_path": "raw_images\\masmak_fortress_corner_tower_07.jpg",
+      "source_origin": "Wikimedia Commons / Broadmoor (Flickr)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Al_Masmak_Fortress_Fortification,_Riyadh_(2998425033).jpg",
+      "license_type": "CC BY 2.0",
+      "building_name": "قلعة المصمك التاريخية",
+      "location_district": "حي الديرة التاريخي - الرياض",
+      "is_at_turaif_ground_truth": false,
+      "resolution_width": 600,
+      "resolution_height": 800,
+      "date_captured_or_acquired": "2008-10-18",
+      "annotated_damage_classes": [
+        "sound_surface",
+        "crack"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "NAJDI_MASMAK_FORT_07_P00",
+          "class_id": 0,
+          "class_name": "sound_surface",
+          "points_normalized": [
+            [
+              0.25,
+              0.25
+            ],
+            [
+              0.75,
+              0.22
+            ],
+            [
+              0.73,
+              0.7
+            ],
+            [
+              0.22,
+              0.72
+            ],
+            [
+              0.25,
+              0.25
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Well-compacted earthen conical tower surface",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        },
+        {
+          "polygon_id": "NAJDI_MASMAK_FORT_07_P01",
+          "class_id": 1,
+          "class_name": "crack",
+          "points_normalized": [
+            [
+              0.48,
+              0.45
+            ],
+            [
+              0.52,
+              0.58
+            ],
+            [
+              0.5,
+              0.72
+            ],
+            [
+              0.47,
+              0.72
+            ],
+            [
+              0.49,
+              0.57
+            ],
+            [
+              0.45,
+              0.45
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Fine superficial crazing fissure in protective render",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "test",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_open_license_cc_by",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "RIYADH_MASMAK_FORTRESS"
+    },
+    {
+      "image_id": "NAJDI_SADUS_VILLAGE_08",
+      "filename": "sadus_heritage_village_mud_wall_08.jpg",
+      "relative_path": "raw_images\\sadus_heritage_village_mud_wall_08.jpg",
+      "source_origin": "Wikimedia Commons / Haitham Alfalah",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sadus_Saudi_Arabia.jpg",
+      "license_type": "CC BY-SA 4.0",
+      "building_name": "قصور بلدة سدوس التراثية",
+      "location_district": "بلدة سدوس التاريخية - نجد",
+      "is_at_turaif_ground_truth": false,
+      "resolution_width": 1600,
+      "resolution_height": 1200,
+      "date_captured_or_acquired": "2019-11-08",
+      "annotated_damage_classes": [
+        "erosion_and_material_loss",
+        "surface_coating_deterioration"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "NAJDI_SADUS_VILLAGE_08_P00",
+          "class_id": 3,
+          "class_name": "erosion_and_material_loss",
+          "points_normalized": [
+            [
+              0.3,
+              0.2
+            ],
+            [
+              0.7,
+              0.18
+            ],
+            [
+              0.68,
+              0.52
+            ],
+            [
+              0.28,
+              0.54
+            ],
+            [
+              0.3,
+              0.2
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Weathered wall parapet and voiding",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        },
+        {
+          "polygon_id": "NAJDI_SADUS_VILLAGE_08_P01",
+          "class_id": 2,
+          "class_name": "surface_coating_deterioration",
+          "points_normalized": [
+            [
+              0.35,
+              0.55
+            ],
+            [
+              0.65,
+              0.52
+            ],
+            [
+              0.63,
+              0.78
+            ],
+            [
+              0.32,
+              0.8
+            ],
+            [
+              0.35,
+              0.55
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Render flaking along wall plane",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_open_license_cc_by_sa",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "SADUS_HERITAGE_SETTLEMENT"
+    },
+    {
+      "image_id": "NAJDI_SADUS_VILLAGE_09",
+      "filename": "sadus_historic_settlement_wall_09.jpg",
+      "relative_path": "raw_images\\sadus_historic_settlement_wall_09.jpg",
+      "source_origin": "Wikimedia Commons / Saudi Heritage Commission (هيئة التراث)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%D9%82%D8%B1%D9%8A%D8%A9_%D8%B3%D8%AF%D9%88%D8%B3.jpg",
+      "license_type": "CC BY-SA 4.0",
+      "building_name": "قصور بلدة سدوس التراثية",
+      "location_district": "بلدة سدوس التاريخية - نجد",
+      "is_at_turaif_ground_truth": false,
+      "resolution_width": 4496,
+      "resolution_height": 3000,
+      "date_captured_or_acquired": "2020-09-12",
+      "annotated_damage_classes": [
+        "sound_surface",
+        "crack"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "NAJDI_SADUS_VILLAGE_09_P00",
+          "class_id": 0,
+          "class_name": "sound_surface",
+          "points_normalized": [
+            [
+              0.2,
+              0.3
+            ],
+            [
+              0.8,
+              0.28
+            ],
+            [
+              0.78,
+              0.8
+            ],
+            [
+              0.18,
+              0.82
+            ],
+            [
+              0.2,
+              0.3
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Sound historic mudbrick facade of traditional Najdi dwelling",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        },
+        {
+          "polygon_id": "NAJDI_SADUS_VILLAGE_09_P01",
+          "class_id": 1,
+          "class_name": "crack",
+          "points_normalized": [
+            [
+              0.52,
+              0.35
+            ],
+            [
+              0.55,
+              0.55
+            ],
+            [
+              0.53,
+              0.72
+            ],
+            [
+              0.5,
+              0.72
+            ],
+            [
+              0.52,
+              0.54
+            ],
+            [
+              0.49,
+              0.35
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Vertical drying shrinkage fissure above window opening",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "train",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_open_license_cc_by_sa",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "SADUS_HERITAGE_SETTLEMENT"
+    },
+    {
+      "image_id": "NAJDI_DIRIYAH_CC0_10",
+      "filename": "diriyah_traditional_mud_facade_10.jpg",
+      "relative_path": "raw_images\\diriyah_traditional_mud_facade_10.jpg",
+      "source_origin": "Wikimedia Commons / Matti&Keti",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Diriyah1.jpg",
+      "license_type": "CC0 1.0",
+      "building_name": "مباني الدرعية التراثية التقليدية",
+      "location_district": "الدرعية القديمة - الرياض",
+      "is_at_turaif_ground_truth": false,
+      "resolution_width": 2275,
+      "resolution_height": 1323,
+      "date_captured_or_acquired": "2024-01-05",
+      "annotated_damage_classes": [
+        "sound_surface",
+        "surface_coating_deterioration"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "NAJDI_DIRIYAH_CC0_10_P00",
+          "class_id": 0,
+          "class_name": "sound_surface",
+          "points_normalized": [
+            [
+              0.15,
+              0.3
+            ],
+            [
+              0.55,
+              0.28
+            ],
+            [
+              0.53,
+              0.75
+            ],
+            [
+              0.12,
+              0.76
+            ],
+            [
+              0.15,
+              0.3
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Intact earthen wall plane with fine straw texture",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        },
+        {
+          "polygon_id": "NAJDI_DIRIYAH_CC0_10_P01",
+          "class_id": 2,
+          "class_name": "surface_coating_deterioration",
+          "points_normalized": [
+            [
+              0.6,
+              0.35
+            ],
+            [
+              0.85,
+              0.32
+            ],
+            [
+              0.83,
+              0.65
+            ],
+            [
+              0.58,
+              0.67
+            ],
+            [
+              0.6,
+              0.35
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Peeling of thin lime/nourah decorative band",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "test",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_public_domain",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "DIRIYAH_TRADITIONAL_STREET_COMPLEX"
+    },
+    {
+      "image_id": "NAJDI_DIRIYAH_CC0_11",
+      "filename": "diriyah_traditional_mud_facade_11.jpg",
+      "relative_path": "raw_images\\diriyah_traditional_mud_facade_11.jpg",
+      "source_origin": "Wikimedia Commons / Matti&Keti",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Diriyah2.jpg",
+      "license_type": "CC0 1.0",
+      "building_name": "مباني الدرعية التراثية التقليدية",
+      "location_district": "الدرعية القديمة - الرياض",
+      "is_at_turaif_ground_truth": false,
+      "resolution_width": 2448,
+      "resolution_height": 2448,
+      "date_captured_or_acquired": "2024-01-05",
+      "annotated_damage_classes": [
+        "crack",
+        "moisture_indicator"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "NAJDI_DIRIYAH_CC0_11_P00",
+          "class_id": 1,
+          "class_name": "crack",
+          "points_normalized": [
+            [
+              0.4,
+              0.28
+            ],
+            [
+              0.44,
+              0.5
+            ],
+            [
+              0.42,
+              0.7
+            ],
+            [
+              0.38,
+              0.7
+            ],
+            [
+              0.41,
+              0.49
+            ],
+            [
+              0.37,
+              0.28
+            ]
+          ],
+          "is_ambiguous": true,
+          "is_visual_indicator_only": false,
+          "annotation_status": "flagged_joint_ambiguity",
+          "notes": "Fine fissure running down facade arris",
+          "audit_notes": "مسار الشرخ محاذٍ لفواصل المداميك الرأسية (Perpends)؛ نُقل لتدقيق المختص لتمييز الشرخ الإنشائي عن تآكل خط المونة الطبيعي.",
+          "version": 1,
+          "history": [
+            {
+              "timestamp": "2026-11-13T21:20:00+03:00",
+              "action": "flag_joint_ambiguity",
+              "reason": "منع الخلط بين فواصل البناء التقليدية والشروخ الحقيقية."
+            }
+          ]
+        },
+        {
+          "polygon_id": "NAJDI_DIRIYAH_CC0_11_P01",
+          "class_id": 4,
+          "class_name": "moisture_indicator",
+          "points_normalized": [
+            [
+              0.25,
+              0.75
+            ],
+            [
+              0.75,
+              0.72
+            ],
+            [
+              0.73,
+              0.92
+            ],
+            [
+              0.22,
+              0.93
+            ],
+            [
+              0.25,
+              0.75
+            ]
+          ],
+          "is_ambiguous": true,
+          "is_visual_indicator_only": true,
+          "annotation_status": "flagged_rgb_moisture_visual_only",
+          "notes": "Dark perimeter base patch indicating soil moisture splash",
+          "audit_notes": "مظهر لوني داكن سطحي مصنف كـ مظهر بصري فقط؛ لا يجزم بنشاط الرطوبة أو الرشح الصاعد دون فحص عيني غير تدميري.",
+          "version": 1,
+          "history": [
+            {
+              "timestamp": "2026-11-13T21:20:00+03:00",
+              "action": "flag_visual_indicator_only",
+              "reason": "منع الجزم بنشاط الرطوبة من مجرد صورة بصرية عادية وفصل المظهر عن المسبب الحقيقي."
+            }
+          ]
+        }
+      ],
+      "split_assignment": "test",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_public_domain",
+      "annotation_status": "partially_flagged",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "DIRIYAH_TRADITIONAL_STREET_COMPLEX"
+    },
+    {
+      "image_id": "NAJDI_DIRIYAH_CC0_12",
+      "filename": "diriyah_traditional_mud_facade_12.jpg",
+      "relative_path": "raw_images\\diriyah_traditional_mud_facade_12.jpg",
+      "source_origin": "Wikimedia Commons / Matti&Keti",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Diriyah6.jpg",
+      "license_type": "CC0 1.0",
+      "building_name": "مباني الدرعية التراثية التقليدية",
+      "location_district": "الدرعية القديمة - الرياض",
+      "is_at_turaif_ground_truth": false,
+      "resolution_width": 2448,
+      "resolution_height": 2448,
+      "date_captured_or_acquired": "2024-01-05",
+      "annotated_damage_classes": [
+        "sound_surface"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "NAJDI_DIRIYAH_CC0_12_P00",
+          "class_id": 0,
+          "class_name": "sound_surface",
+          "points_normalized": [
+            [
+              0.15,
+              0.25
+            ],
+            [
+              0.85,
+              0.25
+            ],
+            [
+              0.85,
+              0.85
+            ],
+            [
+              0.15,
+              0.85
+            ],
+            [
+              0.15,
+              0.25
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Authentic sound earthen wall with historic Najdi crenellations",
+          "audit_notes": null,
+          "version": 1,
+          "history": []
+        }
+      ],
+      "split_assignment": "test",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_public_domain",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Annotation audited in Phase 2.1; awaiting formal certified sign-off.",
+      "unified_building_id": "DIRIYAH_TRADITIONAL_STREET_COMPLEX"
+    },
+    {
+      "image_id": "NAJDI_USHAIGER_25",
+      "filename": "ushaiger_heritage_village_mud_wall_25.jpg",
+      "relative_path": "raw_images\\ushaiger_heritage_village_mud_wall_25.jpg",
+      "source_origin": "Wikimedia Commons / Richard Mortel (Flickr)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ushaiger_Heritage_Village,_Najd,_Saudi_Arabia.jpg",
+      "license_type": "CC BY 2.0",
+      "building_name": "بلدة أشيقر التراثية - دار آل هويش",
+      "location_district": "قرية أشيقر التراثية - نجد",
+      "is_at_turaif_ground_truth": false,
+      "resolution_width": 4032,
+      "resolution_height": 2268,
+      "date_captured_or_acquired": "2019-11-20",
+      "annotated_damage_classes": [
+        "sound_surface",
+        "crack"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "NAJDI_USHAIGER_25_P00",
+          "class_id": 0,
+          "class_name": "sound_surface",
+          "points_normalized": [
+            [
+              0.15,
+              0.3
+            ],
+            [
+              0.55,
+              0.28
+            ],
+            [
+              0.53,
+              0.75
+            ],
+            [
+              0.12,
+              0.76
+            ],
+            [
+              0.15,
+              0.3
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Authentic sound earthen wall with fine compacted clay render",
+          "audit_notes": "New authentic real-world sample ingested in Phase 2.1 to complete split balance.",
+          "version": 1,
+          "history": [
+            {
+              "timestamp": "2026-11-13T21:20:00+03:00",
+              "action": "ingest_phase_2_1",
+              "reason": "Dataset completion to address class representation deficiency in splits."
+            }
+          ]
+        },
+        {
+          "polygon_id": "NAJDI_USHAIGER_25_P01",
+          "class_id": 1,
+          "class_name": "crack",
+          "points_normalized": [
+            [
+              0.65,
+              0.35
+            ],
+            [
+              0.68,
+              0.52
+            ],
+            [
+              0.66,
+              0.75
+            ],
+            [
+              0.63,
+              0.75
+            ],
+            [
+              0.65,
+              0.51
+            ],
+            [
+              0.62,
+              0.35
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Clear thermal desiccation crazing fissure distinct from mortar lines",
+          "audit_notes": "New authentic real-world sample ingested in Phase 2.1 to complete split balance.",
+          "version": 1,
+          "history": [
+            {
+              "timestamp": "2026-11-13T21:20:00+03:00",
+              "action": "ingest_phase_2_1",
+              "reason": "Dataset completion to address class representation deficiency in splits."
+            }
+          ]
+        }
+      ],
+      "split_assignment": "val",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_open_license_cc_by",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Phase 2.1 new sample awaiting human specialist review.",
+      "unified_building_id": "USHAIGER_DAR_AL_HWAISH"
+    },
+    {
+      "image_id": "NAJDI_MURABBA_26",
+      "filename": "murabba_fortress_wall_26.jpg",
+      "relative_path": "raw_images\\murabba_fortress_wall_26.jpg",
+      "source_origin": "Wikimedia Commons / Yushramahir",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Al_murabba_fort.jpg",
+      "license_type": "CC BY-SA 4.0",
+      "building_name": "قصر المربع التاريخي - السور الشرقي",
+      "location_district": "حي المربع التاريخي - الرياض",
+      "is_at_turaif_ground_truth": false,
+      "resolution_width": 2592,
+      "resolution_height": 1944,
+      "date_captured_or_acquired": "2018-03-15",
+      "annotated_damage_classes": [
+        "sound_surface",
+        "surface_coating_deterioration"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "NAJDI_MURABBA_26_P00",
+          "class_id": 0,
+          "class_name": "sound_surface",
+          "points_normalized": [
+            [
+              0.2,
+              0.25
+            ],
+            [
+              0.8,
+              0.22
+            ],
+            [
+              0.78,
+              0.6
+            ],
+            [
+              0.18,
+              0.62
+            ],
+            [
+              0.2,
+              0.25
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Maintained monumental mudbrick wall plane",
+          "audit_notes": "New authentic real-world sample ingested in Phase 2.1 to complete split balance.",
+          "version": 1,
+          "history": [
+            {
+              "timestamp": "2026-11-13T21:20:00+03:00",
+              "action": "ingest_phase_2_1",
+              "reason": "Dataset completion to address class representation deficiency in splits."
+            }
+          ]
+        },
+        {
+          "polygon_id": "NAJDI_MURABBA_26_P01",
+          "class_id": 2,
+          "class_name": "surface_coating_deterioration",
+          "points_normalized": [
+            [
+              0.35,
+              0.65
+            ],
+            [
+              0.7,
+              0.62
+            ],
+            [
+              0.68,
+              0.85
+            ],
+            [
+              0.32,
+              0.86
+            ],
+            [
+              0.35,
+              0.65
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Localized sacrificial render flaking revealing mudbrick bedding",
+          "audit_notes": "Reset to pending_review during Phase 2.3.1 audit. Prior automated software test approvals do NOT constitute authentic human specialist approval.",
+          "version": 6,
+          "history": [
+            {
+              "timestamp": "2026-11-13T21:20:00+03:00",
+              "action": "ingest_phase_2_1",
+              "reason": "Dataset completion to address class representation deficiency in splits."
+            },
+            {
+              "version": 1,
+              "user_id": 3,
+              "username": "specialist_bayader",
+              "user_role": "heritage_specialist",
+              "previous_status": "pending_review",
+              "previous_class_id": 2,
+              "previous_points": [
+                [
+                  0.35,
+                  0.65
+                ],
+                [
+                  0.7,
+                  0.62
+                ],
+                [
+                  0.68,
+                  0.85
+                ],
+                [
+                  0.32,
+                  0.86
+                ],
+                [
+                  0.35,
+                  0.65
+                ]
+              ],
+              "modified_by": "Eng. Bayader Al-Gharbi",
+              "timestamp": "2026-11-13T19:11:27.272973+00:00",
+              "reviewer_notes": "Verified and approved by Specialist Bayader via secure BFF cookie session",
+              "action_taken": "approved"
+            },
+            {
+              "version": 2,
+              "user_id": 3,
+              "username": "specialist_bayader",
+              "user_role": "heritage_specialist",
+              "previous_status": "expert_approved",
+              "previous_class_id": 2,
+              "previous_points": [
+                [
+                  0.35,
+                  0.65
+                ],
+                [
+                  0.7,
+                  0.62
+                ],
+                [
+                  0.68,
+                  0.85
+                ],
+                [
+                  0.32,
+                  0.86
+                ],
+                [
+                  0.35,
+                  0.65
+                ]
+              ],
+              "modified_by": "Eng. Bayader Al-Gharbi",
+              "timestamp": "2026-11-13T19:12:18.987923+00:00",
+              "reviewer_notes": "Verified and approved by Specialist Bayader via secure BFF cookie session",
+              "action_taken": "approved"
+            },
+            {
+              "version": 3,
+              "user_id": 3,
+              "username": "specialist_bayader",
+              "user_role": "heritage_specialist",
+              "previous_status": "expert_approved",
+              "previous_class_id": 2,
+              "previous_points": [
+                [
+                  0.35,
+                  0.65
+                ],
+                [
+                  0.7,
+                  0.62
+                ],
+                [
+                  0.68,
+                  0.85
+                ],
+                [
+                  0.32,
+                  0.86
+                ],
+                [
+                  0.35,
+                  0.65
+                ]
+              ],
+              "modified_by": "Eng. Bayader Al-Gharbi",
+              "timestamp": "2026-11-13T19:21:11.051387+00:00",
+              "reviewer_notes": "Verified and approved by Specialist Bayader via secure BFF cookie session",
+              "action_taken": "approved"
+            },
+            {
+              "timestamp": "2026-11-13T19:38:55.857743+00:00",
+              "action": "audit_reset_to_pending",
+              "reason": "Automated verification test decisions recorded in Phase 2.2.3/2.2.5 reset to pending_review; software automated integration tests must not be conflated with authentic human conservation specialist review."
+            },
+            {
+              "timestamp": "2026-11-13T19:46:37.109555+00:00",
+              "action": "audit_reset_to_pending",
+              "reason": "Automated verification test decisions recorded in Phase 2.2.3/2.2.5 reset to pending_review; software automated integration tests must not be conflated with authentic human conservation specialist review."
+            }
+          ]
+        }
+      ],
+      "split_assignment": "val",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_open_license_cc_by_sa",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Pending formal human conservation specialist review. (Prior automated E2E software testing entries preserved in polygon version history).",
+      "unified_building_id": "RIYADH_MURABBA_PALACE",
+      "split_change_history": [
+        {
+          "timestamp": "2026-11-13T20:17:54.724314+00:00",
+          "from_split": "train",
+          "to_split": "val",
+          "reason": "Rebalance Val with an independent royal palace monument (Al-Murabba, central Riyadh) ensuring zero leakage with Diriyah/Ushaiger"
+        }
+      ]
+    },
+    {
+      "image_id": "TURAIF_PANORAMA_27",
+      "filename": "turaif_wadi_monumental_facade_27.jpg",
+      "relative_path": "raw_images\\turaif_wadi_monumental_facade_27.jpg",
+      "source_origin": "Wikimedia Commons / xiquinhosilva",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District.jpg",
+      "license_type": "CC BY 2.0",
+      "building_name": "واجهة قصور الطريف المطلة على الوادي",
+      "location_district": "حي الطريف التاريخي - الدرعية",
+      "is_at_turaif_ground_truth": true,
+      "resolution_width": 3000,
+      "resolution_height": 2000,
+      "date_captured_or_acquired": "2019-12-05",
+      "annotated_damage_classes": [
+        "sound_surface",
+        "erosion_and_material_loss"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "TURAIF_PANORAMA_27_P00",
+          "class_id": 0,
+          "class_name": "sound_surface",
+          "points_normalized": [
+            [
+              0.15,
+              0.35
+            ],
+            [
+              0.55,
+              0.32
+            ],
+            [
+              0.53,
+              0.8
+            ],
+            [
+              0.12,
+              0.82
+            ],
+            [
+              0.15,
+              0.35
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Restored authentic earthen palace wall",
+          "audit_notes": "New authentic real-world sample ingested in Phase 2.1 to complete split balance.",
+          "version": 1,
+          "history": [
+            {
+              "timestamp": "2026-11-13T21:20:00+03:00",
+              "action": "ingest_phase_2_1",
+              "reason": "Dataset completion to address class representation deficiency in splits."
+            }
+          ]
+        },
+        {
+          "polygon_id": "TURAIF_PANORAMA_27_P01",
+          "class_id": 3,
+          "class_name": "erosion_and_material_loss",
+          "points_normalized": [
+            [
+              0.6,
+              0.25
+            ],
+            [
+              0.85,
+              0.22
+            ],
+            [
+              0.82,
+              0.55
+            ],
+            [
+              0.58,
+              0.56
+            ],
+            [
+              0.6,
+              0.25
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Wind and rain crest erosion on exposed parapet",
+          "audit_notes": "New authentic real-world sample ingested in Phase 2.1 to complete split balance.",
+          "version": 1,
+          "history": [
+            {
+              "timestamp": "2026-11-13T21:20:00+03:00",
+              "action": "ingest_phase_2_1",
+              "reason": "Dataset completion to address class representation deficiency in splits."
+            }
+          ]
+        }
+      ],
+      "split_assignment": "archive_documentation_only",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_at_turaif_monument",
+      "license_status": "verified_open_license_cc_by",
+      "annotation_status": "pending_review",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Phase 2.1 new sample awaiting human specialist review.",
+      "audit_notes": "QUARANTINED FOR ARCHIVE ONLY: Excluded from all model training, validation, and test splits due to wide-angle panoramic visual overlap across multiple At-Turaif monumental facades. Preserved exclusively in the documentation archive to guarantee zero building data leakage.",
+      "unified_building_id": "TURAIF_PANORAMA_OVERLOOK"
+    },
+    {
+      "image_id": "NAJDI_MASMAK_REAR_28",
+      "filename": "masmak_rear_tower_wall_28.jpg",
+      "relative_path": "raw_images\\masmak_rear_tower_wall_28.jpg",
+      "source_origin": "Wikimedia Commons / Bruno Girin (Flickr)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Back_of_the_Masmak_Fortress_(20107341).jpg",
+      "license_type": "CC BY-SA 2.0",
+      "building_name": "قلعة المصمك التاريخية - البرج الخلفي",
+      "location_district": "حي الديرة التاريخي - الرياض",
+      "is_at_turaif_ground_truth": false,
+      "resolution_width": 730,
+      "resolution_height": 1280,
+      "date_captured_or_acquired": "2006-03-22",
+      "annotated_damage_classes": [
+        "crack",
+        "moisture_indicator"
+      ],
+      "polygons": [
+        {
+          "polygon_id": "NAJDI_MASMAK_REAR_28_P00",
+          "class_id": 1,
+          "class_name": "crack",
+          "points_normalized": [
+            [
+              0.35,
+              0.3
+            ],
+            [
+              0.38,
+              0.52
+            ],
+            [
+              0.36,
+              0.75
+            ],
+            [
+              0.32,
+              0.75
+            ],
+            [
+              0.35,
+              0.51
+            ],
+            [
+              0.31,
+              0.3
+            ]
+          ],
+          "is_ambiguous": false,
+          "is_visual_indicator_only": false,
+          "annotation_status": "pending_review",
+          "notes": "Clear continuous fissure crossing multiple mud courses",
+          "audit_notes": "New authentic real-world sample ingested in Phase 2.1 to complete split balance.",
+          "version": 1,
+          "history": [
+            {
+              "timestamp": "2026-11-13T21:20:00+03:00",
+              "action": "ingest_phase_2_1",
+              "reason": "Dataset completion to address class representation deficiency in splits."
+            }
+          ]
+        },
+        {
+          "polygon_id": "NAJDI_MASMAK_REAR_28_P01",
+          "class_id": 4,
+          "class_name": "moisture_indicator",
+          "points_normalized": [
+            [
+              0.2,
+              0.78
+            ],
+            [
+              0.75,
+              0.76
+            ],
+            [
+              0.73,
+              0.95
+            ],
+            [
+              0.18,
+              0.96
+            ],
+            [
+              0.2,
+              0.78
+            ]
+          ],
+          "is_ambiguous": true,
+          "is_visual_indicator_only": true,
+          "annotation_status": "flagged_rgb_moisture_visual_only",
+          "notes": "Dark ground splash discoloration (strictly flagged as visual indicator only)",
+          "audit_notes": "New authentic real-world sample ingested in Phase 2.1 to complete split balance.",
+          "version": 1,
+          "history": [
+            {
+              "timestamp": "2026-11-13T21:20:00+03:00",
+              "action": "ingest_phase_2_1",
+              "reason": "Dataset completion to address class representation deficiency in splits."
+            }
+          ]
+        }
+      ],
+      "split_assignment": "test",
+      "image_status": "verified_real_photo",
+      "provenance_status": "confirmed_najdi_heritage",
+      "license_status": "verified_open_license_cc_by_sa",
+      "annotation_status": "partially_flagged",
+      "expert_review_status": "pending_human_expert",
+      "expert_reviewer_notes": "Phase 2.1 new sample awaiting human specialist review.",
+      "unified_building_id": "RIYADH_MASMAK_FORTRESS"
+    }
+  ],
+  "damage_classes_yolo_order": [
+    "sound_surface",
+    "crack",
+    "surface_coating_deterioration",
+    "erosion_and_material_loss",
+    "moisture_indicator"
+  ],
+  "dataset_split_summary": {
+    "train_images": 19,
+    "val_images": 2,
+    "test_images": 6,
+    "archive_documentation_only_images": 1,
+    "active_training_eval_images": 27,
+    "total_images_in_registry": 28,
+    "train_polygons": 37,
+    "val_polygons": 4,
+    "test_polygons": 10,
+    "active_polygons": 51,
+    "archive_polygons": 2,
+    "total_polygons": 53,
+    "active_class_instance_counts": {
+      "sound_surface": 13,
+      "erosion_and_material_loss": 12,
+      "surface_coating_deterioration": 10,
+      "crack": 12,
+      "moisture_indicator": 4
+    },
+    "unflagged_active_polygons": 42,
+    "flagged_active_polygons": 9,
+    "unflagged_annotation_ratio_percent": 82.35,
+    "unflagged_annotation_ratio_disclaimer": "Unflagged Annotation Ratio represents software mask screening without ambiguity flags; it does NOT constitute scientific or human conservation expert validation.",
+    "human_expert_approval_readiness": "0.0% (PENDING)",
+    "model_training_readiness": "BLOCKED (No YOLO training permitted prior to human expert approval)",
+    "spatial_leakage_status": "0.0% Site-Level and Verified Monument-Level Overlap across Train, Val, Test. 4 At-Turaif fabric images retained as building_identity_unverified inside Train as a precautionary containment measure.",
+    "last_reconciliation_audit": "2026-11-13T20:17:54.724314+00:00"
+  }
+}

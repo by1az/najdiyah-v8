@@ -61,9 +61,13 @@ export default function HistoricalMonitoringPage() {
   const baseline = hasHistory ? inspections[inspections.length - 1] : null;
   const latest = hasHistory ? inspections[0] : (inspections[0] || null);
 
-  const baselineArea = baseline?.detections?.reduce((acc, d) => acc + d.affected_area_percentage, 0) || 1.8;
-  const latestArea = latest?.detections?.reduce((acc, d) => acc + d.affected_area_percentage, 0) || 2.4;
-  const deltaPct = baselineArea > 0 ? ((latestArea - baselineArea) / baselineArea) * 100 : 0;
+  // values come from the stored inspections only (no defaults)
+  const baselineArea = Number((baseline as any)?.affected_area_percentage ?? 0);
+  const latestArea = Number((latest as any)?.affected_area_percentage ?? 0);
+  const deltaPct = hasHistory && baselineArea > 0 ? ((latestArea - baselineArea) / baselineArea) * 100 : 0;
+  const intervalDays = hasHistory && baseline && latest
+    ? Math.round((new Date(latest.created_at).getTime() - new Date(baseline.created_at).getTime()) / 86400000)
+    : null;
 
   return (
     <div className="space-y-6">
@@ -73,11 +77,11 @@ export default function HistoricalMonitoringPage() {
           <div className="flex items-center gap-2">
             <History className="w-5 h-5 text-najdi-green" />
             <h1 className="text-xl font-bold text-najdi-dark">
-              وَصْل | WASL — Temporal Monitoring (وكيل المراقبة الزمنية)
+              مِيزان | MIZAN — المتابعة الزمنية (Temporal Monitoring)
             </h1>
           </div>
           <p className="text-xs text-najdi-muted mt-1">
-            تحليل التغيرات عبر الزمن ومعدلات اتساع الشروخ وتطابق النقاط الهيكلية بتوجيه وكيل وَصْل | WASL
+            مقارنة مساحة التلف المرصودة بين أول فحص وآخر فحص للمعلم نفسه، والقرار النهائي للمختص
           </p>
         </div>
 
@@ -104,13 +108,13 @@ export default function HistoricalMonitoringPage() {
         <div className="bg-white p-5 rounded-xl border border-najdi-border shadow-sm flex items-center justify-between">
           <div>
             <span className="text-xs font-semibold text-najdi-muted uppercase tracking-wider">
-              ORB Alignment Confidence
+              عدد الفحوص المسجلة
             </span>
             <div className="text-2xl font-bold text-najdi-dark mt-1">
-              87.5%
+              {inspections.length}
             </div>
-            <span className="text-[11px] text-emerald-700 font-medium flex items-center gap-1 mt-1">
-              <ShieldCheck className="w-3 h-3" /> Validated Homography
+            <span className="text-[11px] text-najdi-muted font-medium flex items-center gap-1 mt-1">
+              <ShieldCheck className="w-3 h-3" /> {hasHistory ? 'متاحة للمقارنة' : 'يلزم فحصان على الأقل للمقارنة'}
             </span>
           </div>
           <div className="w-12 h-12 rounded-xl bg-najdi-cream text-najdi-green flex items-center justify-center">
@@ -125,10 +129,10 @@ export default function HistoricalMonitoringPage() {
               Defect Surface Delta
             </span>
             <div className={`text-2xl font-bold mt-1 ${deltaPct > 0 ? 'text-rose-700' : 'text-emerald-700'}`}>
-              {deltaPct > 0 ? `+${deltaPct.toFixed(1)}%` : `${deltaPct.toFixed(1)}%`}
+              {!hasHistory ? '—' : deltaPct > 0 ? `+${deltaPct.toFixed(1)}%` : `${deltaPct.toFixed(1)}%`}
             </div>
             <span className="text-[11px] text-najdi-muted mt-1">
-              From {baselineArea.toFixed(1)}% to {latestArea.toFixed(1)}% affected area
+              {hasHistory ? `من ${baselineArea.toFixed(1)}% إلى ${latestArea.toFixed(1)}% من مساحة الصورة` : 'لا توجد مقارنة بعد'}
             </span>
           </div>
           <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${deltaPct > 0 ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}`}>
@@ -143,10 +147,10 @@ export default function HistoricalMonitoringPage() {
               Evolution Velocity
             </span>
             <div className="text-base font-bold text-najdi-dark mt-1">
-              {deltaPct > 10 ? 'Active Progression' : 'Stable Micro-variation'}
+              {!hasHistory ? '—' : deltaPct > 10 ? 'زيادة تحتاج تحقق المختص' : 'لا زيادة ملحوظة'}
             </div>
             <span className="text-[11px] text-amber-700 font-medium mt-1 block">
-              Inspection Interval: ~120 days
+              {intervalDays !== null ? `المدة بين الفحصين: ${intervalDays} يوماً` : 'المدة بين الفحصين: —'}
             </span>
           </div>
           <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
@@ -165,7 +169,7 @@ export default function HistoricalMonitoringPage() {
             </span>
           </h2>
           <span className="text-xs bg-emerald-50 text-emerald-800 border border-emerald-200 font-semibold px-2.5 py-0.5 rounded-full">
-            Comparable Geometry Verified
+            مطابقة زاوية التصوير مسؤولية المختص
           </span>
         </div>
 
@@ -177,14 +181,14 @@ export default function HistoricalMonitoringPage() {
                 Baseline Inspection (T-0)
               </span>
               <span className="text-najdi-muted font-mono">
-                {baseline?.inspection_code || 'INSP-BASELINE-01'}
+                {baseline?.inspection_code || '—'}
               </span>
             </div>
 
             <div className="h-64 bg-black/90 rounded-lg overflow-hidden flex items-center justify-center relative">
               {baseline?.privacy_image_path ? (
                 <img
-                  src={`/storage/${baseline.privacy_image_path.split(/[/\\]/).pop()}`}
+                  src={baseline.privacy_image_path}
                   alt="Baseline Photo"
                   className="h-full w-full object-contain"
                 />
@@ -192,13 +196,13 @@ export default function HistoricalMonitoringPage() {
                 <div className="text-gray-400 text-xs">Baseline photograph on file</div>
               )}
               <span className="absolute bottom-2 left-2 bg-black/70 text-white text-[10px] px-2 py-0.5 rounded">
-                Date: {baseline?.created_at?.slice(0, 10) || '2026-01-15'}
+                Date: {baseline?.created_at?.slice(0, 10) || '—'}
               </span>
             </div>
 
             <div className="text-xs text-gray-700">
               <p><b>Measured Defect Area:</b> {baselineArea.toFixed(2)}% of wall surface</p>
-              <p><b>Recorded Severity:</b> <Badge variant="severity" value="Moderate" /></p>
+              <p><b>Recorded Severity:</b> <Badge variant="severity" value={(baseline as any)?.damage_level || 'Low'} /></p>
             </div>
           </div>
 
@@ -209,14 +213,14 @@ export default function HistoricalMonitoringPage() {
                 Current Inspection (T-1)
               </span>
               <span className="text-najdi-muted font-mono">
-                {latest?.inspection_code || 'INSP-CURRENT-02'}
+                {latest?.inspection_code || '—'}
               </span>
             </div>
 
             <div className="h-64 bg-black/90 rounded-lg overflow-hidden flex items-center justify-center relative">
-              {latest?.detections?.[0]?.mask_path ? (
+              {(latest?.detections?.[0]?.mask_path || latest?.privacy_image_path) ? (
                 <img
-                  src={`/storage/${latest.detections[0].mask_path.split(/[/\\]/).pop()}`}
+                  src={latest.detections?.[0]?.mask_path || latest.privacy_image_path}
                   alt="Current Inspection Mask"
                   className="h-full w-full object-contain"
                 />
@@ -224,13 +228,13 @@ export default function HistoricalMonitoringPage() {
                 <div className="text-gray-400 text-xs">Current photograph &amp; mask</div>
               )}
               <span className="absolute bottom-2 left-2 bg-najdi-green text-white text-[10px] px-2 py-0.5 rounded">
-                Date: {latest?.created_at?.slice(0, 10) || '2026-11-12'}
+                Date: {latest?.created_at?.slice(0, 10) || '—'}
               </span>
             </div>
 
             <div className="text-xs text-gray-700">
               <p><b>Measured Defect Area:</b> {latestArea.toFixed(2)}% of wall surface</p>
-              <p><b>Recorded Severity:</b> <Badge variant="severity" value={latest?.detections?.[0]?.preliminary_severity || 'High'} /></p>
+              <p><b>Recorded Severity:</b> <Badge variant="severity" value={(latest as any)?.damage_level || 'Low'} /></p>
             </div>
           </div>
         </div>
@@ -239,13 +243,12 @@ export default function HistoricalMonitoringPage() {
         <div className="p-4 bg-amber-50/70 border border-amber-300 rounded-lg text-xs text-amber-950 space-y-1">
           <span className="font-bold block flex items-center gap-1.5 text-amber-900">
             <AlertTriangle className="w-4 h-4 text-amber-700" />
-            <span>Agent 8 Technical Temporal Assessment:</span>
+            <span>تقييم مِيزان للتغير الزمني:</span>
           </span>
           <p>
-            Keypoint homography established {hasHistory ? 'comparable framing' : 'sufficient calibration'} with an alignment confidence of 87.5%.
-            {deltaPct > 10
-              ? ` Longitudinal comparison indicates +${deltaPct.toFixed(1)}% expansion in surface crack/erosion boundary, likely accelerated by unchanneled rainfall runoff.`
-              : ' Longitudinal comparison shows stable fabric with variations within acceptable seasonal moisture fluctuation tolerances.'}
+            {hasHistory
+              ? `المساحة المتأثرة تغيرت من ${baselineArea.toFixed(1)}% إلى ${latestArea.toFixed(1)}% خلال ${intervalDays ?? '—'} يوماً. قد تختلف الصورتان في الزاوية والمسافة، لذا تعد المقارنة مؤشراً أولياً يؤكده المختص بالمعاينة.`
+              : 'يلزم فحصان على الأقل لهذا المعلم لإجراء المقارنة الزمنية.'}
           </p>
         </div>
       </div>
@@ -282,7 +285,7 @@ export default function HistoricalMonitoringPage() {
 
                 <div className="flex items-center gap-3 pt-2 text-[11px] text-najdi-muted border-t border-najdi-border/50">
                   <span>Detections: <b>{insp.detections?.length || 0}</b></span>
-                  <span>Quality: <b>{insp.quality_classification || 'Acceptable'}</b></span>
+                  <span>Quality: <b>{insp.quality_classification || '—'}</b></span>
                   <Link
                     href={`/analysis?id=${insp.id}`}
                     className="text-najdi-green font-semibold hover:underline ml-auto flex items-center gap-1"

@@ -47,7 +47,7 @@ const PRESET_TESTS: PresetTest[] = [
     categoryEn: 'Sound Fabric',
     descriptionAr: 'واجهة طينية نجدية سليمة؛ لياسة متماسكة ولا توجد شقوق أو رطوبة صاعدة.',
     descriptionEn: 'Stable Najdi earthen wall with intact mud render, zero active cracks, and clean base.',
-    previewUrl: 'https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?auto=format&fit=crop&w=800&q=80',
+    previewUrl: '/__theme/s_sound.jpg',
     expectedClass: 'Sound Heritage Surface'
   },
   {
@@ -58,7 +58,7 @@ const PRESET_TESTS: PresetTest[] = [
     categoryEn: 'Structural Cracks',
     descriptionAr: 'شق رأسي نافذ في مداميك اللِبن الطيني ناتج عن هبوط تفاضلي في الأساسات الحجرية.',
     descriptionEn: 'Deep vertical shear fracture crossing mud-brick courses caused by foundation differential settlement.',
-    previewUrl: 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=80',
+    previewUrl: '/__theme/s_major_crack.jpg',
     expectedClass: 'Cracks'
   },
   {
@@ -69,7 +69,7 @@ const PRESET_TESTS: PresetTest[] = [
     categoryEn: 'Surface Fissures',
     descriptionAr: 'تشققات دقيقة ناتجة عن انكماش الجفاف في طبقة اللياسة الطينية الخارجية.',
     descriptionEn: 'Fine hairline shrinkage fissures in external mud-straw render (< 3mm width).',
-    previewUrl: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80',
+    previewUrl: '/__theme/s_minor_crack.jpg',
     expectedClass: 'Cracks'
   },
   {
@@ -80,7 +80,7 @@ const PRESET_TESTS: PresetTest[] = [
     categoryEn: 'Erosion & Wash',
     descriptionAr: 'أخاديد رأسية عميقة في السطح الطيني ناتجة عن جريان مياه الأمطار الشديدة وغياب المرازيب.',
     descriptionEn: 'Vertical wash grooves and surface ablation from desert rainstorms and unchanneled roof runoff.',
-    previewUrl: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80',
+    previewUrl: '/__theme/s_erosion.jpg',
     expectedClass: 'Erosion'
   },
   {
@@ -91,7 +91,7 @@ const PRESET_TESTS: PresetTest[] = [
     categoryEn: 'Plaster Delamination',
     descriptionAr: 'انفصال موضعي وتقشر في طبقة دهان النورة الجيرية البيضاء الواقية وجيوب هوائية خلف اللياسة.',
     descriptionEn: 'Flaking and spalling of protective lime wash (Nourah) with hollow sub-surface air pockets.',
-    previewUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+    previewUrl: '/__theme/s_delamination.jpg',
     expectedClass: 'Surface Coating Deterioration'
   },
   {
@@ -102,7 +102,7 @@ const PRESET_TESTS: PresetTest[] = [
     categoryEn: 'Dampness & Salts',
     descriptionAr: 'اسمرار داكن ناتج عن الرطوبة الصاعدة من وادي حنيفة وتزهير ملحي كبريتي على وجه الجدار.',
     descriptionEn: 'Sub-surface capillary moisture rising from limestone foundation with white salt efflorescence.',
-    previewUrl: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
+    previewUrl: '/__theme/s_moisture.jpg',
     expectedClass: 'Visible Moisture Indicator'
   },
   {
@@ -113,7 +113,7 @@ const PRESET_TESTS: PresetTest[] = [
     categoryEn: 'Compound Hazards',
     descriptionAr: 'تداخل شروخ إنشائية مع رطوبة قاعدية نشطة وفقدان لقوالب اللِبن الطيني بالقاعدة.',
     descriptionEn: 'Overlapping compound hazards: structural cracks intersecting rising dampness and mudbrick core loss.',
-    previewUrl: 'https://images.unsplash.com/photo-1584467735871-8e85353a8413?auto=format&fit=crop&w=800&q=80',
+    previewUrl: '/__theme/s_multi_hazard.jpg',
     expectedClass: 'Multi-Hazard'
   }
 ];
@@ -179,8 +179,8 @@ export default function TestLabPage() {
       // Execute 100% Client-Side Sequential 6-Agent AI Pipeline
       const fullResult = await runClientSidePipeline(
         img,
-        1,
-        'فاحص هيئة التراث الميداني',
+        { buildingId: 1, inspectorName: 'معمل الذكاء الاصطناعي', persist: !!file },
+        'معمل الذكاء الاصطناعي',
         (agent, stepDesc) => {
           setProgressMsg(`${agent}: ${stepDesc}`);
         }
@@ -194,7 +194,8 @@ export default function TestLabPage() {
           is_sound_wall: fullResult.detection.is_sound_wall,
           classification_ar: fullResult.summary.damage_level_ar,
           classification_en: fullResult.summary.damage_level,
-          confidence_score: 0.92,
+          confidence_score: fullResult.detection.mean_confidence,
+          overall_confidence: fullResult.detection.mean_confidence,
           quality_score: fullResult.quality.score,
           total_affected_area_percentage: fullResult.summary.affected_area_percentage
         },
@@ -203,13 +204,13 @@ export default function TestLabPage() {
         quality_analysis: fullResult.quality,
         mask_image_url: fullResult.detection.composite_mask_data_url,
         facade_schematic: {
-          building_code: 'TUR-DIR-01',
-          facade_name_ar: 'واجهة حي الطريف الغربية',
-          elevation_height_meters: 8.5,
+          building_code: '—',
+          facade_name_ar: 'الصورة المرفوعة (تقسيم نسبي إلى ثلاثة أجزاء)',
+          elevation_height_meters: null,
           zones_summary: [
-            { zone_name_ar: 'الشرفات العلوية ومرازيب الأثل', zone_name_en: 'Upper Parapet', elevation_range: '6.0m - 8.5m', detections_count: fullResult.severity.analyzed_detections.filter(d => d.analytical_zone.id === 'upper').length },
-            { zone_name_ar: 'بدن الجدار الطيني والأعتاب', zone_name_en: 'Mid-Wall Plane', elevation_range: '2.5m - 6.0m', detections_count: fullResult.severity.analyzed_detections.filter(d => d.analytical_zone.id === 'mid').length },
-            { zone_name_ar: 'الأساس والرداء الحجري', zone_name_en: 'Stone Foundation', elevation_range: '0.0m - 2.5m', detections_count: fullResult.severity.analyzed_detections.filter(d => d.analytical_zone.id === 'lower').length }
+            { zone_name_ar: 'الشرفات العلوية ومرازيب الأثل', zone_name_en: 'Upper Parapet', elevation_range: 'الثلث العلوي من الصورة', detections_count: fullResult.severity.analyzed_detections.filter(d => d.analytical_zone.id === 'upper').length },
+            { zone_name_ar: 'بدن الجدار الطيني والأعتاب', zone_name_en: 'Mid-Wall Plane', elevation_range: 'الثلث الأوسط من الصورة', detections_count: fullResult.severity.analyzed_detections.filter(d => d.analytical_zone.id === 'mid').length },
+            { zone_name_ar: 'الأساس والرداء الحجري', zone_name_en: 'Stone Foundation', elevation_range: 'الثلث السفلي من الصورة', detections_count: fullResult.severity.analyzed_detections.filter(d => d.analytical_zone.id === 'lower').length }
           ]
         },
         persisted_record: fullResult.persisted_record
@@ -396,7 +397,7 @@ export default function TestLabPage() {
                     <div className="absolute inset-3 border-2 border-emerald-500 rounded-lg pointer-events-none bg-emerald-500/10 flex items-start justify-start p-3">
                       <div className="bg-emerald-700/90 text-white text-[11px] font-bold px-3 py-1 rounded shadow-md flex items-center gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300" />
-                        <span>{isRTL ? 'جدار تراثي سليم ومستقر (96%)' : 'Sound Heritage Surface (96%)'}</span>
+                        <span>{isRTL ? 'لم يرصد النموذج تلفاً، ويعتمد المختص السلامة' : 'No damage detected by the model; specialist confirms'}</span>
                       </div>
                     </div>
                   ) : (
@@ -492,7 +493,7 @@ export default function TestLabPage() {
                   </span>
                 </div>
                 <span className="text-[10px] font-mono text-stone-500 bg-white px-2 py-0.5 rounded border border-stone-200">
-                  {analysisResult.facade_schematic.facade_name_ar || 'واجهة المبنى التراثي'} ({analysisResult.facade_schematic.elevation_height_meters}m)
+                  {analysisResult.facade_schematic.facade_name_ar || 'واجهة المبنى التراثي'}
                 </span>
               </div>
               <div className="space-y-1.5 pt-1">
@@ -586,7 +587,7 @@ export default function TestLabPage() {
                   {t('lab.confidence')}
                 </span>
                 <span className="text-base font-bold text-najdi-dark">
-                  {Math.round((analysisResult?.condition_summary?.overall_confidence || 0.92) * 100)}%
+                  {analysisResult?.condition_summary?.overall_confidence != null ? `${Math.round(analysisResult.condition_summary.overall_confidence * 100)}%` : '—'}
                 </span>
               </div>
               <div className="p-2.5 rounded-lg bg-stone-50 border border-stone-100">
@@ -628,7 +629,7 @@ export default function TestLabPage() {
                         </div>
                         <span className="text-[10px] text-stone-500 block mt-0.5">
                           {isRTL ? d.sub_type_ar : d.sub_type}
-                          {d.estimated_crack_length_cm && ` • ~${d.estimated_crack_length_cm} cm`}
+                          {d.estimated_crack_length_cm != null ? ` • ≈ ${d.estimated_crack_length_cm} سم` : d.crack_extent_pct != null ? ` • امتداد ${d.crack_extent_pct}% من قطر الصورة` : ''}
                         </span>
                       </div>
                       <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
