@@ -1,0 +1,167 @@
+{
+  "triangular_window": {
+    "gt": 0,
+    "pred": 0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "threshold": 0.25,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "det_accuracy": 0.0
+  },
+  "najdi_wooden_door": {
+    "gt": 0,
+    "pred": 0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "threshold": 0.25,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "det_accuracy": 0.0
+  },
+  "stone_foundation": {
+    "gt": 26,
+    "pred": 27,
+    "tp": 18,
+    "fp": 9,
+    "fn": 8,
+    "threshold": 0.25,
+    "precision": 66.67,
+    "recall": 69.23,
+    "f1": 67.92,
+    "det_accuracy": 51.43
+  },
+  "crenel_battlement": {
+    "gt": 12,
+    "pred": 10,
+    "tp": 10,
+    "fp": 0,
+    "fn": 2,
+    "threshold": 0.4,
+    "precision": 100.0,
+    "recall": 83.33,
+    "f1": 90.91,
+    "det_accuracy": 83.33
+  },
+  "gypsum_decor": {
+    "gt": 6,
+    "pred": 11,
+    "tp": 6,
+    "fp": 5,
+    "fn": 0,
+    "threshold": 0.4,
+    "precision": 54.55,
+    "recall": 100.0,
+    "f1": 70.59,
+    "det_accuracy": 54.55
+  },
+  "structural_crack": {
+    "gt": 81,
+    "pred": 54,
+    "tp": 14,
+    "fp": 40,
+    "fn": 67,
+    "threshold": 0.15,
+    "precision": 25.93,
+    "recall": 17.28,
+    "f1": 20.74,
+    "det_accuracy": 11.57
+  },
+  "_overall": {
+    "tp": 48,
+    "fp": 54,
+    "fn": 77,
+    "precision": 47.06,
+    "recall": 38.4,
+    "f1": 42.29,
+    "det_accuracy": 26.82
+  },
+  "_image_level_crack": {
+    "tp": 14,
+    "fp": 0,
+    "fn": 14,
+    "tn": 0,
+    "n_images": 28,
+    "accuracy": 50.0
+  },
+  "_confusion_matrix": {
+    "labels": [
+      "triangular_window",
+      "najdi_wooden_door",
+      "stone_foundation",
+      "crenel_battlement",
+      "gypsum_decor",
+      "structural_crack",
+      "background"
+    ],
+    "rows_gt_cols_pred": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        18,
+        0,
+        3,
+        1,
+        4
+      ],
+      [
+        0,
+        0,
+        0,
+        10,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        14,
+        67
+      ],
+      [
+        0,
+        0,
+        9,
+        0,
+        2,
+        39,
+        0
+      ]
+    ]
+  }
+}
