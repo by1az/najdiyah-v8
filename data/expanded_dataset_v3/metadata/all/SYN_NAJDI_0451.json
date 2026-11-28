@@ -1,0 +1,46 @@
+{
+  "image_id": "SYN_NAJDI_0451",
+  "filename": "SYN_NAJDI_0451.jpg",
+  "type": "Synthetic",
+  "provenance": "procedural_fractal_physics_synthesis_v3",
+  "split": "train",
+  "condition": "damaged",
+  "damage_taxonomy_types": [
+    "DMG-001",
+    "DMG-002",
+    "DMG-003"
+  ],
+  "yolo_box_count": 2,
+  "yolo_boxes": [
+    {
+      "class_id": 2,
+      "class_name": "stone_foundation",
+      "bbox_yolo": [
+        0.5,
+        0.8859375,
+        1.0,
+        0.228125
+      ]
+    },
+    {
+      "class_id": 5,
+      "class_name": "structural_crack",
+      "bbox_yolo": [
+        0.25,
+        0.45625,
+        0.125,
+        0.490625
+      ]
+    }
+  ],
+  "capture_environment": {
+    "lighting_type": "overcast",
+    "sun_elevation_deg": 43,
+    "has_natural_bedding_joints": true,
+    "resolution": [
+      640,
+      640
+    ]
+  },
+  "quality_status": "verified_procedural_ground_truth"
+}

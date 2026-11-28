@@ -1,0 +1,5 @@
+Image,Resolution,Category,FP_YOLO_Standard,FP_BASEERAH_Supervised_AI,Heuristic_Candidates_Isolated,Classified_Sound_Wall
+yolo_turaif_0133.jpg,640x640,Standard (640px),0,0,0,True
+yolo_turaif_0144.jpg,640x640,Standard (640px),0,0,0,True
+diriyah_traditional_mud_facade_10.jpg,2275x1323,High-Res (>2000px),5,5,27,False
+diriyah_traditional_mud_facade_11.jpg,2448x2448,High-Res (>2000px),1,1,20,False

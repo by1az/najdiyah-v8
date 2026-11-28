@@ -1,0 +1,46 @@
+{
+  "image_id": "SYN_NAJDI_0815",
+  "filename": "SYN_NAJDI_0815.jpg",
+  "type": "Synthetic",
+  "provenance": "procedural_fractal_physics_synthesis_v3",
+  "split": "val",
+  "condition": "damaged",
+  "damage_taxonomy_types": [
+    "DMG-001",
+    "DMG-003",
+    "DMG-004"
+  ],
+  "yolo_box_count": 2,
+  "yolo_boxes": [
+    {
+      "class_id": 0,
+      "class_name": "triangular_window",
+      "bbox_yolo": [
+        0.5609375,
+        0.384375,
+        0.115625,
+        0.115625
+      ]
+    },
+    {
+      "class_id": 5,
+      "class_name": "structural_crack",
+      "bbox_yolo": [
+        0.25,
+        0.3859375,
+        0.415625,
+        0.084375
+      ]
+    }
+  ],
+  "capture_environment": {
+    "lighting_type": "raking",
+    "sun_elevation_deg": 21,
+    "has_natural_bedding_joints": false,
+    "resolution": [
+      640,
+      640
+    ]
+  },
+  "quality_status": "verified_procedural_ground_truth"
+}

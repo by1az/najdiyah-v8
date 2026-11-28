@@ -1,0 +1,5 @@
+Configuration,Ground_Truth_Cracks,Predicted_Boxes,True_Positives (TP),False_Positives (FP),False_Negatives (FN),Precision_pct,Recall_pct,F1_Score_pct
+1. YOLO V2 Standard,40,46,12,34,28,26.09,30.0,27.91
+2. YOLO V2 + Sliced,40,81,13,68,27,16.05,32.5,21.49
+3. YOLO V2 + Sliced + OpenCV,40,120,13,107,27,10.83,32.5,16.25
+4. BASEERAH Hybrid Complete,40,82,9,73,31,10.98,22.5,14.75

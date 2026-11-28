@@ -1,0 +1,82 @@
+{
+  "image_id": "SYN_NAJDI_0436",
+  "filename": "SYN_NAJDI_0436.jpg",
+  "type": "Synthetic",
+  "provenance": "procedural_fractal_physics_synthesis_v3",
+  "split": "train",
+  "condition": "sound",
+  "damage_taxonomy_types": [],
+  "yolo_box_count": 6,
+  "yolo_boxes": [
+    {
+      "class_id": 3,
+      "class_name": "crenel_battlement",
+      "bbox_yolo": [
+        0.125,
+        0.065625,
+        0.125,
+        0.13125
+      ]
+    },
+    {
+      "class_id": 3,
+      "class_name": "crenel_battlement",
+      "bbox_yolo": [
+        0.375,
+        0.065625,
+        0.125,
+        0.13125
+      ]
+    },
+    {
+      "class_id": 3,
+      "class_name": "crenel_battlement",
+      "bbox_yolo": [
+        0.625,
+        0.065625,
+        0.125,
+        0.13125
+      ]
+    },
+    {
+      "class_id": 3,
+      "class_name": "crenel_battlement",
+      "bbox_yolo": [
+        0.875,
+        0.065625,
+        0.125,
+        0.13125
+      ]
+    },
+    {
+      "class_id": 4,
+      "class_name": "gypsum_decor",
+      "bbox_yolo": [
+        0.4859375,
+        0.321875,
+        0.83125,
+        0.078125
+      ]
+    },
+    {
+      "class_id": 0,
+      "class_name": "triangular_window",
+      "bbox_yolo": [
+        0.6,
+        0.3765625,
+        0.0875,
+        0.0875
+      ]
+    }
+  ],
+  "capture_environment": {
+    "lighting_type": "direct",
+    "sun_elevation_deg": 16,
+    "has_natural_bedding_joints": true,
+    "resolution": [
+      640,
+      640
+    ]
+  },
+  "quality_status": "verified_procedural_ground_truth"
+}

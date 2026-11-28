@@ -1,0 +1,45 @@
+{
+  "image_id": "SYN_NAJDI_0123",
+  "filename": "SYN_NAJDI_0123.jpg",
+  "type": "Synthetic",
+  "provenance": "procedural_fractal_physics_synthesis_v3",
+  "split": "train",
+  "condition": "damaged",
+  "damage_taxonomy_types": [
+    "DMG-001",
+    "DMG-002"
+  ],
+  "yolo_box_count": 2,
+  "yolo_boxes": [
+    {
+      "class_id": 4,
+      "class_name": "gypsum_decor",
+      "bbox_yolo": [
+        0.5203125,
+        0.27265625,
+        0.659375,
+        0.0421875
+      ]
+    },
+    {
+      "class_id": 5,
+      "class_name": "structural_crack",
+      "bbox_yolo": [
+        0.575,
+        0.37734375,
+        0.046875,
+        0.3984375
+      ]
+    }
+  ],
+  "capture_environment": {
+    "lighting_type": "overcast",
+    "sun_elevation_deg": 75,
+    "has_natural_bedding_joints": false,
+    "resolution": [
+      640,
+      640
+    ]
+  },
+  "quality_status": "verified_procedural_ground_truth"
+}

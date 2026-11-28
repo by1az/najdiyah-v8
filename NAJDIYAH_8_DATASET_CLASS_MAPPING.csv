@@ -1,0 +1,10 @@
+Class_Index,YOLO_Class_Name,Model_Internal_Name,Category_Type,Taxonomy_Code,Trained_In_YOLO_V3,YOLO_Train_Boxes,COCO_Annotations,Dataset_YAML_Match,System_Display_Name_Ar,System_Detection_Modality
+0,triangular_window,triangular_window,Architectural Element,N/A,Yes,194,248,Yes,نافذة / فرجة مثلثية,Track A (Supervised YOLO)
+1,najdi_wooden_door,najdi_wooden_door,Architectural Element,N/A,Yes,38,48,Yes,باب خشبي نجدي تراثي,Track A (Supervised YOLO)
+2,stone_foundation,stone_foundation,Architectural Element,DMG-008 (Base),Yes,480,487,Yes,أساسات حجرية,Track A (Supervised YOLO)
+3,crenel_battlement,crenel_battlement,Architectural Element,N/A,Yes,587,679,Yes,شرفات مسننة,Track A (Supervised YOLO)
+4,gypsum_decor,gypsum_decor,Architectural Element,N/A,Yes,203,228,Yes,زخارف وحليات جصية,Track A (Supervised YOLO)
+5,structural_crack,structural_crack,Damage Defect,DMG-001 (Cracks),Yes,696,514,Yes,تصدع / شق إنشائي,Track A (Supervised YOLO)
+6,plaster_peeling,Not in YOLO model,Damage Defect,DMG-002 (Plaster),NO (Omitted from YOLO .txt),0,0,NO,تقشر اللياسة / النورة,Track B (Heuristic Candidate / OpenCV)
+7,moisture_damage,Not in YOLO model,Damage Defect,DMG-003 (Moisture),NO (Omitted from YOLO .txt),0,0,NO,رطوبة وتملح سطحي,Track B (Heuristic Candidate / OpenCV)
+8,mud_erosion,Not in YOLO model,Damage Defect,DMG-004 (Erosion),NO (Omitted from YOLO .txt),0,0,NO,تعرية ونحر طيني,Track B (Heuristic Candidate / OpenCV)

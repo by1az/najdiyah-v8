@@ -1,0 +1,14 @@
+# Najdiyah 8 Unified Dataset v3 (Real + Synthetic)
+path: C:/Users/sdfra/Desktop/byader/najdiyah-8/data/najdiyah_expanded_unified_v3
+train: images/train
+val: images/val
+test: images/test
+
+nc: 6
+names:
+  0: triangular_window
+  1: najdi_wooden_door
+  2: stone_foundation
+  3: crenel_battlement
+  4: gypsum_decor
+  5: structural_crack

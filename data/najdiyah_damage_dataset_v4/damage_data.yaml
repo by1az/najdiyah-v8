@@ -1,0 +1,15 @@
+# Najdiyah Dedicated Mud Damage Detection Dataset (Task B)
+path: C:/Users/sdfra/Desktop/byader/najdiyah-8/data/najdiyah_damage_dataset_v4
+train: images/train
+val: images/val
+
+nc: 8
+names:
+  0: cracks
+  1: plaster_peeling
+  2: moisture_damage
+  3: mud_erosion
+  4: material_loss
+  5: surface_deterioration
+  6: salt_efflorescence
+  7: base_erosion

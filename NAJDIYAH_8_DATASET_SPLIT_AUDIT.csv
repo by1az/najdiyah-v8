@@ -1,0 +1,4 @@
+Split,Total_Images,Real_Images,Synthetic_Images,Zero_Box_Sound_Images,Non_Zero_Box_Images,Total_Bounding_Boxes,Boxes_Class_0_Window,Boxes_Class_1_Door,Boxes_Class_2_Foundation,Boxes_Class_3_Crenel,Boxes_Class_4_Gypsum,Boxes_Class_5_Crack,Images_Containing_Crack
+train,900,100,800,69,831,2198,194,38,480,587,203,696,508
+val,228,28,200,19,209,560,54,10,126,132,55,183,130
+test,16,16,0,0,16,64,0,0,16,4,4,40,14

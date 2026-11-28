@@ -1,0 +1,54 @@
+{
+  "image_id": "SYN_NAJDI_0818",
+  "filename": "SYN_NAJDI_0818.jpg",
+  "type": "Synthetic",
+  "provenance": "procedural_fractal_physics_synthesis_v3",
+  "split": "val",
+  "condition": "damaged",
+  "damage_taxonomy_types": [
+    "DMG-001"
+  ],
+  "yolo_box_count": 3,
+  "yolo_boxes": [
+    {
+      "class_id": 2,
+      "class_name": "stone_foundation",
+      "bbox_yolo": [
+        0.5,
+        0.83359375,
+        1.0,
+        0.3328125
+      ]
+    },
+    {
+      "class_id": 0,
+      "class_name": "triangular_window",
+      "bbox_yolo": [
+        0.571875,
+        0.3390625,
+        0.071875,
+        0.071875
+      ]
+    },
+    {
+      "class_id": 5,
+      "class_name": "structural_crack",
+      "bbox_yolo": [
+        0.49296875,
+        0.57421875,
+        0.1140625,
+        0.4609375
+      ]
+    }
+  ],
+  "capture_environment": {
+    "lighting_type": "overcast",
+    "sun_elevation_deg": 21,
+    "has_natural_bedding_joints": false,
+    "resolution": [
+      640,
+      640
+    ]
+  },
+  "quality_status": "verified_procedural_ground_truth"
+}

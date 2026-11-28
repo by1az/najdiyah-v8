@@ -1,0 +1,9 @@
+﻿damage_type_id,code,name_ar,name_en,color_hex,description_ar
+DMG-001,cracks,التشققات والشروخ,Cracks,#F4C542,انفصالات أو شقوق خطية في جسم الجدار أو طبقات التشطيب.
+DMG-002,plaster_peeling,تقشر النورة أو اللياسة,Plaster / Lime Plaster Peeling,#F28C28,انفصال أو تقشر طبقة النورة/اللياسة عن طبقة الجدار الطيني.
+DMG-003,moisture_damage,أضرار الرطوبة,Moisture Damage,#3B82F6,تغيرات أو تدهور في مادة الجدار مرتبطة بوجود الرطوبة أو انتقالها.
+DMG-004,mud_erosion,التعرية الطينية,Mud Erosion,#A16207,فقد تدريجي أو انحسار لمادة الطين بفعل عوامل بيئية أو مائية أو هوائية.
+DMG-005,material_loss,فقدان أجزاء من الجدار,Material Loss,#DC2626,غياب أو سقوط جزء من مادة الجدار أو أحد مكوناته.
+DMG-006,surface_deterioration,تدهور أو تآكل السطح,Surface Deterioration,#8B5CF6,ضعف أو تفكك تدريجي في الطبقة السطحية دون أن يكون بالضرورة فقداً عميقاً.
+DMG-007,salt_efflorescence,التزهير أو التملح,Salt Efflorescence,#06B6D4,ترسبات ملحية ظاهرة على السطح، غالباً على هيئة بلورات أو مسحوق أبيض.
+DMG-008,base_erosion,تآكل قاعدة الجدار,Wall Base Erosion,#0F766E,تعرية أو فقد في مادة الجدار عند الجزء السفلي القريب من مستوى الأرض.

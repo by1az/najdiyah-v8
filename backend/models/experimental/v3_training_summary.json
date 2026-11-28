@@ -1,0 +1,14 @@
+{
+  "model_version": "najdiyah_heritage_yolo_v3_expanded",
+  "timestamp": "2026-11-28 11:12:15",
+  "training_duration_sec": 981.3783586025238,
+  "dataset": "Najdiyah 8 Unified Dataset v3",
+  "train_images": 900,
+  "val_images": 228,
+  "test_images": 16,
+  "epochs": 5,
+  "batch_size": 16,
+  "imgsz": 512,
+  "device": "cpu",
+  "target_checkpoint": "C:\\Users\\sdfra\\Desktop\\byader\\najdiyah-8\\backend\\models\\experimental\\najdiyah_heritage_yolo_v3_expanded.pt"
+}

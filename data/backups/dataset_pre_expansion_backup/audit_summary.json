@@ -1,0 +1,36 @@
+{
+  "total_task3_images": 144,
+  "train_images": 100,
+  "val_images": 28,
+  "test_images": 16,
+  "class_names": {
+    "0": "triangular_window",
+    "1": "najdi_wooden_door",
+    "2": "stone_foundation",
+    "3": "crenel_battlement",
+    "4": "gypsum_decor",
+    "5": "structural_crack"
+  },
+  "box_counts_per_split": {
+    "train": {
+      "2": 93,
+      "5": 284,
+      "3": 28,
+      "4": 24
+    },
+    "val": {
+      "2": 26,
+      "5": 81,
+      "3": 12,
+      "4": 6
+    },
+    "test": {
+      "2": 16,
+      "5": 40,
+      "3": 4,
+      "4": 4
+    }
+  },
+  "duplicates": [],
+  "invalid_boxes": 0
+}

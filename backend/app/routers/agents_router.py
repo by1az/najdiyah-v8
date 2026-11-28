@@ -10,6 +10,7 @@ router = APIRouter(prefix="/api/agents", tags=["NAJDIYAH Intelligence Network & 
 orchestrator = najdiyah_orchestrator
 
 @router.get("/", response_model=NetworkTopology)
+@router.get("/status", response_model=NetworkTopology)
 def get_agents_status(db: Session = Depends(get_db)):
     """
     Returns live topology and execution status of the NAJDIYAH Intelligence Network:

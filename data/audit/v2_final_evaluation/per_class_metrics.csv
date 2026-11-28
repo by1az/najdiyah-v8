@@ -1,0 +1,7 @@
+Class_ID,Class_Name,Confidence_Threshold,Ground_Truth_Instances,Predicted_Instances,True_Positives (TP),False_Positives (FP),False_Negatives (FN),Precision_pct,Recall_pct,F1_Score_pct,AP50_pct,AP50_95_pct,Data_Status
+0,triangular_window,0.25,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,Untrained (0 samples)
+1,najdi_wooden_door,0.25,0,0,0,0,0,0.0,0.0,0.0,0.0,0.0,Untrained (0 samples)
+2,stone_foundation,0.15,16,19,13,6,3,68.42,81.25,74.29,99.5,91.61,Adequate
+3,crenel_battlement,0.1,4,7,4,3,0,57.14,100.0,72.73,80.75,43.46,Sparse
+4,gypsum_decor,0.2,4,3,1,2,3,33.33,25.0,28.57,64.78,51.36,Sparse
+5,structural_crack,0.015,40,46,12,34,28,26.09,30.0,27.91,9.64,3.41,Adequate

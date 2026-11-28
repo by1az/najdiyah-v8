@@ -1,0 +1,5 @@
+Configuration,Ground_Truth,Predictions,TP,FP,FN,Precision_pct,Recall_pct,F1_Score_pct,Horizontal_TP,Vertical_TP,Diagonal_TP
+1. YOLO V2 Standard (Production Baseline),40,46,12,34,28,26.09,30.0,27.91,12,0,0
+"2. YOLO V2 + Fixed Sliced (NMS=0.25, imgsz=512)",40,58,13,45,27,22.41,32.5,26.53,13,0,0
+3. BASEERAH Supervised AI Track (Separated),40,46,12,34,28,26.09,30.0,27.91,12,0,0
+4. BASEERAH Supervised + Flagged Review Layer,40,58,12,46,28,20.69,30.0,24.49,12,0,0

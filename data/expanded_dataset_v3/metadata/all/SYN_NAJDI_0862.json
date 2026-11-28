@@ -1,0 +1,75 @@
+{
+  "image_id": "SYN_NAJDI_0862",
+  "filename": "SYN_NAJDI_0862.jpg",
+  "type": "Synthetic",
+  "provenance": "procedural_fractal_physics_synthesis_v3",
+  "split": "val",
+  "condition": "damaged",
+  "damage_taxonomy_types": [
+    "DMG-001",
+    "DMG-004"
+  ],
+  "yolo_box_count": 5,
+  "yolo_boxes": [
+    {
+      "class_id": 3,
+      "class_name": "crenel_battlement",
+      "bbox_yolo": [
+        0.125,
+        0.07421875,
+        0.125,
+        0.1484375
+      ]
+    },
+    {
+      "class_id": 3,
+      "class_name": "crenel_battlement",
+      "bbox_yolo": [
+        0.375,
+        0.07421875,
+        0.125,
+        0.1484375
+      ]
+    },
+    {
+      "class_id": 3,
+      "class_name": "crenel_battlement",
+      "bbox_yolo": [
+        0.625,
+        0.07421875,
+        0.125,
+        0.1484375
+      ]
+    },
+    {
+      "class_id": 3,
+      "class_name": "crenel_battlement",
+      "bbox_yolo": [
+        0.875,
+        0.07421875,
+        0.125,
+        0.1484375
+      ]
+    },
+    {
+      "class_id": 5,
+      "class_name": "structural_crack",
+      "bbox_yolo": [
+        0.47109375,
+        0.26015625,
+        0.5359375,
+        0.0828125
+      ]
+    }
+  ],
+  "capture_environment": {
+    "lighting_type": "direct",
+    "sun_elevation_deg": 50,
+    "has_natural_bedding_joints": false,
+    "resolution": [
+      640,
+      640
+    ]
+  },
+  "quality_status": "verified_procedural_ground_truth"
+}

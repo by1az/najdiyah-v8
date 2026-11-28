@@ -1,0 +1,42 @@
+{
+  "image_id": "SYN_NAJDI_0060",
+  "filename": "SYN_NAJDI_0060.jpg",
+  "type": "Synthetic",
+  "provenance": "procedural_fractal_physics_synthesis_v3",
+  "split": "train",
+  "condition": "sound",
+  "damage_taxonomy_types": [],
+  "yolo_box_count": 2,
+  "yolo_boxes": [
+    {
+      "class_id": 4,
+      "class_name": "gypsum_decor",
+      "bbox_yolo": [
+        0.6,
+        0.26875,
+        0.66875,
+        0.078125
+      ]
+    },
+    {
+      "class_id": 0,
+      "class_name": "triangular_window",
+      "bbox_yolo": [
+        0.3484375,
+        0.265625,
+        0.075,
+        0.075
+      ]
+    }
+  ],
+  "capture_environment": {
+    "lighting_type": "direct",
+    "sun_elevation_deg": 33,
+    "has_natural_bedding_joints": false,
+    "resolution": [
+      640,
+      640
+    ]
+  },
+  "quality_status": "verified_procedural_ground_truth"
+}

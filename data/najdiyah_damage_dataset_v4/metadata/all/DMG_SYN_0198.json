@@ -1,0 +1,39 @@
+{
+  "image_id": "DMG_SYN_0198",
+  "filename": "DMG_SYN_0198.jpg",
+  "split": "val",
+  "condition": "damaged",
+  "damage_types": [
+    "surface_deterioration",
+    "cracks"
+  ],
+  "damage_box_count": 2,
+  "yolo_boxes": [
+    {
+      "class_id": 5,
+      "class_code": "surface_deterioration",
+      "class_name_ar": "\u062a\u062f\u0647\u0648\u0631 \u0623\u0648 \u062a\u0622\u0643\u0644 \u0627\u0644\u0633\u0637\u062d",
+      "dmg_id": "DMG-006",
+      "bbox_yolo": [
+        0.684375,
+        0.76875,
+        0.3625,
+        0.3625
+      ]
+    },
+    {
+      "class_id": 0,
+      "class_code": "cracks",
+      "class_name_ar": "\u0627\u0644\u062a\u0634\u0642\u0642\u0627\u062a \u0648\u0627\u0644\u0634\u0631\u0648\u062e",
+      "dmg_id": "DMG-001",
+      "bbox_yolo": [
+        0.5578125,
+        0.5078125,
+        0.103125,
+        0.603125
+      ]
+    }
+  ],
+  "provenance": "procedural_damage_synthesizer_v4",
+  "quality_status": "verified_analytical_ground_truth"
+}

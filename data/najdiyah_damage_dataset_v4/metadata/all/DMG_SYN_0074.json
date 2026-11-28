@@ -1,0 +1,39 @@
+{
+  "image_id": "DMG_SYN_0074",
+  "filename": "DMG_SYN_0074.jpg",
+  "split": "train",
+  "condition": "damaged",
+  "damage_types": [
+    "plaster_peeling",
+    "mud_erosion"
+  ],
+  "damage_box_count": 2,
+  "yolo_boxes": [
+    {
+      "class_id": 1,
+      "class_code": "plaster_peeling",
+      "class_name_ar": "\u062a\u0642\u0634\u0631 \u0627\u0644\u0646\u0648\u0631\u0629 \u0623\u0648 \u0627\u0644\u0644\u064a\u0627\u0633\u0629",
+      "dmg_id": "DMG-002",
+      "bbox_yolo": [
+        0.28828125,
+        0.3671875,
+        0.2890625,
+        0.28125
+      ]
+    },
+    {
+      "class_id": 3,
+      "class_code": "mud_erosion",
+      "class_name_ar": "\u0627\u0644\u062a\u0639\u0631\u064a\u0629 \u0627\u0644\u0637\u064a\u0646\u064a\u0629",
+      "dmg_id": "DMG-004",
+      "bbox_yolo": [
+        0.6,
+        0.6625,
+        0.271875,
+        0.1125
+      ]
+    }
+  ],
+  "provenance": "procedural_damage_synthesizer_v4",
+  "quality_status": "verified_analytical_ground_truth"
+}

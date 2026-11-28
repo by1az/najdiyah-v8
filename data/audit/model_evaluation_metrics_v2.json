@@ -1,0 +1,227 @@
+{
+  "Baseline (Deployed)": {
+    "per_class": {
+      "triangular_window": {
+        "gt_instances": 0,
+        "predicted_instances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "najdi_wooden_door": {
+        "gt_instances": 0,
+        "predicted_instances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "stone_foundation": {
+        "gt_instances": 16,
+        "predicted_instances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 16,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "crenel_battlement": {
+        "gt_instances": 4,
+        "predicted_instances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "gypsum_decor": {
+        "gt_instances": 4,
+        "predicted_instances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "structural_crack": {
+        "gt_instances": 40,
+        "predicted_instances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 40,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "latency_ms": 206.7,
+    "overall": {
+      "total_gt": 64,
+      "total_tp": 0,
+      "total_fp": 0,
+      "total_fn": 64,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "avg_latency_ms": 206.7
+    }
+  },
+  "Experimental v2 (Standard)": {
+    "per_class": {
+      "triangular_window": {
+        "gt_instances": 0,
+        "predicted_instances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "najdi_wooden_door": {
+        "gt_instances": 0,
+        "predicted_instances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "stone_foundation": {
+        "gt_instances": 16,
+        "predicted_instances": 19,
+        "tp": 14,
+        "fp": 5,
+        "fn": 2,
+        "precision": 73.68,
+        "recall": 87.5,
+        "f1": 80.0
+      },
+      "crenel_battlement": {
+        "gt_instances": 4,
+        "predicted_instances": 7,
+        "tp": 4,
+        "fp": 3,
+        "fn": 0,
+        "precision": 57.14,
+        "recall": 100.0,
+        "f1": 72.73
+      },
+      "gypsum_decor": {
+        "gt_instances": 4,
+        "predicted_instances": 4,
+        "tp": 1,
+        "fp": 3,
+        "fn": 3,
+        "precision": 25.0,
+        "recall": 25.0,
+        "f1": 25.0
+      },
+      "structural_crack": {
+        "gt_instances": 40,
+        "predicted_instances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 40,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "latency_ms": 107.21,
+    "overall": {
+      "total_gt": 64,
+      "total_tp": 19,
+      "total_fp": 11,
+      "total_fn": 45,
+      "precision": 63.33,
+      "recall": 29.69,
+      "f1": 40.43,
+      "avg_latency_ms": 107.21
+    }
+  },
+  "Experimental v2 (Sliced)": {
+    "per_class": {
+      "triangular_window": {
+        "gt_instances": 0,
+        "predicted_instances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "najdi_wooden_door": {
+        "gt_instances": 0,
+        "predicted_instances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "stone_foundation": {
+        "gt_instances": 16,
+        "predicted_instances": 34,
+        "tp": 15,
+        "fp": 19,
+        "fn": 1,
+        "precision": 44.12,
+        "recall": 93.75,
+        "f1": 60.0
+      },
+      "crenel_battlement": {
+        "gt_instances": 4,
+        "predicted_instances": 9,
+        "tp": 4,
+        "fp": 5,
+        "fn": 0,
+        "precision": 44.44,
+        "recall": 100.0,
+        "f1": 61.54
+      },
+      "gypsum_decor": {
+        "gt_instances": 4,
+        "predicted_instances": 5,
+        "tp": 2,
+        "fp": 3,
+        "fn": 2,
+        "precision": 40.0,
+        "recall": 50.0,
+        "f1": 44.44
+      },
+      "structural_crack": {
+        "gt_instances": 40,
+        "predicted_instances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 40,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "latency_ms": 587.85,
+    "overall": {
+      "total_gt": 64,
+      "total_tp": 21,
+      "total_fp": 27,
+      "total_fn": 43,
+      "precision": 43.75,
+      "recall": 32.81,
+      "f1": 37.5,
+      "avg_latency_ms": 587.85
+    }
+  }
+}

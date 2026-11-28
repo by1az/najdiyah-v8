@@ -549,8 +549,11 @@ function AnalysisContent() {
                       <span className="font-bold text-najdi-dark">{Math.round(selectedDetection.confidence * 100)}%</span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-najdi-muted block">{isRTL ? 'نسبة المساحة من الإطار' : 'Area %'}</span>
+                      <span className="text-[10px] text-najdi-muted block" title="نسبة بكسلات ثنائية الأبعاد ضمن إطار الصورة (2D Optical Frame Pixel Ratio) وليست مساحة مساحية بالمتر المربع">
+                        {isRTL ? 'نسبة المساحة المتأثرة ضمن الصورة (%)' : 'Image Area Affected (%)'}
+                      </span>
                       <span className="font-bold text-najdi-dark">{selectedDetection.affected_area_percentage}%</span>
+                      <span className="text-[9px] text-stone-600 block">(2D Pixel Ratio)</span>
                     </div>
                     <div>
                       <span className="text-[10px] text-najdi-muted block">{isRTL ? 'الأبعاد التقديرية' : 'Metric'}</span>
@@ -668,10 +671,12 @@ function AnalysisContent() {
                     <thead className="bg-najdi-cream text-najdi-muted uppercase tracking-wider border-b border-najdi-border">
                       <tr>
                         <th className="py-2.5 px-3">#</th>
-                        <th className="py-2.5 px-3">{isRTL ? 'نوع التلف المكتشف' : 'Damage Category'}</th>
+                        <th className="py-2.5 px-3">{isRTL ? 'نوع التلف ومسار الرصد' : 'Damage & Modality'}</th>
                         <th className="py-2.5 px-3">{isRTL ? 'المنطقة التحليلية' : 'Analytical Zone'}</th>
                         <th className="py-2.5 px-3">{isRTL ? 'مستوى الثقة' : 'Confidence'}</th>
-                        <th className="py-2.5 px-3">{isRTL ? 'المساحة / البعد' : 'Affected Metric'}</th>
+                        <th className="py-2.5 px-3" title="نسبة بكسلات ثنائية الأبعاد ضمن كادر الصورة (2D Pixel Ratio) وليست مساحة مساحية بالمتر المربع">
+                          {isRTL ? 'نسبة المساحة المتأثرة ضمن الصورة (%)' : 'Image Area Affected (%)'}
+                        </th>
                         <th className="py-2.5 px-3">{isRTL ? 'أولوية الفحص' : 'Preliminary Severity'}</th>
                         <th className="py-2.5 px-3">{isRTL ? 'الإجراء' : 'Action'}</th>
                       </tr>
@@ -680,6 +685,7 @@ function AnalysisContent() {
                       {visibleDetections.map((d, idx) => {
                         const isSelected = selectedDetection?.id === d.id;
                         const regionId = d.region_id || `D-${idx + 1 < 10 ? '0' : ''}${idx + 1}`;
+                        const isSupervised = d.is_supervised_ai !== false && (d.damage_class === 'Cracks' || d.damage_class === 'stone_foundation');
                         return (
                           <tr
                             key={d.id}
@@ -690,7 +696,18 @@ function AnalysisContent() {
                           >
                             <td className="py-3 px-3 font-mono text-najdi-dark">{regionId}</td>
                             <td className="py-3 px-3">
-                              <Badge variant="category" value={d.damage_class} />
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                <Badge variant="category" value={d.damage_class} />
+                                {isSupervised ? (
+                                  <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-medium border border-emerald-300">
+                                    {isRTL ? 'ذكاء اصطناعي مدرب' : 'Supervised AI'}
+                                  </span>
+                                ) : (
+                                  <span className="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-medium border border-amber-300">
+                                    {isRTL ? 'مرشح بصري خوارزمي' : 'Visual Candidate'}
+                                  </span>
+                                )}
+                              </div>
                               <span className="block text-[11px] text-stone-600 mt-0.5">
                                 {CHALLENGE_COLORS[d.damage_class]?.nameAr || d.damage_class}
                               </span>
@@ -702,7 +719,8 @@ function AnalysisContent() {
                               {Math.round(d.confidence * 100)}%
                             </td>
                             <td className="py-3 px-3 text-najdi-dark font-medium">
-                              {d.estimated_crack_length_cm ? `~${d.estimated_crack_length_cm} سم` : `${d.affected_area_percentage}% إطار`}
+                              <div>{d.affected_area_percentage}%</div>
+                              <div className="text-[9px] text-stone-600 font-normal">{isRTL ? '(نسبة كادر الصورة)' : '(2D Frame Ratio)'}</div>
                             </td>
                             <td className="py-3 px-3">
                               <Badge variant="severity" value={d.preliminary_severity} />

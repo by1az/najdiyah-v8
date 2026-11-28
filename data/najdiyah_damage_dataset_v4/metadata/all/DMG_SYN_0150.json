@@ -1,0 +1,39 @@
+{
+  "image_id": "DMG_SYN_0150",
+  "filename": "DMG_SYN_0150.jpg",
+  "split": "train",
+  "condition": "damaged",
+  "damage_types": [
+    "surface_deterioration",
+    "material_loss"
+  ],
+  "damage_box_count": 2,
+  "yolo_boxes": [
+    {
+      "class_id": 5,
+      "class_code": "surface_deterioration",
+      "class_name_ar": "\u062a\u062f\u0647\u0648\u0631 \u0623\u0648 \u062a\u0622\u0643\u0644 \u0627\u0644\u0633\u0637\u062d",
+      "dmg_id": "DMG-006",
+      "bbox_yolo": [
+        0.56875,
+        0.3578125,
+        0.28125,
+        0.284375
+      ]
+    },
+    {
+      "class_id": 4,
+      "class_code": "material_loss",
+      "class_name_ar": "\u0641\u0642\u062f\u0627\u0646 \u0623\u062c\u0632\u0627\u0621 \u0645\u0646 \u0627\u0644\u062c\u062f\u0627\u0631",
+      "dmg_id": "DMG-005",
+      "bbox_yolo": [
+        0.4921875,
+        0.36875,
+        0.153125,
+        0.153125
+      ]
+    }
+  ],
+  "provenance": "procedural_damage_synthesizer_v4",
+  "quality_status": "verified_analytical_ground_truth"
+}

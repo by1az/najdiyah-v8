@@ -1,0 +1,11 @@
+{
+  "image_id": "DMG_SYN_0203",
+  "filename": "DMG_SYN_0203.jpg",
+  "split": "val",
+  "condition": "sound_negative",
+  "damage_types": [],
+  "damage_box_count": 0,
+  "yolo_boxes": [],
+  "provenance": "procedural_damage_synthesizer_v4",
+  "quality_status": "verified_analytical_ground_truth"
+}

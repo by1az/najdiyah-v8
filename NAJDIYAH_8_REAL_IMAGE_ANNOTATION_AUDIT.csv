@@ -1,0 +1,174 @@
+Image_Filename,Scene_Group,Current_Source_Split,Annotation_Status,Identified_Damage_Types,Cracks_Annotated,Total_Boxes,Leakage_Risk,Audit_Notes
+diriyah_ruins_1970s_survey_01.jpg,Palace_Ruins,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+diriyah_ruins_1970s_survey_02.jpg,Palace_Ruins,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+diriyah_ruins_1970s_survey_03.jpg,Palace_Ruins,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+diriyah_ruins_1970s_survey_04.jpg,Palace_Ruins,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+diriyah_ruins_1970s_survey_05.jpg,Palace_Ruins,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+diriyah_traditional_mud_facade_10.jpg,General_Turaif_Corpus,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+diriyah_traditional_mud_facade_11.jpg,General_Turaif_Corpus,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+diriyah_traditional_mud_facade_12.jpg,General_Turaif_Corpus,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+masmak_fortress_corner_tower_07.jpg,Masmak_External_Reference,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+masmak_fortress_monument_06.jpg,Masmak_External_Reference,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+masmak_rear_tower_wall_28.jpg,Masmak_External_Reference,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+murabba_fortress_wall_26.jpg,General_Turaif_Corpus,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+sadus_heritage_village_mud_wall_08.jpg,General_Turaif_Corpus,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+sadus_historic_settlement_wall_09.jpg,General_Turaif_Corpus,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+salwa_palace_raw.jpg,Qasr_Salwa,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+turaif_defensive_tower_wall_04.jpg,Defensive_Tower,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+turaif_interior_court_wall_03.jpg,Interior_Courtyard,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+turaif_monumental_gateway_05.jpg,Monumental_Gateway,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+turaif_mosque_quarter_wall_10.jpg,Mosque_Quarter,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+turaif_mosque_quarter_wall_11.jpg,Mosque_Quarter,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+turaif_palace_perimeter_wall_07.jpg,Perimeter_Wall,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+turaif_palace_ruins_wall_02.jpg,Palace_Ruins,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+turaif_residential_lane_wall_06.jpg,Residential_Lane,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+turaif_saad_palace_quarter_08.jpg,Qasr_Saad,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+turaif_saad_palace_quarter_09.jpg,Qasr_Saad,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+turaif_salwa_monumental_facade.jpg,Qasr_Salwa,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+turaif_subalah_monument_12.jpg,Subalah_Monument,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+turaif_wadi_monumental_facade_27.jpg,Wadi_Facade,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+ushaiger_heritage_village_mud_wall_25.jpg,General_Turaif_Corpus,heritage_pool,SOUND_WALL,None,0,0,LOW,No damage boxes annotated; represents intact/sound mud surface or unannotated heritage scene
+yolo_turaif_0001.jpg,Turaif_Survey_Session_00,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0002.jpg,Turaif_Survey_Session_00,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0003.jpg,Turaif_Survey_Session_00,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0004.jpg,Turaif_Survey_Session_00,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0005.jpg,Turaif_Survey_Session_00,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0006.jpg,Turaif_Survey_Session_00,train,VERIFIED_CLEAR,DMG-001 (cracks),3,6,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0007.jpg,Turaif_Survey_Session_00,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0008.jpg,Turaif_Survey_Session_00,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0009.jpg,Turaif_Survey_Session_00,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0010.jpg,Turaif_Survey_Session_00,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0011.jpg,Turaif_Survey_Session_00,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0012.jpg,Turaif_Survey_Session_00,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0013.jpg,Turaif_Survey_Session_00,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0014.jpg,Turaif_Survey_Session_00,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0015.jpg,Turaif_Survey_Session_01,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0016.jpg,Turaif_Survey_Session_01,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0017.jpg,Turaif_Survey_Session_01,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0018.jpg,Turaif_Survey_Session_01,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0019.jpg,Turaif_Survey_Session_01,train,VERIFIED_CLEAR,DMG-001 (cracks),3,6,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0020.jpg,Turaif_Survey_Session_01,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0021.jpg,Turaif_Survey_Session_01,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0022.jpg,Turaif_Survey_Session_01,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0023.jpg,Turaif_Survey_Session_01,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0024.jpg,Turaif_Survey_Session_01,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0025.jpg,Turaif_Survey_Session_01,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0026.jpg,Turaif_Survey_Session_01,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0027.jpg,Turaif_Survey_Session_01,train,NEEDS_SPECIALIST_REVIEW,DMG-001 (cracks),3,4,CRITICAL_NEAR_DUPLICATE,Identified as cross-split near-duplicate in forensic audit (pixel diff < 0.7px); excluded from clean test
+yolo_turaif_0028.jpg,Turaif_Survey_Session_01,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0029.jpg,Turaif_Survey_Session_01,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0030.jpg,Turaif_Survey_Session_02,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0031.jpg,Turaif_Survey_Session_02,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0032.jpg,Turaif_Survey_Session_02,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0033.jpg,Turaif_Survey_Session_02,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0034.jpg,Turaif_Survey_Session_02,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0035.jpg,Turaif_Survey_Session_02,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0036.jpg,Turaif_Survey_Session_02,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0037.jpg,Turaif_Survey_Session_02,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0038.jpg,Turaif_Survey_Session_02,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0039.jpg,Turaif_Survey_Session_02,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0040.jpg,Turaif_Survey_Session_02,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0041.jpg,Turaif_Survey_Session_02,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0042.jpg,Turaif_Survey_Session_02,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0043.jpg,Turaif_Survey_Session_02,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0044.jpg,Turaif_Survey_Session_02,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0045.jpg,Turaif_Survey_Session_03,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0046.jpg,Turaif_Survey_Session_03,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0047.jpg,Turaif_Survey_Session_03,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0048.jpg,Turaif_Survey_Session_03,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0049.jpg,Turaif_Survey_Session_03,train,VERIFIED_CLEAR,DMG-001 (cracks),3,6,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0050.jpg,Turaif_Survey_Session_03,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0051.jpg,Turaif_Survey_Session_03,train,VERIFIED_CLEAR,DMG-001 (cracks),3,6,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0052.jpg,Turaif_Survey_Session_03,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0053.jpg,Turaif_Survey_Session_03,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0054.jpg,Turaif_Survey_Session_03,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0055.jpg,Turaif_Survey_Session_03,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0056.jpg,Turaif_Survey_Session_03,train,VERIFIED_CLEAR,DMG-001 (cracks),3,6,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0057.jpg,Turaif_Survey_Session_03,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0058.jpg,Turaif_Survey_Session_03,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0059.jpg,Turaif_Survey_Session_03,train,VERIFIED_CLEAR,DMG-001 (cracks),1,2,LOW,Ground truth contains 1 annotated structural cracks
+yolo_turaif_0060.jpg,Turaif_Survey_Session_04,train,VERIFIED_CLEAR,DMG-001 (cracks),2,3,LOW,Ground truth contains 2 annotated structural cracks
+yolo_turaif_0061.jpg,Turaif_Survey_Session_04,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0062.jpg,Turaif_Survey_Session_04,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0063.jpg,Turaif_Survey_Session_04,train,ARCHITECTURAL_FEATURE_ONLY,DMG-008 (base/foundation interface),0,1,LOW,Contains stone foundation annotation but zero damage annotations
+yolo_turaif_0064.jpg,Turaif_Survey_Session_04,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0065.jpg,Turaif_Survey_Session_04,train,VERIFIED_CLEAR,DMG-001 (cracks),3,3,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0066.jpg,Turaif_Survey_Session_04,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0067.jpg,Turaif_Survey_Session_04,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0068.jpg,Turaif_Survey_Session_04,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0069.jpg,Turaif_Survey_Session_04,train,VERIFIED_CLEAR,DMG-001 (cracks),3,6,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0070.jpg,Turaif_Survey_Session_04,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0071.jpg,Turaif_Survey_Session_04,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0072.jpg,Turaif_Survey_Session_04,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0073.jpg,Turaif_Survey_Session_04,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0074.jpg,Turaif_Survey_Session_04,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0075.jpg,Turaif_Survey_Session_05,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0076.jpg,Turaif_Survey_Session_05,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0077.jpg,Turaif_Survey_Session_05,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0078.jpg,Turaif_Survey_Session_05,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0079.jpg,Turaif_Survey_Session_05,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0080.jpg,Turaif_Survey_Session_05,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0081.jpg,Turaif_Survey_Session_05,train,VERIFIED_CLEAR,DMG-001 (cracks),3,6,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0082.jpg,Turaif_Survey_Session_05,train,VERIFIED_CLEAR,DMG-001 (cracks),3,6,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0083.jpg,Turaif_Survey_Session_05,train,VERIFIED_CLEAR,DMG-001 (cracks),3,6,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0084.jpg,Turaif_Survey_Session_05,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0085.jpg,Turaif_Survey_Session_05,train,VERIFIED_CLEAR,DMG-001 (cracks),3,6,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0086.jpg,Turaif_Survey_Session_05,train,ARCHITECTURAL_FEATURE_ONLY,DMG-008 (base/foundation interface),0,2,LOW,Contains stone foundation annotation but zero damage annotations
+yolo_turaif_0087.jpg,Turaif_Survey_Session_05,train,ARCHITECTURAL_FEATURE_ONLY,DMG-008 (base/foundation interface),0,2,LOW,Contains stone foundation annotation but zero damage annotations
+yolo_turaif_0088.jpg,Turaif_Survey_Session_05,train,VERIFIED_CLEAR,DMG-001 (cracks),3,6,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0089.jpg,Turaif_Survey_Session_05,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0090.jpg,Turaif_Survey_Session_06,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0091.jpg,Turaif_Survey_Session_06,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0092.jpg,Turaif_Survey_Session_06,train,NEEDS_SPECIALIST_REVIEW,DMG-001 (cracks),2,5,CRITICAL_NEAR_DUPLICATE,Identified as cross-split near-duplicate in forensic audit (pixel diff < 0.7px); excluded from clean test
+yolo_turaif_0093.jpg,Turaif_Survey_Session_06,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0094.jpg,Turaif_Survey_Session_06,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0095.jpg,Turaif_Survey_Session_06,train,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0096.jpg,Turaif_Survey_Session_06,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0097.jpg,Turaif_Survey_Session_06,train,ARCHITECTURAL_FEATURE_ONLY,DMG-008 (base/foundation interface),0,1,LOW,Contains stone foundation annotation but zero damage annotations
+yolo_turaif_0098.jpg,Turaif_Survey_Session_06,train,VERIFIED_CLEAR,DMG-001 (cracks),3,3,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0099.jpg,Turaif_Survey_Session_06,train,VERIFIED_CLEAR,DMG-001 (cracks),3,6,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0100.jpg,Turaif_Survey_Session_06,train,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0101.jpg,Turaif_Survey_Session_06,val,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0102.jpg,Turaif_Survey_Session_06,val,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0103.jpg,Turaif_Survey_Session_06,val,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0104.jpg,Turaif_Survey_Session_06,val,VERIFIED_CLEAR,DMG-001 (cracks),3,6,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0105.jpg,Turaif_Survey_Session_07,val,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0106.jpg,Turaif_Survey_Session_07,val,VERIFIED_CLEAR,DMG-001 (cracks),2,3,LOW,Ground truth contains 2 annotated structural cracks
+yolo_turaif_0107.jpg,Turaif_Survey_Session_07,val,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0108.jpg,Turaif_Survey_Session_07,val,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0109.jpg,Turaif_Survey_Session_07,val,VERIFIED_CLEAR,DMG-001 (cracks),1,3,LOW,Ground truth contains 1 annotated structural cracks
+yolo_turaif_0110.jpg,Turaif_Survey_Session_07,val,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0111.jpg,Turaif_Survey_Session_07,val,VERIFIED_CLEAR,DMG-001 (cracks),3,6,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0112.jpg,Turaif_Survey_Session_07,val,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0113.jpg,Turaif_Survey_Session_07,val,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0114.jpg,Turaif_Survey_Session_07,val,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0115.jpg,Turaif_Survey_Session_07,val,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0116.jpg,Turaif_Survey_Session_07,val,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0117.jpg,Turaif_Survey_Session_07,val,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0118.jpg,Turaif_Survey_Session_07,val,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0119.jpg,Turaif_Survey_Session_07,val,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0120.jpg,Turaif_Survey_Session_08,val,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0121.jpg,Turaif_Survey_Session_08,val,VERIFIED_CLEAR,DMG-001 (cracks),3,6,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0122.jpg,Turaif_Survey_Session_08,val,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0123.jpg,Turaif_Survey_Session_08,val,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0124.jpg,Turaif_Survey_Session_08,val,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0125.jpg,Turaif_Survey_Session_08,val,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0126.jpg,Turaif_Survey_Session_08,val,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0127.jpg,Turaif_Survey_Session_08,val,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0128.jpg,Turaif_Survey_Session_08,val,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0129.jpg,Turaif_Survey_Session_08,test,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0130.jpg,Turaif_Survey_Session_08,test,NEEDS_SPECIALIST_REVIEW,DMG-001 (cracks),2,5,CRITICAL_NEAR_DUPLICATE,Identified as cross-split near-duplicate in forensic audit (pixel diff < 0.7px); excluded from clean test
+yolo_turaif_0131.jpg,Turaif_Survey_Session_08,test,NEEDS_SPECIALIST_REVIEW,DMG-001 (cracks),3,4,CRITICAL_NEAR_DUPLICATE,Identified as cross-split near-duplicate in forensic audit (pixel diff < 0.7px); excluded from clean test
+yolo_turaif_0132.jpg,Turaif_Survey_Session_08,test,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0133.jpg,Turaif_Survey_Session_08,test,ARCHITECTURAL_FEATURE_ONLY,DMG-008 (base/foundation interface),0,1,LOW,Contains stone foundation annotation but zero damage annotations
+yolo_turaif_0134.jpg,Turaif_Survey_Session_08,test,VERIFIED_CLEAR,DMG-001 (cracks),2,3,LOW,Ground truth contains 2 annotated structural cracks
+yolo_turaif_0135.jpg,Turaif_Survey_Session_09,test,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0136.jpg,Turaif_Survey_Session_09,test,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0137.jpg,Turaif_Survey_Session_09,test,VERIFIED_CLEAR,DMG-001 (cracks),3,6,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0138.jpg,Turaif_Survey_Session_09,test,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0139.jpg,Turaif_Survey_Session_09,test,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0140.jpg,Turaif_Survey_Session_09,test,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0141.jpg,Turaif_Survey_Session_09,test,VERIFIED_CLEAR,DMG-001 (cracks),3,5,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0142.jpg,Turaif_Survey_Session_09,test,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0143.jpg,Turaif_Survey_Session_09,test,VERIFIED_CLEAR,DMG-001 (cracks),3,4,LOW,Ground truth contains 3 annotated structural cracks
+yolo_turaif_0144.jpg,Turaif_Survey_Session_09,test,ARCHITECTURAL_FEATURE_ONLY,DMG-008 (base/foundation interface),0,1,LOW,Contains stone foundation annotation but zero damage annotations

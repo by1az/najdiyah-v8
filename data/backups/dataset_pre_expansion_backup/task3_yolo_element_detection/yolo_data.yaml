@@ -1,0 +1,17 @@
+# Najdiyah At-Turaif Architectural Element Detection Dataset (v2.0)
+path: C:\Users\sdfra\Desktop\byader\data\najdiyah_turaif_v2\03_task_datasets\task3_yolo_element_detection
+train: images/train
+val: images/val
+test: images/test
+
+# Number of classes
+nc: 6
+
+# Class names
+names:
+  0: triangular_window
+  1: najdi_wooden_door
+  2: stone_foundation
+  3: crenel_battlement
+  4: gypsum_decor
+  5: structural_crack

@@ -1,0 +1,21 @@
+{
+  "image_id": "SYN_NAJDI_0960",
+  "filename": "SYN_NAJDI_0960.jpg",
+  "type": "Synthetic",
+  "provenance": "procedural_fractal_physics_synthesis_v3",
+  "split": "val",
+  "condition": "sound",
+  "damage_taxonomy_types": [],
+  "yolo_box_count": 0,
+  "yolo_boxes": [],
+  "capture_environment": {
+    "lighting_type": "direct",
+    "sun_elevation_deg": 63,
+    "has_natural_bedding_joints": false,
+    "resolution": [
+      640,
+      640
+    ]
+  },
+  "quality_status": "verified_procedural_ground_truth"
+}

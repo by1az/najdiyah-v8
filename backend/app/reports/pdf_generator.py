@@ -206,7 +206,7 @@ def generate_inspection_pdf(inspection_data: dict, output_filename: str = None) 
             [
                 Paragraph("<b>#</b>", body_style),
                 Paragraph("<b>Damage Category</b>", body_style),
-                Paragraph("<b>Affected Area (%)</b>", body_style),
+                Paragraph("<b>Image Area Affected (%)</b><br/><font size=6 color='#6c757d'>(2D Optical Ratio)</font>", body_style),
                 Paragraph("<b>Crack Length</b>", body_style),
                 Paragraph("<b>Severity Priority</b>", body_style),
                 Paragraph("<b>Confidence</b>", body_style),
@@ -238,6 +238,8 @@ def generate_inspection_pdf(inspection_data: dict, output_filename: str = None) 
             ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
         ]))
         elements.append(det_table)
+        elements.append(Spacer(1, 4))
+        elements.append(Paragraph("<font size=7 color='#6c757d'>* Measurement Clarification: 'Image Area Affected (%)' / 'نسبة المساحة المتأثرة ضمن الصورة (%)' represents a 2D optical frame pixel ratio and does not constitute a calibrated physical metric survey in square meters (m²).</font>", body_style))
     else:
         elements.append(Paragraph("<i>No significant structural damage detected in this inspection.</i>", body_style))
 

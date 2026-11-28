@@ -1,0 +1,194 @@
+{
+  "timestamp": "2026-11-28 11:12:55",
+  "test_images_count": 16,
+  "ground_truth_total_boxes": 64,
+  "calibrated_thresholds": {
+    "0": 0.1,
+    "1": 0.1,
+    "2": 0.15,
+    "3": 0.1,
+    "4": 0.2,
+    "5": 0.015
+  },
+  "v2_baseline": {
+    "model": "najdiyah_heritage_yolo_v2_exp.pt",
+    "metrics_per_class": {
+      "triangular_window": {
+        "class_id": 0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 0.0,
+        "Recall": 0.0,
+        "F1": 0.0
+      },
+      "najdi_wooden_door": {
+        "class_id": 1,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 0.0,
+        "Recall": 0.0,
+        "F1": 0.0
+      },
+      "stone_foundation": {
+        "class_id": 2,
+        "TP": 14,
+        "FP": 5,
+        "FN": 2,
+        "Precision": 73.68,
+        "Recall": 87.5,
+        "F1": 80.0
+      },
+      "crenel_battlement": {
+        "class_id": 3,
+        "TP": 4,
+        "FP": 3,
+        "FN": 0,
+        "Precision": 57.14,
+        "Recall": 100.0,
+        "F1": 72.73
+      },
+      "gypsum_decor": {
+        "class_id": 4,
+        "TP": 1,
+        "FP": 2,
+        "FN": 3,
+        "Precision": 33.33,
+        "Recall": 25.0,
+        "F1": 28.57
+      },
+      "structural_crack": {
+        "class_id": 5,
+        "TP": 10,
+        "FP": 36,
+        "FN": 30,
+        "Precision": 21.74,
+        "Recall": 25.0,
+        "F1": 23.26
+      }
+    },
+    "sound_wall_eval": {
+      "total_sound_images": 20,
+      "false_alarms_count": 19,
+      "false_alarm_rate_pct": 95.0,
+      "detections_by_class": {
+        "5": 72
+      }
+    },
+    "confusion_matrix": {
+      "2": {
+        "2": 14,
+        "background_fn": 2
+      },
+      "5": {
+        "5": 10,
+        "background_fn": 30
+      },
+      "3": {
+        "3": 4
+      },
+      "background_fp": {
+        "5": 36,
+        "2": 5,
+        "4": 2,
+        "3": 3
+      },
+      "4": {
+        "4": 1,
+        "background_fn": 3
+      }
+    }
+  },
+  "v3_expanded": {
+    "model": "najdiyah_heritage_yolo_v3_expanded.pt",
+    "metrics_per_class": {
+      "triangular_window": {
+        "class_id": 0,
+        "TP": 0,
+        "FP": 5,
+        "FN": 0,
+        "Precision": 0.0,
+        "Recall": 0.0,
+        "F1": 0.0
+      },
+      "najdi_wooden_door": {
+        "class_id": 1,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "Precision": 0.0,
+        "Recall": 0.0,
+        "F1": 0.0
+      },
+      "stone_foundation": {
+        "class_id": 2,
+        "TP": 15,
+        "FP": 22,
+        "FN": 1,
+        "Precision": 40.54,
+        "Recall": 93.75,
+        "F1": 56.6
+      },
+      "crenel_battlement": {
+        "class_id": 3,
+        "TP": 4,
+        "FP": 62,
+        "FN": 0,
+        "Precision": 6.06,
+        "Recall": 100.0,
+        "F1": 11.43
+      },
+      "gypsum_decor": {
+        "class_id": 4,
+        "TP": 2,
+        "FP": 9,
+        "FN": 2,
+        "Precision": 18.18,
+        "Recall": 50.0,
+        "F1": 26.67
+      },
+      "structural_crack": {
+        "class_id": 5,
+        "TP": 7,
+        "FP": 296,
+        "FN": 33,
+        "Precision": 2.31,
+        "Recall": 17.5,
+        "F1": 4.08
+      }
+    },
+    "sound_wall_eval": {
+      "total_sound_images": 20,
+      "false_alarms_count": 19,
+      "false_alarm_rate_pct": 95.0,
+      "detections_by_class": {
+        "5": 817
+      }
+    },
+    "confusion_matrix": {
+      "2": {
+        "2": 15,
+        "background_fn": 1
+      },
+      "5": {
+        "background_fn": 33,
+        "5": 7
+      },
+      "3": {
+        "3": 4
+      },
+      "background_fp": {
+        "2": 22,
+        "3": 62,
+        "5": 296,
+        "4": 9,
+        "0": 5
+      },
+      "4": {
+        "4": 2,
+        "background_fn": 2
+      }
+    }
+  }
+}

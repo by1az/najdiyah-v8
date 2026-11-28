@@ -191,6 +191,28 @@ class MasterOrchestrator:
             "classification": inspection.quality_classification
         }, capability="quality")
 
+        # --- BUILDING CLASSIFICATION & AT-TURAIF ENTITY ASSOCIATION (PHASE 3) ---
+        from .agents.building_classifier import get_building_classifier
+        classifier = get_building_classifier()
+        building_analysis = classifier.match_building_record(
+            inspection.privacy_image_path or inspection.original_image_path,
+            hint_building_name=building.name_en if building else None
+        )
+        log_step(
+            "Building Classification & At-Turaif Entity Association",
+            self.baseerah,
+            "Completed",
+            details={
+                "matched_asset": building_analysis["matched_building_record"]["name_ar"],
+                "asset_id": building_analysis["matched_building_record"]["asset_id"],
+                "site_number": building_analysis["matched_building_record"]["site_number"],
+                "is_najdi_heritage": building_analysis["is_traditional_najdi_architecture"],
+                "vernacular_elements": building_analysis["architectural_profile"]["identified_vernacular_elements"],
+                "coordinates_status": building_analysis["geographic_association"]["coordinates_status"]
+            },
+            capability="building_classification"
+        )
+
         # --- STEP 3: بَصيرة | BASEERAH (Damage Detection) ---
         inspection.status = "AI Analysis"
         db.commit()
@@ -217,11 +239,11 @@ class MasterOrchestrator:
                 confidence=d["confidence"],
                 bbox=json.dumps(d.get("bbox", [])),
                 mask_path=detection_res.get("composite_mask_path"),
-                affected_area_percentage=d["affected_area_percentage"],
+                affected_area_percentage=d.get("image_area_affected_pct") or d.get("affected_area_percentage", 0.0),
                 estimated_crack_length_cm=d.get("estimated_crack_length_cm"),
                 preliminary_severity=d["preliminary_severity"],
                 is_uncertain=d.get("is_uncertain", False),
-                specialist_notes=f"Compound hazard overlap: {d.get('compound_hazard_overlap', False)}",
+                specialist_notes=f"Supervised: {d.get('is_supervised_ai', False)} | Modality: {d.get('detection_modality', 'Unknown')} | Flag: {d.get('review_flag', 'Normal')} | Notes: {d.get('review_notes', '')} | Compound: {d.get('compound_hazard_overlap', False)}",
                 region_id=d.get("region_id"),
                 analytical_zone=zone_str,
                 initial_ai_class=d["damage_class"],
@@ -336,6 +358,7 @@ class MasterOrchestrator:
             "inspection_code": inspection.inspection_code,
             "status": inspection.status,
             "pipeline_stopped": False,
+            "building_analysis": building_analysis,
             "detections_count": len(analyzed_detections),
             "recommendations_count": len(recommendations),
             "temporal_comparison": temporal_res,

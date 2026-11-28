@@ -1,0 +1,32 @@
+{
+  "image_id": "SYN_NAJDI_0572",
+  "filename": "SYN_NAJDI_0572.jpg",
+  "type": "Synthetic",
+  "provenance": "procedural_fractal_physics_synthesis_v3",
+  "split": "train",
+  "condition": "sound",
+  "damage_taxonomy_types": [],
+  "yolo_box_count": 1,
+  "yolo_boxes": [
+    {
+      "class_id": 0,
+      "class_name": "triangular_window",
+      "bbox_yolo": [
+        0.4453125,
+        0.425,
+        0.08125,
+        0.08125
+      ]
+    }
+  ],
+  "capture_environment": {
+    "lighting_type": "raking",
+    "sun_elevation_deg": 21,
+    "has_natural_bedding_joints": true,
+    "resolution": [
+      640,
+      640
+    ]
+  },
+  "quality_status": "verified_procedural_ground_truth"
+}

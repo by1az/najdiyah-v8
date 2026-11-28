@@ -1,0 +1,45 @@
+{
+  "image_id": "SYN_NAJDI_0074",
+  "filename": "SYN_NAJDI_0074.jpg",
+  "type": "Synthetic",
+  "provenance": "procedural_fractal_physics_synthesis_v3",
+  "split": "train",
+  "condition": "damaged",
+  "damage_taxonomy_types": [
+    "DMG-001",
+    "DMG-003"
+  ],
+  "yolo_box_count": 2,
+  "yolo_boxes": [
+    {
+      "class_id": 1,
+      "class_name": "najdi_wooden_door",
+      "bbox_yolo": [
+        0.38125,
+        0.6578125,
+        0.353125,
+        0.684375
+      ]
+    },
+    {
+      "class_id": 5,
+      "class_name": "structural_crack",
+      "bbox_yolo": [
+        0.096875,
+        0.42265625,
+        0.19375,
+        0.4578125
+      ]
+    }
+  ],
+  "capture_environment": {
+    "lighting_type": "raking",
+    "sun_elevation_deg": 16,
+    "has_natural_bedding_joints": false,
+    "resolution": [
+      640,
+      640
+    ]
+  },
+  "quality_status": "verified_procedural_ground_truth"
+}

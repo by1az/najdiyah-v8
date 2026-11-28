@@ -1,0 +1,57 @@
+{
+  "timestamp": "2026-11-27T23:55:00+03:00",
+  "model_architecture": "YOLOv8n (Lightweight Heritage Element & Damage Detector)",
+  "backbone": "Darknet / CSPDarknet with PAN-FPN neck",
+  "device": "Intel/AMD CPU (Multi-core, 16 threads)",
+  "input_resolution": "384x384",
+  "batch_size": 8,
+  "epochs_trained": 6,
+  "training_duration_seconds": 221.61,
+  "total_execution_duration_seconds": 233.88,
+  "hardware_utilization": {
+    "initial_ram_mb": 250.4,
+    "final_ram_mb": 1844.1,
+    "peak_memory_delta_mb": 1593.7,
+    "cpu_threads_utilized": 4
+  },
+  "dataset_split_audit": {
+    "train_images": 100,
+    "val_images": 28,
+    "test_images": 16,
+    "leakage_prevention": "Strict building entity split; zero test building overlap"
+  },
+  "overall_test_metrics": {
+    "mean_precision": 0.0081,
+    "mean_recall": 0.7562,
+    "f1_score": 0.0161,
+    "mAP50": 0.2706,
+    "mAP50_95": 0.2474
+  },
+  "per_class_performance": {
+    "triangular_window": {
+      "mAP50": 0.2474
+    },
+    "najdi_wooden_door": {
+      "mAP50": 0.2474
+    },
+    "stone_foundation": {
+      "mAP50": 0.944
+    },
+    "crenel_battlement": {
+      "mAP50": 0.007
+    },
+    "gypsum_decor": {
+      "mAP50": 0.0378
+    },
+    "structural_crack": {
+      "mAP50": 0.0007
+    }
+  },
+  "inference_benchmark": {
+    "test_samples_benchmarked": 16,
+    "average_latency_ms": 108.15,
+    "p95_latency_ms": 141.41,
+    "fps_throughput": 9.25
+  },
+  "weights_saved_path": "c:\\Users\\sdfra\\Desktop\\byader\\najdiyah-8\\backend\\models\\najdiyah_heritage_yolo.pt"
+}

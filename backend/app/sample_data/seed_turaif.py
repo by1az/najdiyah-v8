@@ -1,8 +1,78 @@
+import os
+import json
+import pandas as pd
+from pathlib import Path
 from sqlalchemy.orm import Session
 from ..database import User, Building, Facade, Inspection, DamageDetection, ConservationRecommendation, AuditLog, init_db, SessionLocal
 from ..auth import get_password_hash
-from ..config import ENVIRONMENT
-import json
+from ..config import ENVIRONMENT, BASE_DIR
+
+DEFAULT_USERS = [
+    {
+        "username": "specialist_sarah",
+        "email": "sarah.otaibi@najdiyah.heritage.gov.sa",
+        "full_name": "Dr. Sarah Al-Otaibi",
+        "role": "specialist",
+        "password": "HeritagePreserve2026!#"
+    },
+    {
+        "username": "field_ahmed",
+        "email": "ahmed.ghamdi@najdiyah.heritage.gov.sa",
+        "full_name": "Eng. Ahmed Al-Ghamdi",
+        "role": "field_worker",
+        "password": "FieldInsp2026!#"
+    },
+    {
+        "username": "supervisor_nasser",
+        "email": "nasser.dossary@najdiyah.heritage.gov.sa",
+        "full_name": "Arch. Nasser Al-Dossary",
+        "role": "supervisor",
+        "password": "SuperDiriyah2026!#"
+    },
+    {
+        "username": "admin_turki",
+        "email": "turki.saud@najdiyah.heritage.gov.sa",
+        "full_name": "Turki Al-Saud",
+        "role": "admin",
+        "password": "MasterHeritageAdmin2026!#"
+    }
+]
+
+def load_at_turaif_assets() -> list:
+    starter_csv = BASE_DIR.parent / "data" / "starter_database" / "at_turaif_assets.csv"
+    buildings = []
+    if starter_csv.exists():
+        try:
+            df = pd.read_csv(starter_csv, encoding='utf-8')
+            for _, row in df.iterrows():
+                aid = str(row['asset_id']).strip()
+                name_en = str(row['name_en']).strip()
+                name_ar = str(row['name_ar']).strip()
+                desc = str(row['description_verified_or_cautious']).strip()
+                asset_type = str(row['asset_type_en']).strip()
+                
+                # Maintain authentic coordinates if valid, else central At-Turaif centroid
+                lat = float(row['latitude']) if pd.notna(row['latitude']) and str(row['latitude']).strip() != "" else 24.7340
+                lng = float(row['longitude']) if pd.notna(row['longitude']) and str(row['longitude']).strip() != "" else 46.5740
+                
+                buildings.append({
+                    "code": f"TURAIF-{aid}",
+                    "name_en": name_en,
+                    "name_ar": name_ar,
+                    "district": "At-Turaif District, Diriyah",
+                    "lat": lat,
+                    "lng": lng,
+                    "architectural_description": f"[{aid}] {desc} (Typology: {asset_type}). Source: {row['source_name']}.",
+                    "current_condition": "Fair",
+                    "responsible_specialist": "Dr. Sarah Al-Otaibi",
+                    "facades": [
+                        {"name": f"{name_en} - North Elevation", "orientation": "North", "material_type": "Sun-dried Adobe Mudbrick with Fermented Tibn Render"},
+                        {"name": f"{name_en} - South Elevation", "orientation": "South", "material_type": "Multi-leaf Mudbrick on Limestone Base"}
+                    ]
+                })
+        except Exception as e:
+            print(f"Error loading assets from CSV: {e}")
+    return buildings
 
 TURAIF_BUILDINGS = [
     {
@@ -176,7 +246,8 @@ def seed_database(db: Session = None):
             db.commit()
 
         # Seed Buildings & Facades
-        for b_data in TURAIF_BUILDINGS:
+        all_buildings_to_seed = TURAIF_BUILDINGS + load_at_turaif_assets()
+        for b_data in all_buildings_to_seed:
             existing = db.query(Building).filter(Building.code == b_data["code"]).first()
             if not existing:
                 building = Building(

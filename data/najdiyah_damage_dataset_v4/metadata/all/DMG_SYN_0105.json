@@ -1,0 +1,39 @@
+{
+  "image_id": "DMG_SYN_0105",
+  "filename": "DMG_SYN_0105.jpg",
+  "split": "train",
+  "condition": "damaged",
+  "damage_types": [
+    "cracks",
+    "mud_erosion"
+  ],
+  "damage_box_count": 2,
+  "yolo_boxes": [
+    {
+      "class_id": 0,
+      "class_code": "cracks",
+      "class_name_ar": "\u0627\u0644\u062a\u0634\u0642\u0642\u0627\u062a \u0648\u0627\u0644\u0634\u0631\u0648\u062e",
+      "dmg_id": "DMG-001",
+      "bbox_yolo": [
+        0.50078125,
+        0.43671875,
+        0.1359375,
+        0.5046875
+      ]
+    },
+    {
+      "class_id": 3,
+      "class_code": "mud_erosion",
+      "class_name_ar": "\u0627\u0644\u062a\u0639\u0631\u064a\u0629 \u0627\u0644\u0637\u064a\u0646\u064a\u0629",
+      "dmg_id": "DMG-004",
+      "bbox_yolo": [
+        0.60625,
+        0.64296875,
+        0.234375,
+        0.2296875
+      ]
+    }
+  ],
+  "provenance": "procedural_damage_synthesizer_v4",
+  "quality_status": "verified_analytical_ground_truth"
+}

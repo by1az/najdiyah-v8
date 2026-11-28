@@ -1,0 +1,26 @@
+{
+  "image_id": "DMG_SYN_0031",
+  "filename": "DMG_SYN_0031.jpg",
+  "split": "train",
+  "condition": "damaged",
+  "damage_types": [
+    "salt_efflorescence"
+  ],
+  "damage_box_count": 1,
+  "yolo_boxes": [
+    {
+      "class_id": 6,
+      "class_code": "salt_efflorescence",
+      "class_name_ar": "\u0627\u0644\u062a\u0632\u0647\u064a\u0631 \u0623\u0648 \u0627\u0644\u062a\u0645\u0644\u062d",
+      "dmg_id": "DMG-007",
+      "bbox_yolo": [
+        0.4984375,
+        0.39375,
+        0.18125,
+        0.196875
+      ]
+    }
+  ],
+  "provenance": "procedural_damage_synthesizer_v4",
+  "quality_status": "verified_analytical_ground_truth"
+}

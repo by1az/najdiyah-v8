@@ -1,0 +1,29 @@
+{
+  "RASD": {
+    "status": "FAIL",
+    "error": "'overall_score'"
+  },
+  "SITR": {
+    "status": "PASS",
+    "privacy_path": true
+  },
+  "BASEERAH": {
+    "status": "PASS",
+    "supervised_count": 2,
+    "candidate_count": 7,
+    "is_sound_wall": false
+  },
+  "MIZAN": {
+    "status": "PASS",
+    "total_area_pct": 48.3
+  },
+  "RIWAQ": {
+    "status": "PASS",
+    "recommendations_count": 4,
+    "intervention_level": null
+  },
+  "ITQAN": {
+    "status": "PASS",
+    "zones_count": 0
+  }
+}

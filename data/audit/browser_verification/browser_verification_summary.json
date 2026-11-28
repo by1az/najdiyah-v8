@@ -1,0 +1,17 @@
+{
+  "homepage": {
+    "title": "نجديّة | Najdiyah",
+    "has_brand": true,
+    "screenshot": "C:\\Users\\sdfra\\Desktop\\byader\\najdiyah-8\\data\\audit\\browser_verification\\01_homepage.png"
+  },
+  "analysis": {
+    "url": "http://localhost:3000/analysis?id=7",
+    "has_cracks": true,
+    "has_recs": true,
+    "screenshot": "C:\\Users\\sdfra\\Desktop\\byader\\najdiyah-8\\data\\audit\\browser_verification\\04_analysis_results.png"
+  },
+  "persistence": {
+    "persisted": true,
+    "screenshot": "C:\\Users\\sdfra\\Desktop\\byader\\najdiyah-8\\data\\audit\\browser_verification\\05_reloaded_inspection_persistence.png"
+  }
+}

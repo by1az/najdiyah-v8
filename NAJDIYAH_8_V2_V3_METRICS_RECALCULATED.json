@@ -1,0 +1,347 @@
+{
+  "audit_timestamp": "2026-11-28 11:29:04",
+  "evaluation_protocol": "Canonical 16-Image Real Test Set + 20 Sound Negative Images",
+  "calibrated_thresholds": {
+    "0": 0.1,
+    "1": 0.1,
+    "2": 0.15,
+    "3": 0.1,
+    "4": 0.2,
+    "5": 0.015
+  },
+  "v2_recalculated": {
+    "model_file": "najdiyah_heritage_yolo_v2_exp.pt",
+    "metrics_per_class": {
+      "triangular_window": {
+        "class_id": 0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "Precision_pct": 0.0,
+        "Recall_pct": 0.0,
+        "F1_pct": 0.0,
+        "TP_confidence_stats": {
+          "count": 0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "FP_confidence_stats": {
+          "count": 0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "najdi_wooden_door": {
+        "class_id": 1,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "Precision_pct": 0.0,
+        "Recall_pct": 0.0,
+        "F1_pct": 0.0,
+        "TP_confidence_stats": {
+          "count": 0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "FP_confidence_stats": {
+          "count": 0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "stone_foundation": {
+        "class_id": 2,
+        "TP": 14,
+        "FP": 5,
+        "FN": 2,
+        "Precision_pct": 73.68,
+        "Recall_pct": 87.5,
+        "F1_pct": 80.0,
+        "TP_confidence_stats": {
+          "count": 14,
+          "mean": 0.213,
+          "median": 0.215,
+          "min": 0.167,
+          "max": 0.2566
+        },
+        "FP_confidence_stats": {
+          "count": 5,
+          "mean": 0.1839,
+          "median": 0.1819,
+          "min": 0.1733,
+          "max": 0.1986
+        }
+      },
+      "crenel_battlement": {
+        "class_id": 3,
+        "TP": 4,
+        "FP": 3,
+        "FN": 0,
+        "Precision_pct": 57.14,
+        "Recall_pct": 100.0,
+        "F1_pct": 72.73,
+        "TP_confidence_stats": {
+          "count": 4,
+          "mean": 0.336,
+          "median": 0.3477,
+          "min": 0.2332,
+          "max": 0.4154
+        },
+        "FP_confidence_stats": {
+          "count": 3,
+          "mean": 0.227,
+          "median": 0.2488,
+          "min": 0.1697,
+          "max": 0.2627
+        }
+      },
+      "gypsum_decor": {
+        "class_id": 4,
+        "TP": 1,
+        "FP": 2,
+        "FN": 3,
+        "Precision_pct": 33.33,
+        "Recall_pct": 25.0,
+        "F1_pct": 28.57,
+        "TP_confidence_stats": {
+          "count": 1,
+          "mean": 0.2794,
+          "median": 0.2794,
+          "min": 0.2794,
+          "max": 0.2794
+        },
+        "FP_confidence_stats": {
+          "count": 2,
+          "mean": 0.2612,
+          "median": 0.2612,
+          "min": 0.2019,
+          "max": 0.3205
+        }
+      },
+      "structural_crack": {
+        "class_id": 5,
+        "TP": 10,
+        "FP": 36,
+        "FN": 30,
+        "Precision_pct": 21.74,
+        "Recall_pct": 25.0,
+        "F1_pct": 23.26,
+        "TP_confidence_stats": {
+          "count": 10,
+          "mean": 0.0216,
+          "median": 0.0208,
+          "min": 0.0156,
+          "max": 0.0312
+        },
+        "FP_confidence_stats": {
+          "count": 36,
+          "mean": 0.0232,
+          "median": 0.0232,
+          "min": 0.0154,
+          "max": 0.0392
+        }
+      }
+    },
+    "images_with_zero_detections": 1,
+    "total_test_images": 16,
+    "sound_wall_evaluation": {
+      "audited_sound_images": 20,
+      "sound_images_with_false_crack_alarm": 19,
+      "false_alarm_rate_pct": 95.0,
+      "total_detections_on_sound_walls_by_class": {
+        "2": 15,
+        "5": 72
+      }
+    }
+  },
+  "v3_recalculated": {
+    "model_file": "najdiyah_heritage_yolo_v3_expanded.pt",
+    "metrics_per_class": {
+      "triangular_window": {
+        "class_id": 0,
+        "TP": 0,
+        "FP": 5,
+        "FN": 0,
+        "Precision_pct": 0.0,
+        "Recall_pct": 0.0,
+        "F1_pct": 0.0,
+        "TP_confidence_stats": {
+          "count": 0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "FP_confidence_stats": {
+          "count": 5,
+          "mean": 0.209,
+          "median": 0.1742,
+          "min": 0.1348,
+          "max": 0.3153
+        }
+      },
+      "najdi_wooden_door": {
+        "class_id": 1,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "Precision_pct": 0.0,
+        "Recall_pct": 0.0,
+        "F1_pct": 0.0,
+        "TP_confidence_stats": {
+          "count": 0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "FP_confidence_stats": {
+          "count": 0,
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "stone_foundation": {
+        "class_id": 2,
+        "TP": 15,
+        "FP": 22,
+        "FN": 1,
+        "Precision_pct": 40.54,
+        "Recall_pct": 93.75,
+        "F1_pct": 56.6,
+        "TP_confidence_stats": {
+          "count": 15,
+          "mean": 0.3058,
+          "median": 0.3099,
+          "min": 0.1662,
+          "max": 0.4814
+        },
+        "FP_confidence_stats": {
+          "count": 22,
+          "mean": 0.4067,
+          "median": 0.4165,
+          "min": 0.1638,
+          "max": 0.6344
+        }
+      },
+      "crenel_battlement": {
+        "class_id": 3,
+        "TP": 4,
+        "FP": 62,
+        "FN": 0,
+        "Precision_pct": 6.06,
+        "Recall_pct": 100.0,
+        "F1_pct": 11.43,
+        "TP_confidence_stats": {
+          "count": 4,
+          "mean": 0.1389,
+          "median": 0.1283,
+          "min": 0.1014,
+          "max": 0.1976
+        },
+        "FP_confidence_stats": {
+          "count": 62,
+          "mean": 0.1452,
+          "median": 0.1315,
+          "min": 0.1007,
+          "max": 0.2436
+        }
+      },
+      "gypsum_decor": {
+        "class_id": 4,
+        "TP": 2,
+        "FP": 9,
+        "FN": 2,
+        "Precision_pct": 18.18,
+        "Recall_pct": 50.0,
+        "F1_pct": 26.67,
+        "TP_confidence_stats": {
+          "count": 2,
+          "mean": 0.2306,
+          "median": 0.2306,
+          "min": 0.2016,
+          "max": 0.2595
+        },
+        "FP_confidence_stats": {
+          "count": 9,
+          "mean": 0.3975,
+          "median": 0.2634,
+          "min": 0.2081,
+          "max": 0.8076
+        }
+      },
+      "structural_crack": {
+        "class_id": 5,
+        "TP": 7,
+        "FP": 296,
+        "FN": 33,
+        "Precision_pct": 2.31,
+        "Recall_pct": 17.5,
+        "F1_pct": 4.08,
+        "TP_confidence_stats": {
+          "count": 7,
+          "mean": 0.0489,
+          "median": 0.052,
+          "min": 0.0152,
+          "max": 0.1015
+        },
+        "FP_confidence_stats": {
+          "count": 296,
+          "mean": 0.0327,
+          "median": 0.0251,
+          "min": 0.0151,
+          "max": 0.1833
+        }
+      }
+    },
+    "images_with_zero_detections": 0,
+    "total_test_images": 16,
+    "sound_wall_evaluation": {
+      "audited_sound_images": 20,
+      "sound_images_with_false_crack_alarm": 19,
+      "false_alarm_rate_pct": 95.0,
+      "total_detections_on_sound_walls_by_class": {
+        "2": 13,
+        "5": 817,
+        "3": 15,
+        "4": 6,
+        "0": 3,
+        "1": 1
+      }
+    }
+  },
+  "forensic_root_cause_analysis": {
+    "summary": "Deep forensic diagnosis of low Precision in V3 across classes",
+    "factor_1_class_index_order": {
+      "is_bug": false,
+      "evidence": "Internal model.names in both V2 and V3 checkpoints are 100% identical (0: window, 1: door, 2: stone, 3: crenel, 4: gypsum, 5: crack)."
+    },
+    "factor_2_ground_truth_alignment": {
+      "is_bug": false,
+      "evidence": "Both evaluations use the exact same 16 canonical test images and 64 ground-truth bounding boxes."
+    },
+    "factor_3_confidence_threshold_asymmetry": {
+      "is_primary_cause": true,
+      "evidence": "Threshold tau=0.015 was calibrated for V2. In V3, training on 800 synthetic images shifted the output confidence distribution. At tau=0.015, V3 emits 296 crack false positives with mean conf=0.021, severely degrading Precision from 21.74% to 2.31%."
+    },
+    "factor_4_sim_to_real_domain_gap": {
+      "is_primary_cause": true,
+      "evidence": "Synthetic images had sharp procedural fracture cavities, whereas real mud walls in At-Turaif feature diffuse mud-on-mud texture gradients. V3 overgeneralized by treating all real wall texture variations as crack candidates, and serrated horizontal wall tops as crenel battlements (FP crenels jumped from 3 to 62)."
+    },
+    "factor_5_evaluation_code_integrity": {
+      "is_bug": false,
+      "evidence": "Evaluation matches ground truth to predictions greedily via IoU >= 0.40, correctly counting TPs, FPs, and FNs without double-counting."
+    }
+  }
+}

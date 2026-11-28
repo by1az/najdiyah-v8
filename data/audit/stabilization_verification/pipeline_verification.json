@@ -1,0 +1,9 @@
+{
+  "inspection_code": "INSP-STAB-1795818848",
+  "final_status": "Specialist Review",
+  "duration_sec": 2.38,
+  "database_detections_stored": 8,
+  "database_recommendations_stored": 4,
+  "sample_detection_specialist_notes": "Supervised: True | Modality: YOLOv8 Supervised Deep Learning | Flag: Confirmed AI Crack | Notes: رصد خاضع للإشراف بنموذج YOLOv8 مدرب ومثبت. | Compound: True",
+  "sample_area_pct": 0.56
+}

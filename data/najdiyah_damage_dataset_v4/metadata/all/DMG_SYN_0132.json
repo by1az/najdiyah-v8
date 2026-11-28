@@ -1,0 +1,26 @@
+{
+  "image_id": "DMG_SYN_0132",
+  "filename": "DMG_SYN_0132.jpg",
+  "split": "train",
+  "condition": "damaged",
+  "damage_types": [
+    "mud_erosion"
+  ],
+  "damage_box_count": 1,
+  "yolo_boxes": [
+    {
+      "class_id": 3,
+      "class_code": "mud_erosion",
+      "class_name_ar": "\u0627\u0644\u062a\u0639\u0631\u064a\u0629 \u0627\u0644\u0637\u064a\u0646\u064a\u0629",
+      "dmg_id": "DMG-004",
+      "bbox_yolo": [
+        0.6171875,
+        0.3234375,
+        0.340625,
+        0.14375
+      ]
+    }
+  ],
+  "provenance": "procedural_damage_synthesizer_v4",
+  "quality_status": "verified_analytical_ground_truth"
+}

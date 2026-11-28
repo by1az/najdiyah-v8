@@ -81,3 +81,37 @@ def create_building(data: BuildingCreate, db: Session = Depends(get_db)):
     db.refresh(b)
     return b
 
+from fastapi import UploadFile, File, Form
+from ..agents.building_classifier import get_building_classifier
+import shutil
+import uuid
+from pathlib import Path
+from ..config import UPLOAD_DIR
+
+@router.post("/classify")
+async def classify_building_image(
+    file: Optional[UploadFile] = File(None),
+    image_path: Optional[str] = Form(None),
+    hint_building_name: Optional[str] = Form(None)
+):
+    """
+    Classifies a photograph of earthen architecture, detects authentic Najdi vernacular characteristics,
+    and associates the image with verified At-Turaif UNESCO / DGDA database records (AT-001 to AT-030).
+    """
+    target_path = None
+    if file:
+        ext = Path(file.filename).suffix or ".jpg"
+        temp_name = f"classify_{uuid.uuid4().hex[:8]}{ext}"
+        target_path = str(UPLOAD_DIR / temp_name)
+        with open(target_path, "wb") as buffer:
+            shutil.copyfileobj(file.file, buffer)
+    elif image_path:
+        target_path = image_path
+    else:
+        raise HTTPException(status_code=400, detail="Either file upload or image_path is required.")
+
+    classifier = get_building_classifier()
+    result = classifier.match_building_record(target_path, hint_building_name=hint_building_name)
+    return result
+
+

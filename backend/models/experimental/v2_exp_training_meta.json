@@ -1,0 +1,20 @@
+{
+  "model_name": "najdiyah_heritage_yolo_v2_exp",
+  "base_model": "yolov8n.pt",
+  "timestamp": "2026-11-28 00:25:13",
+  "training_duration_seconds": 283.91,
+  "hyperparameters": {
+    "epochs": 12,
+    "imgsz": 512,
+    "batch": 8,
+    "optimizer": "AdamW",
+    "lr0": 0.0015,
+    "lrf": 0.01,
+    "box": 8.5,
+    "cls": 1.5,
+    "mosaic": 0.2,
+    "close_mosaic": 3
+  },
+  "target_weights_path": "C:\\Users\\sdfra\\Desktop\\byader\\najdiyah-8\\backend\\models\\experimental\\najdiyah_heritage_yolo_v2_exp.pt",
+  "baseline_preserved_path": "C:\\Users\\sdfra\\Desktop\\byader\\najdiyah-8\\backend\\models\\najdiyah_heritage_yolo.pt"
+}

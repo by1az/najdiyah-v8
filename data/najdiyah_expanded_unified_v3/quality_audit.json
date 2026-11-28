@@ -1,0 +1,42 @@
+{
+  "train": {
+    "image_count": 900,
+    "label_file_count": 900,
+    "empty_negative_images": 69,
+    "total_boxes": 2198,
+    "classes": {
+      "2": 480,
+      "5": 696,
+      "0": 194,
+      "4": 203,
+      "1": 38,
+      "3": 587
+    }
+  },
+  "val": {
+    "image_count": 228,
+    "label_file_count": 228,
+    "empty_negative_images": 19,
+    "total_boxes": 560,
+    "classes": {
+      "2": 126,
+      "5": 183,
+      "3": 132,
+      "4": 55,
+      "0": 54,
+      "1": 10
+    }
+  },
+  "test": {
+    "image_count": 16,
+    "label_file_count": 16,
+    "empty_negative_images": 0,
+    "total_boxes": 64,
+    "classes": {
+      "2": 16,
+      "5": 40,
+      "3": 4,
+      "4": 4
+    }
+  }
+}

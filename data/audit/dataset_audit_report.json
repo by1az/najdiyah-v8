@@ -1,0 +1,117 @@
+{
+  "timestamp": "2026-11-27T23:45:00+03:00",
+  "databases": {
+    "starter_database": {
+      "total_assets": 30,
+      "unique_asset_ids": 30,
+      "asset_types": {
+        "قصر": 11,
+        "مسجد": 4,
+        "بئر": 3,
+        "مرفق حكومي": 1,
+        "سبالة / وقف": 1,
+        "منزل تاريخي": 1,
+        "حمام تاريخي": 1,
+        "مرفق ضيافة": 1,
+        "مبانٍ سكنية": 1,
+        "ساحة": 1,
+        "برج / معلم": 1,
+        "موقع أثري / تعليمي": 1,
+        "مقبرة": 1,
+        "مزرعة": 1,
+        "سوق": 1
+      },
+      "confidence_levels": {
+        "مرتفع": 18,
+        "متوسط": 12
+      },
+      "coordinates_status": {
+        "غير مدخلة؛ لا تُخمن": 30
+      },
+      "total_starter_images": 5,
+      "total_sources": 10,
+      "scope_note": "Starter inventory based on UNESCO numbered site plan and DGDA public pages. Not a complete authoritative building register; verify asset identity, coordinates, condition, image-to-building match and reuse rights before production use."
+    }
+  },
+  "images_audit": {
+    "total_scanned_images": 279,
+    "total_unique_md5": 278,
+    "corrupted_images_count": 0,
+    "corrupted_images": [],
+    "format_distribution": {
+      "JPEG": 276,
+      "WEBP": 2,
+      "MPO": 1
+    },
+    "min_resolution": "326x260",
+    "max_resolution": "8041x7564",
+    "mean_resolution": "1502x1709",
+    "category_counts": {
+      "v2_core_field": 81,
+      "raw_suwar_turaif": 81,
+      "v2_core_hist": 50,
+      "heritage_dataset": 29,
+      "v2_masmak_benchmark": 20,
+      "v2_core_macro": 7,
+      "v2_core_video": 6,
+      "raw_suwar_almabani": 5
+    }
+  },
+  "deduplication": {
+    "exact_duplicate_groups": 1,
+    "near_duplicate_pairs": 14
+  },
+  "leakage_prevention_splits": {
+    "train": {
+      "description": "At-Turaif core urban fabric + general historic Najdi vernacular training corpus",
+      "buildings": [
+        "At-Turaif Fabric Blocks A-E",
+        "Historic Al-Diriyah Residential Quarters",
+        "Vernacular Adobe Walls"
+      ],
+      "leakage_control": "Zero overlap with evaluation buildings"
+    },
+    "val": {
+      "description": "At-Turaif specific validation buildings (Qasr Salwa perimeter & Saad Palace sectors)",
+      "buildings": [
+        "Qasr Salwa Exterior Elevation",
+        "Qasr Saad Bin Saud West Enclosure"
+      ],
+      "leakage_control": "Isolated building wings evaluated only during tuning"
+    },
+    "test": {
+      "description": "Completely held-out unseen structures + benchmark comparison",
+      "buildings": [
+        "Masmak Fortress Benchmark",
+        "Held-out At-Turaif Historical Gateway"
+      ],
+      "leakage_control": "Blind evaluation test set; never exposed during training or hyperparameter optimization"
+    }
+  },
+  "annotations_audit": {
+    "yolo_task3": {
+      "total_labeled_images": 144,
+      "train_labels": 100,
+      "val_labels": 28,
+      "test_labels": 16,
+      "classes": {
+        "0": "triangular_window",
+        "1": "najdi_wooden_door",
+        "2": "stone_foundation",
+        "3": "crenel_battlement",
+        "4": "gypsum_decor",
+        "5": "structural_crack"
+      }
+    },
+    "coco_segmentation": {
+      "images_in_coco": 0,
+      "annotations_in_coco": 0,
+      "categories": []
+    },
+    "pathology_task4": {
+      "structural_cracks": 89,
+      "surface_spalling": 29,
+      "sound_mud_surface": 26
+    }
+  }
+}

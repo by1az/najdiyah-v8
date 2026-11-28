@@ -1,0 +1,3 @@
+﻿Inspection_Code,Image,Image_Type,Final_Status,Duration_sec,Detections_Recorded_in_DB,Recommendations_Recorded_in_DB,Audit_Logs_Count,Building_Class
+INSP-FORENSIC-1795817359-0129,yolo_turaif_0129.jpg,Cracked Mud Wall,Specialist Review,3.06,6,4,0,Najdi Earthen Structure
+INSP-FORENSIC-1795817362-0133,yolo_turaif_0133.jpg,Sound Mud Wall,Specialist Review,0.44,0,1,0,Najdi Earthen Structure

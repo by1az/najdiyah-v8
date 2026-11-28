@@ -1,0 +1,64 @@
+{
+  "stone_foundation": {
+    "class_id": 2,
+    "optimal_threshold": 0.15,
+    "val_metrics": {
+      "precision": 76.67,
+      "recall": 88.46,
+      "f1": 82.14,
+      "tp": 23,
+      "fp": 7,
+      "fn": 3,
+      "gt": 26
+    }
+  },
+  "crenel_battlement": {
+    "class_id": 3,
+    "optimal_threshold": 0.1,
+    "val_metrics": {
+      "precision": 84.62,
+      "recall": 91.67,
+      "f1": 88.0,
+      "tp": 11,
+      "fp": 2,
+      "fn": 1,
+      "gt": 12
+    }
+  },
+  "gypsum_decor": {
+    "class_id": 4,
+    "optimal_threshold": 0.2,
+    "val_metrics": {
+      "precision": 55.56,
+      "recall": 83.33,
+      "f1": 66.67,
+      "tp": 5,
+      "fp": 4,
+      "fn": 1,
+      "gt": 6
+    }
+  },
+  "structural_crack": {
+    "class_id": 5,
+    "optimal_threshold": 0.015,
+    "val_metrics": {
+      "precision": 15.32,
+      "recall": 20.99,
+      "f1": 17.71,
+      "tp": 17,
+      "fp": 94,
+      "fn": 64,
+      "gt": 81
+    }
+  },
+  "triangular_window": {
+    "class_id": 0,
+    "optimal_threshold": 0.25,
+    "val_metrics": "Untrained (0 samples)"
+  },
+  "najdi_wooden_door": {
+    "class_id": 1,
+    "optimal_threshold": 0.25,
+    "val_metrics": "Untrained (0 samples)"
+  }
+}

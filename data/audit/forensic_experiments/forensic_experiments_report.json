@@ -1,0 +1,56 @@
+[
+  {
+    "scenario": "cracks",
+    "image_path": "c:\\Users\\sdfra\\Desktop\\byader\\data\\najdiyah_turaif_v2\\01_core_corpus\\original_field_curated\\FIELD_0001.jpg",
+    "resolution": "900x1600",
+    "inference_time_ms": 3610.38,
+    "detections_count": 0,
+    "detections": [],
+    "overlay_saved_path": "c:\\Users\\sdfra\\Desktop\\byader\\najdiyah-8\\data\\audit\\forensic_experiments\\exp_cracks_FIELD_0001.jpg"
+  },
+  {
+    "scenario": "moisture",
+    "image_path": "c:\\Users\\sdfra\\Desktop\\byader\\data\\najdiyah_turaif_v2\\01_core_corpus\\original_field_curated\\FIELD_0001.jpg",
+    "resolution": "900x1600",
+    "inference_time_ms": 205.57,
+    "detections_count": 0,
+    "detections": [],
+    "overlay_saved_path": "c:\\Users\\sdfra\\Desktop\\byader\\najdiyah-8\\data\\audit\\forensic_experiments\\exp_moisture_FIELD_0001.jpg"
+  },
+  {
+    "scenario": "erosion",
+    "image_path": "c:\\Users\\sdfra\\Desktop\\byader\\data\\najdiyah_turaif_v2\\01_core_corpus\\original_field_curated\\FIELD_0001.jpg",
+    "resolution": "900x1600",
+    "inference_time_ms": 193.96,
+    "detections_count": 0,
+    "detections": [],
+    "overlay_saved_path": "c:\\Users\\sdfra\\Desktop\\byader\\najdiyah-8\\data\\audit\\forensic_experiments\\exp_erosion_FIELD_0001.jpg"
+  },
+  {
+    "scenario": "sound_wall",
+    "image_path": "c:\\Users\\sdfra\\Desktop\\byader\\data\\najdiyah_turaif_v2\\01_core_corpus\\original_field_curated\\FIELD_0001.jpg",
+    "resolution": "900x1600",
+    "inference_time_ms": 206.06,
+    "detections_count": 0,
+    "detections": [],
+    "overlay_saved_path": "c:\\Users\\sdfra\\Desktop\\byader\\najdiyah-8\\data\\audit\\forensic_experiments\\exp_sound_wall_FIELD_0001.jpg"
+  },
+  {
+    "scenario": "arch_features",
+    "image_path": "c:\\Users\\sdfra\\Desktop\\byader\\data\\najdiyah_turaif_v2\\01_core_corpus\\original_field_curated\\FIELD_0002.jpg",
+    "resolution": "900x1600",
+    "inference_time_ms": 207.83,
+    "detections_count": 0,
+    "detections": [],
+    "overlay_saved_path": "c:\\Users\\sdfra\\Desktop\\byader\\najdiyah-8\\data\\audit\\forensic_experiments\\exp_arch_features_FIELD_0002.jpg"
+  },
+  {
+    "scenario": "difficult_lighting",
+    "image_path": "c:\\Users\\sdfra\\Desktop\\byader\\najdiyah-8\\data\\heritage_dataset\\raw_images\\diriyah_ruins_1970s_survey_01.jpg",
+    "resolution": "500x326",
+    "inference_time_ms": 227.96,
+    "detections_count": 0,
+    "detections": [],
+    "overlay_saved_path": "c:\\Users\\sdfra\\Desktop\\byader\\najdiyah-8\\data\\audit\\forensic_experiments\\exp_difficult_lighting_diriyah_ruins_1970s_survey_01.jpg"
+  }
+]

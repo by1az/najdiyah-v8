@@ -1,0 +1,39 @@
+{
+  "image_id": "DMG_SYN_0191",
+  "filename": "DMG_SYN_0191.jpg",
+  "split": "train",
+  "condition": "damaged",
+  "damage_types": [
+    "salt_efflorescence",
+    "surface_deterioration"
+  ],
+  "damage_box_count": 2,
+  "yolo_boxes": [
+    {
+      "class_id": 6,
+      "class_code": "salt_efflorescence",
+      "class_name_ar": "\u0627\u0644\u062a\u0632\u0647\u064a\u0631 \u0623\u0648 \u0627\u0644\u062a\u0645\u0644\u062d",
+      "dmg_id": "DMG-007",
+      "bbox_yolo": [
+        0.2875,
+        0.55234375,
+        0.209375,
+        0.1390625
+      ]
+    },
+    {
+      "class_id": 5,
+      "class_code": "surface_deterioration",
+      "class_name_ar": "\u062a\u062f\u0647\u0648\u0631 \u0623\u0648 \u062a\u0622\u0643\u0644 \u0627\u0644\u0633\u0637\u062d",
+      "dmg_id": "DMG-006",
+      "bbox_yolo": [
+        0.4765625,
+        0.68984375,
+        0.2,
+        0.2015625
+      ]
+    }
+  ],
+  "provenance": "procedural_damage_synthesizer_v4",
+  "quality_status": "verified_analytical_ground_truth"
+}

@@ -1,0 +1,23 @@
+{
+  "baseline_384": {
+    "metrics/precision(B)": 0.008143626883024689,
+    "metrics/recall(B)": 0.75625,
+    "metrics/mAP50(B)": 0.27055013507404635,
+    "metrics/mAP50-95(B)": 0.24738708634372414,
+    "fitness": 0.24970339121675636
+  },
+  "v2_512": {
+    "metrics/precision(B)": 0.7273284143150387,
+    "metrics/recall(B)": 0.6875,
+    "metrics/mAP50(B)": 0.6366759283564694,
+    "metrics/mAP50-95(B)": 0.4746132771957258,
+    "fitness": 0.4908195423118002
+  },
+  "v2_640": {
+    "metrics/precision(B)": 0.7170482783861484,
+    "metrics/recall(B)": 0.6128396699128407,
+    "metrics/mAP50(B)": 0.568548723356686,
+    "metrics/mAP50-95(B)": 0.17190700843959272,
+    "fitness": 0.21157117993130206
+  }
+}

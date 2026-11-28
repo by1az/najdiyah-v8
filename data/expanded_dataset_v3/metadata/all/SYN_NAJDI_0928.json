@@ -1,0 +1,32 @@
+{
+  "image_id": "SYN_NAJDI_0928",
+  "filename": "SYN_NAJDI_0928.jpg",
+  "type": "Synthetic",
+  "provenance": "procedural_fractal_physics_synthesis_v3",
+  "split": "val",
+  "condition": "sound",
+  "damage_taxonomy_types": [],
+  "yolo_box_count": 1,
+  "yolo_boxes": [
+    {
+      "class_id": 2,
+      "class_name": "stone_foundation",
+      "bbox_yolo": [
+        0.5,
+        0.8453125,
+        1.0,
+        0.309375
+      ]
+    }
+  ],
+  "capture_environment": {
+    "lighting_type": "direct",
+    "sun_elevation_deg": 19,
+    "has_natural_bedding_joints": true,
+    "resolution": [
+      640,
+      640
+    ]
+  },
+  "quality_status": "verified_procedural_ground_truth"
+}

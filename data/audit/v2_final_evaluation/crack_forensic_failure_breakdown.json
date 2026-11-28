@@ -1,0 +1,31 @@
+{
+  "frozen_thresholds": {
+    "triangular_window": 0.25,
+    "najdi_wooden_door": 0.25,
+    "stone_foundation": 0.15,
+    "crenel_battlement": 0.1,
+    "gypsum_decor": 0.2,
+    "structural_crack": 0.015
+  },
+  "crack_detections": {
+    "True Positives (Detected)": 12,
+    "False Negatives (Missed)": 28
+  },
+  "crack_missed_breakdown": {
+    "Micro-cracks (minor dimension < 16 px)": 0,
+    "Diagonal shear cracks (severe mud-brick shift)": 17,
+    "Vertical settlement fissures": 1,
+    "Horizontal delamination along mortar": 8,
+    "Low optical contrast / faint surface fissure": 2,
+    "Deep shadow occlusion": 0
+  },
+  "crack_false_positives_breakdown": {
+    "total_fps": 34,
+    "categories": {
+      "Horizontal mud-brick bedding joints (fawasil al-madamik)": 5,
+      "Stone foundation to mud-wall boundary seam": 29,
+      "Deep architectural shadows (crenels/lintels)": 0,
+      "Irregular earthen plaster texture gradient": 0
+    }
+  }
+}

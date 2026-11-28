@@ -1,0 +1,86 @@
+{
+  "dataset_name": "Najdiyah Dedicated Mud Architecture Damage Dataset v4",
+  "validation_timestamp": "2026-11-28 11:39:00",
+  "classes_supported_count": 8,
+  "classes_taxonomy": {
+    "0": "cracks",
+    "1": "plaster_peeling",
+    "2": "moisture_damage",
+    "3": "mud_erosion",
+    "4": "material_loss",
+    "5": "surface_deterioration",
+    "6": "salt_efflorescence",
+    "7": "base_erosion"
+  },
+  "dataset_integrity": {
+    "total_images": 240,
+    "train_images": 192,
+    "val_images": 48,
+    "sound_negative_images": 40,
+    "damaged_images": 200,
+    "total_annotations": 278,
+    "yolo_coco_match_exact": true,
+    "out_of_bounds_errors": 0,
+    "invalid_class_id_errors": 0
+  },
+  "per_class_distribution": {
+    "cracks": {
+      "class_id": 0,
+      "coco_annotations": 41,
+      "yolo_train_boxes": 39,
+      "yolo_val_boxes": 2,
+      "total_boxes": 41
+    },
+    "plaster_peeling": {
+      "class_id": 1,
+      "coco_annotations": 32,
+      "yolo_train_boxes": 31,
+      "yolo_val_boxes": 1,
+      "total_boxes": 32
+    },
+    "moisture_damage": {
+      "class_id": 2,
+      "coco_annotations": 31,
+      "yolo_train_boxes": 30,
+      "yolo_val_boxes": 1,
+      "total_boxes": 31
+    },
+    "mud_erosion": {
+      "class_id": 3,
+      "coco_annotations": 36,
+      "yolo_train_boxes": 35,
+      "yolo_val_boxes": 1,
+      "total_boxes": 36
+    },
+    "material_loss": {
+      "class_id": 4,
+      "coco_annotations": 34,
+      "yolo_train_boxes": 32,
+      "yolo_val_boxes": 2,
+      "total_boxes": 34
+    },
+    "surface_deterioration": {
+      "class_id": 5,
+      "coco_annotations": 37,
+      "yolo_train_boxes": 35,
+      "yolo_val_boxes": 2,
+      "total_boxes": 37
+    },
+    "salt_efflorescence": {
+      "class_id": 6,
+      "coco_annotations": 35,
+      "yolo_train_boxes": 33,
+      "yolo_val_boxes": 2,
+      "total_boxes": 35
+    },
+    "base_erosion": {
+      "class_id": 7,
+      "coco_annotations": 32,
+      "yolo_train_boxes": 31,
+      "yolo_val_boxes": 1,
+      "total_boxes": 32
+    }
+  },
+  "readiness_verdict": "DATASET_STRUCTURE_VALIDATED_READY_FOR_EXPERIMENTAL_BENCHMARKING",
+  "training_recommendation": "Do not train immediately. Maintain separation between Architectural Feature Extractor (V3) and dedicated Damage Detector (Task B). Conduct expert review of real field photos before full production fine-tuning."
+}

@@ -1,0 +1,39 @@
+{
+  "image_id": "DMG_SYN_0175",
+  "filename": "DMG_SYN_0175.jpg",
+  "split": "train",
+  "condition": "damaged",
+  "damage_types": [
+    "salt_efflorescence",
+    "plaster_peeling"
+  ],
+  "damage_box_count": 2,
+  "yolo_boxes": [
+    {
+      "class_id": 6,
+      "class_code": "salt_efflorescence",
+      "class_name_ar": "\u0627\u0644\u062a\u0632\u0647\u064a\u0631 \u0623\u0648 \u0627\u0644\u062a\u0645\u0644\u062d",
+      "dmg_id": "DMG-007",
+      "bbox_yolo": [
+        0.471875,
+        0.4171875,
+        0.134375,
+        0.184375
+      ]
+    },
+    {
+      "class_id": 1,
+      "class_code": "plaster_peeling",
+      "class_name_ar": "\u062a\u0642\u0634\u0631 \u0627\u0644\u0646\u0648\u0631\u0629 \u0623\u0648 \u0627\u0644\u0644\u064a\u0627\u0633\u0629",
+      "dmg_id": "DMG-002",
+      "bbox_yolo": [
+        0.42578125,
+        0.2453125,
+        0.2546875,
+        0.25
+      ]
+    }
+  ],
+  "provenance": "procedural_damage_synthesizer_v4",
+  "quality_status": "verified_analytical_ground_truth"
+}

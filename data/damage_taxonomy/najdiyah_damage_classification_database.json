@@ -1,0 +1,301 @@
+{
+  "dataset_name": "Najdiyah At-Turaif Damage Classification Dataset",
+  "version": "1.0.0",
+  "created_date": "2026-11-27",
+  "language": [
+    "ar",
+    "en"
+  ],
+  "purpose": "قاموس تصنيف موحد لأنواع التلف المحتملة في الجدران والعناصر التراثية الطينية، مرتبط بقاعدة الأصول التراثية عبر asset_id.",
+  "relationship_to_heritage_database": {
+    "heritage_database_file": "najdiyah_at_turaif_database.json",
+    "join_key": "asset_id",
+    "note_ar": "يُربط كل سجل تلف بمعرّف أصل موجود فعلياً في قاعدة التراث. لا تُنشأ أصول أو نتائج تلف افتراضية."
+  },
+  "important_limitations": [
+    "هذا الملف قاموس تصنيفي وإطار بيانات، وليس نتائج كشف فعلية.",
+    "قائمة أنواع التلف الثمانية تحتاج مراجعة واعتماد مختص ترميم قبل اعتمادها كتصنيف نهائي.",
+    "المعالجات والمواد المذكورة إرشادية أولية وليست وصفات تنفيذية؛ القرار النهائي للمختص وبعد فحص الموقع.",
+    "لا توجد في هذا الملف صور موسومة أو إحداثيات أو أقنعة segmentation أو درجات ثقة لنموذج ذكاء اصطناعي.",
+    "لا يجوز اعتبار أي نوع تلف مكتشفاً في أصل معين إلا بعد توثيق صورة وفحص ومراجعة مختص."
+  ],
+  "severity_levels": [
+    {
+      "code": "low",
+      "name_ar": "منخفض",
+      "name_en": "Low"
+    },
+    {
+      "code": "medium",
+      "name_ar": "متوسط",
+      "name_en": "Medium"
+    },
+    {
+      "code": "high",
+      "name_ar": "مرتفع",
+      "name_en": "High"
+    }
+  ],
+  "damage_types": [
+    {
+      "damage_type_id": "DMG-001",
+      "code": "cracks",
+      "name_ar": "التشققات والشروخ",
+      "name_en": "Cracks",
+      "description_ar": "انفصالات أو شقوق خطية في جسم الجدار أو طبقات التشطيب.",
+      "visual_indicators": [
+        "خطوط أو فتحات ممتدة",
+        "تفرعات أو اتساع موضعي"
+      ],
+      "possible_causes": [
+        "حركة أو هبوط",
+        "تغيرات حرارية ورطوبية",
+        "إجهادات إنشائية"
+      ],
+      "recommended_action": "تقييم اتجاه الشقوق وعمقها ونشاطها أولاً؛ لا يُقترح ملؤها قبل تحديد السبب.",
+      "materials_and_tools": [
+        "مقياس عرض الشقوق",
+        "كاميرا توثيق",
+        "أدوات فحص غير متلفة"
+      ],
+      "severity_guidance": {
+        "low": "شق سطحي محدود دون مؤشرات حركة أو فقد مادي",
+        "medium": "شق واضح أو متفرع يحتاج فحص مختص",
+        "high": "شق واسع أو نافذ أو مصحوب بإزاحة/انتفاخ؛ يتطلب تقييماً عاجلاً"
+      },
+      "color_hex": "#F4C542"
+    },
+    {
+      "damage_type_id": "DMG-002",
+      "code": "plaster_peeling",
+      "name_ar": "تقشر النورة أو اللياسة",
+      "name_en": "Plaster / Lime Plaster Peeling",
+      "description_ar": "انفصال أو تقشر طبقة النورة/اللياسة عن طبقة الجدار الطيني.",
+      "visual_indicators": [
+        "حواف طبقة مرتفعة أو منفصلة",
+        "تساقط رقائق أو قشور سطحية"
+      ],
+      "possible_causes": [
+        "ضعف التماسك",
+        "رطوبة أو أملاح",
+        "مواد ترميم غير متوافقة"
+      ],
+      "recommended_action": "تحديد مدى الانفصال ومصدر الرطوبة/الأملاح، ثم اعتماد مادة متوافقة بعد موافقة مختص ترميم.",
+      "materials_and_tools": [
+        "فرشاة ناعمة",
+        "أداة فحص تماسك غير متلفة",
+        "مواد نورة متوافقة يحددها المختص"
+      ],
+      "severity_guidance": {
+        "low": "تقشر محدود ومستقر",
+        "medium": "انفصال متعدد أو مساحة متوسطة",
+        "high": "تساقط واسع يكشف مادة الجدار أو يهدد أجزاء مجاورة"
+      },
+      "color_hex": "#F28C28"
+    },
+    {
+      "damage_type_id": "DMG-003",
+      "code": "moisture_damage",
+      "name_ar": "أضرار الرطوبة",
+      "name_en": "Moisture Damage",
+      "description_ar": "تغيرات أو تدهور في مادة الجدار مرتبطة بوجود الرطوبة أو انتقالها.",
+      "visual_indicators": [
+        "اسمرار أو تغير لون",
+        "ليونة أو تفتت",
+        "آثار رطوبة أو بقع"
+      ],
+      "possible_causes": [
+        "تسرب مياه",
+        "صعود رطوبة من الأرض",
+        "تصريف غير مناسب"
+      ],
+      "recommended_action": "تحديد مصدر الرطوبة وقياسها ومراقبتها قبل أي معالجة سطحية؛ معالجة المصدر أولوية.",
+      "materials_and_tools": [
+        "مقياس رطوبة مناسب",
+        "كاميرا حرارية عند توفرها",
+        "أدوات فحص التسرب"
+      ],
+      "severity_guidance": {
+        "low": "أثر محدود دون تفتت ظاهر",
+        "medium": "رطوبة متكررة أو تدهور سطحي ملحوظ",
+        "high": "تشبع أو تفتت عميق أو تأثير على استقرار الجدار"
+      },
+      "color_hex": "#3B82F6"
+    },
+    {
+      "damage_type_id": "DMG-004",
+      "code": "mud_erosion",
+      "name_ar": "التعرية الطينية",
+      "name_en": "Mud Erosion",
+      "description_ar": "فقد تدريجي أو انحسار لمادة الطين بفعل عوامل بيئية أو مائية أو هوائية.",
+      "visual_indicators": [
+        "سطح متراجع أو غير منتظم",
+        "أخاديد أو حفر",
+        "انكشاف طبقات داخلية"
+      ],
+      "possible_causes": [
+        "جريان مياه الأمطار",
+        "الرياح",
+        "ضعف الحماية السطحية"
+      ],
+      "recommended_action": "إيقاف العامل المسبب وتوثيق حدود التعرية، ثم اختيار معالجة طينية متوافقة يحددها مختص.",
+      "materials_and_tools": [
+        "مقياس أبعاد",
+        "فرشاة ناعمة",
+        "مواد طينية متوافقة بعد اعتماد المختص"
+      ],
+      "severity_guidance": {
+        "low": "تغير سطحي محدود",
+        "medium": "انحسار واضح في مساحة موضعية",
+        "high": "فقد عميق أو واسع قد يؤثر في تماسك الجدار"
+      },
+      "color_hex": "#A16207"
+    },
+    {
+      "damage_type_id": "DMG-005",
+      "code": "material_loss",
+      "name_ar": "فقدان أجزاء من الجدار",
+      "name_en": "Material Loss",
+      "description_ar": "غياب أو سقوط جزء من مادة الجدار أو أحد مكوناته.",
+      "visual_indicators": [
+        "فجوة أو تجويف",
+        "حافة كسر واضحة",
+        "انكشاف مقطع داخلي"
+      ],
+      "possible_causes": [
+        "انفصال أو انهيار موضعي",
+        "تعرية متقدمة",
+        "صدمات أو تدخلات سابقة"
+      ],
+      "recommended_action": "تأمين المنطقة عند وجود خطر، وتوثيق الحجم والعمق، ثم إعداد خطة استكمال متوافقة بعد تقييم إنشائي/ترميمي.",
+      "materials_and_tools": [
+        "مقياس أبعاد",
+        "مسطرة تصويرية",
+        "أدوات تدعيم مؤقت يحددها المختص"
+      ],
+      "severity_guidance": {
+        "low": "فقد صغير سطحي",
+        "medium": "فقد موضعي متوسط العمق أو المساحة",
+        "high": "فقد كبير أو قرب عنصر إنشائي/حافة حرجة"
+      },
+      "color_hex": "#DC2626"
+    },
+    {
+      "damage_type_id": "DMG-006",
+      "code": "surface_deterioration",
+      "name_ar": "تدهور أو تآكل السطح",
+      "name_en": "Surface Deterioration",
+      "description_ar": "ضعف أو تفكك تدريجي في الطبقة السطحية دون أن يكون بالضرورة فقداً عميقاً.",
+      "visual_indicators": [
+        "سطح مسحوقي أو هش",
+        "تفتت عند السطح",
+        "خشونة أو تغير ملمس"
+      ],
+      "possible_causes": [
+        "التجوية",
+        "الرطوبة والأملاح",
+        "عدم توافق مواد الصيانة"
+      ],
+      "recommended_action": "فحص التماسك وتحديد عمق التدهور ومسبباته قبل اختيار أي مادة تثبيت أو تنظيف.",
+      "materials_and_tools": [
+        "فرشاة ناعمة",
+        "عدسة فحص",
+        "أداة تقييم تماسك غير متلفة"
+      ],
+      "severity_guidance": {
+        "low": "ضعف سطحي محدود",
+        "medium": "تفكك سطحي متكرر أو متوسط المساحة",
+        "high": "تفكك عميق أو واسع مع قابلية مستمرة لفقد المادة"
+      },
+      "color_hex": "#8B5CF6"
+    },
+    {
+      "damage_type_id": "DMG-007",
+      "code": "salt_efflorescence",
+      "name_ar": "التزهير أو التملح",
+      "name_en": "Salt Efflorescence",
+      "description_ar": "ترسبات ملحية ظاهرة على السطح، غالباً على هيئة بلورات أو مسحوق أبيض.",
+      "visual_indicators": [
+        "قشور أو بلورات بيضاء",
+        "مسحوق أبيض على السطح"
+      ],
+      "possible_causes": [
+        "انتقال الأملاح مع الرطوبة",
+        "مصادر مياه أو أملاح في التربة/المواد"
+      ],
+      "recommended_action": "تأكيد طبيعة الترسبات ومصدر الأملاح والرطوبة؛ تجنب التنظيف أو الغسل قبل اعتماد طريقة مختصة.",
+      "materials_and_tools": [
+        "عدسة فحص",
+        "أداة أخذ عينة عند اعتماد المختص",
+        "مقياس رطوبة"
+      ],
+      "severity_guidance": {
+        "low": "ترسب محدود دون تلف مصاحب",
+        "medium": "ترسب متكرر أو مصحوب بتقشر",
+        "high": "تبلور كثيف مع تفكك أو فقد مادي"
+      },
+      "color_hex": "#06B6D4"
+    },
+    {
+      "damage_type_id": "DMG-008",
+      "code": "base_erosion",
+      "name_ar": "تآكل قاعدة الجدار",
+      "name_en": "Wall Base Erosion",
+      "description_ar": "تعرية أو فقد في مادة الجدار عند الجزء السفلي القريب من مستوى الأرض.",
+      "visual_indicators": [
+        "تراجع أو تجويف أسفل الجدار",
+        "فقد عند خط التقاء الجدار بالأرض",
+        "آثار رذاذ أو تجمع مياه"
+      ],
+      "possible_causes": [
+        "رذاذ مياه الأمطار",
+        "تجمع المياه أو سوء التصريف",
+        "الرطوبة الصاعدة أو الاحتكاك"
+      ],
+      "recommended_action": "فحص التصريف ومصدر الرطوبة واستقرار القاعدة؛ لا تُضاف طبقات عازلة أو مواد صلبة دون اعتماد مختص.",
+      "materials_and_tools": [
+        "مقياس أبعاد",
+        "مقياس رطوبة",
+        "أدوات فحص التصريف"
+      ],
+      "severity_guidance": {
+        "low": "تآكل سطحي محدود عند القاعدة",
+        "medium": "تجويف أو فقد موضعي ملحوظ",
+        "high": "تآكل عميق أو ممتد قد يؤثر في استقرار الجدار"
+      },
+      "color_hex": "#0F766E"
+    }
+  ],
+  "damage_records": [],
+  "damage_record_schema": {
+    "damage_record_id": "Unique ID, e.g. OBS-000001",
+    "asset_id": "Must match an existing assets[].asset_id in the heritage database",
+    "damage_type_id": "Must match one damage_types[].damage_type_id",
+    "image_id": "Optional; must match an existing images[].image_id if supplied",
+    "observed_at": "ISO 8601 date/time",
+    "location_on_asset": {
+      "facade": "Optional, e.g. north/east/south/west/unknown",
+      "zone": "Optional, e.g. upper/middle/base/unknown",
+      "bbox_normalized": "Optional [x_min,y_min,x_max,y_max], values 0..1",
+      "polygon_normalized": "Optional array of [x,y] points, values 0..1"
+    },
+    "estimated_area_cm2": "Optional numeric value; null if not measured",
+    "severity": "low | medium | high | unknown",
+    "confidence": "Optional 0..1; only when produced by a tested model or documented assessor",
+    "detection_method": "human_inspection | model_assisted | instrument_assisted",
+    "evidence": "Photo references, notes, and measurement references",
+    "review": {
+      "status": "pending | approved | corrected | rejected",
+      "reviewer_role": "Optional",
+      "reviewed_at": "Optional ISO 8601 date/time",
+      "notes": "Optional"
+    },
+    "treatment_status": "not_assessed | planned | approved | in_progress | completed",
+    "treatment_plan": {
+      "method": "To be completed and approved by conservation specialist",
+      "materials": [],
+      "tools": [],
+      "specialist_approval": false
+    }
+  }
+}

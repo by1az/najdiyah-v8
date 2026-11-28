@@ -66,6 +66,11 @@ temp_*.jpg
 *.key
 *.cert
 
+# YOLO intermediate training epochs & tensorboard logs
+**/weights/epoch*.pt
+events.out.tfevents.*
+runs/
+
 # IDE & OS
 .vscode/
 .idea/

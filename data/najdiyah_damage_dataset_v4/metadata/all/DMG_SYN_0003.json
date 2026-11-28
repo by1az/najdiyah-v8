@@ -1,0 +1,26 @@
+{
+  "image_id": "DMG_SYN_0003",
+  "filename": "DMG_SYN_0003.jpg",
+  "split": "train",
+  "condition": "damaged",
+  "damage_types": [
+    "moisture_damage"
+  ],
+  "damage_box_count": 1,
+  "yolo_boxes": [
+    {
+      "class_id": 2,
+      "class_code": "moisture_damage",
+      "class_name_ar": "\u0623\u0636\u0631\u0627\u0631 \u0627\u0644\u0631\u0637\u0648\u0628\u0629",
+      "dmg_id": "DMG-003",
+      "bbox_yolo": [
+        0.49921875,
+        0.8015625,
+        0.9984375,
+        0.39375
+      ]
+    }
+  ],
+  "provenance": "procedural_damage_synthesizer_v4",
+  "quality_status": "verified_analytical_ground_truth"
+}

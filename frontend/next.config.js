@@ -43,6 +43,10 @@ const nextConfig = {
         destination: `${backend}/storage/:path*`,
       },
       {
+        source: '/api/:path*',
+        destination: `${backend}/api/:path*`,
+      },
+      {
         source: '/api/evaluation/:path*',
         destination: `${backend}/api/evaluation/:path*`,
       },
