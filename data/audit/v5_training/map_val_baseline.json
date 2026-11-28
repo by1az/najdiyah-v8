@@ -1,0 +1,22 @@
+{
+  "mAP50": 68.56,
+  "mAP50_95": 51.63,
+  "per_class": {
+    "stone_foundation": {
+      "AP50": 94.14,
+      "AP50_95": 85.21
+    },
+    "crenel_battlement": {
+      "AP50": 83.0,
+      "AP50_95": 50.33
+    },
+    "gypsum_decor": {
+      "AP50": 89.5,
+      "AP50_95": 67.81
+    },
+    "structural_crack": {
+      "AP50": 7.6,
+      "AP50_95": 3.17
+    }
+  }
+}

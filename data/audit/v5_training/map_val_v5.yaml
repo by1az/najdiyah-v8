@@ -1,0 +1,6 @@
+path: C:/Users/Ibtihal/Desktop/نجدية/najdiyah-v8/data/backups/dataset_pre_expansion_backup/task3_yolo_element_detection
+train: images/train
+val: images/val
+test: images/test
+nc: 6
+names: ['triangular_window', 'najdi_wooden_door', 'stone_foundation', 'crenel_battlement', 'gypsum_decor', 'structural_crack']

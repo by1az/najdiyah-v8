@@ -1,13 +1,13 @@
 {
-  "url": "/models/najdiyah_heritage.onnx",
-  "imgsz": 384,
-  "source": "backend/models/najdiyah_heritage_yolo.pt (thresholds from data/audit/v2_final_evaluation/calibrated_val_thresholds.json)",
+  "url": "/models/najdiyah_heritage_v5.onnx",
+  "imgsz": 512,
+  "source": "backend/models/experimental/najdiyah_heritage_yolo_v5.pt (thresholds from data/audit/v5_training/v5_val_calibrated_thresholds.json, calibrated on the validation split only)",
   "classes": [
     { "en": "triangular_window", "ar": "نافذة مثلثة", "is_damage": false, "threshold": 0.25 },
     { "en": "najdi_wooden_door", "ar": "باب نجدي خشبي", "is_damage": false, "threshold": 0.25 },
-    { "en": "stone_foundation", "ar": "أساس حجري", "is_damage": false, "threshold": 0.15 },
-    { "en": "crenel_battlement", "ar": "شرفات", "is_damage": false, "threshold": 0.10 },
-    { "en": "gypsum_decor", "ar": "زخارف جصية", "is_damage": false, "threshold": 0.20 },
-    { "en": "Cracks", "ar": "تشققات في البناء الطيني", "is_damage": true, "threshold": 0.015 }
+    { "en": "stone_foundation", "ar": "أساس حجري", "is_damage": false, "threshold": 0.25 },
+    { "en": "crenel_battlement", "ar": "شرفات", "is_damage": false, "threshold": 0.40 },
+    { "en": "gypsum_decor", "ar": "زخارف جصية", "is_damage": false, "threshold": 0.40 },
+    { "en": "Cracks", "ar": "تشققات في البناء الطيني", "is_damage": true, "threshold": 0.15 }
   ]
 }
