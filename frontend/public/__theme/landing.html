@@ -185,12 +185,33 @@ h1{margin:14px 0 30px!important;line-height:1.15!important}.tag{margin-bottom:18
   const set=(l)=>{document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";try{localStorage.setItem("najdiyah_locale",l)}catch(e){}};
   set(get());
   document.getElementById("lang").onclick=()=>set(document.documentElement.lang==="ar"?"en":"ar");
-  fetch("/api/buildings/dashboard/stats").then(r=>r.json()).then(d=>{
+  const show=d=>{
     const pick=(...k)=>{for(const x of k){if(d[x]!==undefined)return d[x]}return "—"};
     document.getElementById("s1").textContent=pick("total_buildings","buildings","buildings_count");
     document.getElementById("s2").textContent=pick("total_inspections","inspections","inspections_count");
     document.getElementById("s3").textContent=pick("inspections_awaiting_review","pending_review");
-  }).catch(()=>{});
+  };
+  const fromServer=()=>fetch("/api/buildings/dashboard/stats").then(r=>r.json()).then(show).catch(()=>{});
+  // the visitor's own data lives in the browser (IndexedDB); fall back to the shipped seed counts
+  (async()=>{
+    try{
+      if(!indexedDB.databases)return fromServer();
+      const dbs=await indexedDB.databases();
+      if(!dbs.some(x=>x.name==="NajdiyahHeritageDB"))return fromServer();
+      const req=indexedDB.open("NajdiyahHeritageDB");
+      req.onerror=fromServer;
+      req.onsuccess=()=>{
+        const db=req.result;
+        if(!db.objectStoreNames.contains("inspections")){db.close();return fromServer();}
+        const tx=db.transaction(["buildings","inspections"],"readonly");
+        const out={};
+        tx.objectStore("buildings").count().onsuccess=e=>out.total_buildings=e.target.result;
+        tx.objectStore("inspections").getAll().onsuccess=e=>{const a=e.target.result;out.total_inspections=a.length;out.inspections_awaiting_review=a.filter(i=>i.status==="Specialist Review").length;};
+        tx.oncomplete=()=>{db.close();out.total_buildings?show(out):fromServer();};
+        tx.onerror=fromServer;
+      };
+    }catch(e){fromServer();}
+  })();
 })();
 </script>
 </body>

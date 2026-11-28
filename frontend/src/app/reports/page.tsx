@@ -55,9 +55,8 @@ export default function ReportsAnalyticsPage() {
 
         {inspections.length > 0 && (
           <a
-            href={api.getReportDownloadUrl(inspections[0].id)}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#"
+            onClick={(e) => { e.preventDefault(); api.downloadReport(inspections[0].id).catch((err) => alert(err.message)); }}
             className="inline-flex items-center gap-2 bg-najdi-green hover:bg-najdi-dark text-white font-semibold text-xs px-4 py-2 rounded-lg transition-colors shadow-sm"
           >
             <Download className="w-4 h-4 text-najdi-gold" />
@@ -146,9 +145,8 @@ export default function ReportsAnalyticsPage() {
                         </Link>
                         <span className="text-gray-300">|</span>
                         <a
-                          href={api.getReportDownloadUrl(insp.id)}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          href="#"
+                          onClick={(e) => { e.preventDefault(); api.downloadReport(insp.id).catch((err) => alert(err.message)); }}
                           className="inline-flex items-center gap-1 text-najdi-brown hover:text-amber-900 font-bold"
                         >
                           <Download className="w-3 h-3" />

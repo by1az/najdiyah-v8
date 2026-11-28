@@ -1,7 +1,11 @@
+/**
+ * In-browser YOLO inference with onnxruntime-web (no server involved).
+ * Used by BASEERAH (Najdiyah damage model) and SITR (person detector for privacy).
+ */
+
 let ortInstance: any = null;
-let sessionInstance: any = null;
 let modelConfig: ModelConfig | null = null;
-let isModelLoading = false;
+const sessions = new Map<string, Promise<any>>();
 
 /** Describes the damage model served from /public/models (see model_config.json). */
 export interface ModelClass {
@@ -21,24 +25,29 @@ export interface ModelDetection {
   confidence: number;
   bbox: [number, number, number, number]; // x, y, w, h in source-image pixels
 }
+export interface RawBox {
+  cls: number;
+  score: number;
+  bbox: [number, number, number, number];
+}
 
 export async function getOrt(): Promise<any> {
   if (typeof window === 'undefined') return null;
-  if ((window as any).ort) return (window as any).ort;
   if (ortInstance) return ortInstance;
+  const configure = (o: any) => {
+    if (o?.env?.wasm) {
+      o.env.wasm.wasmPaths = '/wasm/';
+      o.env.wasm.numThreads = 1;
+    }
+    ortInstance = o || null;
+    return ortInstance;
+  };
+  if ((window as any).ort) return configure((window as any).ort);
 
   return new Promise((resolve) => {
-    const done = () => {
-      ortInstance = (window as any).ort || null;
-      if (ortInstance?.env?.wasm) {
-        ortInstance.env.wasm.wasmPaths = '/wasm/';
-        ortInstance.env.wasm.numThreads = 1;
-      }
-      resolve(ortInstance);
-    };
+    const done = () => resolve(configure((window as any).ort));
     const existing = document.querySelector('script[src="/wasm/ort.min.js"]');
     if (existing) {
-      if ((window as any).ort) return done();
       existing.addEventListener('load', done);
       return;
     }
@@ -54,7 +63,7 @@ export async function getOrt(): Promise<any> {
   });
 }
 
-async function loadConfig(): Promise<ModelConfig | null> {
+export async function loadModelConfig(): Promise<ModelConfig | null> {
   if (modelConfig) return modelConfig;
   try {
     const res = await fetch('/models/model_config.json', { cache: 'no-store' });
@@ -66,34 +75,35 @@ async function loadConfig(): Promise<ModelConfig | null> {
   }
 }
 
+async function getSession(url: string): Promise<any> {
+  if (!sessions.has(url)) {
+    const p = (async () => {
+      const ort = await getOrt();
+      if (!ort) throw new Error('onnxruntime-web unavailable');
+      return ort.InferenceSession.create(url, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
+    })();
+    // allow a retry if loading failed
+    p.catch(() => sessions.delete(url));
+    sessions.set(url, p);
+  }
+  return sessions.get(url)!;
+}
+
 /** Loads the trained Najdiyah damage model. Returns null when unavailable. */
 export async function loadYoloModel(onProgress?: (msg: string) => void): Promise<any> {
   if (typeof window === 'undefined') return null;
-  if (sessionInstance) return sessionInstance;
-  if (isModelLoading) {
-    while (isModelLoading) await new Promise((r) => setTimeout(r, 100));
-    return sessionInstance;
-  }
-  isModelLoading = true;
+  const cfg = await loadModelConfig();
+  if (!cfg) return null;
   try {
-    const [ort, cfg] = await Promise.all([getOrt(), loadConfig()]);
-    if (!ort || !cfg) return null;
     if (onProgress) onProgress('جاري تحميل نموذج نجديّة لاكتشاف الأضرار...');
-    sessionInstance = await ort.InferenceSession.create(cfg.url, {
-      executionProviders: ['wasm'],
-      graphOptimizationLevel: 'all'
-    });
-    if (onProgress) onProgress('تم تحميل النموذج.');
-    return sessionInstance;
+    return await getSession(cfg.url);
   } catch (err) {
     console.warn('ONNX model unavailable:', err);
     return null;
-  } finally {
-    isModelLoading = false;
   }
 }
 
-function iou(a: number[], b: number[]): number {
+export function iou(a: number[], b: number[]): number {
   const x1 = Math.max(a[0], b[0]), y1 = Math.max(a[1], b[1]);
   const x2 = Math.min(a[0] + a[2], b[0] + b[2]), y2 = Math.min(a[1] + a[3], b[1] + b[3]);
   const inter = Math.max(0, x2 - x1) * Math.max(0, y2 - y1);
@@ -102,16 +112,22 @@ function iou(a: number[], b: number[]): number {
 }
 
 /**
- * Runs the YOLOv8(-seg) model on a canvas and returns real detections.
- * Uses letterbox resizing and per-class thresholds + NMS, mirroring ultralytics post-processing.
+ * Runs a YOLOv8 detect/seg ONNX model on a canvas (letterbox like ultralytics) and returns
+ * every anchor whose best class score passes `minScore` for the requested classes,
+ * in source-image pixels. Output layout: [1, 4 + nc (+32 mask coeffs), anchors].
  */
-export async function runDamageModel(source: HTMLCanvasElement): Promise<ModelDetection[] | null> {
-  const session = await loadYoloModel();
-  const cfg = modelConfig;
-  const ort = ortInstance || (window as any).ort;
-  if (!session || !cfg || !ort) return null;
+export async function runYolo(
+  source: HTMLCanvasElement,
+  url: string,
+  imgsz: number,
+  nc: number,
+  minScore: (cls: number) => number,
+  wanted?: (cls: number) => boolean
+): Promise<RawBox[]> {
+  const session = await getSession(url);
+  const ort = await getOrt();
 
-  const S = cfg.imgsz;
+  const S = imgsz;
   const scale = Math.min(S / source.width, S / source.height);
   const nw = Math.round(source.width * scale), nh = Math.round(source.height * scale);
   const padX = Math.floor((S - nw) / 2), padY = Math.floor((S - nh) / 2);
@@ -119,7 +135,7 @@ export async function runDamageModel(source: HTMLCanvasElement): Promise<ModelDe
   const lb = document.createElement('canvas');
   lb.width = S; lb.height = S;
   const lctx = lb.getContext('2d');
-  if (!lctx) return null;
+  if (!lctx) throw new Error('Canvas 2D context unavailable');
   lctx.fillStyle = 'rgb(114,114,114)';
   lctx.fillRect(0, 0, S, S);
   lctx.drawImage(source, padX, padY, nw, nh);
@@ -128,34 +144,59 @@ export async function runDamageModel(source: HTMLCanvasElement): Promise<ModelDe
   const outputs = await session.run({ [session.inputNames[0]]: input });
   const out = outputs[session.outputNames[0]];
   const [, channels, anchors] = out.dims as number[];
-  const nc = cfg.classes.length;
   const d = out.data as Float32Array;
 
-  const raw: ModelDetection[] = [];
+  const boxes: RawBox[] = [];
   for (let i = 0; i < anchors; i++) {
     let best = -1, bestScore = 0;
     for (let c = 0; c < nc && 4 + c < channels; c++) {
+      if (wanted && !wanted(c)) continue;
       const sc = d[(4 + c) * anchors + i];
       if (sc > bestScore) { bestScore = sc; best = c; }
     }
-    if (best < 0) continue;
-    const label = cfg.classes[best];
-    if (!label.is_damage || bestScore < label.threshold) continue;
+    if (best < 0 || bestScore < minScore(best)) continue;
     const cx = d[i], cy = d[anchors + i], w = d[2 * anchors + i], h = d[3 * anchors + i];
-    const x = (cx - w / 2 - padX) / scale, y = (cy - h / 2 - padY) / scale;
-    raw.push({
-      cls: best, label, confidence: bestScore,
-      bbox: [Math.max(0, x), Math.max(0, y), Math.min(source.width, w / scale), Math.min(source.height, h / scale)]
+    const x = Math.max(0, (cx - w / 2 - padX) / scale);
+    const y = Math.max(0, (cy - h / 2 - padY) / scale);
+    boxes.push({
+      cls: best,
+      score: bestScore,
+      bbox: [x, y, Math.min(source.width - x, w / scale), Math.min(source.height - y, h / scale)]
     });
   }
+  return nms(boxes, 0.5, 30);
+}
 
-  raw.sort((a, b) => b.confidence - a.confidence);
-  const kept: ModelDetection[] = [];
-  for (const r of raw) {
-    if (kept.every((k) => k.cls !== r.cls || iou(k.bbox, r.bbox) < 0.5)) kept.push(r);
-    if (kept.length >= 30) break;
+/** Per-class non-maximum suppression. */
+export function nms(boxes: RawBox[], iouTh: number, maxDet: number): RawBox[] {
+  const sorted = [...boxes].sort((a, b) => b.score - a.score);
+  const kept: RawBox[] = [];
+  for (const r of sorted) {
+    if (kept.every((k) => k.cls !== r.cls || iou(k.bbox, r.bbox) < iouTh)) kept.push(r);
+    if (kept.length >= maxDet) break;
   }
   return kept;
+}
+
+/**
+ * Runs the Najdiyah damage model and returns real detections for the damage classes,
+ * using the per-class thresholds calibrated on the validation split.
+ * Returns null when the model cannot be loaded.
+ */
+export async function runDamageModel(source: HTMLCanvasElement): Promise<ModelDetection[] | null> {
+  const cfg = await loadModelConfig();
+  if (!cfg) return null;
+  try {
+    const raw = await runYolo(
+      source, cfg.url, cfg.imgsz, cfg.classes.length,
+      (c) => cfg.classes[c].threshold,
+      (c) => cfg.classes[c].is_damage
+    );
+    return raw.map((r) => ({ cls: r.cls, label: cfg.classes[r.cls], confidence: r.score, bbox: r.bbox }));
+  } catch (err) {
+    console.warn('ONNX model unavailable:', err);
+    return null;
+  }
 }
 
 export function preprocessImageToFloat32Tensor(

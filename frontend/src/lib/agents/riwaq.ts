@@ -30,14 +30,34 @@ export interface ConservationGuidance {
   method_confidence_level_ar: string;
 }
 
-export function retrieveConservationGuidance(damageClass: string): ConservationGuidance {
-  const normalized = damageClass.toLowerCase().trim();
+/** Model / pipeline class names that differ from the knowledge-base entry names. */
+const CLASS_ALIASES: Record<string, string> = {
+  'cracks': 'Structural Through-Crack',
+  'structural_crack': 'Structural Through-Crack',
+  'structural crack': 'Structural Through-Crack',
+  'hairline crack': 'Superficial Render Crack',
+  'visible moisture indicator': 'Potential Moisture Indicator',
+  'moisture': 'Potential Moisture Indicator',
+  'erosion': 'Erosion & Material Loss',
+  'loss of earthen material': 'Erosion & Material Loss',
+  'sound heritage surface': 'Sound Heritage Surface'
+};
 
-  const found = (knowledgeEntries as any[]).find(entry => {
-    const entryClass = (entry.damage_class || '').toLowerCase();
-    const entryAr = (entry.damage_class_ar || '').toLowerCase();
-    return entryClass.includes(normalized) || normalized.includes(entryClass) || entryAr.includes(normalized);
-  });
+/** Finds the knowledge-base entry for a damage class (exact, alias, then partial match). */
+export function findKnowledgeEntry(damageClass: string): any | undefined {
+  const normalized = (damageClass || '').toLowerCase().trim();
+  const target = (CLASS_ALIASES[normalized] || damageClass || '').toLowerCase();
+  const entries = knowledgeEntries as any[];
+  return entries.find(e => (e.damage_class || '').toLowerCase() === target)
+    || entries.find(e => {
+      const entryClass = (e.damage_class || '').toLowerCase();
+      const entryAr = (e.damage_class_ar || '').toLowerCase();
+      return entryClass.includes(normalized) || normalized.includes(entryClass) || entryAr.includes(normalized);
+    });
+}
+
+export function retrieveConservationGuidance(damageClass: string): ConservationGuidance & Record<string, any> {
+  const found = findKnowledgeEntry(damageClass);
 
   if (found) {
     return {
@@ -60,7 +80,18 @@ export function retrieveConservationGuidance(damageClass: string): ConservationG
       strict_precautions_ar: found.strict_precautions_ar || 'يحظر تماماً استخدام الأسمنت البورتلاندي أو العوازل غير المنفذة على النسيج التراثي الطيني.',
       reference_source: found.reference_source || 'UNESCO & Saudi Heritage Commission',
       reference_source_ar: found.reference_source_ar || 'منظمة اليونسكو وهيئة التراث السعودية',
-      method_confidence_level_ar: found.method_confidence_level_ar || 'طريقة موثقة ومعتمدة'
+      method_confidence_level_ar: found.method_confidence_level_ar || 'طريقة موثقة ومعتمدة',
+      // fields used by the AI lab and reports
+      title_en: found.title || '',
+      recommended_approach_ar: found.recommended_approach_ar || '',
+      recommended_approach_en: found.recommended_approach || '',
+      materials_required_ar: found.materials_required_ar || [],
+      materials_required_en: found.materials_required || [],
+      tools_required_ar: found.tools_required_ar || [],
+      tools_required_en: found.tools_required || [],
+      precautions_ar: found.precautions_ar || found.strict_precautions_ar || '',
+      precautions_en: found.precautions || found.strict_precautions || '',
+      reference_section: found.reference_section_ar || found.reference_section || ''
     };
   }
 

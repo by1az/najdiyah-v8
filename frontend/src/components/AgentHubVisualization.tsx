@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { AGENTS_TOPOLOGY } from '../lib/data/agents_topology';
 import { api } from '../lib/api';
 import {
   Camera,
@@ -72,107 +73,7 @@ export const AgentHubVisualization: React.FC = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const agents: AgentInfo[] = networkData?.agents || [
-    {
-      id: 1,
-      arabic_name: 'رَصْد',
-      english_name: 'RASD',
-      full_identity: 'رَصْد | RASD',
-      technical_role: 'Field Intelligence Agent',
-      arabic_role: 'وكيل الفحص الميداني',
-      description: 'Coordinates mobile field inspections, photographic capture, GPS coordinate logging, and offline synchronization.',
-      icon_name: 'Camera',
-      execution_status: 'Operational'
-    },
-    {
-      id: 2,
-      arabic_name: 'سِتْر',
-      english_name: 'SITR',
-      full_identity: 'سِتْر | SITR',
-      technical_role: 'Privacy Protection Agent',
-      arabic_role: 'وكيل حماية الخصوصية',
-      description: 'Protects individual privacy via local OpenCV face detection and selective anonymization before analysis.',
-      icon_name: 'ShieldCheck',
-      execution_status: 'Operational'
-    },
-    {
-      id: 3,
-      arabic_name: 'مِعْيار',
-      english_name: 'MI’YAR',
-      full_identity: 'مِعْيار | MI’YAR',
-      technical_role: 'Image Quality Agent',
-      arabic_role: 'وكيل جودة الصور',
-      description: 'Evaluates image sharpness, illumination, exposure extremes, and geometric clarity before AI inference.',
-      icon_name: 'CheckCircle',
-      execution_status: 'Operational'
-    },
-    {
-      id: 4,
-      arabic_name: 'بَصيرة',
-      english_name: 'BASEERAH',
-      full_identity: 'بَصيرة | BASEERAH',
-      technical_role: 'Damage Detection Agent',
-      arabic_role: 'وكيل اكتشاف التلف',
-      description: 'Performs feature-based and deep learning segmentation of cracks, moisture indicators, erosion, and material loss.',
-      icon_name: 'ScanEye',
-      execution_status: 'Operational'
-    },
-    {
-      id: 5,
-      arabic_name: 'مِيزان',
-      english_name: 'MIZAN',
-      full_identity: 'مِيزان | MIZAN',
-      technical_role: 'Damage Analysis Agent',
-      arabic_role: 'وكيل تحليل التلف',
-      description: 'Evaluates spatial geometry, metric scale, multi-hazard overlap, and preliminary severity priority.',
-      icon_name: 'Scale',
-      execution_status: 'Operational'
-    },
-    {
-      id: 6,
-      arabic_name: 'رِواق',
-      english_name: 'RIWAQ',
-      full_identity: 'رِواق | RIWAQ',
-      technical_role: 'Conservation Knowledge Agent',
-      arabic_role: 'وكيل المعرفة والترميم',
-      description: 'Retrieves traceable UNESCO and Saudi Heritage Commission conservation protocols with required materials and precautions.',
-      icon_name: 'BookOpen',
-      execution_status: 'Operational'
-    },
-    {
-      id: 7,
-      arabic_name: 'دَليل',
-      english_name: 'DALEEL',
-      full_identity: 'دَليل | DALEEL',
-      technical_role: 'Heritage Mapping Agent',
-      arabic_role: 'وكيل الخرائط التراثية',
-      description: 'Transforms architectural deterioration detections into standard GeoJSON layers with color legends.',
-      icon_name: 'MapPin',
-      execution_status: 'Operational'
-    },
-    {
-      id: 8,
-      arabic_name: 'وَصْل',
-      english_name: 'WASL',
-      full_identity: 'وَصْل | WASL',
-      technical_role: 'Temporal Monitoring Agent',
-      arabic_role: 'وكيل المراقبة الزمنية',
-      description: 'Aligns multi-temporal facade photographs via keypoint homography and calculates deterioration evolution rate.',
-      icon_name: 'History',
-      execution_status: 'Operational'
-    },
-    {
-      id: 9,
-      arabic_name: 'إتْقان',
-      english_name: 'ITQAN',
-      full_identity: 'إتْقان | ITQAN',
-      technical_role: 'Expert Review Agent',
-      arabic_role: 'وكيل مراجعة المختص',
-      description: 'Facilitates specialist verification, classification overrides, recommendation approval, and audit trails.',
-      icon_name: 'CheckSquare',
-      execution_status: 'Requires specialist review'
-    }
-  ];
+  const agents: AgentInfo[] = (networkData?.agents || AGENTS_TOPOLOGY.agents) as AgentInfo[];
 
   const orchestrator = networkData?.orchestrator || {
     full_identity: 'نَواة | NAJDIYAH CORE',
@@ -241,7 +142,7 @@ export const AgentHubVisualization: React.FC = () => {
             NAJDIYAH Intelligence Network | منظومة نَجْدِيّة الذكية
           </h2>
           <p className="text-xs text-najdi-muted">
-            Nine specialized AI agents coordinated by <b>نَواة | NAJDIYAH CORE</b> for holistic heritage conservation
+            Six specialized AI agents coordinated by <b>نَواة | NAJDIYAH CORE</b> for holistic heritage conservation
           </p>
         </div>
 

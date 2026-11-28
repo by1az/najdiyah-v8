@@ -83,6 +83,34 @@ const CLASS_COLORS: Record<string, { stroke: string; fill: string; nameAr: strin
   moisture_indicator: { stroke: '#06B6D4', fill: 'rgba(6, 182, 212, 0.35)', nameAr: 'مؤشر بصري للرطوبة' }
 };
 
+
+// Specialist decisions are signed by the server (session + role check) and kept in this browser.
+const DECISIONS_KEY = 'najdiyah_dataset_review_decisions';
+const POLY_STATUS: Record<string, string> = { approved: 'expert_approved', rejected: 'expert_rejected', uncertain: 'expert_uncertain_sample', needs_correction: 'flagged_needs_correction' };
+function loadDecisions(): any[] {
+  try { return JSON.parse(localStorage.getItem(DECISIONS_KEY) || '[]'); } catch { return []; }
+}
+function saveDecision(d: any) {
+  try { localStorage.setItem(DECISIONS_KEY, JSON.stringify([...loadDecisions(), d])); } catch {}
+}
+function applyDecisions(images: any[]): any[] {
+  const decisions = loadDecisions();
+  return images.map((img) => {
+    let out = { ...img, polygons: img.polygons.map((p: any) => ({ ...p })) };
+    for (const d of decisions.filter((x) => x.image_id === img.image_id)) {
+      if (d.kind === 'image') {
+        out.expert_review_status = d.expert_review_status;
+        out.expert_reviewer_notes = `${d.reviewer_notes || ''} (${d.reviewed_by})`.trim();
+      } else if (d.kind === 'polygon') {
+        out.polygons = out.polygons.map((p: any) => p.polygon_id === d.polygon_id
+          ? { ...p, annotation_status: POLY_STATUS[d.action] || p.annotation_status, class_id: d.class_id ?? p.class_id, audit_notes: `${d.reviewer_notes || ''} (${d.reviewed_by})` }
+          : p);
+      }
+    }
+    return out;
+  });
+}
+
 export default function DatasetExpertReviewPage() {
   const router = useRouter();
   const [images, setImages] = useState<ImageMetadata[]>([]);
@@ -138,7 +166,7 @@ export default function DatasetExpertReviewPage() {
     try {
       const res = await fetch('/api/dataset/review/images');
       if (res.ok) {
-        const data = await res.json();
+        const data = applyDecisions(await res.json());
         setImages(data);
         if (data.length > 0 && !selectedImage) {
           selectImage(data[0]);
@@ -211,6 +239,7 @@ export default function DatasetExpertReviewPage() {
       const data = await res.json();
 
       if (res.ok) {
+        saveDecision(data);
         setFeedbackMsg({ text: `تم تسجيل قرار المختص للقناع ${selectedPolygon.polygon_id} بنجاح باسم (${currentUser.full_name})`, type: 'success' });
         await fetchImages();
       } else if (res.status === 401) {
@@ -255,6 +284,7 @@ export default function DatasetExpertReviewPage() {
       const data = await res.json();
 
       if (res.ok) {
+        saveDecision(data);
         setFeedbackMsg({ text: `تم اعتماد تقييم الصورة ${selectedImage.image_id} بنجاح باسم (${currentUser.full_name})`, type: 'success' });
         await fetchImages();
       } else if (res.status === 401) {

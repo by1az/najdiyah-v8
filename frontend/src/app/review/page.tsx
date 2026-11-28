@@ -135,7 +135,7 @@ function ReviewContent() {
       confidence: 1.0,
       bbox: JSON.stringify([100, 100, 150, 150]),
       affected_area_percentage: 1.2,
-      estimated_crack_length_cm: newDefectClass === 'Cracks' ? 30.0 : undefined,
+      estimated_crack_length_cm: undefined,
       preliminary_severity: newDefectSeverity,
       is_uncertain: false,
       specialist_corrected: true,
@@ -205,9 +205,8 @@ function ReviewContent() {
 
         {selectedInspection && (
           <a
-            href={api.getReportDownloadUrl(selectedInspection.id)}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#"
+            onClick={(e) => { e.preventDefault(); api.downloadReport(selectedInspection.id).catch((err) => alert(err.message)); }}
             className="inline-flex items-center gap-1.5 bg-najdi-cream hover:bg-najdi-sand/30 text-najdi-dark border border-najdi-border text-xs font-semibold px-3 py-2 rounded-lg transition-colors"
           >
             <Download className="w-3.5 h-3.5 text-najdi-brown" />
