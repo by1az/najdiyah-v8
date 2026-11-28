@@ -13,6 +13,7 @@ from .routers import (
     buildings_router,
     inspections_router,
     agents_router,
+    agent_steps_router,
     maps_router,
     knowledge_router,
     review_router,
@@ -63,6 +64,7 @@ app.include_router(auth_router.router)
 app.include_router(buildings_router.router)
 app.include_router(inspections_router.router)
 app.include_router(agents_router.router)
+app.include_router(agent_steps_router.router)
 app.include_router(maps_router.router)
 app.include_router(knowledge_router.router)
 app.include_router(review_router.router)
