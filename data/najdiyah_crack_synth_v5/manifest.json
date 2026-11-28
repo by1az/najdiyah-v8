@@ -1,0 +1,9 @@
+{
+  "synthetic_images": 1594,
+  "synthetic_cracks": 3023,
+  "carried_gt": 6521,
+  "aug_copies": 384,
+  "real_originals": 100,
+  "background_pool_images": 70,
+  "total_train_images": 2078
+}
