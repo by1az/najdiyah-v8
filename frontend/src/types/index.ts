@@ -37,6 +37,7 @@ export interface DamageDetection {
   damage_class: string;
   confidence: number;
   bbox?: string;
+  polygon?: [number, number][];
   mask_path?: string;
   affected_area_percentage: number;
   estimated_crack_length_cm?: number;

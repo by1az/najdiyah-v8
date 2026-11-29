@@ -8,7 +8,8 @@
  */
 
 import { jsPDF } from 'jspdf';
-import { damageKey } from '../damageKey';
+import { damageKey, DAMAGE_KEY } from '../damageKey';
+import { loadModelConfig } from '../ai/onnx-infer';
 import { BuildingRecord, InspectionRecord } from '../storage/db';
 import knowledgeEntries from '../data/at_turaif_data.json';
 import { findKnowledgeEntry } from './riwaq';
@@ -193,9 +194,18 @@ function annotated(img: HTMLImageElement, dets: any[]): HTMLCanvasElement {
   for (const d of dets) {
     if (d.review_status === 'rejected') continue;
     const b = typeof d.bbox === 'string' ? JSON.parse(d.bbox) : d.bbox;
-    ctx.strokeStyle = damageKey(d.damage_class).color;
+    const col = damageKey(d.damage_class).color;
+    ctx.strokeStyle = col;
     ctx.setLineDash(d.is_uncertain ? [12, 8] : []);
-    ctx.strokeRect(b[0] * k, b[1] * k, b[2] * k, b[3] * k);
+    if (Array.isArray(d.polygon) && d.polygon.length > 2) {
+      ctx.beginPath();
+      d.polygon.forEach(([px, py]: [number, number], i: number) => (i ? ctx.lineTo(px * k, py * k) : ctx.moveTo(px * k, py * k)));
+      ctx.closePath();
+      ctx.globalAlpha = 0.35; ctx.fillStyle = col; ctx.fill(); ctx.globalAlpha = 1;
+      ctx.stroke();
+    } else {
+      ctx.strokeRect(b[0] * k, b[1] * k, b[2] * k, b[3] * k);
+    }
     ctx.setLineDash([]);
     ctx.fillStyle = '#FFFFFF';
     ctx.font = `700 ${Math.max(18, c.width / 60)}px ${fontFamily()}`;
@@ -263,6 +273,11 @@ export async function generateClientSidePDF(inspection: InspectionRecord, buildi
 
   // Detections
   P.heading('نتائج الكشف والقياس');
+  const modelCfg = await loadModelConfig();
+  const known = modelCfg ? Array.from(new Set(modelCfg.classes.filter((c) => c.is_damage).map((c) => damageKey(c.en).id))) : [];
+  if (known.length && known.length < DAMAGE_KEY.length) {
+    P.text(`نطاق النموذج: يتعرف النموذج الحالي على ${known.map((id) => damageKey(id).nameAr).join('، ')} فقط، ولا يعني عدم ظهور بقية أنواع التلف أن الجدار خالٍ منها، ويحددها المختص عند المراجعة.`, { size: 19, color: C.muted });
+  }
   if (!dets.length) {
     P.text('لم يرصد النموذج مواضع تلف في هذه الصورة. يبقى اعتماد سلامة الجدار من مسؤولية المختص.');
   } else {

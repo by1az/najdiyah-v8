@@ -17,6 +17,7 @@ export interface ModelClass {
 export interface ModelConfig {
   url: string;
   imgsz: number;
+  task?: 'detect' | 'segment';  // 'segment' models also return an outline polygon per detection
   classes: ModelClass[];
 }
 export interface ModelDetection {
@@ -24,11 +25,13 @@ export interface ModelDetection {
   label: ModelClass;
   confidence: number;
   bbox: [number, number, number, number]; // x, y, w, h in source-image pixels
+  polygon?: [number, number][];            // outline in source-image pixels (segment models)
 }
 export interface RawBox {
   cls: number;
   score: number;
   bbox: [number, number, number, number];
+  coeffs?: Float32Array;                   // mask coefficients (segment models)
 }
 
 export async function getOrt(): Promise<any> {
@@ -139,7 +142,8 @@ export async function runYolo(
   imgsz: number,
   nc: number,
   minScore: (cls: number) => number,
-  wanted?: (cls: number) => boolean
+  wanted?: (cls: number) => boolean,
+  withMasks = false
 ): Promise<RawBox[]> {
   const session = await getSession(url);
   const ort = await getOrt();
@@ -162,6 +166,11 @@ export async function runYolo(
   const out = outputs[session.outputNames[0]];
   const [, channels, anchors] = out.dims as number[];
   const d = out.data as Float32Array;
+  const nm = withMasks ? channels - 4 - nc : 0;
+  if (withMasks && session.outputNames.length > 1) {
+    const p = outputs[session.outputNames[1]];
+    lastProto = { data: p.data as Float32Array, dims: p.dims as number[], S, scale, padX, padY, W: source.width, H: source.height };
+  }
 
   const boxes: RawBox[] = [];
   for (let i = 0; i < anchors; i++) {
@@ -175,13 +184,91 @@ export async function runYolo(
     const cx = d[i], cy = d[anchors + i], w = d[2 * anchors + i], h = d[3 * anchors + i];
     const x = Math.max(0, (cx - w / 2 - padX) / scale);
     const y = Math.max(0, (cy - h / 2 - padY) / scale);
+    let coeffs: Float32Array | undefined;
+    if (nm > 0) {
+      coeffs = new Float32Array(nm);
+      for (let k = 0; k < nm; k++) coeffs[k] = d[(4 + nc + k) * anchors + i];
+    }
     boxes.push({
       cls: best,
       score: bestScore,
-      bbox: [x, y, Math.min(source.width - x, w / scale), Math.min(source.height - y, h / scale)]
+      bbox: [x, y, Math.min(source.width - x, w / scale), Math.min(source.height - y, h / scale)],
+      coeffs
     });
   }
   return nms(boxes, 0.5, 30);
+}
+
+interface ProtoInfo { data: Float32Array; dims: number[]; S: number; scale: number; padX: number; padY: number; W: number; H: number }
+let lastProto: ProtoInfo | null = null;
+
+/**
+ * Builds the outline polygon of one segment-model detection: mask = sigmoid(coeffs x proto),
+ * cropped to the box, thresholded at 0.5, then the outer boundary of the largest blob is traced.
+ */
+export function maskPolygon(box: RawBox, proto: ProtoInfo): [number, number][] | undefined {
+  if (!box.coeffs) return undefined;
+  const [, nm, mh, mw] = proto.dims;
+  const ratio = proto.S / mw; // letterbox px per proto px
+  // box in proto space
+  const [bx, by, bw, bh] = box.bbox;
+  const toP = (vx: number, vy: number) => [(vx * proto.scale + proto.padX) / ratio, (vy * proto.scale + proto.padY) / ratio];
+  const [px1, py1] = toP(bx, by);
+  const [px2, py2] = toP(bx + bw, by + bh);
+  const x1 = Math.max(0, Math.floor(px1)), y1 = Math.max(0, Math.floor(py1));
+  const x2 = Math.min(mw - 1, Math.ceil(px2)), y2 = Math.min(mh - 1, Math.ceil(py2));
+  const gw = x2 - x1 + 1, gh = y2 - y1 + 1;
+  if (gw < 2 || gh < 2) return undefined;
+  const grid = new Uint8Array(gw * gh);
+  const plane = mw * mh;
+  for (let y = y1; y <= y2; y++) {
+    for (let x = x1; x <= x2; x++) {
+      let v = 0;
+      const idx = y * mw + x;
+      for (let k = 0; k < nm; k++) v += box.coeffs[k] * proto.data[k * plane + idx];
+      grid[(y - y1) * gw + (x - x1)] = v > 0 ? 1 : 0; // sigmoid(v) > 0.5
+    }
+  }
+  // largest 4-connected component
+  const lab = new Int32Array(gw * gh);
+  let best = 0, bestSize = 0, cur = 0;
+  const stack: number[] = [];
+  for (let i = 0; i < grid.length; i++) {
+    if (!grid[i] || lab[i]) continue;
+    cur++; let size = 0; stack.push(i); lab[i] = cur;
+    while (stack.length) {
+      const j = stack.pop()!; size++;
+      const jx = j % gw, jy = (j / gw) | 0;
+      const nb = [jx > 0 ? j - 1 : -1, jx < gw - 1 ? j + 1 : -1, jy > 0 ? j - gw : -1, jy < gh - 1 ? j + gw : -1];
+      for (const n of nb) if (n >= 0 && grid[n] && !lab[n]) { lab[n] = cur; stack.push(n); }
+    }
+    if (size > bestSize) { bestSize = size; best = cur; }
+  }
+  if (bestSize < 3) return undefined;
+  const inside = (x: number, y: number) => x >= 0 && y >= 0 && x < gw && y < gh && lab[y * gw + x] === best;
+  // Moore-neighbour boundary tracing
+  let start = -1;
+  for (let i = 0; i < lab.length; i++) if (lab[i] === best) { start = i; break; }
+  const sx = start % gw, sy = (start / gw) | 0;
+  const dirs = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+  const pts: [number, number][] = [[sx, sy]];
+  let cx = sx, cy = sy, dir = 7;
+  for (let step = 0; step < 4 * gw * gh; step++) {
+    let found = false;
+    for (let t = 0; t < 8; t++) {
+      const nd = (dir + 6 + t) % 8;
+      const nx = cx + dirs[nd][0], ny = cy + dirs[nd][1];
+      if (inside(nx, ny)) { cx = nx; cy = ny; dir = nd; found = true; break; }
+    }
+    if (!found || (cx === sx && cy === sy)) break;
+    pts.push([cx, cy]);
+  }
+  // back to source-image pixels, keeping every few points
+  const keep = Math.max(1, Math.floor(pts.length / 80));
+  return pts.filter((_, i) => i % keep === 0).map(([gx, gy]) => [
+    Math.min(proto.W, Math.max(0, ((x1 + gx + 0.5) * ratio - proto.padX) / proto.scale)),
+    Math.min(proto.H, Math.max(0, ((y1 + gy + 0.5) * ratio - proto.padY) / proto.scale))
+  ]);
 }
 
 /** Per-class non-maximum suppression. */
@@ -204,12 +291,18 @@ export async function runDamageModel(source: HTMLCanvasElement): Promise<ModelDe
   const cfg = await loadModelConfig();
   if (!cfg) return null;
   try {
+    const seg = cfg.task === 'segment';
     const raw = await runYolo(
       source, cfg.url, cfg.imgsz, cfg.classes.length,
       (c) => cfg.classes[c].threshold,
-      (c) => cfg.classes[c].is_damage
+      (c) => cfg.classes[c].is_damage,
+      seg
     );
-    return raw.map((r) => ({ cls: r.cls, label: cfg.classes[r.cls], confidence: r.score, bbox: r.bbox }));
+    const proto = seg ? lastProto : null;
+    return raw.map((r) => ({
+      cls: r.cls, label: cfg.classes[r.cls], confidence: r.score, bbox: r.bbox,
+      polygon: proto ? maskPolygon(r, proto) : undefined
+    }));
   } catch (err) {
     console.warn('ONNX model unavailable:', err);
     return null;

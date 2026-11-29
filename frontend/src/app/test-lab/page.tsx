@@ -6,6 +6,7 @@ import { useLanguage } from '../../lib/LanguageContext';
 import { runClientSidePipeline } from '../../lib/pipeline';
 import { warmUpModels } from '../../lib/ai/onnx-infer';
 import { DAMAGE_KEY } from '../../lib/damageKey';
+import { ModelScopeNote } from '../../components/ModelScopeNote';
 import { generateClientSidePDF } from '../../lib/agents/itqan';
 import {
   UploadCloud,
@@ -526,6 +527,8 @@ export default function TestLabPage() {
                 </p>
               </div>
             </div>
+
+            <ModelScopeNote isRTL={isRTL} />
 
             {/* Metrics Grid */}
             <div className="grid grid-cols-3 gap-2 text-center">

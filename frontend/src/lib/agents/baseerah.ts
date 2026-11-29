@@ -20,6 +20,7 @@ export interface DetectionRegion {
   sub_type?: string;
   sub_type_ar?: string;
   bbox: [number, number, number, number]; // [x, y, w, h] in image pixels
+  polygon?: [number, number][];           // damage outline in image pixels (segmentation model)
   confidence: number;
   affected_area_percentage: number;
   earthen_fraction?: number;
@@ -46,6 +47,13 @@ export class ModelUnavailableError extends Error {
     super('تعذر تشغيل نموذج كشف التلف في المتصفح، يرجى إعادة المحاولة أو استخدام متصفح حديث');
     this.name = 'ModelUnavailableError';
   }
+}
+
+/** Shoelace area of a polygon in px². */
+export function polygonArea(p: [number, number][]): number {
+  let a = 0;
+  for (let i = 0; i < p.length; i++) { const [x1, y1] = p[i], [x2, y2] = p[(i + 1) % p.length]; a += x1 * y2 - x2 * y1; }
+  return Math.abs(a) / 2;
 }
 
 export const UNCERTAIN_BELOW = 0.5;
@@ -115,14 +123,23 @@ export function drawDetections(source: HTMLCanvasElement | HTMLImageElement, W: 
     const [x, y, w, h] = det.bbox;
     const key = damageKey(det.damage_class);
     const color = key.color;
+    const outline = () => {
+      mCtx.beginPath();
+      if (det.polygon && det.polygon.length > 2) {
+        det.polygon.forEach(([px, py], i) => (i ? mCtx.lineTo(px, py) : mCtx.moveTo(px, py)));
+        mCtx.closePath();
+      } else {
+        mCtx.rect(x, y, w, h);
+      }
+    };
     mCtx.fillStyle = color;
-    mCtx.globalAlpha = 0.2;
-    mCtx.fillRect(x, y, w, h);
+    mCtx.globalAlpha = det.polygon ? 0.35 : 0.2;
+    outline(); mCtx.fill();
     mCtx.globalAlpha = 1.0;
     mCtx.strokeStyle = color;
     mCtx.lineWidth = lw;
     if (det.is_uncertain) mCtx.setLineDash([lw * 4, lw * 3]);
-    mCtx.strokeRect(x, y, w, h);
+    outline(); mCtx.stroke();
     mCtx.setLineDash([]);
     const label = `${det.damage_class_ar} ${Math.round(det.confidence * 100)}%${det.is_uncertain ? ' ؟' : ''}`;
     mCtx.font = `bold ${fs}px sans-serif`;
@@ -166,8 +183,9 @@ export async function detectHeritageDamages(
       damage_class: m.label.en,
       damage_class_ar: m.label.ar,
       bbox: [Math.round(x), Math.round(y), Math.round(w), Math.round(h)],
+      polygon: m.polygon?.map(([px, py]) => [Math.round(px), Math.round(py)] as [number, number]),
       confidence: Math.round(m.confidence * 100) / 100,
-      affected_area_percentage: Math.round(((w * h) / (W * H)) * 1000) / 10,
+      affected_area_percentage: Math.round(((m.polygon ? polygonArea(m.polygon) : w * h) / (W * H)) * 1000) / 10,
       earthen_fraction: Math.round(ef * 100) / 100,
       is_uncertain: uncertain,
       uncertainty_note: uncertain ? 'Low model confidence: candidate, specialist confirmation required' : 'Model detection: specialist confirmation required',

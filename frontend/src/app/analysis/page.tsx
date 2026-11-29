@@ -29,6 +29,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { DAMAGE_KEY, damageKey, canonicalDamageClass, isDamageClass } from '../../lib/damageKey';
+import { ModelScopeNote } from '../../components/ModelScopeNote';
 
 const colorOf = (cls: string) => damageKey(cls);
 
@@ -229,6 +230,8 @@ function AnalysisContent() {
                 ))}
               </div>
 
+              <ModelScopeNote isRTL={isRTL} />
+
               {/* Layer Controls & View Switcher */}
               <div className="bg-white p-4 rounded-xl border border-najdi-border shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
                 {/* View Switcher */}
@@ -349,17 +352,26 @@ function AnalysisContent() {
                                 className="cursor-pointer transition-all hover:opacity-100"
                                 onClick={() => setSelectedDetection(det)}
                               >
-                                {/* Translucent bounding area */}
-                                <rect
-                                  x={bx}
-                                  y={by}
-                                  width={bw}
-                                  height={bh}
-                                  fill={isSelected ? 'rgba(250, 204, 21, 0.35)' : `${colorSpec.hex}25`}
-                                  stroke={strokeColor}
-                                  strokeWidth={isSelected ? Math.max(4, naturalDims.width / 250) : Math.max(2.5, naturalDims.width / 350)}
-                                  rx={4}
-                                />
+                                {/* Damage outline (polygon from the segmentation model, otherwise the box) */}
+                                {det.polygon && det.polygon.length > 2 ? (
+                                  <polygon
+                                    points={det.polygon.map(([px, py]) => `${px},${py}`).join(' ')}
+                                    fill={isSelected ? 'rgba(250, 204, 21, 0.35)' : `${colorSpec.hex}55`}
+                                    stroke={strokeColor}
+                                    strokeWidth={isSelected ? Math.max(4, naturalDims.width / 250) : Math.max(2.5, naturalDims.width / 350)}
+                                  />
+                                ) : (
+                                  <rect
+                                    x={bx}
+                                    y={by}
+                                    width={bw}
+                                    height={bh}
+                                    fill={isSelected ? 'rgba(250, 204, 21, 0.35)' : `${colorSpec.hex}25`}
+                                    stroke={strokeColor}
+                                    strokeWidth={isSelected ? Math.max(4, naturalDims.width / 250) : Math.max(2.5, naturalDims.width / 350)}
+                                    rx={4}
+                                  />
+                                )}
 
                                 {/* Numbered Tag Badge */}
                                 <g transform={`translate(${bx}, ${Math.max(20, by - 8)})`}>
