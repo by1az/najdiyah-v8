@@ -73,6 +73,8 @@ class DamageDetectionResponse(BaseModel):
     confidence: float
     bbox: Optional[str] = None
     mask_path: Optional[str] = None
+    polygon_coords: Optional[str] = None
+    source_agent: Optional[str] = "BASEERAH"
     affected_area_percentage: float
     estimated_crack_length_cm: Optional[float] = None
     preliminary_severity: str

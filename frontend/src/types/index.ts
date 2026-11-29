@@ -36,8 +36,9 @@ export interface DamageDetection {
   inspection_id: number;
   damage_class: string;
   confidence: number;
-  bbox?: string;
+  bbox?: string; // JSON: [x, y, w, h]
   mask_path?: string;
+  polygon_points?: [number, number][]; // optional polygon boundary points [[x, y], ...]
   affected_area_percentage: number;
   estimated_crack_length_cm?: number;
   preliminary_severity: 'Low' | 'Moderate' | 'High' | 'Critical / Urgent Review Required';
@@ -50,6 +51,9 @@ export interface DamageDetection {
   initial_ai_class?: string;
   initial_severity?: string;
   review_status?: 'pending' | 'accepted' | 'rejected' | 'modified';
+  source_agent?: 'BASEERAH' | 'MIZAN' | 'Specialist' | 'Audited AI';
+  detection_modality?: 'Supervised AI' | 'Visual Morphological' | 'Expert Annotated';
+  depth_estimate_mm?: number | null; // null if unmeasured
   created_at: string;
 }
 
@@ -93,6 +97,13 @@ export interface Inspection {
   reviewed_at?: string;
   created_at: string;
   updated_at: string;
+  twin_metadata?: {
+    is_geometrically_calibrated: boolean;
+    calibration_method?: string;
+    wall_dimensions_m?: { width: number; height: number; thickness: number };
+    point_cloud_available?: boolean;
+    geometric_notes?: string;
+  };
   detections: DamageDetection[];
   recommendations: ConservationRecommendation[];
   building?: Building;

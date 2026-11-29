@@ -8,6 +8,7 @@ import { Inspection, DamageDetection, ConservationRecommendation } from '../../t
 import { Badge } from '../../components/Badge';
 import { DamageLegend } from '../../components/DamageLegend';
 import { useLanguage } from '../../lib/LanguageContext';
+import { DigitalTwinSection } from '../../components/DigitalTwinSection';
 import {
   ScanEye,
   ShieldCheck,
@@ -379,136 +380,47 @@ function AnalysisContent() {
                 </div>
               </div>
 
-              {/* Visual Map Canvas / Overlay Viewport */}
-              <div className="bg-white rounded-xl border border-najdi-border overflow-hidden shadow-sm">
-                <div className="relative bg-stone-950 flex items-center justify-center min-h-[440px] select-none">
-                  {/* Base Photo */}
-                  {selectedInspection.privacy_image_path ? (
-                    <div className="relative inline-block max-w-full">
-                      <img
-                        ref={imgRef}
-                        onLoad={handleImageLoad}
-                        src={
-                          activeView === 'mask' && selectedInspection.detections?.[0]?.mask_path
-                            ? (selectedInspection.detections[0].mask_path.startsWith('data:') || selectedInspection.detections[0].mask_path.startsWith('http')
-                                ? selectedInspection.detections[0].mask_path
-                                : `/storage/${selectedInspection.detections[0].mask_path.split(/[/\\]/).pop()}`)
-                            : (selectedInspection.privacy_image_path.startsWith('data:') || selectedInspection.privacy_image_path.startsWith('http')
-                                ? selectedInspection.privacy_image_path
-                                : `/storage/${selectedInspection.privacy_image_path.split(/[/\\]/).pop()}`)
-                        }
-                        alt="Heritage Wall Analysis"
-                        className="max-h-[580px] w-auto object-contain block mx-auto"
-                      />
-
-                      {/* Interactive Bounding Boxes Overlay (only when activeView === 'interactive') */}
-                      {activeView === 'interactive' && (
-                        <svg
-                          className="absolute inset-0 w-full h-full pointer-events-auto"
-                          viewBox={`0 0 ${naturalDims.width} ${naturalDims.height}`}
-                          preserveAspectRatio="xMidYMid meet"
-                        >
-                          {visibleDetections.map((det, idx) => {
-                            let bbox = [0, 0, 100, 100];
-                            try {
-                              if (det.bbox) {
-                                bbox = typeof det.bbox === 'string' ? JSON.parse(det.bbox) : det.bbox;
-                              }
-                            } catch {}
-
-                            const [bx, by, bw, bh] = bbox;
-                            const isSelected = selectedDetection?.id === det.id;
-                            const colorSpec = CHALLENGE_COLORS[det.damage_class] || { hex: '#E63946', nameAr: det.damage_class };
-                            const strokeColor = isSelected ? '#FACC15' : colorSpec.hex;
-                            const regionLabel = det.region_id || `D-${idx + 1 < 10 ? '0' : ''}${idx + 1}`;
-
-                            return (
-                              <g
-                                key={det.id}
-                                className="cursor-pointer transition-all hover:opacity-100"
-                                onClick={() => setSelectedDetection(det)}
-                              >
-                                {/* Translucent bounding area */}
-                                <rect
-                                  x={bx}
-                                  y={by}
-                                  width={bw}
-                                  height={bh}
-                                  fill={isSelected ? 'rgba(250, 204, 21, 0.35)' : `${colorSpec.hex}25`}
-                                  stroke={strokeColor}
-                                  strokeWidth={isSelected ? Math.max(4, naturalDims.width / 250) : Math.max(2.5, naturalDims.width / 350)}
-                                  rx={4}
-                                />
-
-                                {/* Numbered Tag Badge */}
-                                <g transform={`translate(${bx}, ${Math.max(20, by - 8)})`}>
-                                  <rect
-                                    x={0}
-                                    y={-18}
-                                    width={Math.max(60, bw * 0.4)}
-                                    height={20}
-                                    rx={4}
-                                    fill={strokeColor}
-                                  />
-                                  <text
-                                    x={6}
-                                    y={-4}
-                                    fill="#FFFFFF"
-                                    fontSize={Math.max(12, naturalDims.width / 75)}
-                                    fontWeight="bold"
-                                    fontFamily="sans-serif"
-                                  >
-                                    {regionLabel}
-                                  </text>
-                                </g>
-                              </g>
-                            );
-                          })}
-                        </svg>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="text-gray-400 text-xs py-20">No photograph available for this inspection.</div>
-                  )}
-
-                  {/* Privacy Badge Watermark */}
-                  <div className="absolute top-4 left-4 bg-najdi-dark/85 backdrop-blur-sm text-white border border-white/20 text-[10px] font-medium px-3 py-1 rounded-full flex items-center gap-1.5 shadow">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>
-                      {(selectedInspection as any).privacy?.verification_passed
-                        ? (isRTL
-                          ? `سِتْر | تم فحص الصورة وطمس ${selectedInspection.faces_detected_count} منطقة`
-                          : `SITR: checked, ${selectedInspection.faces_detected_count} regions anonymised`)
-                        : (isRTL ? 'سِتْر | صورة أرشيفية منشورة لم تمر على وكيل الخصوصية' : 'SITR: published archive photo, not processed')}
-                    </span>
+              {/* NAJDIYAH 3D HERITAGE DIGITAL TWIN & UNIFIED 2D DAMAGE MAP */}
+              <div className="mb-6">
+                {selectedInspection.privacy_image_path ? (
+                  <DigitalTwinSection
+                    inspection={selectedInspection}
+                    imageSrc={
+                      selectedInspection.privacy_image_path.startsWith('data:') || selectedInspection.privacy_image_path.startsWith('http')
+                        ? selectedInspection.privacy_image_path
+                        : `/storage/${selectedInspection.privacy_image_path.split(/[/\\]/).pop()}`
+                    }
+                    maskSrc={
+                      selectedInspection.detections?.[0]?.mask_path
+                        ? (selectedInspection.detections[0].mask_path.startsWith('data:') || selectedInspection.detections[0].mask_path.startsWith('http')
+                            ? selectedInspection.detections[0].mask_path
+                            : `/storage/${selectedInspection.detections[0].mask_path.split(/[/\\]/).pop()}`)
+                        : undefined
+                    }
+                    isRTL={isRTL}
+                  />
+                ) : (
+                  <div className="bg-stone-900 border border-stone-800 rounded-xl p-12 text-center text-stone-400 text-xs">
+                    {isRTL ? 'لا توجد صورة فحص متوفرة لهذا السجل التراثي' : 'No photograph available for this heritage inspection record.'}
                   </div>
+                )}
+              </div>
 
-                  {/* Click Instruction Banner */}
-                  {activeView === 'interactive' && (
-                    <div className="absolute bottom-3 right-4 bg-black/75 backdrop-blur-sm text-amber-200 text-[11px] px-3 py-1 rounded-lg border border-amber-400/30 flex items-center gap-1.5 pointer-events-none">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                      <span>{isRTL ? 'اضغط على أي منطقة تلف بالصورة لعرض تفاصيلها والمعالجة المقترحة' : 'Click any damage box on image to view recommended treatment'}</span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Status Footer */}
-                <div className="px-5 py-3 border-t border-najdi-border bg-najdi-cream/30 flex flex-wrap items-center justify-between gap-3 text-xs">
-                  <div className="flex items-center gap-4">
-                    <span>
-                      <b className="text-najdi-dark">{isRTL ? 'مؤشر جودة الصورة (رَصْد):' : 'Quality Score:'}</b>{' '}
-                      <span className="text-emerald-700 font-bold">{selectedInspection.quality_score ?? 90}/100</span>
-                    </span>
-                    <span>
-                      <b className="text-najdi-dark">{isRTL ? 'التصنيف الهيكلي:' : 'Condition:'}</b>{' '}
-                      <Badge variant="quality" value={selectedInspection.quality_classification || 'Acceptable'} />
-                    </span>
-                  </div>
-
-                  <span className="text-najdi-muted text-[11px]">
-                    {isRTL ? 'حالة دورة العمل:' : 'Workflow Status:'} <b>{selectedInspection.status}</b>
+              <div className="px-5 py-3 border border-najdi-border bg-najdi-cream/40 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs mb-6">
+                <div className="flex items-center gap-4">
+                  <span>
+                    <b className="text-najdi-dark">{isRTL ? 'مؤشر جودة الصورة (رَصْد):' : 'Quality Score:'}</b>{' '}
+                    <span className="text-emerald-700 font-bold">{selectedInspection.quality_score ?? 90}/100</span>
+                  </span>
+                  <span>
+                    <b className="text-najdi-dark">{isRTL ? 'التصنيف الهيكلي:' : 'Condition:'}</b>{' '}
+                    <Badge variant="quality" value={selectedInspection.quality_classification || 'Acceptable'} />
                   </span>
                 </div>
+
+                <span className="text-najdi-muted text-[11px]">
+                  {isRTL ? 'حالة دورة العمل:' : 'Workflow Status:'} <b>{selectedInspection.status}</b>
+                </span>
               </div>
 
               {/* Selected Defect Treatment Card (Opens on clicking region) */}

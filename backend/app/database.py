@@ -100,6 +100,8 @@ class DamageDetection(Base):
     confidence = Column(Float, default=0.0)
     bbox = Column(Text, nullable=True) # JSON: [x, y, w, h]
     mask_path = Column(String(300), nullable=True)
+    polygon_coords = Column(Text, nullable=True) # JSON: [[x, y], ...]
+    source_agent = Column(String(50), default="BASEERAH") # BASEERAH, MIZAN, Specialist
     affected_area_percentage = Column(Float, default=0.0)
     estimated_crack_length_cm = Column(Float, nullable=True)
     preliminary_severity = Column(String(40), default="Moderate") # Low, Moderate, High, Critical / Urgent Review Required
@@ -171,7 +173,9 @@ def init_db():
             ("analytical_zone", "VARCHAR(150)"),
             ("initial_ai_class", "VARCHAR(80)"),
             ("initial_severity", "VARCHAR(40)"),
-            ("review_status", "VARCHAR(30) DEFAULT 'pending'")
+            ("review_status", "VARCHAR(30) DEFAULT 'pending'"),
+            ("polygon_coords", "TEXT"),
+            ("source_agent", "VARCHAR(50) DEFAULT 'BASEERAH'")
         ]:
             try:
                 conn.execute(text(f"ALTER TABLE damage_detections ADD COLUMN {col} {col_type};"))
