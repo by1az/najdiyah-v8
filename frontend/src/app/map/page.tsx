@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { DAMAGE_KEY } from '../../lib/damageKey';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { api } from '../../lib/api';
@@ -87,11 +88,9 @@ export default function DamageMapPage() {
             className="p-2 bg-najdi-cream rounded-lg border border-najdi-border font-medium text-xs focus:outline-none"
           >
             <option value="">{isRTL ? 'كافة أنواع التلف' : 'All Damage Categories'}</option>
-            <option value="Cracks">{isRTL ? 'التشققات والشروخ (أحمر)' : 'Cracks (#E63946)'}</option>
-            <option value="Surface Coating Deterioration">{isRTL ? 'تساقط الطلاء أو الطبقات السطحية (برتقالي)' : 'Surface Coating / Plaster (#F97316)'}</option>
-            <option value="Visible Moisture Indicator">{isRTL ? 'آثار الرطوبة على الجدران (أزرق)' : 'Visible Moisture Indicator (#2563EB)'}</option>
-            <option value="Erosion">{isRTL ? 'التآكل أو التفتت السطحي (بنفسجي)' : 'Erosion (#9333EA)'}</option>
-            <option value="Loss of Earthen Material">{isRTL ? 'تدهور وتجويف المادة الطينية (بنفسجي)' : 'Loss of Earthen Material (#7C3AED)'}</option>
+            {DAMAGE_KEY.map((c) => (
+              <option key={c.id} value={c.id}>{isRTL ? c.nameAr : c.nameEn}</option>
+            ))}
           </select>
 
           {/* Severity Filter */}

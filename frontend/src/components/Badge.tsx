@@ -1,4 +1,5 @@
 import React from 'react';
+import { damageKey } from '../lib/damageKey';
 
 interface BadgeProps {
   variant?: 'severity' | 'status' | 'quality' | 'category';
@@ -38,16 +39,18 @@ export const Badge: React.FC<BadgeProps> = ({ variant = 'status', value, classNa
       styleClasses = 'bg-rose-100 text-rose-900 border-rose-300';
     }
   } else if (variant === 'category') {
-    const catMap: Record<string, string> = {
-      'Cracks': 'bg-red-100 text-red-800 border-red-300',
-      'Surface Coating Deterioration': 'bg-orange-100 text-orange-800 border-orange-300',
-      'Visible Moisture Indicator': 'bg-blue-100 text-blue-800 border-blue-300',
-      'Erosion': 'bg-purple-100 text-purple-800 border-purple-300',
-      'Loss of Earthen Material': 'bg-purple-100 text-purple-900 border-purple-400',
-      'Sound Heritage Surface': 'bg-emerald-100 text-emerald-800 border-emerald-300',
-      'Reviewed and Resolved': 'bg-emerald-100 text-emerald-800 border-emerald-300',
-    };
-    styleClasses = catMap[value] || 'bg-gray-100 text-gray-800 border-gray-300';
+    const k = damageKey(value);
+    if (k.id !== 'Other') {
+      return (
+        <span
+          className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] border leading-none ${className}`}
+          style={{ backgroundColor: k.color, color: k.text, borderColor: 'rgba(0,0,0,0.15)' }}
+        >
+          {value}
+        </span>
+      );
+    }
+    styleClasses = /sound|resolved/i.test(value) ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-gray-100 text-gray-800 border-gray-300';
   }
 
   return (

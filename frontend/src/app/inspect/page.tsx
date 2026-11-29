@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { api, offlineStorage, OfflineDraft } from '../../lib/api';
 import { Building, Facade, Inspection } from '../../types';
 import { useLanguage } from '../../lib/LanguageContext';
+import { warmUpModels } from '../../lib/ai/onnx-infer';
 import {
   Camera,
   Upload,
@@ -74,6 +75,9 @@ function InspectContent() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
+
+  // download and prepare the models in the background while the form is being filled
+  useEffect(() => { warmUpModels(); }, []);
 
   useEffect(() => {
     async function loadData() {

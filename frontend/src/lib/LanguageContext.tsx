@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { damageKey } from './damageKey';
 
 export type Language = 'ar' | 'en';
 
@@ -141,6 +142,8 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
 
   const translateDamageClass = (cls: string): string => {
     if (!cls) return cls;
+    const keyItem = damageKey(cls);
+    if (keyItem.id !== 'Other') return language === 'ar' ? keyItem.nameAr : keyItem.nameEn;
     const entry = DAMAGE_CLASS_TRANSLATIONS[cls];
     if (entry) return entry[language] || cls;
     for (const [k, v] of Object.entries(DAMAGE_CLASS_TRANSLATIONS)) {

@@ -13,6 +13,7 @@
  */
 
 import { DetectionRegion, UNCERTAIN_BELOW, unionAreaPercentage } from './baseerah';
+import { canonicalDamageClass, isDamageClass } from '../damageKey';
 
 export type Severity = 'Critical / Urgent Review Required' | 'High' | 'Moderate' | 'Low';
 
@@ -73,9 +74,9 @@ export function analyzeSeverityAndZoning(
   const diagFrame = Math.hypot(W, H);
   const pxPerCm = scale && scale.visible_width_m > 0 ? W / (scale.visible_width_m * 100) : undefined;
 
-  const hasMoisture = detections.some(d => d.damage_class === 'Visible Moisture Indicator');
-  const hasCracks = detections.some(d => d.damage_class === 'Cracks');
-  const hasMaterialLoss = detections.some(d => d.damage_class === 'Loss of Earthen Material');
+  const hasMoisture = detections.some(d => isDamageClass(d.damage_class, 'Moisture Damage'));
+  const hasCracks = detections.some(d => isDamageClass(d.damage_class, 'Cracks'));
+  const hasMaterialLoss = detections.some(d => isDamageClass(d.damage_class, 'Material Loss'));
   const compound = hasMoisture && (hasCracks || hasMaterialLoss);
 
   const analyzed: AnalyzedDetection[] = detections.map((d, idx) => {
@@ -96,7 +97,8 @@ export function analyzeSeverityAndZoning(
     let crack_extent_pct: number | undefined;
     let estimated_crack_length_cm: number | undefined;
 
-    if (d.damage_class === 'Cracks') {
+    const cls = canonicalDamageClass(d.damage_class);
+    if (cls === 'Cracks') {
       crack_length_px = Math.round(Math.hypot(bw, bh));
       crack_extent_pct = Math.round((crack_length_px / diagFrame) * 1000) / 10;
       if (pxPerCm) estimated_crack_length_cm = Math.round((crack_length_px / pxPerCm) * 10) / 10;
@@ -109,15 +111,15 @@ export function analyzeSeverityAndZoning(
         basis = `امتداد الشق ${crack_extent_pct}% من قطر الصورة (لا يوجد مرجع قياس)`;
       }
       if (hasMoisture) { severity = raise(severity); basis += '، مع وجود رطوبة'; }
-    } else if (d.damage_class === 'Loss of Earthen Material') {
+    } else if (cls === 'Material Loss') {
       severity = areaPct > 3 ? 'High' : 'Moderate';
       basis = `مساحة ${areaPct}% من الصورة`;
       if (hasMoisture) { severity = raise(severity); basis += '، مع وجود رطوبة'; }
-    } else if (d.damage_class === 'Visible Moisture Indicator') {
+    } else if (cls === 'Moisture Damage' || cls === 'Salt Efflorescence') {
       severity = areaPct > 10 ? 'High' : areaPct > 3 ? 'Moderate' : 'Low';
       basis = `مساحة ${areaPct}% من الصورة`;
       if (hasCracks || hasMaterialLoss) { severity = raise(severity); basis += '، مع تشققات أو فقد مادة'; }
-    } else if (d.damage_class === 'Erosion') {
+    } else if (cls === 'Mud Erosion' || cls === 'Base Erosion' || cls === 'Surface Deterioration') {
       severity = areaPct > 8 ? 'High' : areaPct > 2 ? 'Moderate' : 'Low';
       basis = `مساحة ${areaPct}% من الصورة`;
     } else {

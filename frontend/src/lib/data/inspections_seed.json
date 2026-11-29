@@ -4,9 +4,9 @@
   "code": "INSP-TUR-1001",
   "building_id": 1,
   "created_at": "2026-03-10T09:30:00Z",
-  "image_url": "/dataset_images/turaif_palace_perimeter_wall_07.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
+  "image_url": "/dataset_images/web/turaif_palace_perimeter_wall_07.jpg",
+  "image_width": 1600,
+  "image_height": 1200,
   "engine": "trained_model_v5",
   "quality": {
    "score": 100.0,
@@ -27,10 +27,10 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     3385,
-     1335,
-     179,
-     439
+     1354,
+     534,
+     72,
+     176
     ],
     "confidence": 0.937,
     "earthen_fraction": 0.99
@@ -39,10 +39,10 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     3777,
-     1896,
-     203,
-     745
+     1511,
+     758,
+     81,
+     298
     ],
     "confidence": 0.776,
     "earthen_fraction": 0.99
@@ -51,24 +51,25 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     248,
-     2290,
-     499,
-     160
+     99,
+     916,
+     200,
+     64
     ],
     "confidence": 0.658,
     "earthen_fraction": 0.97
    }
-  ]
+  ],
+  "original_image_url": "/dataset_images/turaif_palace_perimeter_wall_07.jpg"
  },
  {
   "id": 2,
   "code": "INSP-TUR-1002",
   "building_id": 1,
   "created_at": "2026-08-07T09:30:00Z",
-  "image_url": "/dataset_images/turaif_palace_ruins_wall_02.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
+  "image_url": "/dataset_images/web/turaif_palace_ruins_wall_02.jpg",
+  "image_width": 1600,
+  "image_height": 1200,
   "engine": "trained_model_v5",
   "quality": {
    "score": 100.0,
@@ -89,24 +90,25 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     2712,
-     2530,
-     272,
-     450
+     1085,
+     1012,
+     109,
+     180
     ],
     "confidence": 0.17,
     "earthen_fraction": 0.78
    }
-  ]
+  ],
+  "original_image_url": "/dataset_images/turaif_palace_ruins_wall_02.jpg"
  },
  {
   "id": 3,
   "code": "INSP-TUR-1003",
   "building_id": 2,
   "created_at": "2026-03-19T09:30:00Z",
-  "image_url": "/dataset_images/turaif_saad_palace_quarter_08.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
+  "image_url": "/dataset_images/web/turaif_saad_palace_quarter_08.jpg",
+  "image_width": 1600,
+  "image_height": 1200,
   "engine": "trained_model_v5",
   "quality": {
    "score": 100.0,
@@ -122,16 +124,17 @@
    },
    "detected_problems": []
   },
-  "detections": []
+  "detections": [],
+  "original_image_url": "/dataset_images/turaif_saad_palace_quarter_08.jpg"
  },
  {
   "id": 4,
   "code": "INSP-TUR-1004",
   "building_id": 2,
   "created_at": "2026-08-16T09:30:00Z",
-  "image_url": "/dataset_images/turaif_saad_palace_quarter_09.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
+  "image_url": "/dataset_images/web/turaif_saad_palace_quarter_09.jpg",
+  "image_width": 1600,
+  "image_height": 1200,
   "engine": "trained_model_v5",
   "quality": {
    "score": 100.0,
@@ -152,10 +155,10 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     461,
-     2304,
-     163,
-     264
+     184,
+     922,
+     65,
+     106
     ],
     "confidence": 0.704,
     "earthen_fraction": 0.98
@@ -164,10 +167,10 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     4,
-     2631,
-     432,
-     127
+     2,
+     1052,
+     173,
+     51
     ],
     "confidence": 0.316,
     "earthen_fraction": 1.0
@@ -177,23 +180,24 @@
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
      0,
-     2665,
-     405,
-     162
+     1066,
+     162,
+     65
     ],
     "confidence": 0.255,
     "earthen_fraction": 1.0
    }
-  ]
+  ],
+  "original_image_url": "/dataset_images/turaif_saad_palace_quarter_09.jpg"
  },
  {
   "id": 5,
   "code": "INSP-TUR-1005",
   "building_id": 3,
   "created_at": "2026-03-28T09:30:00Z",
-  "image_url": "/dataset_images/turaif_interior_court_wall_03.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
+  "image_url": "/dataset_images/web/turaif_interior_court_wall_03.jpg",
+  "image_width": 1600,
+  "image_height": 1200,
   "engine": "trained_model_v5",
   "quality": {
    "score": 100.0,
@@ -209,16 +213,17 @@
    },
    "detected_problems": []
   },
-  "detections": []
+  "detections": [],
+  "original_image_url": "/dataset_images/turaif_interior_court_wall_03.jpg"
  },
  {
   "id": 6,
   "code": "INSP-TUR-1006",
   "building_id": 3,
   "created_at": "2026-08-25T09:30:00Z",
-  "image_url": "/dataset_images/turaif_subalah_monument_12.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
+  "image_url": "/dataset_images/web/turaif_subalah_monument_12.jpg",
+  "image_width": 1600,
+  "image_height": 1200,
   "engine": "trained_model_v5",
   "quality": {
    "score": 100.0,
@@ -234,16 +239,17 @@
    },
    "detected_problems": []
   },
-  "detections": []
+  "detections": [],
+  "original_image_url": "/dataset_images/turaif_subalah_monument_12.jpg"
  },
  {
   "id": 7,
   "code": "INSP-TUR-1007",
   "building_id": 4,
   "created_at": "2026-04-06T09:30:00Z",
-  "image_url": "/dataset_images/turaif_residential_lane_wall_06.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
+  "image_url": "/dataset_images/web/turaif_residential_lane_wall_06.jpg",
+  "image_width": 1600,
+  "image_height": 1200,
   "engine": "trained_model_v5",
   "quality": {
    "score": 100.0,
@@ -264,10 +270,10 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     4,
-     2365,
-     189,
-     613
+     2,
+     946,
+     76,
+     245
     ],
     "confidence": 0.762,
     "earthen_fraction": 0.44
@@ -276,10 +282,10 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     1835,
-     2332,
-     259,
-     629
+     734,
+     933,
+     104,
+     252
     ],
     "confidence": 0.695,
     "earthen_fraction": 0.96
@@ -288,24 +294,25 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     2015,
-     2247,
-     349,
-     148
+     806,
+     899,
+     140,
+     59
     ],
     "confidence": 0.651,
     "earthen_fraction": 1.0
    }
-  ]
+  ],
+  "original_image_url": "/dataset_images/turaif_residential_lane_wall_06.jpg"
  },
  {
   "id": 8,
   "code": "INSP-TUR-1008",
   "building_id": 4,
   "created_at": "2026-09-03T09:30:00Z",
-  "image_url": "/dataset_images/turaif_defensive_tower_wall_04.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
+  "image_url": "/dataset_images/web/turaif_defensive_tower_wall_04.jpg",
+  "image_width": 1600,
+  "image_height": 1200,
   "engine": "trained_model_v5",
   "quality": {
    "score": 100.0,
@@ -326,10 +333,10 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     2634,
-     2261,
-     209,
-     558
+     1054,
+     904,
+     84,
+     223
     ],
     "confidence": 0.826,
     "earthen_fraction": 1.0
@@ -338,10 +345,10 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     2005,
-     1561,
-     192,
-     444
+     802,
+     624,
+     77,
+     178
     ],
     "confidence": 0.388,
     "earthen_fraction": 0.79
@@ -350,24 +357,25 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     1203,
-     1192,
-     570,
-     1052
+     481,
+     477,
+     228,
+     421
     ],
     "confidence": 0.329,
     "earthen_fraction": 0.71
    }
-  ]
+  ],
+  "original_image_url": "/dataset_images/turaif_defensive_tower_wall_04.jpg"
  },
  {
   "id": 9,
   "code": "INSP-TUR-1009",
   "building_id": 5,
   "created_at": "2026-04-15T09:30:00Z",
-  "image_url": "/dataset_images/turaif_wadi_monumental_facade_27.jpg",
-  "image_width": 3000,
-  "image_height": 2000,
+  "image_url": "/dataset_images/web/turaif_wadi_monumental_facade_27.jpg",
+  "image_width": 1600,
+  "image_height": 1067,
   "engine": "trained_model_v5",
   "quality": {
    "score": 100.0,
@@ -388,10 +396,10 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     1945,
-     1803,
-     421,
-     104
+     1037,
+     962,
+     225,
+     55
     ],
     "confidence": 0.654,
     "earthen_fraction": 0.96
@@ -400,10 +408,10 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     2270,
-     1501,
-     712,
-     139
+     1211,
+     801,
+     380,
+     74
     ],
     "confidence": 0.602,
     "earthen_fraction": 0.96
@@ -412,10 +420,10 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     1936,
-     1670,
-     396,
-     110
+     1033,
+     891,
+     211,
+     59
     ],
     "confidence": 0.422,
     "earthen_fraction": 0.83
@@ -424,24 +432,25 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     2275,
-     1533,
-     289,
-     98
+     1213,
+     818,
+     154,
+     52
     ],
     "confidence": 0.15,
     "earthen_fraction": 0.91
    }
-  ]
+  ],
+  "original_image_url": "/dataset_images/turaif_wadi_monumental_facade_27.jpg"
  },
  {
   "id": 10,
   "code": "INSP-TUR-1010",
   "building_id": 5,
   "created_at": "2026-09-12T09:30:00Z",
-  "image_url": "/dataset_images/turaif_monumental_gateway_05.jpg",
-  "image_width": 3000,
-  "image_height": 4000,
+  "image_url": "/dataset_images/web/turaif_monumental_gateway_05.jpg",
+  "image_width": 1200,
+  "image_height": 1600,
   "engine": "trained_model_v5",
   "quality": {
    "score": 60.0,
@@ -464,10 +473,10 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     1713,
-     2243,
-     602,
-     1215
+     685,
+     897,
+     241,
+     486
     ],
     "confidence": 0.497,
     "earthen_fraction": 0.97
@@ -476,24 +485,25 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     287,
-     3074,
-     352,
-     926
+     115,
+     1230,
+     141,
+     370
     ],
     "confidence": 0.174,
     "earthen_fraction": 0.84
    }
-  ]
+  ],
+  "original_image_url": "/dataset_images/turaif_monumental_gateway_05.jpg"
  },
  {
   "id": 11,
   "code": "INSP-TUR-1011",
   "building_id": 6,
   "created_at": "2026-04-24T09:30:00Z",
-  "image_url": "/dataset_images/turaif_mosque_quarter_wall_10.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
+  "image_url": "/dataset_images/web/turaif_mosque_quarter_wall_10.jpg",
+  "image_width": 1600,
+  "image_height": 1200,
   "engine": "trained_model_v5",
   "quality": {
    "score": 100.0,
@@ -514,10 +524,10 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     1513,
-     1306,
-     331,
-     596
+     605,
+     522,
+     132,
+     238
     ],
     "confidence": 0.897,
     "earthen_fraction": 0.87
@@ -526,10 +536,10 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     2259,
-     1163,
-     194,
-     724
+     904,
+     465,
+     78,
+     290
     ],
     "confidence": 0.804,
     "earthen_fraction": 0.74
@@ -538,24 +548,25 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     1618,
-     2239,
-     283,
-     131
+     647,
+     896,
+     113,
+     52
     ],
     "confidence": 0.786,
     "earthen_fraction": 0.83
    }
-  ]
+  ],
+  "original_image_url": "/dataset_images/turaif_mosque_quarter_wall_10.jpg"
  },
  {
   "id": 12,
   "code": "INSP-TUR-1012",
   "building_id": 6,
   "created_at": "2026-09-21T09:30:00Z",
-  "image_url": "/dataset_images/turaif_mosque_quarter_wall_11.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
+  "image_url": "/dataset_images/web/turaif_mosque_quarter_wall_11.jpg",
+  "image_width": 1600,
+  "image_height": 1200,
   "engine": "trained_model_v5",
   "quality": {
    "score": 100.0,
@@ -576,14 +587,15 @@
     "damage_class": "Cracks",
     "damage_class_ar": "تشققات في البناء الطيني",
     "bbox": [
-     1287,
-     2429,
-     453,
-     162
+     515,
+     972,
+     181,
+     65
     ],
     "confidence": 0.66,
     "earthen_fraction": 0.99
    }
-  ]
+  ],
+  "original_image_url": "/dataset_images/turaif_mosque_quarter_wall_11.jpg"
  }
 ]

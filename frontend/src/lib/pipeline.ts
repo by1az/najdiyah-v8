@@ -61,6 +61,9 @@ export interface FullInspectionResult {
   persisted_record: InspectionRecord;
 }
 
+/** lets the browser paint the progress message before the next heavy step */
+const nextFrame = () => new Promise<void>((r) => setTimeout(r, 0));
+
 function newCode(): string {
   const d = new Date();
   const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
@@ -83,6 +86,7 @@ export async function runClientSidePipeline(
 
   // 1) RASD - quality gate on the original photo
   onProgress?.('رَصْد | RASD', 'فحص جودة الصورة والحدة والتعريض الضوئي...');
+  await nextFrame();
   const fullCanvas = document.createElement('canvas');
   const quality = analyzeImageQuality(img, fullCanvas);
   if (!quality.suitable_for_inference) throw new RetakeRequiredError(quality);
@@ -96,19 +100,23 @@ export async function runClientSidePipeline(
 
   // 2) SITR - privacy before analysis
   onProgress?.('سِتْر | SITR', 'كشف الأشخاص وطمس الوجوه قبل التحليل...');
+  await nextFrame();
   const privacyCanvas = document.createElement('canvas');
   const privacy = await anonymizeCanvas(workCanvas, privacyCanvas);
 
   // 3) BASEERAH - trained model on the anonymised image
   onProgress?.('بَصيرة | BASEERAH', 'تشغيل نموذج نجديّة المدرّب...');
+  await nextFrame();
   const detection = await detectHeritageDamages(privacyCanvas, msg => onProgress?.('بَصيرة | BASEERAH', msg));
 
   // 4) MIZAN - measurement and severity
   onProgress?.('مِيزان | MIZAN', 'قياس الامتداد وتحديد الخطورة الأولية...');
+  await nextFrame();
   const severity = analyzeSeverityAndZoning(detection.detections, privacyCanvas.width, privacyCanvas.height, opts.scale);
 
   // 5) RIWAQ - conservation guidance
   onProgress?.('رِواق | RIWAQ', 'استرجاع إرشادات الترميم الموثقة...');
+  await nextFrame();
   const uniqueClasses = Array.from(new Set(detection.detections.map(d => d.damage_class)));
   const recommendations: ConservationGuidance[] = uniqueClasses.length > 0
     ? uniqueClasses.map(cls => retrieveConservationGuidance(cls))
@@ -116,6 +124,7 @@ export async function runClientSidePipeline(
 
   // 6) ITQAN - record awaiting specialist review
   onProgress?.('إتْقان | ITQAN', 'حفظ السجل وإحالته لمراجعة المختص...');
+  await nextFrame();
   const damage_level = severity.overall_severity === 'None' ? 'Low' : severity.overall_severity;
   const damage_level_ar = severity.overall_severity_ar;
   const status = detection.detections.length ? 'Specialist Review' : 'Reviewed';

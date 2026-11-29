@@ -4,6 +4,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import { useLanguage } from '../../lib/LanguageContext';
 import { runClientSidePipeline } from '../../lib/pipeline';
+import { warmUpModels } from '../../lib/ai/onnx-infer';
+import { DAMAGE_KEY } from '../../lib/damageKey';
 import { generateClientSidePDF } from '../../lib/agents/itqan';
 import {
   UploadCloud,
@@ -122,7 +124,7 @@ export default function TestLabPage() {
   const { language, isRTL, t, translateDamageClass, translateSeverity } = useLanguage();
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewSrc, setPreviewSrc] = useState<string>(PRESET_TESTS[0].previewUrl);
-  const [selectedPreset, setSelectedPreset] = useState<string>('sound');
+  const [selectedPreset, setSelectedPreset] = useState<string>('');
   const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
   const [progressMsg, setProgressMsg] = useState<string>('');
   const [analysisResult, setAnalysisResult] = useState<any>(null);
@@ -131,10 +133,8 @@ export default function TestLabPage() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Run initial test on mount
-  useEffect(() => {
-    executeAnalysis('sound', null);
-  }, []);
+  // prepare the models in the background (inference runs in a Web Worker, so the page stays responsive)
+  useEffect(() => { warmUpModels(); }, []);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -401,43 +401,7 @@ export default function TestLabPage() {
                       </div>
                     </div>
                   ) : (
-                    detections.map((d: any, idx: number) => {
-                      const colorClass =
-                        d.damage_class === 'Cracks'
-                          ? 'border-red-500 bg-red-500/20 text-red-700'
-                          : d.damage_class === 'Visible Moisture Indicator'
-                          ? 'border-blue-600 bg-blue-600/20 text-blue-800'
-                          : d.damage_class === 'Erosion'
-                          ? 'border-orange-500 bg-orange-500/20 text-orange-800'
-                          : d.damage_class === 'Loss of Earthen Material'
-                          ? 'border-amber-700 bg-amber-700/20 text-amber-900'
-                          : 'border-yellow-500 bg-yellow-500/20 text-yellow-800';
-
-                      // Scaled bounding box coordinates for responsive overlay
-                      const top = 15 + idx * 22;
-                      const left = 12 + idx * 18;
-                      const width = 45 + (idx % 2 === 0 ? 15 : -10);
-                      const height = 35 + (idx % 2 === 0 ? 10 : 20);
-
-                      return (
-                        <div
-                          key={d.id || idx}
-                          style={{
-                            top: `${top}%`,
-                            left: `${left}%`,
-                            width: `${width}%`,
-                            height: `${height}%`
-                          }}
-                          className={`absolute border-2 rounded ${colorClass} transition duration-300`}
-                        >
-                          <div className="absolute -top-6 left-0 bg-stone-900/90 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow whitespace-nowrap flex items-center gap-1">
-                            <span className="w-2 h-2 rounded-full bg-red-400"></span>
-                            <span>{isRTL ? d.damage_class_ar : d.damage_class}</span>
-                            <span className="text-amber-300">({Math.round(d.confidence * 100)}%)</span>
-                          </div>
-                        </div>
-                      );
-                    })
+                    null /* boxes are drawn at their real positions on the mask image above */
                   )}
                 </div>
               )}
@@ -456,30 +420,11 @@ export default function TestLabPage() {
               {isRTL ? 'مفتاح ألوان تصنيف التلف التراثي المعتمد:' : 'Official Heritage Damage Color Legend:'}
             </span>
             <div className="flex flex-wrap items-center gap-2 text-[10px] font-medium">
-              <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
-                <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
-                {isRTL ? 'سليم' : 'Sound'}
-              </span>
-              <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-red-50 text-red-800 border border-red-200">
-                <span className="w-2 h-2 rounded-full bg-red-600"></span>
-                {isRTL ? 'تشققات' : 'Cracks'}
-              </span>
-              <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">
-                <span className="w-2 h-2 rounded-full bg-blue-600"></span>
-                {isRTL ? 'رطوبة وأملاح' : 'Moisture'}
-              </span>
-              <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-orange-50 text-orange-800 border border-orange-200">
-                <span className="w-2 h-2 rounded-full bg-orange-600"></span>
-                {isRTL ? 'تآكل سطحي' : 'Erosion'}
-              </span>
-              <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-300">
-                <span className="w-2 h-2 rounded-full bg-amber-800"></span>
-                {isRTL ? 'فقدان مادة اللبن' : 'Material Loss'}
-              </span>
-              <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-yellow-50 text-yellow-800 border border-yellow-200">
-                <span className="w-2 h-2 rounded-full bg-yellow-500"></span>
-                {isRTL ? 'تقشر النورة' : 'Plaster Delamination'}
-              </span>
+              {DAMAGE_KEY.map((c) => (
+                <span key={c.id} className="flex items-center gap-1 px-2 py-0.5 rounded border font-bold" style={{ backgroundColor: c.color, color: c.text, borderColor: 'rgba(0,0,0,0.15)' }}>
+                  {isRTL ? c.nameAr : c.nameEn}
+                </span>
+              ))}
             </div>
           </div>
                   {/* 2D Architectural Façade Zoning Schematic */}
@@ -573,9 +518,11 @@ export default function TestLabPage() {
                   {t('lab.wall_condition')}
                 </span>
                 <p className="text-xs sm:text-sm font-bold mt-0.5">
-                  {isRTL
-                    ? analysisResult?.condition_summary?.classification_ar
-                    : analysisResult?.condition_summary?.classification_en}
+                  {!analysisResult
+                    ? (isRTL ? 'اختر إحدى الصور الجاهزة أو ارفع صورة لبدء التحليل' : 'Pick a sample photo or upload one to start the analysis')
+                    : isRTL
+                      ? analysisResult.condition_summary?.classification_ar
+                      : analysisResult.condition_summary?.classification_en}
                 </p>
               </div>
             </div>
