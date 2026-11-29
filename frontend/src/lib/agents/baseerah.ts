@@ -10,7 +10,8 @@
  * instead of inventing findings.
  */
 
-import { runDamageModel } from '../ai/onnx-infer';
+import { runDamageModel, ModelDetection } from '../ai/onnx-infer';
+import { runVisionModel } from '../ai/vision';
 import { damageKey } from '../damageKey';
 
 export interface DetectionRegion {
@@ -20,6 +21,7 @@ export interface DetectionRegion {
   sub_type?: string;
   sub_type_ar?: string;
   bbox: [number, number, number, number]; // [x, y, w, h] in image pixels
+  polygon?: [number, number][];           // damage outline in image pixels (segmentation model)
   confidence: number;
   affected_area_percentage: number;
   earthen_fraction?: number;
@@ -38,7 +40,7 @@ export interface BaseerahResult {
   rejected_off_wall: number;               // model boxes dropped because they were on sky/vegetation
   composite_mask_data_url: string;
   mean_confidence: number | null;          // mean of the kept detections, null when none
-  engine: 'trained_model';
+  engine: 'trained_model' | 'vision_llm';
 }
 
 export class ModelUnavailableError extends Error {
@@ -46,6 +48,13 @@ export class ModelUnavailableError extends Error {
     super('تعذر تشغيل نموذج كشف التلف في المتصفح، يرجى إعادة المحاولة أو استخدام متصفح حديث');
     this.name = 'ModelUnavailableError';
   }
+}
+
+/** Shoelace area of a polygon in px². */
+export function polygonArea(p: [number, number][]): number {
+  let a = 0;
+  for (let i = 0; i < p.length; i++) { const [x1, y1] = p[i], [x2, y2] = p[(i + 1) % p.length]; a += x1 * y2 - x2 * y1; }
+  return Math.abs(a) / 2;
 }
 
 export const UNCERTAIN_BELOW = 0.5;
@@ -115,14 +124,23 @@ export function drawDetections(source: HTMLCanvasElement | HTMLImageElement, W: 
     const [x, y, w, h] = det.bbox;
     const key = damageKey(det.damage_class);
     const color = key.color;
+    const outline = () => {
+      mCtx.beginPath();
+      if (det.polygon && det.polygon.length > 2) {
+        det.polygon.forEach(([px, py], i) => (i ? mCtx.lineTo(px, py) : mCtx.moveTo(px, py)));
+        mCtx.closePath();
+      } else {
+        mCtx.rect(x, y, w, h);
+      }
+    };
     mCtx.fillStyle = color;
-    mCtx.globalAlpha = 0.2;
-    mCtx.fillRect(x, y, w, h);
+    mCtx.globalAlpha = det.polygon ? 0.35 : 0.2;
+    outline(); mCtx.fill();
     mCtx.globalAlpha = 1.0;
     mCtx.strokeStyle = color;
     mCtx.lineWidth = lw;
     if (det.is_uncertain) mCtx.setLineDash([lw * 4, lw * 3]);
-    mCtx.strokeRect(x, y, w, h);
+    outline(); mCtx.stroke();
     mCtx.setLineDash([]);
     const label = `${det.damage_class_ar} ${Math.round(det.confidence * 100)}%${det.is_uncertain ? ' ؟' : ''}`;
     mCtx.font = `bold ${fs}px sans-serif`;
@@ -148,8 +166,20 @@ export async function detectHeritageDamages(
   const ctx = sourceCanvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D context not available');
 
-  if (onProgress) onProgress('تشغيل نموذج نجديّة المدرّب على الصورة...');
-  const modelDetections = await runDamageModel(sourceCanvas).catch(() => null);
+  // 1) vision engine (all 8 damage classes as polygons) when configured on the server
+  let engine: BaseerahResult['engine'] = 'trained_model';
+  let modelDetections: (ModelDetection & { note_ar?: string })[] | null = null;
+  if (onProgress) onProgress('تحليل الصورة بمحرك الرؤية لأنواع التلف الثمانية...');
+  const vision = await runVisionModel(sourceCanvas);
+  if (vision.detections) {
+    modelDetections = vision.detections;
+    engine = 'vision_llm';
+  } else {
+    if (vision.reason && vision.reason !== 'not_configured') console.warn('Vision engine unavailable:', vision.reason);
+    // 2) fallback: the in-browser trained model
+    if (onProgress) onProgress('تشغيل نموذج نجديّة المدرّب على الصورة...');
+    modelDetections = await runDamageModel(sourceCanvas).catch(() => null);
+  }
   if (!modelDetections) throw new ModelUnavailableError();
 
   const { data } = ctx.getImageData(0, 0, W, H);
@@ -158,7 +188,8 @@ export async function detectHeritageDamages(
 
   for (const m of modelDetections) {
     const ef = earthenFraction(data, W, H, m.bbox);
-    if (ef < MIN_EARTHEN_FRACTION) { rejected++; continue; }
+    // the vision engine already judges what is wall; the colour filter guards the box model only
+    if (engine === 'trained_model' && ef < MIN_EARTHEN_FRACTION) { rejected++; continue; }
     const [x, y, w, h] = m.bbox;
     const uncertain = m.confidence < UNCERTAIN_BELOW;
     detections.push({
@@ -166,12 +197,13 @@ export async function detectHeritageDamages(
       damage_class: m.label.en,
       damage_class_ar: m.label.ar,
       bbox: [Math.round(x), Math.round(y), Math.round(w), Math.round(h)],
+      polygon: m.polygon?.map(([px, py]) => [Math.round(px), Math.round(py)] as [number, number]),
       confidence: Math.round(m.confidence * 100) / 100,
-      affected_area_percentage: Math.round(((w * h) / (W * H)) * 1000) / 10,
+      affected_area_percentage: Math.round(((m.polygon ? polygonArea(m.polygon) : w * h) / (W * H)) * 1000) / 10,
       earthen_fraction: Math.round(ef * 100) / 100,
       is_uncertain: uncertain,
       uncertainty_note: uncertain ? 'Low model confidence: candidate, specialist confirmation required' : 'Model detection: specialist confirmation required',
-      uncertainty_note_ar: uncertain ? 'ثقة منخفضة: اكتشاف مرشح يحتاج تأكيد المختص' : 'اكتشاف آلي يحتاج اعتماد المختص',
+      uncertainty_note_ar: (m.note_ar ? m.note_ar + '، ' : '') + (uncertain ? 'ثقة منخفضة: اكتشاف مرشح يحتاج تأكيد المختص' : 'اكتشاف آلي يحتاج اعتماد المختص'),
       color: damageKey(m.label.en).color
     });
   }
@@ -190,6 +222,6 @@ export async function detectHeritageDamages(
     rejected_off_wall: rejected,
     composite_mask_data_url: drawDetections(sourceCanvas, W, H, detections),
     mean_confidence,
-    engine: 'trained_model'
+    engine
   };
 }

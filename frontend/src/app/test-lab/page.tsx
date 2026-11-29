@@ -6,6 +6,7 @@ import { useLanguage } from '../../lib/LanguageContext';
 import { runClientSidePipeline } from '../../lib/pipeline';
 import { warmUpModels } from '../../lib/ai/onnx-infer';
 import { DAMAGE_KEY } from '../../lib/damageKey';
+import { ModelScopeNote } from '../../components/ModelScopeNote';
 import { generateClientSidePDF } from '../../lib/agents/itqan';
 import {
   UploadCloud,
@@ -213,7 +214,8 @@ export default function TestLabPage() {
             { zone_name_ar: 'الأساس والرداء الحجري', zone_name_en: 'Stone Foundation', elevation_range: 'الثلث السفلي من الصورة', detections_count: fullResult.severity.analyzed_detections.filter(d => d.analytical_zone.id === 'lower').length }
           ]
         },
-        persisted_record: fullResult.persisted_record
+        persisted_record: fullResult.persisted_record,
+        engine: fullResult.detection.engine
       };
 
       setAnalysisResult(adapted);
@@ -526,6 +528,8 @@ export default function TestLabPage() {
                 </p>
               </div>
             </div>
+
+            <ModelScopeNote isRTL={isRTL} engine={analysisResult?.engine} />
 
             {/* Metrics Grid */}
             <div className="grid grid-cols-3 gap-2 text-center">
