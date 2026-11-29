@@ -1,13 +1,56 @@
 {
-  "url": "/models/najdiyah_heritage_v5.onnx",
+  "url": "/models/najdiyah_damage_seg_v1.onnx",
   "imgsz": 512,
-  "source": "backend/models/experimental/najdiyah_heritage_yolo_v5.pt (thresholds from data/audit/v5_training/v5_val_calibrated_thresholds.json, calibrated on the validation split only)",
+  "task": "segment",
+  "source": "backend/models/training_runs/seg_cvat_all (YOLOv8n-seg trained on the 9 manually annotated CVAT images, 8 classes; mask mAP50 0.98 on those images, not measured on unseen photos)",
   "classes": [
-    { "en": "triangular_window", "ar": "نافذة مثلثة", "is_damage": false, "threshold": 0.25 },
-    { "en": "najdi_wooden_door", "ar": "باب نجدي خشبي", "is_damage": false, "threshold": 0.25 },
-    { "en": "stone_foundation", "ar": "أساس حجري", "is_damage": false, "threshold": 0.25 },
-    { "en": "crenel_battlement", "ar": "شرفات", "is_damage": false, "threshold": 0.40 },
-    { "en": "gypsum_decor", "ar": "زخارف جصية", "is_damage": false, "threshold": 0.40 },
-    { "en": "Cracks", "ar": "تشققات في البناء الطيني", "is_damage": true, "threshold": 0.15 }
+    {
+      "en": "Cracks",
+      "ar": "التشققات والشروخ",
+      "is_damage": true,
+      "threshold": 0.25
+    },
+    {
+      "en": "Plaster Peeling",
+      "ar": "تقشر النورة",
+      "is_damage": true,
+      "threshold": 0.25
+    },
+    {
+      "en": "Moisture Damage",
+      "ar": "الرطوبة",
+      "is_damage": true,
+      "threshold": 0.25
+    },
+    {
+      "en": "Mud Erosion",
+      "ar": "التعرية الطينية",
+      "is_damage": true,
+      "threshold": 0.25
+    },
+    {
+      "en": "Material Loss",
+      "ar": "فقدان أجزاء من الجدار",
+      "is_damage": true,
+      "threshold": 0.25
+    },
+    {
+      "en": "Surface Deterioration",
+      "ar": "تآكل السطح",
+      "is_damage": true,
+      "threshold": 0.25
+    },
+    {
+      "en": "Salt Efflorescence",
+      "ar": "التزهير الملحي",
+      "is_damage": true,
+      "threshold": 0.25
+    },
+    {
+      "en": "Base Erosion",
+      "ar": "تآكل قاعدة الجدار",
+      "is_damage": true,
+      "threshold": 0.25
+    }
   ]
 }
