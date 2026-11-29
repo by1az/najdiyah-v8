@@ -254,7 +254,7 @@ export async function generateClientSidePDF(inspection: InspectionRecord, buildi
     ['حالة الفحص', STATUS_AR[r.status] || r.status],
     ['الخطورة الأولية', sev],
     ['المساحة المتأثرة', `${r.affected_area_percentage ?? 0}% من مساحة الصورة (اتحاد مربعات الكشف)`],
-    ['نموذج الكشف', `${r.engine === 'trained_model_v5' || r.engine === 'trained_model' ? 'نموذج نجديّة المدرّب V5' : (r.engine || '—')}${r.mean_confidence != null ? `، متوسط الثقة ${Math.round(r.mean_confidence * 100)}%` : ''}`],
+    ['نموذج الكشف', `${r.engine === 'vision_llm' ? 'محرك الرؤية (Claude) لأنواع التلف الثمانية' : r.engine === 'trained_model_v5' || r.engine === 'trained_model' ? 'نموذج نجديّة المدرّب V5' : (r.engine || '—')}${r.mean_confidence != null ? `، متوسط الثقة ${Math.round(r.mean_confidence * 100)}%` : ''}`],
     ['جودة الصورة (رَصْد)', r.quality ? `${r.quality.score} / 100 (${r.quality.classification})` : '—'],
     ['الخصوصية (سِتْر)', r.privacy ? `${r.privacy.method_ar}، عدد المناطق المطموسة ${r.privacy.faces_detected_count}` : '—'],
     ['أساس القياس (مِيزان)', scaleTxt]
@@ -275,7 +275,7 @@ export async function generateClientSidePDF(inspection: InspectionRecord, buildi
   P.heading('نتائج الكشف والقياس');
   const modelCfg = await loadModelConfig();
   const known = modelCfg ? Array.from(new Set(modelCfg.classes.filter((c) => c.is_damage).map((c) => damageKey(c.en).id))) : [];
-  if (known.length && known.length < DAMAGE_KEY.length) {
+  if (r.engine !== 'vision_llm' && known.length && known.length < DAMAGE_KEY.length) {
     P.text(`نطاق النموذج: يتعرف النموذج الحالي على ${known.map((id) => damageKey(id).nameAr).join('، ')} فقط، ولا يعني عدم ظهور بقية أنواع التلف أن الجدار خالٍ منها، ويحددها المختص عند المراجعة.`, { size: 19, color: C.muted });
   }
   if (!dets.length) {

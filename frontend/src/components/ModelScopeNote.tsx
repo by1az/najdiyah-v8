@@ -3,16 +3,20 @@
 import React, { useEffect, useState } from 'react';
 import { Info } from 'lucide-react';
 import { loadModelConfig } from '../lib/ai/onnx-infer';
+import { visionEnabled } from '../lib/ai/vision';
 import { DAMAGE_KEY, damageKey } from '../lib/damageKey';
 
 /**
  * Tells the user which damage types the deployed model can actually detect, so the other
  * colours in the key are not read as "checked and absent". Driven by /models/model_config.json.
  */
-export const ModelScopeNote: React.FC<{ isRTL?: boolean }> = ({ isRTL = true }) => {
+export const ModelScopeNote: React.FC<{ isRTL?: boolean; engine?: string }> = ({ isRTL = true, engine }) => {
   const [detected, setDetected] = useState<string[] | null>(null);
 
+  const [vision, setVision] = useState(false);
+
   useEffect(() => {
+    visionEnabled().then(setVision);
     loadModelConfig().then((cfg) => {
       if (!cfg) return;
       const ids = Array.from(new Set(cfg.classes.filter((c) => c.is_damage).map((c) => damageKey(c.en).id)));
@@ -20,6 +24,8 @@ export const ModelScopeNote: React.FC<{ isRTL?: boolean }> = ({ isRTL = true }) 
     });
   }, []);
 
+  // an analysis made by the vision engine covers all 8 classes; otherwise follow the deployed model
+  if (engine === 'vision_llm' || (!engine && vision)) return null;
   if (!detected || detected.length >= DAMAGE_KEY.length) return null;
   const names = detected.map((id) => (isRTL ? damageKey(id).nameAr : damageKey(id).nameEn));
 

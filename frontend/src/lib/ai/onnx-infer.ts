@@ -101,8 +101,9 @@ async function getSession(url: string): Promise<any> {
 export function warmUpModels(): void {
   if (typeof window === 'undefined') return;
   const start = () => {
-    loadModelConfig()
-      .then((cfg) => Promise.all([cfg ? getSession(cfg.url) : null, getSession('/models/yolov8n-seg.onnx')]))
+    // the damage model is only needed when the server-side vision engine is not configured
+    Promise.all([loadModelConfig(), fetch('/api/vision/status').then((r) => r.json()).catch(() => ({ enabled: false }))])
+      .then(([cfg, vs]) => Promise.all([cfg && !vs.enabled ? getSession(cfg.url) : null, getSession('/models/yolov8n-seg.onnx')]))
       .catch((err) => console.warn('Model warm-up skipped:', err));
   };
   const ric = (window as any).requestIdleCallback;

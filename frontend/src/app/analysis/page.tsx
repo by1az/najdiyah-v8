@@ -230,7 +230,7 @@ function AnalysisContent() {
                 ))}
               </div>
 
-              <ModelScopeNote isRTL={isRTL} />
+              <ModelScopeNote isRTL={isRTL} engine={(selectedInspection as any)?.engine} />
 
               {/* Layer Controls & View Switcher */}
               <div className="bg-white p-4 rounded-xl border border-najdi-border shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">

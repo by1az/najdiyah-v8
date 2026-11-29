@@ -214,7 +214,8 @@ export default function TestLabPage() {
             { zone_name_ar: 'الأساس والرداء الحجري', zone_name_en: 'Stone Foundation', elevation_range: 'الثلث السفلي من الصورة', detections_count: fullResult.severity.analyzed_detections.filter(d => d.analytical_zone.id === 'lower').length }
           ]
         },
-        persisted_record: fullResult.persisted_record
+        persisted_record: fullResult.persisted_record,
+        engine: fullResult.detection.engine
       };
 
       setAnalysisResult(adapted);
@@ -528,7 +529,7 @@ export default function TestLabPage() {
               </div>
             </div>
 
-            <ModelScopeNote isRTL={isRTL} />
+            <ModelScopeNote isRTL={isRTL} engine={analysisResult?.engine} />
 
             {/* Metrics Grid */}
             <div className="grid grid-cols-3 gap-2 text-center">
