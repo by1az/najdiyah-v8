@@ -198,7 +198,8 @@ export default function TestLabPage() {
           confidence_score: fullResult.detection.mean_confidence,
           overall_confidence: fullResult.detection.mean_confidence,
           quality_score: fullResult.quality.score,
-          total_affected_area_percentage: fullResult.summary.affected_area_percentage
+          total_affected_area_percentage: fullResult.summary.affected_area_percentage,
+          total_detections_count: fullResult.detection.detections.length
         },
         detections: fullResult.severity.analyzed_detections,
         recommendations: fullResult.recommendations,
@@ -382,7 +383,7 @@ export default function TestLabPage() {
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 60vw"
-                className="object-cover"
+                className="object-contain bg-stone-900"
               />
 
               {/* Render overlay bounding boxes & tags if in overlay mode */}
@@ -392,7 +393,7 @@ export default function TestLabPage() {
                     <img
                       src={analysisResult.mask_image_url}
                       alt="AI Damage Segmentation Mask"
-                      className="absolute inset-0 w-full h-full object-cover mix-blend-screen opacity-90"
+                      className="absolute inset-0 w-full h-full object-contain bg-stone-900"
                     />
                   )}
                   {isSoundWall ? (

@@ -189,7 +189,8 @@ export async function detectHeritageDamages(
   for (const m of modelDetections) {
     const ef = earthenFraction(data, W, H, m.bbox);
     // the vision engine already judges what is wall; the colour filter guards the box model only
-    if (engine === 'trained_model' && ef < MIN_EARTHEN_FRACTION) { rejected++; continue; }
+    // box models need the colour filter; outline (segmentation) models already separate wall from background
+    if (engine === 'trained_model' && !m.polygon && ef < MIN_EARTHEN_FRACTION) { rejected++; continue; }
     const [x, y, w, h] = m.bbox;
     const uncertain = m.confidence < UNCERTAIN_BELOW;
     detections.push({
