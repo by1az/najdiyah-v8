@@ -21,7 +21,8 @@ import {
   Sparkles,
   Activity,
   ShieldCheck,
-  Scale
+  Scale,
+  Box
 } from 'lucide-react';
 
 interface NavItem {
@@ -34,6 +35,7 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
+  { nameEn: '3D Heritage Digital Twin', nameAr: 'التوأم الرقمي ثلاثي الأبعاد', href: '/digital-twin', icon: Box, highlight: true, badge: '3D' },
   { nameEn: 'Live AI Test Lab', nameAr: 'معمل اختبار الذكاء الاصطناعي', href: '/test-lab', icon: Sparkles, highlight: true, badge: 'PRO' },
   { nameEn: 'Dataset Expert Review', nameAr: 'مراجعة وتجميد البيانات (Phase 2.2)', href: '/dataset-review', icon: ShieldCheck, highlight: true, badge: 'FREEZE' },
   { nameEn: 'Dashboard', nameAr: 'لوحة التحكم والمؤشرات', href: '/', icon: LayoutDashboard },
