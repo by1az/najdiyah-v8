@@ -40,7 +40,14 @@ const CLASS_ALIASES: Record<string, string> = {
   'moisture': 'Potential Moisture Indicator',
   'erosion': 'Erosion & Material Loss',
   'loss of earthen material': 'Erosion & Material Loss',
-  'sound heritage surface': 'Sound Heritage Surface'
+  'sound heritage surface': 'Sound Heritage Surface',
+  'moisture damage': 'Potential Moisture Indicator',
+  'salt efflorescence': 'Salt Efflorescence',
+  'mud erosion': 'Erosion & Material Loss',
+  'base erosion': 'Erosion & Material Loss',
+  'material loss': 'Erosion & Material Loss',
+  'surface deterioration': 'Erosion & Material Loss',
+  'plaster peeling': 'Surface Coating Deterioration'
 };
 
 /** Finds the knowledge-base entry for a damage class (exact, alias, then partial match). */

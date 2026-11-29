@@ -23,6 +23,8 @@ IMG_DIR = os.path.join(ROOT, "frontend", "public", "dataset_images")
 CFG = json.load(open(os.path.join(ROOT, "frontend", "public", "models", "model_config.json"), encoding="utf8"))
 WEIGHTS = os.path.join(ROOT, "backend", "models", "experimental", "najdiyah_heritage_yolo_v5.pt")
 OUT = os.path.join(ROOT, "frontend", "src", "lib", "data", "inspections_seed.json")
+WEB_DIR = os.path.join(IMG_DIR, "web")  # light copies shown by the site (originals stay for dataset review)
+WEB_MAX = 1600
 
 # building id -> photos of that monument (oldest first)
 PLAN = {
@@ -121,15 +123,23 @@ def main():
                     "confidence": round(conf, 3),
                     "earthen_fraction": round(ef, 2),
                 })
+            # the site shows a light copy; boxes are scaled to it
+            ks = min(1.0, WEB_MAX / max(w, h))
+            os.makedirs(WEB_DIR, exist_ok=True)
+            small = cv2.resize(img, (round(w * ks), round(h * ks)), interpolation=cv2.INTER_AREA)
+            cv2.imwrite(os.path.join(WEB_DIR, fname), small, [cv2.IMWRITE_JPEG_QUALITY, 80])
+            for dd in dets:
+                dd["bbox"] = [round(v * ks) for v in dd["bbox"]]
             created = base_date + timedelta(days=150 * k + 9 * bid)
             records.append({
                 "id": rid,
                 "code": f"INSP-TUR-{1000 + rid}",
                 "building_id": bid,
                 "created_at": created.isoformat() + "Z",
-                "image_url": f"/dataset_images/{fname}",
-                "image_width": w,
-                "image_height": h,
+                "image_url": f"/dataset_images/web/{fname}",
+                "original_image_url": f"/dataset_images/{fname}",
+                "image_width": small.shape[1],
+                "image_height": small.shape[0],
                 "engine": "trained_model_v5",
                 "quality": quality(img),
                 "detections": dets,

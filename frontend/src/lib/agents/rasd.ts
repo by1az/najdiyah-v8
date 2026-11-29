@@ -20,12 +20,19 @@ export interface QualityAnalysisResult {
   recommendation: string;
 }
 
+const MAX_SIDE = 2048;
+
 export function analyzeImageQuality(
   img: HTMLImageElement,
   canvas: HTMLCanvasElement
 ): QualityAnalysisResult {
-  const width = img.naturalWidth || img.width;
-  const height = img.naturalHeight || img.height;
+  // Resolution is judged on the original photo; the pixel statistics are computed on a copy
+  // of at most MAX_SIDE px (a 12 MP phone photo would otherwise block the page).
+  const natW = img.naturalWidth || img.width;
+  const natH = img.naturalHeight || img.height;
+  const k = Math.min(1, MAX_SIDE / Math.max(natW, natH));
+  const width = Math.round(natW * k);
+  const height = Math.round(natH * k);
   canvas.width = width;
   canvas.height = height;
 
@@ -42,12 +49,12 @@ export function analyzeImageQuality(
   let score = 100.0;
 
   // 1. Resolution Check
-  if (width < 640 || height < 480) {
+  if (natW < 640 || natH < 480) {
     score -= 30.0;
-    detected_problems.push(`Low resolution: ${width}x${height} (minimum required: 640x480)`);
-  } else if (width < 1024 || height < 768) {
+    detected_problems.push(`Low resolution: ${natW}x${natH} (minimum required: 640x480)`);
+  } else if (natW < 1024 || natH < 768) {
     score -= 10.0;
-    detected_problems.push(`Sub-optimal resolution: ${width}x${height} (recommended: >= 1024x768)`);
+    detected_problems.push(`Sub-optimal resolution: ${natW}x${natH} (recommended: >= 1024x768)`);
   }
 
   // 2. Grayscale, Luminance, Contrast & Clipping
@@ -181,7 +188,7 @@ export function analyzeImageQuality(
       sharpness_laplacian_var: Math.round(laplacian_var * 10) / 10,
       mean_brightness: Math.round(mean_brightness * 10) / 10,
       contrast_std: Math.round(contrast_std * 10) / 10,
-      resolution: `${width}x${height}`,
+      resolution: `${natW}x${natH}`,
       clipped_shadow_percentage: Math.round(under_ratio * 1000) / 10,
       clipped_highlight_percentage: Math.round(over_ratio * 1000) / 10
     },

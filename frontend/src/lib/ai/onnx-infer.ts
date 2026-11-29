@@ -38,6 +38,8 @@ export async function getOrt(): Promise<any> {
     if (o?.env?.wasm) {
       o.env.wasm.wasmPaths = '/wasm/';
       o.env.wasm.numThreads = 1;
+      // run inference in a Web Worker so the page never freezes while models load or run
+      o.env.wasm.proxy = true;
     }
     ortInstance = o || null;
     return ortInstance;
@@ -46,17 +48,17 @@ export async function getOrt(): Promise<any> {
 
   return new Promise((resolve) => {
     const done = () => resolve(configure((window as any).ort));
-    const existing = document.querySelector('script[src="/wasm/ort.min.js"]');
+    const existing = document.querySelector('script[src="/wasm/ort.wasm.min.js"]');
     if (existing) {
       existing.addEventListener('load', done);
       return;
     }
     const script = document.createElement('script');
-    script.src = '/wasm/ort.min.js';
+    script.src = '/wasm/ort.wasm.min.js';
     script.async = true;
     script.onload = done;
     script.onerror = () => {
-      console.warn('Could not load /wasm/ort.min.js');
+      console.warn('Could not load /wasm/ort.wasm.min.js');
       resolve(null);
     };
     document.head.appendChild(script);
@@ -87,6 +89,21 @@ async function getSession(url: string): Promise<any> {
     sessions.set(url, p);
   }
   return sessions.get(url)!;
+}
+
+/**
+ * Starts downloading and compiling both models in the background (e.g. while the inspector
+ * fills in the form), so the analysis itself starts immediately. Safe to call many times.
+ */
+export function warmUpModels(): void {
+  if (typeof window === 'undefined') return;
+  const start = () => {
+    loadModelConfig()
+      .then((cfg) => Promise.all([cfg ? getSession(cfg.url) : null, getSession('/models/yolov8n-seg.onnx')]))
+      .catch((err) => console.warn('Model warm-up skipped:', err));
+  };
+  const ric = (window as any).requestIdleCallback;
+  if (ric) ric(start, { timeout: 2000 }); else setTimeout(start, 500);
 }
 
 /** Loads the trained Najdiyah damage model. Returns null when unavailable. */

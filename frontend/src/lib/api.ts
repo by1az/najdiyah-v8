@@ -5,6 +5,7 @@
  * did not need to change.
  */
 import { Building, Inspection, DashboardStats, AuditLog, DamageDetection } from '../types';
+import { damageKey, canonicalDamageClass } from './damageKey';
 import { db, ensureSeeded, addAuditLog, InspectionRecord, BuildingRecord } from './storage/db';
 import knowledgeEntries from './data/at_turaif_data.json';
 import { findKnowledgeEntry } from './agents/riwaq';
@@ -18,13 +19,8 @@ export const SEVERITY_COLORS: Record<string, string> = {
 };
 
 /** Same palette as the map legend (DamageLegend). */
-export const DAMAGE_COLORS: Record<string, string> = {
-  Cracks: '#E63946',
-  'Visible Moisture Indicator': '#1D3557',
-  Erosion: '#E76F51',
-  'Loss of Earthen Material': '#C85A17',
-  'Surface Coating Deterioration': '#E9C46A'
-};
+/** Colour of a damage class (single key shared by the whole site). */
+export const damageColor = (cls?: string) => damageKey(cls).color;
 
 const STATUS_BY_ACTION: Record<string, string> = {
   approve: 'Approved',
@@ -325,7 +321,7 @@ export const api = {
       if (!b) continue;
       (i.detections || []).forEach((d: any, idx: number) => {
         if (d.review_status === 'rejected') return;
-        if (category && d.damage_class !== category) return;
+        if (category && canonicalDamageClass(d.damage_class) !== category) return;
         if (severity && d.preliminary_severity !== severity) return;
         // spread markers around the monument so they do not stack; position is indicative only
         const ang = ((i.id as number) * 7 + idx * 2.3) % (2 * Math.PI);
@@ -342,7 +338,7 @@ export const api = {
             building_name: `${b.name_ar} | ${b.name_en}`,
             damage_class: `${d.damage_class_ar || d.damage_class}${d.is_uncertain ? ' (مرشح)' : ''}`,
             severity: d.preliminary_severity_ar || d.preliminary_severity,
-            color: DAMAGE_COLORS[d.damage_class] || '#E63946',
+            color: damageColor(d.damage_class),
             affected_area_percentage: d.affected_area_percentage,
             review_status: d.review_status || 'pending'
           }

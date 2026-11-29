@@ -9,3 +9,19 @@
 [build.environment]
   NODE_VERSION = "20"
 
+
+# Large static assets: let the browser keep them for a day and revalidate in the background
+[[headers]]
+  for = "/models/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/wasm/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/dataset_images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=604800"

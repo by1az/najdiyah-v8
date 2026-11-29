@@ -8,6 +8,7 @@
  */
 
 import { jsPDF } from 'jspdf';
+import { damageKey } from '../damageKey';
 import { BuildingRecord, InspectionRecord } from '../storage/db';
 import knowledgeEntries from '../data/at_turaif_data.json';
 import { findKnowledgeEntry } from './riwaq';
@@ -192,7 +193,7 @@ function annotated(img: HTMLImageElement, dets: any[]): HTMLCanvasElement {
   for (const d of dets) {
     if (d.review_status === 'rejected') continue;
     const b = typeof d.bbox === 'string' ? JSON.parse(d.bbox) : d.bbox;
-    ctx.strokeStyle = SEVERITY_COLORS[d.preliminary_severity] || C.red;
+    ctx.strokeStyle = damageKey(d.damage_class).color;
     ctx.setLineDash(d.is_uncertain ? [12, 8] : []);
     ctx.strokeRect(b[0] * k, b[1] * k, b[2] * k, b[3] * k);
     ctx.setLineDash([]);

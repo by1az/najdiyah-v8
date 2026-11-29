@@ -11,6 +11,7 @@
  */
 
 import { runDamageModel } from '../ai/onnx-infer';
+import { damageKey } from '../damageKey';
 
 export interface DetectionRegion {
   id?: string;
@@ -46,14 +47,6 @@ export class ModelUnavailableError extends Error {
     this.name = 'ModelUnavailableError';
   }
 }
-
-const COLOR_MAP: Record<string, string> = {
-  'Cracks': '#E63946',
-  'Visible Moisture Indicator': '#2563EB',
-  'Erosion': '#9333EA',
-  'Loss of Earthen Material': '#7C3AED',
-  'Surface Coating Deterioration': '#F97316'
-};
 
 export const UNCERTAIN_BELOW = 0.5;
 const MIN_EARTHEN_FRACTION = 0.4;
@@ -120,7 +113,8 @@ export function drawDetections(source: HTMLCanvasElement | HTMLImageElement, W: 
   }
   for (const det of detections) {
     const [x, y, w, h] = det.bbox;
-    const color = det.color || '#E63946';
+    const key = damageKey(det.damage_class);
+    const color = key.color;
     mCtx.fillStyle = color;
     mCtx.globalAlpha = 0.2;
     mCtx.fillRect(x, y, w, h);
@@ -134,12 +128,12 @@ export function drawDetections(source: HTMLCanvasElement | HTMLImageElement, W: 
     mCtx.font = `bold ${fs}px sans-serif`;
     const tw = mCtx.measureText(label).width;
     const ty = Math.max(0, y - fs - 8);
-    mCtx.fillStyle = '#FFFFFF';
+    mCtx.fillStyle = color;
     mCtx.fillRect(x, ty, tw + 12, fs + 8);
-    mCtx.strokeStyle = color;
+    mCtx.strokeStyle = 'rgba(0,0,0,0.35)';
     mCtx.lineWidth = 1;
     mCtx.strokeRect(x, ty, tw + 12, fs + 8);
-    mCtx.fillStyle = color;
+    mCtx.fillStyle = key.text;
     mCtx.fillText(label, x + 6, ty + fs + 2);
   }
   return maskCanvas.toDataURL('image/jpeg', 0.9);
@@ -178,7 +172,7 @@ export async function detectHeritageDamages(
       is_uncertain: uncertain,
       uncertainty_note: uncertain ? 'Low model confidence: candidate, specialist confirmation required' : 'Model detection: specialist confirmation required',
       uncertainty_note_ar: uncertain ? 'ثقة منخفضة: اكتشاف مرشح يحتاج تأكيد المختص' : 'اكتشاف آلي يحتاج اعتماد المختص',
-      color: COLOR_MAP[m.label.en] || '#E63946'
+      color: damageKey(m.label.en).color
     });
   }
 
