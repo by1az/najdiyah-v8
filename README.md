@@ -72,53 +72,28 @@ The `n8n/` folder contains an importable workflow in which each agent is a separ
 
 ## 4. Technical Architecture & Tech Stack
 
-- **Backend:** Python 3.12, FastAPI, SQLAlchemy (SQLite / PostgreSQL with PostGIS support), Pydantic v2.
-- **Computer Vision & AI:** OpenCV 4.10, PyTorch, Ultralytics YOLOv8 segmentation hook, NumPy, Scikit-learn.
-- **PDF Report Generation:** ReportLab institutional document engine with Najdi heritage branding palette.
-- **Frontend:** Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, Lucide React, Leaflet GIS.
-- **Security & Privacy:** Local Haar Cascade / DNN face de-identification, JWT tokens, Role-Based Access Control (RBAC: *Field Employee, Heritage Specialist, Supervisor, Administrator*).
+| Area | Technologies |
+|---|---|
+| APIs | Next.js API Routes, Netlify Functions (sign-in, roles, specialist sign-off) |
+| AI and vision | YOLOv8-Seg (Ultralytics, PyTorch) trained on the manual CVAT annotations, run in the browser with ONNX Runtime Web (WebAssembly in a Web Worker); YOLOv8n person detection for face blurring; OpenCV for training-data preparation |
+| Database | IndexedDB (Dexie.js) in the user's browser: inspections, audit log, reports |
+| Cloud | Netlify (hosting and server functions), deployed from GitHub |
+| Automation and integration | n8n (six-agent workflow in `n8n/`) |
+| Frontend and reports | Next.js 14, React 18, TypeScript, Tailwind CSS, Leaflet, jsPDF |
+
+The whole inspection pipeline runs in the browser: no Python backend or local server is needed to use the site.
 
 ---
 
 ## 5. Local Setup & Execution Guide
 
-### Prerequisites
-- Python 3.10+ (Tested on Python 3.12)
-- Node.js 18+ and npm
-
-### Step 1: Backend Setup
 ```bash
-# Navigate to backend directory
-cd backend
-
-# Install dependencies
-python -m pip install -r requirements.txt
-
-# Seed database and run backend server
-python run.py
-```
-*The FastAPI backend will start at `http://127.0.0.1:8000`. Interactive OpenAPI documentation is available at `http://127.0.0.1:8000/docs`.*
-
-### Step 2: Frontend Setup
-```bash
-# Navigate to frontend directory
 cd frontend
-
-# Install npm packages
 npm install
-
-# Start Next.js development server
-npm run dev
-```
-*The web platform will be available at `http://localhost:3000`.*
-
-### Step 3: Run Automated Verification Tests
-```bash
-# Run complete test suite (Unit tests + Multi-agent pipeline + E2E Acceptance Workflow)
-python -m pytest backend/tests -v -o pythonpath=backend
+npm run dev        # http://localhost:3000
 ```
 
----
+The `backend/` folder holds the Python training and evaluation scripts (Ultralytics, OpenCV); it is not needed to run the site.
 
 ## 6. Official Navigation & Platform Pages
 

@@ -117,6 +117,32 @@ export default function SystemSettingsPage() {
         </div>
       </div>
 
+      {/* Technologies used */}
+      <div className="bg-white rounded-xl border border-najdi-border p-5 shadow-sm space-y-3 text-xs" dir="rtl">
+        <div className="flex items-center gap-2 pb-2 border-b border-najdi-border">
+          <Server className="w-4 h-4 text-najdi-brown" />
+          <h3 className="font-bold text-najdi-dark text-sm">التقنيات المستخدمة في نجديّة</h3>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-1">
+          {[
+            { title: 'واجهات برمجة التطبيقات', items: ['Next.js API Routes', 'Netlify Functions'] },
+            { title: 'النماذج اللغوية والذكاء الاصطناعي', items: ['YOLOv8-Seg', 'ONNX Runtime Web', 'OpenCV'] },
+            { title: 'قواعد البيانات', items: ['IndexedDB (Dexie.js)'] },
+            { title: 'البنية السحابية', items: ['Netlify'] },
+            { title: 'الأتمتة والتكامل', items: ['n8n'] }
+          ].map((g) => (
+            <div key={g.title} className="rounded-lg border border-najdi-border bg-najdi-cream/40 p-3 space-y-2">
+              <span className="font-bold text-najdi-dark block">{g.title}</span>
+              <div className="flex flex-wrap gap-1.5">
+                {g.items.map((t) => (
+                  <span key={t} dir="ltr" className="px-2 py-0.5 rounded bg-white border border-najdi-border text-[11px] font-semibold text-najdi-brown">{t}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Pipeline Configuration Parameters */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Privacy & PDPL Settings */}
@@ -129,11 +155,11 @@ export default function SystemSettingsPage() {
           <div className="space-y-3 pt-1">
             <div>
               <span className="font-semibold text-najdi-dark block">Face Anonymization Engine:</span>
-              <span className="text-gray-600">Local OpenCV Haar Cascade / DNN (Executed before cloud/AI calls)</span>
+              <span className="text-gray-600">YOLOv8n person detection in the browser (runs before analysis and storage)</span>
             </div>
             <div>
               <span className="font-semibold text-najdi-dark block">Blurring Algorithm:</span>
-              <span className="text-gray-600">Adaptive Gaussian Blur (ksize: 51x51, sigma: 30)</span>
+              <span className="text-gray-600">Pixelation and blur of each detected head region</span>
             </div>
             <div>
               <span className="font-semibold text-najdi-dark block">Compliance:</span>
