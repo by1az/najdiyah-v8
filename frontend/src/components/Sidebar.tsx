@@ -40,7 +40,7 @@ const navItems: NavItem[] = [
   { nameEn: 'NAJDIYAH Network', nameAr: 'منظومة نَجْدِيّة الذكية', href: '/network', icon: Cpu, badge: 'CORE' },
   { nameEn: 'Buildings Registry', nameAr: 'سجل المباني والمعالم', href: '/buildings', icon: Building2 },
   { nameEn: 'Field Inspection', nameAr: 'الفحص الميداني (رَصْد)', href: '/inspect', icon: Camera },
-  { nameEn: 'AI Damage Analysis', nameAr: 'تحليل التلف (بَصيرة ومِيزان)', href: '/analysis', icon: ScanEye },
+  { nameEn: 'AI Damage Analysis', nameAr: 'تحليل التلف (بَصيرة ورِواق)', href: '/analysis', icon: ScanEye },
   { nameEn: 'Damage Map', nameAr: 'خريطة التلف (دَليل)', href: '/map', icon: MapPin },
   { nameEn: 'Structural Sensors', nameAr: 'مستشعرات السلامة (IoT)', href: '/sensors', icon: Activity, badge: 'IoT' },
   { nameEn: 'Conservation Guidance', nameAr: 'توصيات الترميم (رِواق)', href: '/conservation', icon: BookOpen },
@@ -66,7 +66,7 @@ export const Sidebar: React.FC = () => {
           <span>{isRTL ? 'منظومة نَجْدِيّة الذكية' : 'NAJDIYAH Intelligence'}</span>
         </div>
         <p className="text-[10px] text-gray-300 mt-0.5">
-          {isRTL ? 'نَواة | المنسق الرئيسي • 9 وكلاء' : 'NAJDIYAH CORE • 9 Agents'}
+          {isRTL ? 'نَواة | المنسق الرئيسي • 4 وكلاء' : 'NAJDIYAH CORE • 4 Agents'}
         </p>
       </div>
 

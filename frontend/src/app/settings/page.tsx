@@ -55,7 +55,7 @@ export default function SystemSettingsPage() {
             <Cpu className="w-5 h-5 text-najdi-green" />
             <div>
               <h2 className="text-sm font-bold text-najdi-dark">
-                منظومة نَجْدِيّة الذكية — 9 Specialized Agents &amp; نَواة | NAJDIYAH CORE
+                منظومة نَجْدِيّة الذكية: نَواة و4 وكلاء | NAJDIYAH CORE
               </h2>
               <span className="text-[11px] text-najdi-muted">
                 Central Orchestration Hub: <b>نَواة | NAJDIYAH CORE</b>
@@ -80,7 +80,7 @@ export default function SystemSettingsPage() {
                 <span className="text-xs text-najdi-gold font-medium">({agentsData.orchestrator.arabic_role})</span>
               </div>
               <p className="text-xs text-najdi-border/80 mt-1">
-                {agentsData.orchestrator.role} — Full execution coordinator connecting all 9 specialized intelligence agents.
+                {agentsData.orchestrator.role} — Full execution coordinator connecting the 4 specialized agents.
               </p>
             </div>
             <div className="text-right flex-shrink-0">
