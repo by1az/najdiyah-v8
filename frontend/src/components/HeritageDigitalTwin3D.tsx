@@ -18,7 +18,7 @@ import {
   Box
 } from 'lucide-react';
 import { DamageDetection } from '../types';
-import { getSeverityColor, UNIFIED_COLORS } from './Unified2DDamageMap';
+import { getDamageClass, getDamageColor, getDamageHexNumber, getSeverityColor } from '../lib/damageColors';
 
 export interface HeritageDigitalTwin3DProps {
   imageSrc?: string;
@@ -92,8 +92,16 @@ export const HeritageDigitalTwin3D: React.FC<HeritageDigitalTwin3DProps> = ({
     camera.position.set(0, 0, 4.5);
     cameraRef.current = camera;
 
-    // 3. Renderer
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    // 3. Renderer with WebGL context crash safety
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch (e) {
+      console.warn('WebGL initialization failed in HeritageDigitalTwin3D:', e);
+      setWebGLSupported(false);
+      setLoading(false);
+      return;
+    }
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
@@ -334,10 +342,12 @@ export const HeritageDigitalTwin3D: React.FC<HeritageDigitalTwin3DProps> = ({
       const sizeX = Math.min(0.8, Math.max(0.2, nw * wallW));
       const sizeY = Math.min(0.8, Math.max(0.15, nh * wallH));
 
-      // Color based on severity
-      const colorDef = getSeverityColor(det.preliminary_severity);
-      const colorHex = parseInt(colorDef.hex.replace('#', '0x'), 16);
-      const isSelected = selectedRegionId === det.id || selectedRegionId === det.region_id;
+      // Unified Official Damage Color (matching CVAT, 2D map, and legend)
+      const colorHex = getDamageHexNumber(det.damage_class);
+      const isSelected = selectedRegionId !== null && selectedRegionId !== undefined && (
+        (det.id !== undefined && selectedRegionId === det.id) ||
+        (det.region_id !== undefined && selectedRegionId === det.region_id)
+      );
 
       // Create 3D damage overlay geometry (slightly curved patch adhering to wall)
       const patchGeo = new THREE.PlaneGeometry(sizeX, sizeY, 4, 4);

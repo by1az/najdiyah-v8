@@ -1,0 +1,41 @@
+{
+  "primary_field_sources": [
+    {
+      "source_id": "SRC-NAJDIYAH-FIELD-01",
+      "title": "توثيق أضرار المباني الطينية - نَجْدِيّة",
+      "title_en": "NAJDIYAH Earthen Heritage Damage Photographic Documentation",
+      "origin": "Field documentation in Central Najd / Diriyah region (Saudi Arabia)",
+      "material_classification": "authentic_earthen_mudbrick",
+      "license": "Institutional Conservation & Scientific Research License",
+      "authenticity_verified": true,
+      "is_synthetic": false,
+      "total_extracted_images": 8,
+      "admitted_unique_images": 7,
+      "rejected_duplicate_images": 1
+    }
+  ],
+  "secondary_scientific_benchmarks": [
+    {
+      "source_id": "SRC-BENCHMARK-MSD-DET",
+      "title": "MSD-Det: Masonry Structures Damage Detection Dataset",
+      "publication": "Journal of Cultural Heritage (2025)",
+      "material_classification": "historic_masonry",
+      "relevance": "Auxiliary benchmark for crack and efflorescence cross-evaluation"
+    },
+    {
+      "source_id": "SRC-BENCHMARK-HERITAGE-CRACKS",
+      "title": "Heritage Cracks Dataset (Morelia, UNESCO World Heritage)",
+      "doi": "10.17632/b32hyvv2nn",
+      "license": "CC BY 4.0",
+      "material_classification": "historic_masonry_lime_plaster",
+      "relevance": "Auxiliary cross-validation for superficial crack patterns"
+    },
+    {
+      "source_id": "SRC-BENCHMARK-CRSPEE",
+      "title": "Crack and Spalling in Extreme Events (CrSpEE)",
+      "doi": "10.5194/isprs-annals-V-2-2021-161-2021",
+      "material_classification": "structural_masonry_spalling",
+      "relevance": "Auxiliary deep-feature benchmark for spalling and material loss"
+    }
+  ]
+}

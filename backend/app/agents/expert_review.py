@@ -4,7 +4,7 @@ from .base_agent import BaseAgent
 
 class ExpertReviewAgent(BaseAgent):
     """
-    Capability module of AGENT 6: إتْقان | ITQAN (see itqan.py)
+    Capability module of AGENT 5: إتْقان | ITQAN (see itqan.py)
     Specialist Review Module | وحدة مراجعة المختص
     Enforces the core principle: 'AI assists heritage specialists. It does not replace
     professional conservation judgment.' Manages specialist overrides, approves or

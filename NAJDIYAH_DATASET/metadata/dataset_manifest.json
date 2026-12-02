@@ -1,0 +1,130 @@
+{
+  "dataset_name": "NAJDIYAH Heritage Damage Detection Dataset",
+  "version": "1.0.0-earthen-specialized",
+  "target_domain": "Earthen and Mudbrick Architecture (At-Turaif, Diriyah UNESCO #1329)",
+  "primary_material": "Unbaked Mudbrick, Clay Plaster, Gypsum Elements, Tamarisk Wood",
+  "num_classes": 8,
+  "classes": [
+    "Cracks",
+    "Plaster_Peeling",
+    "Moisture_Damage",
+    "Mud_Erosion",
+    "Material_Loss",
+    "Surface_Deterioration",
+    "Salt_Efflorescence",
+    "Base_Erosion"
+  ],
+  "samples": [
+    {
+      "sample_id": "NAJ-EARTH-001",
+      "file_name": "sample_01_cracks.jpg",
+      "primary_class": "Cracks",
+      "secondary_classes": [
+        "Surface_Deterioration"
+      ],
+      "material": "earthen_mudbrick",
+      "split": "train",
+      "width": 1142,
+      "height": 774,
+      "description_ar": "شروخ سطحية وشبكية واضحة على سطح جدار طيني أسطواني/برجي",
+      "review_status": "verified_expert"
+    },
+    {
+      "sample_id": "NAJ-EARTH-002",
+      "file_name": "sample_02_plaster_peeling_base_erosion.jpg",
+      "primary_class": "Plaster_Peeling",
+      "secondary_classes": [
+        "Base_Erosion",
+        "Material_Loss"
+      ],
+      "material": "earthen_mudbrick_plaster",
+      "split": "train",
+      "width": 1142,
+      "height": 639,
+      "description_ar": "تقشر طبقات اللياسة وفقدان المادة مع تآكل قاعدة الجدار الملاصقة للمزرعة",
+      "review_status": "verified_expert"
+    },
+    {
+      "sample_id": "NAJ-EARTH-003",
+      "file_name": "sample_03_mud_erosion_surface_deterioration.jpg",
+      "primary_class": "Mud_Erosion",
+      "secondary_classes": [
+        "Surface_Deterioration"
+      ],
+      "material": "earthen_mudbrick",
+      "split": "train",
+      "width": 1137,
+      "height": 849,
+      "description_ar": "تعرية طينية شديدة وتفتت السطح وفقدان التماسك مع ظهور مسطرة القياس التوثيقية",
+      "review_status": "verified_expert"
+    },
+    {
+      "sample_id": "NAJ-EARTH-004",
+      "file_name": "sample_04_material_loss_partial_collapse.jpg",
+      "primary_class": "Material_Loss",
+      "secondary_classes": [
+        "Mud_Erosion"
+      ],
+      "material": "earthen_mudbrick",
+      "split": "train",
+      "width": 580,
+      "height": 598,
+      "description_ar": "فقدان أجزاء من الجدار الطيني وانهيار موضعي مع انكشاف الأعمدة والمداميك الداخلية",
+      "review_status": "verified_expert"
+    },
+    {
+      "sample_id": "NAJ-EARTH-005",
+      "file_name": "sample_05_material_loss_erosion.jpg",
+      "primary_class": "Material_Loss",
+      "secondary_classes": [
+        "Mud_Erosion"
+      ],
+      "material": "earthen_mudbrick",
+      "split": "train",
+      "width": 1143,
+      "height": 758,
+      "description_ar": "فقدان أجزاء من السترة والجدران العلوية مع تآكل حواف الشرفات النجدية",
+      "review_status": "verified_expert"
+    },
+    {
+      "sample_id": "NAJ-EARTH-006",
+      "file_name": "sample_06_cracks_deep_network.jpg",
+      "primary_class": "Cracks",
+      "secondary_classes": [],
+      "material": "earthen_mudbrick_fine_texture",
+      "split": "val",
+      "width": 1141,
+      "height": 757,
+      "description_ar": "شبكة شقوق عميقة متفرعة على سطح طيني نقي (عينة اختبار نموذجية)",
+      "review_status": "verified_expert"
+    },
+    {
+      "sample_id": "NAJ-EARTH-007",
+      "file_name": "sample_07_surface_deterioration_wood_interface.jpg",
+      "primary_class": "Surface_Deterioration",
+      "secondary_classes": [
+        "Material_Loss"
+      ],
+      "material": "earthen_mudbrick_wood_composite",
+      "split": "val",
+      "width": 1141,
+      "height": 759,
+      "description_ar": "تآكل السطح وفقدان المادة الطينية بمحاذاة العنصر الخشبي التراثي",
+      "review_status": "verified_expert"
+    },
+    {
+      "sample_id": "NAJ-EARTH-008-EXCLUDED",
+      "file_name": "sample_08_duplicate_of_02.jpg",
+      "primary_class": "Plaster_Peeling",
+      "secondary_classes": [
+        "Base_Erosion"
+      ],
+      "material": "earthen_mudbrick_plaster",
+      "split": "excluded_duplicate",
+      "width": 1142,
+      "height": 639,
+      "description_ar": "صورة مكررة للمشهد نفسه في العينة رقم 02، تم استبعادها برمجياً عبر pHash لمنع تسرب البيانات",
+      "review_status": "rejected_duplicate"
+    }
+  ]
+}

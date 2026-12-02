@@ -1,0 +1,86 @@
+{
+  "target_classes": {
+    "0": {
+      "name": "Cracks",
+      "name_ar": "التشققات والشروخ",
+      "color": "#E63946",
+      "severity_weight": "high"
+    },
+    "1": {
+      "name": "Plaster Peeling",
+      "name_ar": "تقشر اللياسة الطينية والجصية",
+      "color": "#E9C46A",
+      "severity_weight": "medium"
+    },
+    "2": {
+      "name": "Moisture Damage",
+      "name_ar": "أضرار الرطوبة والتشريب",
+      "color": "#1D3557",
+      "severity_weight": "high"
+    },
+    "3": {
+      "name": "Mud Erosion",
+      "name_ar": "التعرية الطينية وتآكل الحواف",
+      "color": "#E76F51",
+      "severity_weight": "medium"
+    },
+    "4": {
+      "name": "Material Loss",
+      "name_ar": "فقدان أجزاء من الجدار والانهيار الموضعي",
+      "color": "#C85A17",
+      "severity_weight": "critical"
+    },
+    "5": {
+      "name": "Surface Deterioration",
+      "name_ar": "تدهور وتفتت السطح",
+      "color": "#F4A261",
+      "severity_weight": "medium"
+    },
+    "6": {
+      "name": "Salt Efflorescence",
+      "name_ar": "التزهير والأملاح السطحية",
+      "color": "#A8DADC",
+      "severity_weight": "medium"
+    },
+    "7": {
+      "name": "Base Erosion",
+      "name_ar": "تآكل وقصم قاعدة الجدار",
+      "color": "#9D0208",
+      "severity_weight": "critical"
+    }
+  },
+  "source_vocabulary_mapping": {
+    "structural_crack": 0,
+    "hairline_crack": 0,
+    "thermal_crack": 0,
+    "fissure": 0,
+    "fracture": 0,
+    "delamination": 1,
+    "flaking": 1,
+    "peeling_coating": 1,
+    "spalling_plaster": 1,
+    "dampness": 2,
+    "water_stain": 2,
+    "rising_damp": 2,
+    "efflorescence_wet": 2,
+    "wind_erosion": 3,
+    "rain_wash": 3,
+    "mud_crumbling": 3,
+    "earthen_decay": 3,
+    "spalling": 4,
+    "masonry_unit_loss": 4,
+    "partial_collapse": 4,
+    "void": 4,
+    "cavity": 4,
+    "granular_disintegration": 5,
+    "chalking": 5,
+    "surface_weathering": 5,
+    "biological_crust": 5,
+    "efflorescence": 6,
+    "salt_crust": 6,
+    "subflorescence": 6,
+    "wall_base_undercutting": 7,
+    "basal_erosion": 7,
+    "foundation_settlement_erosion": 7
+  }
+}

@@ -1,14 +1,16 @@
 /**
  * Najdiyah data layer. Runs entirely in the browser: no request goes to a local or remote
- * backend. Inspections are analysed by the six client-side agents (lib/pipeline.ts) and kept
+ * backend. Inspections are analysed by the five client-side agents (lib/pipeline.ts) and kept
  * in IndexedDB (lib/storage/db.ts). Same method names as the former REST client, so pages
  * did not need to change.
  */
+import { standardFacadesFor, effectiveAreaPct } from './twin/damageTwin';
 import { Building, Inspection, DashboardStats, AuditLog, DamageDetection } from '../types';
 import { db, ensureSeeded, addAuditLog, InspectionRecord, BuildingRecord } from './storage/db';
 import knowledgeEntries from './data/at_turaif_data.json';
 import { findKnowledgeEntry } from './agents/riwaq';
 import { AGENTS_TOPOLOGY } from './data/agents_topology';
+import type { PipelineStage } from './pipelineStages';
 
 export const SEVERITY_COLORS: Record<string, string> = {
   'Critical / Urgent Review Required': '#9D0208',
@@ -17,13 +19,22 @@ export const SEVERITY_COLORS: Record<string, string> = {
   Low: '#2A9D8F'
 };
 
+import { getDamageClass, getDamageColor } from './damageColors';
+
 /** Same palette as the map legend (DamageLegend). */
 export const DAMAGE_COLORS: Record<string, string> = {
-  Cracks: '#E63946',
-  'Visible Moisture Indicator': '#1D3557',
-  Erosion: '#E76F51',
-  'Loss of Earthen Material': '#C85A17',
-  'Surface Coating Deterioration': '#E9C46A'
+  Cracks: '#FF0000',
+  'Plaster Peeling': '#FF8C00',
+  'Moisture Damage': '#007BFF',
+  'Mud Erosion': '#8B4513',
+  'Material Loss': '#FFD700',
+  'Surface Deterioration': '#9370DB',
+  'Salt Efflorescence': '#FFFFFF',
+  'Base Erosion': '#00A651',
+  'Visible Moisture Indicator': '#007BFF',
+  Erosion: '#8B4513',
+  'Loss of Earthen Material': '#FFD700',
+  'Surface Coating Deterioration': '#FF8C00'
 };
 
 const STATUS_BY_ACTION: Record<string, string> = {
@@ -54,7 +65,8 @@ function toBuilding(b: BuildingRecord, inspections: InspectionRecord[] = []): Bu
     current_condition: worst,
     responsible_specialist: b.responsible_specialist || 'Heritage Specialist',
     created_at: b.created_at || '2026-01-01',
-    facades: []
+    // Standard N/E/S/W façades so inspections can record which wall was photographed
+    facades: standardFacadesFor(b.id)
   };
 }
 
@@ -70,6 +82,9 @@ function toInspection(r: InspectionRecord, building?: BuildingRecord): Inspectio
     id: typeof d.id === 'number' ? d.id : id * 1000 + idx + 1,
     inspection_id: id,
     bbox: Array.isArray(d.bbox) ? JSON.stringify(d.bbox) : d.bbox,
+    // archive close-up records store normalized [x1, y1, x2, y2] boxes; their stored share was computed
+    // as if the box were in pixels (≈ 0 %), so derive it from the normalized box for display
+    affected_area_percentage: effectiveAreaPct(d),
     mask_path: idx === 0 ? (r.mask_data_url || undefined) : undefined,
     analytical_zone: typeof d.analytical_zone === 'object' ? d.analytical_zone?.name_ar : d.analytical_zone,
     initial_ai_class: d.initial_ai_class || d.damage_class,
@@ -109,6 +124,7 @@ function toInspection(r: InspectionRecord, building?: BuildingRecord): Inspectio
     notes: r.notes,
     gps_lat: r.gps_lat,
     gps_lng: r.gps_lng,
+    facade_id: r.facade_id,
     original_image_path: image,
     privacy_image_path: image,
     faces_detected_count: r.privacy?.faces_detected_count ?? 0,
@@ -134,7 +150,11 @@ function toInspection(r: InspectionRecord, building?: BuildingRecord): Inspectio
       engine: r.engine,
       is_seed: r.is_seed,
       image_width: r.image_width,
-      image_height: r.image_height
+      image_height: r.image_height,
+      qa: r.qa,
+      pipeline_stages: r.stages,
+      intake: r.intake,
+      facade_orientation: r.facade_orientation
     } as any)
   };
 }
@@ -236,8 +256,8 @@ export const api = {
     return toInspection(r, await db.buildings.get(r.building_id));
   },
 
-  /** Runs the six agents in the browser on the uploaded photo and stores the result. */
-  async submitInspection(formData: FormData): Promise<Inspection> {
+  /** NAWA runs the five agents in the browser on the uploaded photo and stores the result. */
+  async submitInspection(formData: FormData, onStages?: (stages: PipelineStage[]) => void): Promise<Inspection> {
     await ensureSeeded();
     const file = formData.get('file') as File | null;
     if (!file) throw new Error('لم يتم اختيار صورة');
@@ -248,12 +268,16 @@ export const api = {
       const lat = parseFloat(String(formData.get('gps_lat') || ''));
       const lng = parseFloat(String(formData.get('gps_lng') || ''));
       const widthM = parseFloat(String(formData.get('visible_width_m') || ''));
+      const facadeId = parseInt(String(formData.get('facade_id') || ''), 10);
       const result = await runClientSidePipeline(img, {
         buildingId: Number(formData.get('building_id')) || 1,
         inspectorName: String(formData.get('inspector_name') || '') || await currentUserName(),
         notes: String(formData.get('notes') || ''),
         gps: Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null,
-        scale: Number.isFinite(widthM) && widthM > 0 ? { visible_width_m: widthM } : null
+        scale: Number.isFinite(widthM) && widthM > 0 ? { visible_width_m: widthM } : null,
+        facadeId: Number.isFinite(facadeId) ? facadeId : undefined,
+        source: (['upload', 'vision', 'drone', 'offline_sync'] as const).find((x) => x === formData.get('source')) || 'upload',
+        onStages
       });
       return api.getInspection(result.inspection_id);
     } finally {
@@ -338,11 +362,14 @@ export const api = {
           properties: {
             entity_type: 'damage_record',
             inspection_id: i.id,
+            building_id: b.id,
+            // same id rule as toInspection() so the Damage Map can select this damage on the 3D twin
+            detection_key: `${i.id}:${typeof d.id === 'number' ? d.id : (i.id as number) * 1000 + idx + 1}`,
             inspection_code: i.code,
             building_name: `${b.name_ar} | ${b.name_en}`,
             damage_class: `${d.damage_class_ar || d.damage_class}${d.is_uncertain ? ' (مرشح)' : ''}`,
             severity: d.preliminary_severity_ar || d.preliminary_severity,
-            color: DAMAGE_COLORS[d.damage_class] || '#E63946',
+            color: getDamageColor(d.damage_class),
             affected_area_percentage: d.affected_area_percentage,
             review_status: d.review_status || 'pending'
           }
@@ -355,13 +382,23 @@ export const api = {
   async getAgents() {
     const { inspections } = await allData();
     const own = inspections.filter((i) => !i.is_seed);
+    const pending = inspections.filter((i) => i.status === 'Specialist Review').length;
+    // A record is stored only after all five stages ran, so every stored run counts for every agent.
     return {
       ...AGENTS_TOPOLOGY,
+      agents: AGENTS_TOPOLOGY.agents.map((a) => ({
+        ...a,
+        execution_count: own.length,
+        last_execution_time: own[0]?.created_at || null,
+        execution_status: a.english_name === 'NAWA'
+          ? (pending > 0 ? 'Requires specialist review' : 'Operational')
+          : a.execution_status
+      })),
       orchestrator: {
         ...AGENTS_TOPOLOGY.orchestrator,
         total_pipelines_executed: own.length,
         last_pipeline_run: own[0]?.created_at || null,
-        pending_specialist_reviews: inspections.filter((i) => i.status === 'Specialist Review').length
+        pending_specialist_reviews: pending
       }
     };
   },

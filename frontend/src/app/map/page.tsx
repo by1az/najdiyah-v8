@@ -1,11 +1,15 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { liveQuery } from 'dexie';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { api } from '../../lib/api';
 import { DamageLegend } from '../../components/DamageLegend';
 import { Badge } from '../../components/Badge';
+import { DamageTwinPanel } from '../../components/damage-twin/DamageTwinPanel';
+import { db } from '../../lib/storage/db';
+import type { Building, Inspection } from '../../types';
 import {
   MapPin,
   Filter,
@@ -13,7 +17,8 @@ import {
   ArrowRight,
   ShieldAlert,
   Camera,
-  RefreshCw
+  RefreshCw,
+  Box
 } from 'lucide-react';
 
 import { useLanguage } from '../../lib/LanguageContext';
@@ -31,6 +36,13 @@ export default function DamageMapPage() {
   const [selectedEntity, setSelectedEntity] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
+  // Building digital twin (linked to the map selection and to saved inspection results)
+  const [buildings, setBuildings] = useState<Building[]>([]);
+  const [inspections, setInspections] = useState<Inspection[]>([]);
+  const [twinBuildingId, setTwinBuildingId] = useState<number | null>(null);
+  const [twinFocusKey, setTwinFocusKey] = useState<string | null>(null);
+  const [dataVersion, setDataVersion] = useState(0);
+
   const fetchMapData = async (cat?: string, sev?: string) => {
     try {
       setLoading(true);
@@ -45,7 +57,55 @@ export default function DamageMapPage() {
 
   useEffect(() => {
     fetchMapData(categoryFilter, severityFilter);
-  }, [categoryFilter, severityFilter]);
+  }, [categoryFilter, severityFilter, dataVersion]);
+
+  // Inspections & buildings for the 3D twin
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all([api.getBuildings().catch(() => []), api.getInspections().catch(() => [])]).then(([b, i]) => {
+      if (cancelled) return;
+      setBuildings(Array.isArray(b) ? b : []);
+      setInspections(Array.isArray(i) ? i : []);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [dataVersion]);
+
+  // Live sync: any new inspection or specialist review saved in IndexedDB (this tab or another)
+  // refreshes both the 2D map and the 3D twin.
+  useEffect(() => {
+    let first = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const sub = liveQuery(() => db.inspections.toArray()).subscribe({
+      next: () => {
+        if (first) {
+          first = false;
+          return;
+        }
+        clearTimeout(timer);
+        timer = setTimeout(() => setDataVersion((v) => v + 1), 250);
+      },
+      error: (e) => console.warn('Damage map live sync unavailable:', e)
+    });
+    return () => {
+      clearTimeout(timer);
+      sub.unsubscribe();
+    };
+  }, []);
+
+  const handleMarkerSelect = useCallback((p: any) => {
+    setSelectedEntity(p);
+    if (p?.entity_type === 'building' && typeof p.id === 'number') {
+      setTwinBuildingId(p.id);
+      setTwinFocusKey(null);
+    } else if (p?.entity_type === 'damage_record' && typeof p.building_id === 'number') {
+      setTwinBuildingId(p.building_id);
+      setTwinFocusKey(p.detection_key || null);
+    }
+  }, []);
+
+  const scrollToTwin = () => document.getElementById('building-twin')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   return (
     <div className="space-y-6">
@@ -55,7 +115,7 @@ export default function DamageMapPage() {
           <div className="flex items-center gap-2">
             <MapPin className="w-5 h-5 text-najdi-green" />
             <h1 className="text-xl font-bold text-najdi-dark">
-              إتْقان | ITQAN — خريطة التلف التراثية (Heritage Damage Map)
+              دَليل | DALEEL — خريطة التلف التراثية (Heritage Damage Map)
             </h1>
           </div>
           <p className="text-xs text-najdi-muted mt-1">
@@ -129,7 +189,7 @@ export default function DamageMapPage() {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Map Container */}
         <div className="lg:col-span-3 bg-white rounded-xl border border-najdi-border p-2 shadow-sm min-h-[550px] relative">
-          <HeritageMapInner geoJsonData={geoJsonData} onMarkerSelect={(p) => setSelectedEntity(p)} />
+          <HeritageMapInner geoJsonData={geoJsonData} onMarkerSelect={handleMarkerSelect} />
         </div>
 
         {/* Legend & Selected Feature Inspector */}
@@ -178,6 +238,13 @@ export default function DamageMapPage() {
                   >
                     View Multi-Agent Analysis
                   </Link>
+                  <button
+                    onClick={scrollToTwin}
+                    className="flex items-center justify-center gap-1.5 w-full text-center bg-stone-900 hover:bg-stone-800 text-amber-300 font-semibold text-xs py-2 rounded-lg transition-colors"
+                  >
+                    <Box className="w-3.5 h-3.5" />
+                    {isRTL ? 'عرض الضرر على النموذج الرقمي' : 'Show on 3D digital twin'}
+                  </button>
                 </>
               ) : (
                 <>
@@ -203,6 +270,13 @@ export default function DamageMapPage() {
                   >
                     Inspect Monument
                   </Link>
+                  <button
+                    onClick={scrollToTwin}
+                    className="flex items-center justify-center gap-1.5 w-full text-center bg-stone-900 hover:bg-stone-800 text-amber-300 font-semibold text-xs py-2 rounded-lg transition-colors"
+                  >
+                    <Box className="w-3.5 h-3.5" />
+                    {isRTL ? 'استكشاف النموذج الرقمي ثلاثي الأبعاد' : 'Explore 3D digital twin'}
+                  </button>
                 </>
               )}
             </div>
@@ -213,7 +287,19 @@ export default function DamageMapPage() {
           )}
         </div>
       </div>
+
+      {/* Building Digital Twin — 3D model linked to the map selection and inspection results */}
+      <DamageTwinPanel
+        buildings={buildings}
+        inspections={inspections}
+        buildingId={twinBuildingId}
+        focusKey={twinFocusKey}
+        onBuildingChange={(id) => {
+          setTwinBuildingId(id);
+          setTwinFocusKey(null);
+        }}
+        isRTL={isRTL}
+      />
     </div>
   );
 }
-

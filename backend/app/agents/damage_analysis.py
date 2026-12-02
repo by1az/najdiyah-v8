@@ -1,9 +1,9 @@
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 from .base_agent import BaseAgent
 
 class DamageAnalysisAgent(BaseAgent):
     """
-    Capability module of AGENT 4: مِيزان | MIZAN (see mizan.py)
+    Capability module of AGENT 4: رِواق | RIWAQ (see riwaq.py), formerly part of the separate MIZAN agent
     Damage Severity Analysis | وحدة تحليل التلف وتقدير الشدة
     Quantifies damage boundaries, computes surface percentage, estimates crack metrics,
     evaluates multi-hazard compound overlap (e.g. moisture + erosion), and assigns
@@ -11,16 +11,29 @@ class DamageAnalysisAgent(BaseAgent):
     """
     def __init__(self):
         super().__init__(
-            arabic_name="مِيزان",
-            english_name="MIZAN",
+            arabic_name="رِواق",
+            english_name="RIWAQ",
             technical_role="Damage Severity Analysis Module",
             arabic_role="وحدة تحليل التلف وتقدير الشدة",
             description="Evaluates spatial geometry, metric scale, multi-hazard overlap, and preliminary severity priority.",
             icon_name="Scale"
         )
 
-    def analyze_detections(self, detections: List[Dict[str, Any]], frame_height: int = 1000) -> List[Dict[str, Any]]:
+    def analyze_detections(
+        self,
+        detections: List[Dict[str, Any]],
+        frame_height: int = 1000,
+        frame_width: Optional[int] = None,
+        pixels_per_cm: Optional[float] = None,
+    ) -> List[Dict[str, Any]]:
+        """
+        Crack length is measured from the detection box diagonal in pixels. It is converted to
+        centimetres only when a scale reference (pixels_per_cm) is supplied; otherwise it is given
+        as a share of the photo diagonal and no physical length is reported.
+        """
         analyzed = []
+        frame_w = frame_width or frame_height
+        frame_diag = max(1.0, (frame_w ** 2 + frame_height ** 2) ** 0.5)
         has_moisture = any(d.get("damage_class") == "Visible Moisture Indicator" for d in detections)
         has_cracks = any(d.get("damage_class") == "Cracks" for d in detections)
         has_material_loss = any(d.get("damage_class") == "Loss of Earthen Material" for d in detections)
@@ -63,10 +76,15 @@ class DamageAnalysisAgent(BaseAgent):
                 zone_en = "Lower Zone (Stone Foundation & Capillary Level)"
 
             estimated_crack_length = None
+            crack_length_px = None
+            crack_extent_pct = None
             if cls_name == "Cracks":
                 bw, bh = bbox[2], bbox[3]
                 diag_pixels = (bw**2 + bh**2)**0.5
-                estimated_crack_length = round(diag_pixels * 0.25, 1)
+                crack_length_px = round(diag_pixels, 1)
+                crack_extent_pct = round(diag_pixels / frame_diag * 100.0, 1)
+                if pixels_per_cm and pixels_per_cm > 0:
+                    estimated_crack_length = round(diag_pixels / pixels_per_cm, 1)
 
             severity = "Moderate"
             is_uncertain = False
@@ -77,7 +95,8 @@ class DamageAnalysisAgent(BaseAgent):
                 else:
                     severity = "High"
             elif cls_name == "Cracks":
-                if estimated_crack_length and estimated_crack_length > 100.0:
+                long_crack = (estimated_crack_length > 100.0) if estimated_crack_length is not None                     else (crack_extent_pct is not None and crack_extent_pct > 35.0)
+                if long_crack:
                     severity = "High"
                 elif has_moisture:
                     severity = "High"
@@ -123,6 +142,9 @@ class DamageAnalysisAgent(BaseAgent):
                 "review_flag": d.get("review_flag", "Normal"),
                 "review_notes": d.get("review_notes", ""),
                 "estimated_crack_length_cm": estimated_crack_length,
+                "crack_length_px": crack_length_px,
+                "crack_extent_pct": crack_extent_pct,
+                "measurement_basis": "scale_reference" if pixels_per_cm else "relative_to_frame",
                 "preliminary_severity": severity,
                 "preliminary_severity_ar": {
                     "Critical / Urgent Review Required": "حرج / يتطلب تدخلاً عاجلاً",
@@ -148,7 +170,12 @@ class DamageAnalysisAgent(BaseAgent):
         self.mark_processing()
         try:
             detections = context.get("detections", [])
-            analyzed = self.analyze_detections(detections)
+            frame_h = context.get("image_height") or 1000
+            frame_w = context.get("image_width") or frame_h
+            ppcm = context.get("pixels_per_cm")
+            if not ppcm and context.get("visible_width_m") and context.get("image_width"):
+                ppcm = context["image_width"] / (float(context["visible_width_m"]) * 100.0)
+            analyzed = self.analyze_detections(detections, frame_h, frame_w, ppcm)
 
             total_damaged_area_pct = sum(d["affected_area_percentage"] for d in analyzed)
             high_critical_count = sum(1 for d in analyzed if d["preliminary_severity"] in ["High", "Critical / Urgent Review Required"])
@@ -165,6 +192,12 @@ class DamageAnalysisAgent(BaseAgent):
                 "arabic_role": self.arabic_role,
                 "status": "Success",
                 "analyzed_detections": analyzed,
+                "scale": {
+                    "available": bool(ppcm),
+                    "pixels_per_cm": round(ppcm, 2) if ppcm else None,
+                    "basis_ar": "مرجع قياس متوفر، والأطوال بالسنتيمتر تقريبية" if ppcm
+                                else "لا يوجد مرجع قياس، والأطوال نسبية إلى أبعاد الصورة ولا تُعطى بالسنتيمتر",
+                },
                 "aggregate_metrics": {
                     "total_affected_area_percentage": round(min(100.0, total_damaged_area_pct), 2),
                     "high_critical_priorities": high_critical_count,

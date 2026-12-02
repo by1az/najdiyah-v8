@@ -28,7 +28,7 @@ export default function NetworkPage() {
             </h1>
           </div>
           <p className="text-xs text-najdi-muted mt-1">
-            ستة وكلاء ذكاء اصطناعي ينسقهم <b>نَواة | NAJDIYAH CORE</b>، ويعملون بالكامل داخل المتصفح
+            خمسة وكلاء: <b>نَواة | NAWA</b> ينسق رَصْد وبَصيرة ورِواق ودَليل بالترتيب، ويعملون بالكامل داخل المتصفح
           </p>
         </div>
 
@@ -53,30 +53,26 @@ export default function NetworkPage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs" dir="rtl">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-4 text-xs" dir="rtl">
           <div className="p-3 rounded-xl border border-najdi-border bg-najdi-cream/30">
-            <b className="text-najdi-dark">{'1. رَصْد | RASD'}</b>
-            <p className="mt-1 text-gray-700 leading-relaxed">{'استقبال الفحص الميداني وإحداثيات الموقع، ثم بوابة جودة الصورة (الحدة والتعريض والتباين والدقة). الصورة غير الصالحة توقف التحليل ويطلب إعادة التصوير.'}</p>
+            <b className="text-najdi-dark">{'1. نَواة | NAWA'}</b>
+            <p className="mt-1 text-gray-700 leading-relaxed">{'المنسق الرئيسي: يستقبل طلب الفحص ويوزع المهام على الوكلاء بالترتيب، ويمرر نتائج كل وكيل إلى التالي، ويتابع حالة كل مرحلة (قيد الانتظار، قيد التنفيذ، مكتملة، تحتاج مراجعة، متوقفة)، ولا يعرض النتيجة النهائية قبل اكتمال المراحل.'}</p>
           </div>
           <div className="p-3 rounded-xl border border-najdi-border bg-najdi-cream/30">
-            <b className="text-najdi-dark">{'2. سِتْر | SITR'}</b>
-            <p className="mt-1 text-gray-700 leading-relaxed">{'كشف الأشخاص في الصورة بنموذج YOLOv8n وطمس منطقة الرأس داخل المتصفح قبل أي تحليل أو حفظ (نظام حماية البيانات الشخصية).'}</p>
+            <b className="text-najdi-dark">{'2. رَصْد | RASD'}</b>
+            <p className="mt-1 text-gray-700 leading-relaxed">{'الفحص الميداني والخصوصية: استقبال الصورة والمبنى والإحداثيات والتحقق من اكتمالها، والتحقق من مدخلات النظارة الذكية والصور الحرارية وقراءات المستشعرات وملفات الفحص غير الإتلافي، ثم بوابة جودة الصورة (الصورة غير الصالحة توقف التحليل ويطلب إعادة التصوير)، ثم كشف الأشخاص بنموذج YOLOv8n وطمس منطقة الرأس فقط دون المساس بالجدار أو التشققات، قبل أي تحليل أو حفظ.'}</p>
           </div>
           <div className="p-3 rounded-xl border border-najdi-border bg-najdi-cream/30">
             <b className="text-najdi-dark">{'3. بَصيرة | BASEERAH'}</b>
-            <p className="mt-1 text-gray-700 leading-relaxed">{'تشغيل نموذج نجديّة المدرّب V5 داخل المتصفح بعتبات معايرة على بيانات التحقق، واستبعاد المربعات الواقعة على السماء أو النباتات.'}</p>
+            <p className="mt-1 text-gray-700 leading-relaxed">{'اكتشاف التلف: تشغيل نموذج نجديّة المدرّب داخل المتصفح على الصورة بعد طمس الوجوه، بعتبات معايرة على بيانات التحقق، واستبعاد المربعات الواقعة على السماء أو النباتات. الاكتشاف دون 50% ثقة يُعلَّم لتأكيد المختص، ولا توجد نتائج بديلة مختلقة. ويحلل الصور الحرارية الحقيقية لتحديد مناطق التباين الحراري غير الطبيعي كمناطق اشتباه مرتبطة بأدلتها، دون اعتبار البقع الباردة رطوبة مؤكدة.'}</p>
           </div>
           <div className="p-3 rounded-xl border border-najdi-border bg-najdi-cream/30">
-            <b className="text-najdi-dark">{'4. مِيزان | MIZAN'}</b>
-            <p className="mt-1 text-gray-700 leading-relaxed">{'قياس امتداد التلف والمساحة المتأثرة وتحديد الخطورة الأولية، بالسنتيمتر عند توفر مرجع قياس وإلا نسبة إلى الصورة، والمقارنة الزمنية بين الفحوص.'}</p>
+            <b className="text-najdi-dark">{'4. رِواق | RIWAQ'}</b>
+            <p className="mt-1 text-gray-700 leading-relaxed">{'التفسير والترميم: قياس امتداد التلف ونسبته وتقدير شدته (منخفض، متوسط، مرتفع، حرج)، بالسنتيمتر فقط عند توفر مرجع قياس، ودمج المؤشرات الحرارية وقراءات المستشعرات وبيانات الفحص غير الإتلافي في تفسير واحد مع خطوات التحقق اللازمة، ثم ربط كل نوع تلف بإرشادات ترميم موثقة ومواد تقليدية، دون الأسمنت البورتلاندي أو الإيبوكسي، مع التحقق من اكتمال النتائج واتساقها قبل إحالتها.'}</p>
           </div>
           <div className="p-3 rounded-xl border border-najdi-border bg-najdi-cream/30">
-            <b className="text-najdi-dark">{'5. رِواق | RIWAQ'}</b>
-            <p className="mt-1 text-gray-700 leading-relaxed">{'استرجاع إرشادات الترميم من مراجع اليونسكو وهيئة التراث مع المواد التقليدية والتحذيرات، ومنع الأسمنت البورتلاندي.'}</p>
-          </div>
-          <div className="p-3 rounded-xl border border-najdi-border bg-najdi-cream/30">
-            <b className="text-najdi-dark">{'6. إتْقان | ITQAN'}</b>
-            <p className="mt-1 text-gray-700 leading-relaxed">{'إحالة كل نتيجة لمراجعة المختص واعتمادها أو تعديلها أو رفضها، وسجل تدقيق، وطبقة الخريطة، والتقرير الموحد بصيغة PDF.'}</p>
+            <b className="text-najdi-dark">{'5. دَليل | DALEEL'}</b>
+            <p className="mt-1 text-gray-700 leading-relaxed">{'الربط والسجل الزمني: ربط النتائج بالموقع الجغرافي وبواجهة المبنى في التوأم الرقمي، وإدارة السجل الزمني لكل مبنى، ومقارنة الفحوصات (جديد، ازداد، دون تغير، لم يُرصد)، وعرض تطور الحالة، وإصدار التنبيهات للمختص. التوقعات تُعرض تحليلاً استشرافياً لا حقائق مرصودة. وبعده تجمع نَواة النتيجة وتحيلها لاعتماد المختص؛ لا يُعتمد أي قرار ترميم تلقائياً.'}</p>
           </div>
         </div>
       </div>

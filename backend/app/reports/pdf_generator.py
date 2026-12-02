@@ -101,7 +101,7 @@ def generate_inspection_pdf(inspection_data: dict, output_filename: str = None) 
     # 1. Header Banner
     header_data = [
         [
-            Paragraph("<b>NAJDIYAH | نَجْدِيّة</b><br/><font size=8 color='#8C533C'>NAJDIYAH Intelligence Network | منظومة نَجْدِيّة الذكية</font><br/><font size=7 color='#6C757D'>Coordinated by نَواة | NAJDIYAH CORE</font>", title_style),
+            Paragraph("<b>NAJDIYAH | نَجْدِيّة</b><br/><font size=8 color='#8C533C'>NAJDIYAH Intelligence Network | منظومة نَجْدِيّة الذكية</font><br/><font size=7 color='#6C757D'>Coordinated by نَواة | NAWA</font>", title_style),
             Paragraph("<b>OFFICIAL INSPECTION &amp; CONSERVATION REPORT</b><br/><font size=7 color='#6C757D'>At-Turaif District, Diriyah | UNESCO World Heritage Site #1329</font>", subtitle_style)
         ]
     ]
@@ -139,7 +139,7 @@ def generate_inspection_pdf(inspection_data: dict, output_filename: str = None) 
         ],
         [
             Paragraph("<b>Image Quality (رَصْد | RASD):</b>", body_style), Paragraph(f"{quality_score}/100 (Pass)", body_style),
-            Paragraph("<b>Privacy Anonymization (سِتْر | SITR):</b>", body_style), Paragraph(f"Active ({faces_detected} faces blurred - PDPL)", body_style)
+            Paragraph("<b>Privacy Anonymization (رَصْد | RASD):</b>", body_style), Paragraph(f"Active ({faces_detected} faces blurred - PDPL)", body_style)
         ]
     ]
     meta_table = Table(meta_content, colWidths=[100, 160, 110, 150])
@@ -184,7 +184,7 @@ def generate_inspection_pdf(inspection_data: dict, output_filename: str = None) 
     images_table = Table([
         [p_cell, m_cell],
         [
-            Paragraph("<font size=7 color='#6C757D'><b>Figure A:</b> Privacy-Anonymized Photograph (سِتْر | SITR)</font>", body_style),
+            Paragraph("<font size=7 color='#6C757D'><b>Figure A:</b> Privacy-Anonymized Photograph (رَصْد | RASD)</font>", body_style),
             Paragraph("<font size=7 color='#6C757D'><b>Figure B:</b> AI Damage Segmentation Mask (بَصيرة | BASEERAH)</font>", body_style)
         ]
     ], colWidths=[260, 260])
@@ -197,7 +197,7 @@ def generate_inspection_pdf(inspection_data: dict, output_filename: str = None) 
     elements.append(Spacer(1, 14))
 
     # 4. Detected Deteriorations Table
-    elements.append(Paragraph("2. QUANTITATIVE DAMAGE INVENTORY &amp; SEVERITY (مِيزان | MIZAN)", h1_style))
+    elements.append(Paragraph("2. QUANTITATIVE DAMAGE INVENTORY &amp; SEVERITY (رِواق | RIWAQ)", h1_style))
     elements.append(HRFlowable(width="100%", thickness=0.5, color=DARK_GREEN, spaceBefore=2, spaceAfter=6))
 
     detections = inspection_data.get("detections", [])

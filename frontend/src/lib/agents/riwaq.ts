@@ -1,12 +1,190 @@
 /**
- * AGENT 5: رِواق | RIWAQ
- * Conservation Knowledge Agent
- * RAG Knowledge Base indexing verified UNESCO At-Turaif and Saudi Heritage Commission manuals.
- * Strictly enforces traditional breathable materials and prohibits modern Portland cement.
+ * AGENT 4: رِواق | RIWAQ
+ * Damage Assessment & Restoration Knowledge Agent | وكيل القياس والمعرفة والترميم
+ *
+ * Stage 4 of the NAWA pipeline. Receives BASEERAH's detections and turns them into a measured,
+ * graded assessment linked to conservation guidance that specialists can review.
+ *
+ * Measurement and severity (formerly the separate MIZAN agent):
+ *  - Without a scale reference, lengths are given in pixels and as a share of the frame
+ *    (no centimetres are invented).
+ *  - With a reference (the real width in metres of the wall portion visible in the photo),
+ *    lengths are converted to centimetres and labelled as approximate.
+ *  - Crack length is approximated from the detection box diagonal (the crack runs inside it).
+ *  - Severity uses the visible extent, compound hazards and the model confidence: a low-confidence
+ *    candidate can never be rated above "Moderate" until a specialist confirms it.
+ *
+ * Conservation knowledge:
+ *  - Guidance per damage class from the At-Turaif knowledge base (UNESCO / Saudi Heritage
+ *    Commission references), with traditional breathable materials. Portland cement and
+ *    impermeable sealers / epoxy are never recommended.
+ *  - Each recommendation is linked to the damage class it answers and the severity of its regions.
+ *
+ * The damage locations are drawn on the unified 2D map and the digital twin with the fixed
+ * colour legend in lib/damageColors.ts.
  */
 
+import { DetectionRegion, UNCERTAIN_BELOW, unionAreaPercentage } from './baseerah';
 import knowledgeEntries from '../data/at_turaif_data.json';
 
+// ------------------------------------------------------------------ measurement & severity (formerly MIZAN)
+export type Severity = 'Critical / Urgent Review Required' | 'High' | 'Moderate' | 'Low';
+
+const SEVERITY_AR: Record<Severity, string> = {
+  'Critical / Urgent Review Required': 'حرج / يتطلب تدخلاً عاجلاً',
+  High: 'مرتفع',
+  Moderate: 'متوسط',
+  Low: 'منخفض'
+};
+const ORDER: Severity[] = ['Low', 'Moderate', 'High', 'Critical / Urgent Review Required'];
+const raise = (s: Severity): Severity => ORDER[Math.min(ORDER.length - 1, ORDER.indexOf(s) + 1)];
+
+export interface ScaleReference {
+  /** real width (metres) of the wall portion visible across the full photo width */
+  visible_width_m: number;
+}
+
+export interface AnalyzedDetection extends DetectionRegion {
+  region_id: string;
+  preliminary_severity: Severity;
+  preliminary_severity_ar: string;
+  severity_basis_ar: string;
+  crack_length_px?: number;
+  crack_extent_pct?: number;           // crack length as % of the frame diagonal
+  estimated_crack_length_cm?: number;  // only when a scale reference was given
+  measurement_basis: 'scale_reference' | 'relative_to_frame';
+  analytical_zone: {
+    id: 'upper' | 'mid' | 'lower';
+    name_ar: string;
+    name_en: string;
+    normalized_y: number;
+  };
+  compound_hazard_overlap: boolean;
+  review_status: 'pending';
+}
+
+export interface SeverityResult {
+  analyzed_detections: AnalyzedDetection[];
+  overall_severity: Severity | 'None';
+  overall_severity_ar: string;
+  scale: { available: boolean; pixels_per_cm?: number; basis_ar: string };
+  aggregate_metrics: {
+    total_affected_area_percentage: number;   // union of boxes, overlaps counted once
+    high_critical_priorities: number;
+    uncertain_count: number;
+    uncertain_cases_requiring_specialist: boolean;
+  };
+}
+
+export function analyzeSeverityAndZoning(
+  detections: DetectionRegion[],
+  frameWidth: number,
+  frameHeight: number,
+  scale?: ScaleReference | null
+): SeverityResult {
+  const W = Math.max(1, frameWidth);
+  const H = Math.max(1, frameHeight);
+  const diagFrame = Math.hypot(W, H);
+  const pxPerCm = scale && scale.visible_width_m > 0 ? W / (scale.visible_width_m * 100) : undefined;
+
+  const hasMoisture = detections.some(d => d.damage_class === 'Visible Moisture Indicator');
+  const hasCracks = detections.some(d => d.damage_class === 'Cracks');
+  const hasMaterialLoss = detections.some(d => d.damage_class === 'Loss of Earthen Material');
+  const compound = hasMoisture && (hasCracks || hasMaterialLoss);
+
+  const analyzed: AnalyzedDetection[] = detections.map((d, idx) => {
+    const [, by, bw, bh] = d.bbox;
+    const normY = Math.min(1, Math.max(0, (by + bh / 2) / H));
+
+    let zone: AnalyzedDetection['analytical_zone'] = {
+      id: 'mid', name_ar: 'الثلث الأوسط من الصورة (بدن الجدار)', name_en: 'Middle third of the photo (wall body)', normalized_y: 0
+    };
+    if (normY < 1 / 3) zone = { id: 'upper', name_ar: 'الثلث العلوي من الصورة (تتويج الجدار والشرفات)', name_en: 'Upper third of the photo (parapet)', normalized_y: 0 };
+    else if (normY > 2 / 3) zone = { id: 'lower', name_ar: 'الثلث السفلي من الصورة (منطقة القاعدة)', name_en: 'Lower third of the photo (base zone)', normalized_y: 0 };
+    zone.normalized_y = Math.round(normY * 100) / 100;
+
+    const areaPct = d.affected_area_percentage || 0;
+    let severity: Severity = 'Low';
+    let basis = '';
+    let crack_length_px: number | undefined;
+    let crack_extent_pct: number | undefined;
+    let estimated_crack_length_cm: number | undefined;
+
+    if (d.damage_class === 'Cracks') {
+      crack_length_px = Math.round(Math.hypot(bw, bh));
+      crack_extent_pct = Math.round((crack_length_px / diagFrame) * 1000) / 10;
+      if (pxPerCm) estimated_crack_length_cm = Math.round((crack_length_px / pxPerCm) * 10) / 10;
+
+      if (estimated_crack_length_cm !== undefined) {
+        severity = estimated_crack_length_cm > 150 ? 'High' : estimated_crack_length_cm > 50 ? 'Moderate' : 'Low';
+        basis = `طول تقريبي ${estimated_crack_length_cm} سم حسب مرجع القياس`;
+      } else {
+        severity = crack_extent_pct > 35 ? 'High' : crack_extent_pct > 15 ? 'Moderate' : 'Low';
+        basis = `امتداد الشق ${crack_extent_pct}% من قطر الصورة (لا يوجد مرجع قياس)`;
+      }
+      if (hasMoisture) { severity = raise(severity); basis += '، مع وجود رطوبة'; }
+    } else if (d.damage_class === 'Loss of Earthen Material') {
+      severity = areaPct > 3 ? 'High' : 'Moderate';
+      basis = `مساحة ${areaPct}% من الصورة`;
+      if (hasMoisture) { severity = raise(severity); basis += '، مع وجود رطوبة'; }
+    } else if (d.damage_class === 'Visible Moisture Indicator') {
+      severity = areaPct > 10 ? 'High' : areaPct > 3 ? 'Moderate' : 'Low';
+      basis = `مساحة ${areaPct}% من الصورة`;
+      if (hasCracks || hasMaterialLoss) { severity = raise(severity); basis += '، مع تشققات أو فقد مادة'; }
+    } else if (d.damage_class === 'Erosion') {
+      severity = areaPct > 8 ? 'High' : areaPct > 2 ? 'Moderate' : 'Low';
+      basis = `مساحة ${areaPct}% من الصورة`;
+    } else {
+      severity = areaPct > 4 ? 'Moderate' : 'Low';
+      basis = `مساحة ${areaPct}% من الصورة`;
+    }
+
+    // Low-confidence candidates are capped until a specialist confirms them
+    if (d.confidence < UNCERTAIN_BELOW && ORDER.indexOf(severity) > ORDER.indexOf('Moderate')) {
+      severity = 'Moderate';
+      basis += '، وتم تحديد الخطورة بمستوى متوسط لانخفاض ثقة النموذج';
+    }
+
+    return {
+      ...d,
+      region_id: `D-${String(idx + 1).padStart(2, '0')}`,
+      preliminary_severity: severity,
+      preliminary_severity_ar: SEVERITY_AR[severity],
+      severity_basis_ar: basis,
+      crack_length_px,
+      crack_extent_pct,
+      estimated_crack_length_cm,
+      measurement_basis: pxPerCm ? 'scale_reference' : 'relative_to_frame',
+      analytical_zone: zone,
+      compound_hazard_overlap: compound,
+      review_status: 'pending'
+    };
+  });
+
+  const highCritical = analyzed.filter(d => d.preliminary_severity === 'High' || d.preliminary_severity === 'Critical / Urgent Review Required').length;
+  const uncertain = analyzed.filter(d => d.is_uncertain).length;
+  const overall: Severity | 'None' = analyzed.length
+    ? analyzed.reduce<Severity>((m, d) => (ORDER.indexOf(d.preliminary_severity) > ORDER.indexOf(m) ? d.preliminary_severity : m), 'Low')
+    : 'None';
+
+  return {
+    analyzed_detections: analyzed,
+    overall_severity: overall,
+    overall_severity_ar: overall === 'None' ? 'لا يوجد تلف مرصود' : SEVERITY_AR[overall],
+    scale: pxPerCm
+      ? { available: true, pixels_per_cm: Math.round(pxPerCm * 100) / 100, basis_ar: `مرجع القياس: عرض الجدار الظاهر ${scale!.visible_width_m} م` }
+      : { available: false, basis_ar: 'لا يوجد مرجع قياس، والأطوال نسبية إلى أبعاد الصورة' },
+    aggregate_metrics: {
+      total_affected_area_percentage: unionAreaPercentage(analyzed.map(d => d.bbox), W, H),
+      high_critical_priorities: highCritical,
+      uncertain_count: uncertain,
+      uncertain_cases_requiring_specialist: analyzed.length > 0
+    }
+  };
+}
+
+
+// ------------------------------------------------------------------ conservation knowledge
 export interface ConservationGuidance {
   damage_class: string;
   damage_class_ar: string;
@@ -120,4 +298,56 @@ export function retrieveConservationGuidance(damageClass: string): ConservationG
 
 export function getAllConservationEntries(): ConservationGuidance[] {
   return (knowledgeEntries as any[]).map(e => retrieveConservationGuidance(e.damage_class));
+}
+
+
+// ------------------------------------------------------------------ stage-4 assessment
+export interface LinkedGuidance extends ConservationGuidance {
+  detected_damage_class: string;       // class as named by BASEERAH
+  linked_region_ids: string[];
+  linked_severities: Severity[];
+  selection_reason_ar: string;
+}
+
+export interface RiwaqAssessment {
+  severity: SeverityResult;
+  recommendations: LinkedGuidance[];
+}
+
+/** Severity for every detection, then guidance linked to each damage class and its severity. */
+export function assessDamageAndRecommend(
+  detections: DetectionRegion[],
+  frameWidth: number,
+  frameHeight: number,
+  scale?: ScaleReference | null
+): RiwaqAssessment {
+  const severity = analyzeSeverityAndZoning(detections, frameWidth, frameHeight, scale);
+  const byClass = new Map<string, AnalyzedDetection[]>();
+  for (const d of severity.analyzed_detections) {
+    const list = byClass.get(d.damage_class) || [];
+    list.push(d);
+    byClass.set(d.damage_class, list);
+  }
+  const recommendations: LinkedGuidance[] = byClass.size
+    ? Array.from(byClass.entries()).map(([cls, regions]) => {
+        const g = retrieveConservationGuidance(cls);
+        const sevs = Array.from(new Set(regions.map(r => r.preliminary_severity)));
+        return {
+          ...g,
+          detected_damage_class: cls,
+          linked_region_ids: regions.map(r => r.region_id),
+          linked_severities: sevs,
+          selection_reason_ar: `اختيرت هذه المعالجة لأنها البروتوكول الموثق لنوع التلف «${g.damage_class_ar}» `
+            + `في ${regions.length} منطقة بخطورة ${sevs.map(s => SEVERITY_AR[s]).join(' / ')}، `
+            + `وتعتمد مواد تقليدية منفذة للرطوبة متوافقة مع الطين`
+        };
+      })
+    : [{
+        ...retrieveConservationGuidance('Sound Heritage Surface'),
+        detected_damage_class: 'Sound Heritage Surface',
+        linked_region_ids: [],
+        linked_severities: [],
+        selection_reason_ar: 'لم يُرصد تلف، فتُعرض إرشادات الصيانة الوقائية للجدار الطيني'
+      }];
+  return { severity, recommendations };
 }

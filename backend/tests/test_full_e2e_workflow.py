@@ -70,7 +70,7 @@ def test_full_platform_acceptance_workflow(tmp_path):
 
     # 3. Create inspection record
     orchestrator = MasterOrchestrator()
-    intake = orchestrator.field_agent.process({
+    intake = orchestrator.rasd.process({
         "building_id": salwa_palace.id,
         "building_code": salwa_palace.code,
         "inspector_id": field_user.id,

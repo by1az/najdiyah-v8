@@ -1,0 +1,214 @@
+{
+  "algorithm": "Perceptual Hashing (64-bit DCT)",
+  "hamming_distance_threshold": 5,
+  "total_samples_analyzed": 8,
+  "duplicates_found_count": 1,
+  "duplicates": [
+    {
+      "image_1": "sample_02_plaster_peeling_base_erosion.jpg",
+      "image_2": "sample_08_duplicate_of_02.jpg",
+      "hamming_distance": 0,
+      "similarity_percentage": 100.0,
+      "is_duplicate": true
+    }
+  ],
+  "full_pairwise_matrix": [
+    {
+      "image_1": "sample_01_cracks.jpg",
+      "image_2": "sample_02_plaster_peeling_base_erosion.jpg",
+      "hamming_distance": 30,
+      "similarity_percentage": 53.12,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_01_cracks.jpg",
+      "image_2": "sample_03_mud_erosion_surface_deterioration.jpg",
+      "hamming_distance": 24,
+      "similarity_percentage": 62.5,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_01_cracks.jpg",
+      "image_2": "sample_04_material_loss_partial_collapse.jpg",
+      "hamming_distance": 28,
+      "similarity_percentage": 56.25,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_01_cracks.jpg",
+      "image_2": "sample_05_material_loss_erosion.jpg",
+      "hamming_distance": 34,
+      "similarity_percentage": 46.88,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_01_cracks.jpg",
+      "image_2": "sample_06_cracks_deep_network.jpg",
+      "hamming_distance": 30,
+      "similarity_percentage": 53.12,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_01_cracks.jpg",
+      "image_2": "sample_07_surface_deterioration_wood_interface.jpg",
+      "hamming_distance": 34,
+      "similarity_percentage": 46.88,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_01_cracks.jpg",
+      "image_2": "sample_08_duplicate_of_02.jpg",
+      "hamming_distance": 30,
+      "similarity_percentage": 53.12,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_02_plaster_peeling_base_erosion.jpg",
+      "image_2": "sample_03_mud_erosion_surface_deterioration.jpg",
+      "hamming_distance": 28,
+      "similarity_percentage": 56.25,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_02_plaster_peeling_base_erosion.jpg",
+      "image_2": "sample_04_material_loss_partial_collapse.jpg",
+      "hamming_distance": 20,
+      "similarity_percentage": 68.75,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_02_plaster_peeling_base_erosion.jpg",
+      "image_2": "sample_05_material_loss_erosion.jpg",
+      "hamming_distance": 34,
+      "similarity_percentage": 46.88,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_02_plaster_peeling_base_erosion.jpg",
+      "image_2": "sample_06_cracks_deep_network.jpg",
+      "hamming_distance": 30,
+      "similarity_percentage": 53.12,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_02_plaster_peeling_base_erosion.jpg",
+      "image_2": "sample_07_surface_deterioration_wood_interface.jpg",
+      "hamming_distance": 30,
+      "similarity_percentage": 53.12,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_02_plaster_peeling_base_erosion.jpg",
+      "image_2": "sample_08_duplicate_of_02.jpg",
+      "hamming_distance": 0,
+      "similarity_percentage": 100.0,
+      "is_duplicate": true
+    },
+    {
+      "image_1": "sample_03_mud_erosion_surface_deterioration.jpg",
+      "image_2": "sample_04_material_loss_partial_collapse.jpg",
+      "hamming_distance": 26,
+      "similarity_percentage": 59.38,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_03_mud_erosion_surface_deterioration.jpg",
+      "image_2": "sample_05_material_loss_erosion.jpg",
+      "hamming_distance": 26,
+      "similarity_percentage": 59.38,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_03_mud_erosion_surface_deterioration.jpg",
+      "image_2": "sample_06_cracks_deep_network.jpg",
+      "hamming_distance": 20,
+      "similarity_percentage": 68.75,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_03_mud_erosion_surface_deterioration.jpg",
+      "image_2": "sample_07_surface_deterioration_wood_interface.jpg",
+      "hamming_distance": 28,
+      "similarity_percentage": 56.25,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_03_mud_erosion_surface_deterioration.jpg",
+      "image_2": "sample_08_duplicate_of_02.jpg",
+      "hamming_distance": 28,
+      "similarity_percentage": 56.25,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_04_material_loss_partial_collapse.jpg",
+      "image_2": "sample_05_material_loss_erosion.jpg",
+      "hamming_distance": 38,
+      "similarity_percentage": 40.62,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_04_material_loss_partial_collapse.jpg",
+      "image_2": "sample_06_cracks_deep_network.jpg",
+      "hamming_distance": 30,
+      "similarity_percentage": 53.12,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_04_material_loss_partial_collapse.jpg",
+      "image_2": "sample_07_surface_deterioration_wood_interface.jpg",
+      "hamming_distance": 34,
+      "similarity_percentage": 46.88,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_04_material_loss_partial_collapse.jpg",
+      "image_2": "sample_08_duplicate_of_02.jpg",
+      "hamming_distance": 20,
+      "similarity_percentage": 68.75,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_05_material_loss_erosion.jpg",
+      "image_2": "sample_06_cracks_deep_network.jpg",
+      "hamming_distance": 26,
+      "similarity_percentage": 59.38,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_05_material_loss_erosion.jpg",
+      "image_2": "sample_07_surface_deterioration_wood_interface.jpg",
+      "hamming_distance": 34,
+      "similarity_percentage": 46.88,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_05_material_loss_erosion.jpg",
+      "image_2": "sample_08_duplicate_of_02.jpg",
+      "hamming_distance": 34,
+      "similarity_percentage": 46.88,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_06_cracks_deep_network.jpg",
+      "image_2": "sample_07_surface_deterioration_wood_interface.jpg",
+      "hamming_distance": 30,
+      "similarity_percentage": 53.12,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_06_cracks_deep_network.jpg",
+      "image_2": "sample_08_duplicate_of_02.jpg",
+      "hamming_distance": 30,
+      "similarity_percentage": 53.12,
+      "is_duplicate": false
+    },
+    {
+      "image_1": "sample_07_surface_deterioration_wood_interface.jpg",
+      "image_2": "sample_08_duplicate_of_02.jpg",
+      "hamming_distance": 30,
+      "similarity_percentage": 53.12,
+      "is_duplicate": false
+    }
+  ],
+  "recommendation": "Exclude sample_08_duplicate_of_02 from training/testing split to prevent data leakage."
+}

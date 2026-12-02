@@ -1,9 +1,9 @@
 {
-  "name": "NAJDIYAH | نجدية - Six-Agent Heritage Pipeline",
+  "name": "NAJDIYAH | نجدية - Five-Agent Heritage Pipeline",
   "nodes": [
     {
       "parameters": {
-        "content": "# NAJDIYAH | نَجْدِيّة\n## Multi-agent pipeline for Najdi mud-brick walls\n### منظومة الوكلاء الستة لتحليل الجدران الطينية النجدية\n\nThe orchestrator **نَواة نجديّة | NAJDIYAH CORE** passes one wall photo through six AI agents. Every coloured box below is one agent and calls its own backend endpoint `POST /api/agents/{agent}/run`.\n\nتستقبل **نواة نجديّة** صورة الجدار وتمررها على ستة وكلاء، وكل صندوق ملوّن وكيل مستقل يستدعي نقطة الخادم الخاصة به\n\n**Backend URL:** set `backend_url` in the **Config | الإعدادات** node (one place only).",
+        "content": "# NAJDIYAH | نَجْدِيّة\n## Multi-agent pipeline for Najdi mud-brick walls\n### منظومة الوكلاء الخمسة لتحليل الجدران الطينية النجدية\n\n**نَواة | NAWA** coordinates the run: it passes one wall photo through four specialist agents in order (RASD → BASEERAH → RIWAQ → ITQAN) and returns the unified summary. Every coloured box below is one agent and calls its own backend endpoint `POST /api/agents/{agent}/run`.\n\nينسق **نَواة** مسار الفحص ويمرر صورة الجدار على أربعة وكلاء متخصصين بالترتيب، وكل صندوق ملوّن وكيل يستدعي نقطة الخادم الخاصة به\n\n**Backend URL:** set `backend_url` in the **Config | الإعدادات** node (one place only).",
         "width": 1000,
         "height": 300,
         "color": 7
@@ -120,7 +120,7 @@
         }
       },
       "id": "a1108766-2183-5a19-b529-e58bebabc585",
-      "name": "1 RASD رصد | Quality Gate",
+      "name": "2 RASD رصد | Intake + Privacy + Quality",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -182,8 +182,8 @@
     },
     {
       "parameters": {
-        "content": "## 1 رَصْد RASD\n### Field intake + quality gate\nRegisters the inspection code and GPS, then scores sharpness, exposure, contrast and resolution.\n\n**IF** blurry or dark: stop and ask for a **retake** (HTTP 422).\n\nالاستقبال الميداني وبوابة الجودة، ترفض الصور الضبابية أو المظلمة وتطلب إعادة التصوير",
-        "width": 620,
+        "content": "## 2 رَصْد RASD\n### Field intake + privacy + quality gate\nRegisters the inspection code and GPS, checks the inspection data is complete, blurs faces (MediaPipe BlazeFace + cascade fallback) without touching the wall, then scores sharpness, exposure, contrast and resolution.\n\n**IF** blurry or dark: stop and ask for a **retake**.\n\nالاستقبال الميداني وطمس الوجوه وبوابة الجودة، وترفض الصور الضبابية أو المظلمة وتطلب إعادة التصوير",
+        "width": 940,
         "height": 560,
         "color": 4
       },
@@ -199,46 +199,10 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $('Config | الإعدادات').first().json.backend_url }}/api/agents/sitr/run",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ image_ref: $('1 RASD رصد | Quality Gate').first().json.image_ref }) }}",
-        "options": {
-          "timeout": 120000
-        }
-      },
-      "id": "14b0dc25-afef-53c4-b861-ddfbb91dcaa4",
-      "name": "2 SITR ستر | Face Blur",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1280,
-        400
-      ]
-    },
-    {
-      "parameters": {
-        "content": "## 2 سِتْر SITR\n### Privacy protection\nDetects faces (MediaPipe BlazeFace + cascade fallback) and blurs them irreversibly before any analysis (PDPL).\n\nكشف الوجوه وتمويهها حماية للخصوصية قبل أي تحليل",
-        "width": 300,
-        "height": 560,
-        "color": 5
-      },
-      "id": "b19a9b68-3bc5-5a1c-9eb9-be981fd4be97",
-      "name": "Note SITR",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        1240,
-        70
-      ]
-    },
-    {
-      "parameters": {
-        "method": "POST",
         "url": "={{ $('Config | الإعدادات').first().json.backend_url }}/api/agents/baseerah/run",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ image_ref: $json.privacy_image_ref }) }}",
+        "jsonBody": "={{ JSON.stringify({ image_ref: $('2 RASD رصد | Intake + Privacy + Quality').first().json.privacy_image_ref }) }}",
         "options": {
           "timeout": 120000
         }
@@ -254,7 +218,7 @@
     },
     {
       "parameters": {
-        "content": "## 3 بَصيرة BASEERAH\n### Damage detection\nYOLOv8-seg supervised detections plus image-morphology candidate layers (cracks, moisture, erosion, coating loss).\n\nكشف التلف بنموذج YOLOv8-seg والمعالجة المورفولوجية للصورة",
+        "content": "## 3 بَصيرة BASEERAH\n### Damage detection\nYOLOv8-seg supervised detections plus clearly labelled image-processing candidates (cracks, moisture, erosion, coating loss), on the anonymised photo.\n\nكشف التلف بنموذج YOLOv8-seg على الصورة بعد طمس الوجوه",
         "width": 300,
         "height": 560,
         "color": 3
@@ -266,26 +230,6 @@
       "position": [
         1560,
         70
-      ]
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "={{ $('Config | الإعدادات').first().json.backend_url }}/api/agents/mizan/run",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ detections: $json.detections, building_id: $('Config | الإعدادات').first().json.building_id, image_ref: $('2 SITR ستر | Face Blur').first().json.privacy_image_ref }) }}",
-        "options": {
-          "timeout": 120000
-        }
-      },
-      "id": "a87488df-d696-5c43-8c7f-304a280264c2",
-      "name": "4 MIZAN ميزان | Severity",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1920,
-        400
       ]
     },
     {
@@ -337,7 +281,7 @@
               "id": "al-2",
               "name": "alert_ar",
               "type": "string",
-              "value": "={{ 'تنبيه عاجل في ' + ($('1 RASD رصد | Quality Gate').first().json.building_name_ar || 'الجدار') + ': عدد مواضع التلف الحرجة ' + $json.critical_count + '، وتحال فوراً إلى المختص' }}"
+              "value": "={{ 'تنبيه عاجل في ' + ($('2 RASD رصد | Intake + Privacy + Quality').first().json.building_name_ar || 'الجدار') + ': عدد مواضع التلف الحرجة ' + $json.critical_count + '، وتحال فوراً إلى المختص' }}"
             },
             {
               "id": "al-3",
@@ -366,13 +310,33 @@
     },
     {
       "parameters": {
-        "content": "## 4 مِيزان MIZAN\n### Severity + change over time\nScores each finding (Low / Moderate / High / Critical), measures area and crack length, and compares with the previous inspection of the same wall.\n\n**IF** critical: raise an **urgent alert** branch.\n\nتقدير الشدة والمقارنة بالفحص السابق، وعند الخطورة الحرجة يصدر تنبيه عاجل",
+        "method": "POST",
+        "url": "={{ $('Config | الإعدادات').first().json.backend_url }}/api/agents/riwaq/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ detections: $json.detections, image_width: $json.image_width, image_height: $json.image_height, building_id: $('Config | الإعدادات').first().json.building_id, image_ref: $('2 RASD رصد | Intake + Privacy + Quality').first().json.privacy_image_ref, inspection_code: $('2 RASD رصد | Intake + Privacy + Quality').first().json.inspection_code }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "b0cc8046-7b33-57be-8315-358246ddadf4",
+      "name": "4 RIWAQ رواق | Assessment + Guidance",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1920,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4 رِواق RIWAQ\n### Measurement, severity, map, guidance\nMeasures each finding (share of the photo; cm only with a scale reference), scores it Low / Moderate / High / Critical, compares with the previous inspection, builds the GeoJSON map and facade schematic, and retrieves cited conservation guidance with traditional materials.\n\n**IF** critical: raise an **urgent alert** branch.\n\nالقياس وتقدير الشدة والخريطة وتوصيات الترميم، وعند الخطورة الحرجة يصدر تنبيه عاجل",
         "width": 940,
         "height": 560,
-        "color": 2
+        "color": 6
       },
-      "id": "a3c4adc2-e594-5a41-a7b3-c84904bec31a",
-      "name": "Note MIZAN",
+      "id": "54981190-d509-54f4-842d-0199acf33250",
+      "name": "Note RIWAQ",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
@@ -383,52 +347,16 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $('Config | الإعدادات').first().json.backend_url }}/api/agents/riwaq/run",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ analyzed_detections: $('4 MIZAN ميزان | Severity').first().json.analyzed_detections }) }}",
-        "options": {
-          "timeout": 120000
-        }
-      },
-      "id": "b0cc8046-7b33-57be-8315-358246ddadf4",
-      "name": "5 RIWAQ رواق | Conservation Guidance",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        2880,
-        400
-      ]
-    },
-    {
-      "parameters": {
-        "content": "## 5 رِواق RIWAQ\n### Conservation guidance (RAG)\nRetrieves treatment protocols, traditional materials and precautions from UNESCO and Saudi Heritage Commission guidance, with citations.\n\nتوصيات الصيانة مستندة إلى إرشادات اليونسكو وهيئة التراث",
-        "width": 300,
-        "height": 560,
-        "color": 6
-      },
-      "id": "54981190-d509-54f4-842d-0199acf33250",
-      "name": "Note RIWAQ",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        2840,
-        70
-      ]
-    },
-    {
-      "parameters": {
-        "method": "POST",
         "url": "={{ $('Config | الإعدادات').first().json.backend_url }}/api/agents/itqan/run",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ inspection_code: $('1 RASD رصد | Quality Gate').first().json.inspection_code, building_id: $('Config | الإعدادات').first().json.building_id, analyzed_detections: $('4 MIZAN ميزان | Severity').first().json.analyzed_detections, recommendations: $('5 RIWAQ رواق | Conservation Guidance').first().json.recommendations }) }}",
+        "jsonBody": "={{ JSON.stringify({ inspection_code: $('2 RASD رصد | Intake + Privacy + Quality').first().json.inspection_code, building_id: $('Config | الإعدادات').first().json.building_id, analyzed_detections: $('4 RIWAQ رواق | Assessment + Guidance').first().json.analyzed_detections, recommendations: $('4 RIWAQ رواق | Assessment + Guidance').first().json.recommendations, quality_analysis: $('2 RASD رصد | Intake + Privacy + Quality').first().json.quality_analysis, privacy: $('2 RASD رصد | Intake + Privacy + Quality').first().json.privacy, scale_available: $('4 RIWAQ رواق | Assessment + Guidance').first().json.scale.available }) }}",
         "options": {
           "timeout": 120000
         }
       },
       "id": "6e94df21-061c-5163-a94e-3e9b1d70c10d",
-      "name": "6 ITQAN إتقان | Map + Route to Review",
+      "name": "5 ITQAN إتقان | QA + Route to Review",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -477,13 +405,13 @@
         "url": "={{ $('Config | الإعدادات').first().json.backend_url }}/api/agents/itqan/review",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ inspection_code: $('1 RASD رصد | Quality Gate').first().json.inspection_code, building_id: $('Config | الإعدادات').first().json.building_id, analyzed_detections: $('4 MIZAN ميزان | Severity').first().json.analyzed_detections, recommendations: $('5 RIWAQ رواق | Conservation Guidance').first().json.recommendations, action: $json.action, reviewer_name: $json.reviewer_name, notes: $json.notes, image_ref: $('2 SITR ستر | Face Blur').first().json.privacy_image_ref, mask_image_ref: $('3 BASEERAH بصيرة | Damage Detection').first().json.mask_image_ref, quality_score: $('1 RASD رصد | Quality Gate').first().json.quality_analysis.score, faces_count: $('2 SITR ستر | Face Blur').first().json.faces_count }) }}",
+        "jsonBody": "={{ JSON.stringify({ inspection_code: $('2 RASD رصد | Intake + Privacy + Quality').first().json.inspection_code, building_id: $('Config | الإعدادات').first().json.building_id, analyzed_detections: $('4 RIWAQ رواق | Assessment + Guidance').first().json.analyzed_detections, recommendations: $('4 RIWAQ رواق | Assessment + Guidance').first().json.recommendations, action: $json.action, reviewer_name: $json.reviewer_name, notes: $json.notes, image_ref: $('2 RASD رصد | Intake + Privacy + Quality').first().json.privacy_image_ref, mask_image_ref: $('3 BASEERAH بصيرة | Damage Detection').first().json.mask_image_ref, quality_score: $('2 RASD رصد | Intake + Privacy + Quality').first().json.quality_analysis.score, faces_count: $('2 RASD رصد | Intake + Privacy + Quality').first().json.faces_count }) }}",
         "options": {
           "timeout": 120000
         }
       },
       "id": "bf4dfee0-123d-50e0-a462-e9163b331a6d",
-      "name": "6 ITQAN إتقان | Specialist Approval + Report",
+      "name": "5 ITQAN إتقان | Specialist Approval + Report",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -493,7 +421,7 @@
     },
     {
       "parameters": {
-        "content": "## 6 إتْقان ITQAN\n### Specialist review, map, report\nBuilds the GeoJSON damage map and facade schematic, routes the result to a heritage specialist, records the decision (approve / reject / request_inspection) and issues the unified PDF report.\n\nAI assists specialists, it does not replace them.\n\nمراجعة المختص واعتماده، وخريطة GeoJSON للتلف، والتقرير الموحد PDF",
+        "content": "## 5 إتْقان ITQAN\n### Quality assurance, specialist review, report\nChecks the results for completeness and conflicts, routes them to a heritage specialist, records the decision (approve / reject / request_inspection) with an audit entry and issues the final PDF report. Nothing is approved automatically.\n\nضمان الجودة ومراجعة المختص واعتماده والتقرير النهائي PDF",
         "width": 940,
         "height": 560,
         "color": 4
@@ -509,10 +437,10 @@
     },
     {
       "parameters": {
-        "jsCode": "const cfg = $('Config | الإعدادات').first().json;\nconst rasd = $('1 RASD رصد | Quality Gate').first().json;\nconst sitr = $('2 SITR ستر | Face Blur').first().json;\nconst bas = $('3 BASEERAH بصيرة | Damage Detection').first().json;\nconst miz = $('4 MIZAN ميزان | Severity').first().json;\nconst riw = $('5 RIWAQ رواق | Conservation Guidance').first().json;\nconst itq = $('6 ITQAN إتقان | Map + Route to Review').first().json;\nconst rev = $('6 ITQAN إتقان | Specialist Approval + Report').first().json;\nlet alert = null;\ntry { if ($('Urgent Alert | تنبيه عاجل').isExecuted) alert = $('Urgent Alert | تنبيه عاجل').first().json; } catch (e) { alert = null; }\nconst abs = (u) => (u ? cfg.backend_url.replace(/\\/$/, '') + u : null);\n\nreturn [{ json: {\n  platform: 'NAJDIYAH | نَجْدِيّة',\n  orchestrator: 'نَواة | NAJDIYAH CORE',\n  inspection_code: rasd.inspection_code,\n  building: { id: rasd.building_id, code: rasd.building_code, name_ar: rasd.building_name_ar, name_en: rasd.building_name_en },\n  final_status: rev.status,\n  urgent_alert: alert ? { raised: true, message_ar: alert.alert_ar, message_en: alert.alert_en } : { raised: false },\n  agents: [\n    { step: 1, agent: rasd.agent, result: rasd.status, quality_score: rasd.quality_analysis.score, quality_class: rasd.quality_analysis.classification },\n    { step: 2, agent: sitr.agent, result: sitr.status, faces_blurred: sitr.faces_count, privacy_verified: sitr.privacy_verified, privacy_image: abs(sitr.privacy_image_url) },\n    { step: 3, agent: bas.agent, result: bas.wall_condition_classification, result_ar: bas.wall_condition_classification_ar, detections: bas.total_detections_found, supervised: bas.supervised_detections_count, mask_image: abs(bas.mask_image_url) },\n    { step: 4, agent: miz.agent, max_severity: miz.max_severity, critical_findings: miz.critical_count, severity_counts: miz.severity_counts, temporal: miz.temporal_monitoring.status },\n    { step: 5, agent: riw.agent, recommendations: riw.total_recommendations, damage_classes: riw.recommendations.map(r => r.damage_class), sources: riw.cited_sources },\n    { step: 6, agent: itq.agent, map_features: itq.geojson_features_count, specialist: rev.reviewer, decision: rev.decision, status: rev.status, report_pdf: abs(rev.report_url) }\n  ],\n  principle: 'AI assists heritage specialists. It does not replace professional conservation judgment.'\n} }];"
+        "jsCode": "const cfg = $('Config | الإعدادات').first().json;\nconst rasd = $('2 RASD رصد | Intake + Privacy + Quality').first().json;\nconst bas = $('3 BASEERAH بصيرة | Damage Detection').first().json;\nconst riw = $('4 RIWAQ رواق | Assessment + Guidance').first().json;\nconst itq = $('5 ITQAN إتقان | QA + Route to Review').first().json;\nconst rev = $('5 ITQAN إتقان | Specialist Approval + Report').first().json;\nlet alert = null;\ntry { if ($('Urgent Alert | تنبيه عاجل').isExecuted) alert = $('Urgent Alert | تنبيه عاجل').first().json; } catch (e) { alert = null; }\nconst abs = (u) => (u ? cfg.backend_url.replace(/\\/$/, '') + u : null);\n\nreturn [{ json: {\n  platform: 'NAJDIYAH | نَجْدِيّة',\n  orchestrator: 'نَواة | NAWA',\n  pipeline: ['NAWA', 'RASD', 'BASEERAH', 'RIWAQ', 'ITQAN'],\n  inspection_code: rasd.inspection_code,\n  building: { id: rasd.building_id, code: rasd.building_code, name_ar: rasd.building_name_ar, name_en: rasd.building_name_en },\n  final_status: rev.status,\n  urgent_alert: alert ? { raised: true, message_ar: alert.alert_ar, message_en: alert.alert_en } : { raised: false },\n  agents: [\n    { stage: 2, agent: rasd.agent, result: rasd.status, data_complete: rasd.data_completeness && rasd.data_completeness.complete, quality_score: rasd.quality_analysis.score, quality_class: rasd.quality_analysis.classification, faces_blurred: rasd.faces_count, privacy_verified: rasd.privacy.privacy_verified, privacy_image: abs(rasd.privacy_image_url) },\n    { stage: 3, agent: bas.agent, result: bas.wall_condition_classification, result_ar: bas.wall_condition_classification_ar, detections: bas.total_detections_found, supervised: bas.supervised_detections_count, mask_image: abs(bas.mask_image_url) },\n    { stage: 4, agent: riw.agent, max_severity: riw.max_severity, critical_findings: riw.critical_count, severity_counts: riw.severity_counts, temporal: riw.temporal_monitoring.status, map_features: riw.geojson_features_count, recommendations: riw.total_recommendations, damage_classes: riw.recommendations.map(r => r.damage_class), sources: riw.cited_sources },\n    { stage: 5, agent: itq.agent, qa_status: itq.quality_assurance.qa_status, qa_issues: itq.quality_assurance.issues_count, specialist: rev.reviewer, decision: rev.decision, status: rev.status, report_pdf: abs(rev.report_url) }\n  ],\n  principle: 'AI assists heritage specialists. It does not replace professional conservation judgment.'\n} }];"
       },
       "id": "e78dc681-36e4-5b0a-8e6a-4a162fffd583",
-      "name": "NAJDIYAH CORE نواة | Summary",
+      "name": "1 NAWA نواة | Summary",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -537,7 +465,7 @@
     },
     {
       "parameters": {
-        "content": "## نَواة NAJDIYAH CORE\n### Unified summary\nCollects every agent's output into one JSON answer for the caller: status, urgent alert, per-agent results, links to the blurred photo, damage mask and PDF report.\n\nملخص موحد يجمع نتائج الوكلاء الستة",
+        "content": "## 1 نَواة NAWA\n### Unified summary\nCollects every agent's output into one JSON answer for the caller: status, urgent alert, per-stage results, QA status, links to the blurred photo, damage mask and PDF report.\n\nملخص موحد يجمع نتائج الوكلاء الخمسة",
         "width": 620,
         "height": 560,
         "color": 7
@@ -568,14 +496,14 @@
       "main": [
         [
           {
-            "node": "1 RASD رصد | Quality Gate",
+            "node": "2 RASD رصد | Intake + Privacy + Quality",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "1 RASD رصد | Quality Gate": {
+    "2 RASD رصد | Intake + Privacy + Quality": {
       "main": [
         [
           {
@@ -590,7 +518,7 @@
       "main": [
         [
           {
-            "node": "2 SITR ستر | Face Blur",
+            "node": "3 BASEERAH بصيرة | Damage Detection",
             "type": "main",
             "index": 0
           }
@@ -604,29 +532,18 @@
         ]
       ]
     },
-    "2 SITR ستر | Face Blur": {
-      "main": [
-        [
-          {
-            "node": "3 BASEERAH بصيرة | Damage Detection",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "3 BASEERAH بصيرة | Damage Detection": {
       "main": [
         [
           {
-            "node": "4 MIZAN ميزان | Severity",
+            "node": "4 RIWAQ رواق | Assessment + Guidance",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "4 MIZAN ميزان | Severity": {
+    "4 RIWAQ رواق | Assessment + Guidance": {
       "main": [
         [
           {
@@ -648,7 +565,7 @@
         ],
         [
           {
-            "node": "5 RIWAQ رواق | Conservation Guidance",
+            "node": "5 ITQAN إتقان | QA + Route to Review",
             "type": "main",
             "index": 0
           }
@@ -659,25 +576,14 @@
       "main": [
         [
           {
-            "node": "5 RIWAQ رواق | Conservation Guidance",
+            "node": "5 ITQAN إتقان | QA + Route to Review",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "5 RIWAQ رواق | Conservation Guidance": {
-      "main": [
-        [
-          {
-            "node": "6 ITQAN إتقان | Map + Route to Review",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "6 ITQAN إتقان | Map + Route to Review": {
+    "5 ITQAN إتقان | QA + Route to Review": {
       "main": [
         [
           {
@@ -692,25 +598,25 @@
       "main": [
         [
           {
-            "node": "6 ITQAN إتقان | Specialist Approval + Report",
+            "node": "5 ITQAN إتقان | Specialist Approval + Report",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "6 ITQAN إتقان | Specialist Approval + Report": {
+    "5 ITQAN إتقان | Specialist Approval + Report": {
       "main": [
         [
           {
-            "node": "NAJDIYAH CORE نواة | Summary",
+            "node": "1 NAWA نواة | Summary",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "NAJDIYAH CORE نواة | Summary": {
+    "1 NAWA نواة | Summary": {
       "main": [
         [
           {

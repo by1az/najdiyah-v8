@@ -21,10 +21,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from ultralytics import YOLO
 from backend.app.agents.rasd import RasdAgent
-from backend.app.agents.privacy_protection import SitrAgent
 from backend.app.agents.damage_detection import DamageDetectionAgent
-from backend.app.agents.mizan import MizanAgent
-from backend.app.agents.conservation_knowledge import RiwaqAgent
+from backend.app.agents.riwaq import RiwaqAgent
 from backend.app.agents.itqan import ItqanAgent
 from backend.app.agents.slicing_inference import SlicedInferenceEngine
 from backend.app.orchestrator import MasterOrchestrator
@@ -71,16 +69,15 @@ def run_suite():
         agent_status["RASD"] = {"status": "FAIL", "error": str(e)}
         print(f"  ✗ RASD FAIL: {e}")
 
-    # 2. SITR
+    # 2. RASD privacy capability (formerly SITR)
     try:
-        sitr = SitrAgent()
-        s_res = sitr.process({"image_path": str(test_sample_img)})
+        s_res = RasdAgent().protect_privacy({"image_path": str(test_sample_img)})
         assert s_res.get("status") == "Success"
-        agent_status["SITR"] = {"status": "PASS", "privacy_path": bool(s_res.get("privacy_image_path"))}
-        print(f"  ✓ SITR (Privacy Protection): PASS (Anonymized output created)")
+        agent_status["RASD_PRIVACY"] = {"status": "PASS", "privacy_path": bool(s_res.get("privacy_image_path"))}
+        print(f"  ✓ RASD privacy (face blurring): PASS (Anonymized output created)")
     except Exception as e:
-        agent_status["SITR"] = {"status": "FAIL", "error": str(e)}
-        print(f"  ✗ SITR FAIL: {e}")
+        agent_status["RASD_PRIVACY"] = {"status": "FAIL", "error": str(e)}
+        print(f"  ✗ RASD privacy FAIL: {e}")
 
     # 3. BASEERAH
     try:
@@ -102,20 +99,19 @@ def run_suite():
         agent_status["BASEERAH"] = {"status": "FAIL", "error": str(e)}
         print(f"  ✗ BASEERAH FAIL: {e}")
 
-    # 4. MIZAN
+    # 4. RIWAQ measurement + severity (formerly MIZAN)
     try:
-        mizan = MizanAgent()
-        m_res = mizan.analyze_damage({"detections": b_res["detections"]})
+        m_res = RiwaqAgent().analyze_damage({"detections": b_res["detections"]})
         assert m_res.get("status") == "Success"
         assert len(m_res["analyzed_detections"]) == len(b_res["detections"])
-        agent_status["MIZAN"] = {
+        agent_status["RIWAQ_SEVERITY"] = {
             "status": "PASS",
             "total_area_pct": m_res["aggregate_metrics"]["total_affected_area_percentage"]
         }
-        print(f"  ✓ MIZAN (Damage Severity & Metrics): PASS (Analyzed {len(m_res['analyzed_detections'])} items)")
+        print(f"  ✓ RIWAQ (Damage Severity & Metrics): PASS (Analyzed {len(m_res['analyzed_detections'])} items)")
     except Exception as e:
-        agent_status["MIZAN"] = {"status": "FAIL", "error": str(e)}
-        print(f"  ✗ MIZAN FAIL: {e}")
+        agent_status["RIWAQ_SEVERITY"] = {"status": "FAIL", "error": str(e)}
+        print(f"  ✗ RIWAQ severity FAIL: {e}")
 
     # 5. RIWAQ
     try:

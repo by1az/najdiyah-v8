@@ -1,11 +1,12 @@
 /**
  * In-browser YOLO inference with onnxruntime-web (no server involved).
- * Used by BASEERAH (Najdiyah damage model) and SITR (person detector for privacy).
+ * Used by BASEERAH (Najdiyah damage model) and RASD (person detector for privacy).
  */
 
 let ortInstance: any = null;
 let modelConfig: ModelConfig | null = null;
 const sessions = new Map<string, Promise<any>>();
+let inferLock: Promise<any> = Promise.resolve();
 
 /** Describes the damage model served from /public/models (see model_config.json). */
 export interface ModelClass {
@@ -124,8 +125,16 @@ export async function runYolo(
   minScore: (cls: number) => number,
   wanted?: (cls: number) => boolean
 ): Promise<RawBox[]> {
-  const session = await getSession(url);
-  const ort = await getOrt();
+  const prevLock = inferLock;
+  let releaseLock: () => void = () => {};
+  inferLock = new Promise<void>((resolve) => { releaseLock = resolve; });
+  try {
+    await prevLock;
+  } catch {}
+
+  try {
+    const session = await getSession(url);
+    const ort = await getOrt();
 
   const S = imgsz;
   const scale = Math.min(S / source.width, S / source.height);
@@ -164,7 +173,11 @@ export async function runYolo(
       bbox: [x, y, Math.min(source.width - x, w / scale), Math.min(source.height - y, h / scale)]
     });
   }
-  return nms(boxes, 0.5, 30);
+  const result = nms(boxes, 0.5, 30);
+  return result;
+} finally {
+  releaseLock();
+}
 }
 
 /** Per-class non-maximum suppression. */

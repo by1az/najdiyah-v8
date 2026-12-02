@@ -4,8 +4,8 @@ from ..knowledge_base.at_turaif_data import search_knowledge_base
 
 class ConservationKnowledgeAgent(BaseAgent):
     """
-    AGENT 5: رِواق | RIWAQ
-    Conservation Knowledge Agent | وكيل المعرفة والترميم
+    Capability module of AGENT 4: رِواق | RIWAQ (see riwaq.py)
+    Conservation Knowledge Module | وحدة المعرفة والترميم
     Executes Retrieval-Augmented Generation (RAG) against verified UNESCO At-Turaif
     and Saudi Heritage Commission earthen preservation standards, plus global heritage stone/brick typologies.
     Strictly enforces traditional breathable materials and prohibits destructive modern cement.
@@ -15,8 +15,8 @@ class ConservationKnowledgeAgent(BaseAgent):
         super().__init__(
             arabic_name="رِواق",
             english_name="RIWAQ",
-            technical_role="Conservation Knowledge Agent",
-            arabic_role="وكيل المعرفة والترميم",
+            technical_role="Conservation Knowledge Module",
+            arabic_role="وحدة المعرفة والترميم",
             description="Retrieves traceable UNESCO and Saudi Heritage Commission conservation protocols with required materials and precautions in Arabic and English.",
             icon_name="BookOpen"
         )
@@ -158,6 +158,7 @@ class ConservationKnowledgeAgent(BaseAgent):
                 if cls_name and cls_name not in seen_classes:
                     seen_classes.add(cls_name)
                     rec = self.retrieve_guidance_for_damage(cls_name)
+                    rec["detected_damage_class"] = cls_name  # class as named by BASEERAH
                     recommendations.append(rec)
 
             # If no damage detections found, the wall is sound: provide preventive conservation protocol
@@ -180,7 +181,3 @@ class ConservationKnowledgeAgent(BaseAgent):
         except Exception as e:
             self.mark_failed(str(e))
             raise
-
-
-# Six-agent network name for this agent (see app/agents/__init__.py)
-RiwaqAgent = ConservationKnowledgeAgent

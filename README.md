@@ -1,7 +1,7 @@
 # NAJDIYAH | نَجْدِيّة
 ### Master AI Heritage Preservation Platform
 **Multi-Agent System:** NAJDIYAH Intelligence Network | منظومة نَجْدِيّة الذكية  
-**Central Orchestrator:** نَواة | NAJDIYAH CORE (Master Orchestrator | المنسق الرئيسي للوكلاء)  
+**Main Coordinator:** نَواة | NAWA (المنسق الرئيسي)  
 **Primary Site:** At-Turaif District, Diriyah, Saudi Arabia (UNESCO World Heritage Site #1329)  
 **Core Conservation Mandate:** *AI assists heritage specialists. It does not replace professional conservation judgment.*
 
@@ -17,46 +17,50 @@ Characterized by monumental sun-dried adobe mud-brick structures (*liben*), lime
 
 ## 2. Multi-Agent AI Architecture — NAJDIYAH Intelligence Network
 
-The system coordinates **Six Specialized AI Agents** under **نَواة | NAJDIYAH CORE** (Master Orchestrator / المنسق الرئيسي للوكلاء) in a sequential, gated conservation pipeline:
+The system has **five agents**. **نَواة | NAWA** is the main coordinator: it receives each inspection request, routes it through the four specialist agents in a fixed order, passes each agent's output to the next, tracks the state of every stage (pending, running, completed, needs review, stopped) and assembles the unified result. Final results are shown only after all stages have run.
 
 ```
 [Field Photographic Capture]
               │
               ▼
-   1. رَصْد | RASD (وكيل الفحص الميداني وجودة الصورة) ◄── [GPS intake + Laplacian sharpness & exposure gate]
+   1. نَواة | NAWA (المنسق الرئيسي)                    ◄── [Receives the request, routes and tracks the stages]
+              │
+              ▼
+   2. رَصْد | RASD (الفحص الميداني والخصوصية)          ◄── [GPS intake + completeness, quality gate, face blurring]
               │  (Pass / Retake Rejection)
               ▼
-   2. سِتْر | SITR (وكيل حماية الخصوصية)             ◄── [Local face detection & blurring]
+   3. بَصيرة | BASEERAH (اكتشاف التلف)                  ◄── [Trained YOLO model on the anonymised photo]
               │
               ▼
-   3. بَصيرة | BASEERAH (وكيل اكتشاف التلف)            ◄── [Trained YOLO model + image morphology]
-              │
-              ▼
-   4. مِيزان | MIZAN (وكيل تحليل التلف والمتابعة الزمنية) ◄── [Severity, area %, crack length, change vs. previous inspection]
+   4. رِواق | RIWAQ (القياس والمعرفة والترميم)          ◄── [Area %, crack extent, severity, map, change over time, cited guidance]
               │  (Critical → urgent alert)
               ▼
-   5. رِواق | RIWAQ (وكيل المعرفة والترميم)            ◄── [RAG citations: UNESCO & Saudi Heritage Commission]
+   5. إتْقان | ITQAN (المراجعة وضمان الجودة)            ◄── [QA checks, specialist sign-off, audit log, PDF report]
               │
               ▼
-   6. إتْقان | ITQAN (وكيل المراجعة والخرائط والتقرير)   ◄── [Specialist sign-off, GeoJSON map, audit log, PDF report]
-              │
-              ▼
-    [Signed PDF Conservation Report Generated]
+    [Specialist-approved PDF Conservation Report]
 ```
 
-### The 6 Specialized Agents:
+### The 5 Agents
 
-1. **رَصْد | RASD (Field Intelligence & Image Quality Agent / وكيل الفحص الميداني وجودة الصورة):** Mobile field inspection intake, camera capture, GPS logging and offline drafts, followed by a photographic quality gate (variance of the Laplacian, illumination, clipping, resolution). Unsuitable photographs stop the pipeline with a retake recommendation.
-2. **سِتْر | SITR (Privacy Protection Agent / وكيل حماية الخصوصية):** Local face detection and selective blurring before any analysis or storage, in line with the Saudi Personal Data Protection Law (PDPL), while preserving masonry details.
-3. **بَصيرة | BASEERAH (Damage Detection Agent / وكيل اكتشاف التلف):** Detects cracks, visible moisture indicators, erosion, loss of earthen material and surface coating deterioration, using the trained Najdiyah YOLO model (also runs in the browser via ONNX) together with morphological image analysis.
-4. **مِيزان | MIZAN (Damage Analysis & Temporal Monitoring Agent / وكيل تحليل التلف والمتابعة الزمنية):** Measures affected area and crack length, detects compound hazards, assigns preliminary severity (*Low, Moderate, High, Critical*), and compares each wall with its previous inspection (ORB keypoints + RANSAC homography) to track deterioration over time. Severity is an inspection triage priority, not a structural engineering declaration.
-5. **رِواق | RIWAQ (Conservation Knowledge Agent / وكيل المعرفة والترميم):** RAG over UNESCO At-Turaif specifications and Saudi Heritage Commission manuals, returning causes, methods, traditional materials, tools and mandatory precautions with citations. Strictly prohibits Ordinary Portland Cement (OPC) and impermeable resins.
-6. **إتْقان | ITQAN (Specialist Review, Mapping & Reporting Agent / وكيل مراجعة المختص والخرائط والتقرير):** Routes every result to a heritage specialist to approve, correct or reject, records an immutable audit trail, publishes approved findings as GeoJSON map layers with the standard colour legend (cracks red `#E63946`, moisture blue `#1D3557`, erosion orange `#E76F51`, material loss dark orange `#C85A17`, coating deterioration yellow `#E9C46A`, resolved green `#2A9D8F`), and issues the unified PDF report.
+| Arabic | English | Role |
+|---|---|---|
+| نواة | NAWA | Main coordination |
+| رصد | RASD | Field inspection and privacy |
+| بصيرة | BASEERAH | Damage detection |
+| رواق | RIWAQ | Measurement, knowledge and restoration |
+| إتقان | ITQAN | Review and quality assurance |
 
-> Earlier versions described nine agents. Image quality (MI’YAR) is now part of RASD, temporal monitoring (WASL) part of MIZAN, and mapping (DALEEL) part of ITQAN; the old names remain only as internal aliases in the code.
+1. **نَواة | NAWA (Main Coordinator):** Opens the inspection, routes it to RASD, BASEERAH, RIWAQ and ITQAN in order, passes the data between them, shows each stage's state and assembles the unified record. It does not replace the specialists' work. Code: `frontend/src/lib/pipeline.ts` (browser) and `backend/app/orchestrator.py` (server).
+2. **رَصْد | RASD (Field Inspection & Privacy Agent):** Field intake (inspection code, building, GPS, offline drafts) with a completeness check; photographic quality gate (variance of the Laplacian, illumination, clipping, resolution) that stops the pipeline with a retake request; and privacy protection: people and faces are detected (YOLOv8n person detector + browser FaceDetector in the browser; MediaPipe BlazeFace + Haar cascade on the server) and only head / face regions are blurred, before any analysis or storage, leaving wall surfaces and damage untouched. If no detector could run, the photo is marked as not verified. The original photo is not stored by the browser pipeline; on the server it stays in `storage/uploads` and analysis uses the anonymised copy.
+3. **بَصيرة | BASEERAH (AI Damage Detection Agent):** Detects cracks, surface coating / plaster deterioration, erosion, loss of earthen material and visible moisture indicators with the trained Najdiyah YOLO model (in the browser via ONNX). Every detection keeps the model's real confidence; below 0.5 it is flagged for specialist confirmation. There is no rule-based fallback that invents findings. (The server version additionally reports OpenCV image-processing candidates, labelled `is_supervised_ai: false`.)
+4. **رِواق | RIWAQ (Damage Assessment & Restoration Knowledge Agent):** Measures each region's share of the photo and crack extent, assigns preliminary severity (*Low, Moderate, High, Critical*) with its basis, and gives centimetres **only** when a scale reference (visible wall width) is provided. Shows the damage on the unified 2D map and the digital twin with one colour legend, compares a wall with its previous inspection, and links each damage class to conservation guidance (causes, treatment steps, traditional materials, tools, precautions, references) together with the severity of its regions and the reason for the choice. Portland cement and impermeable epoxy / sealers are never recommended. Severity is an inspection triage priority, not a structural engineering declaration.
+5. **إتْقان | ITQAN (Quality Assurance & Expert Review Agent):** Checks the other agents' results for completeness and consistency (missing data, low confidence, high severity on low confidence, centimetres without a scale, heuristic candidates, damage without guidance, unsuitable materials) and flags what needs a person. Routes every result to a heritage specialist to approve, correct or reject, records an audit trail, and issues the final PDF report. It never approves a result automatically: each result is shown as automated until a specialist acts.
+
+> **Migration (five-agent structure).** SITR (privacy) merged into RASD; MIZAN (measurement, severity, temporal monitoring) merged into RIWAQ, and the damage map moved from ITQAN to RIWAQ. Earlier merges: MI'YAR → RASD, WASL → MIZAN → RIWAQ, DALEEL → RIWAQ. The old names appear only in migration notes and in the hidden legacy endpoints `/api/agents/sitr/run` and `/api/agents/mizan/run`, which now answer as RASD and RIWAQ. Inspection records saved before the change are unchanged. Details: `AGENTS_5_RESTRUCTURE_REPORT.md`.
 
 ### Seeing the agents work (n8n)
-The `n8n/` folder contains an importable workflow in which each agent is a separate node calling its own endpoint (`POST /api/agents/{rasd|sitr|baseerah|mizan|riwaq|itqan}/run`). See `n8n/README_AR.md`.
+The `n8n/` folder contains an importable workflow in which each agent is a separate node calling its own endpoint (`POST /api/agents/{rasd|baseerah|riwaq|itqan}/run`, plus `GET /api/agents/nawa/route`). See `n8n/README_AR.md`.
 
 ---
 

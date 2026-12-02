@@ -101,7 +101,7 @@ class DamageDetection(Base):
     bbox = Column(Text, nullable=True) # JSON: [x, y, w, h]
     mask_path = Column(String(300), nullable=True)
     polygon_coords = Column(Text, nullable=True) # JSON: [[x, y], ...]
-    source_agent = Column(String(50), default="BASEERAH") # BASEERAH, MIZAN, Specialist
+    source_agent = Column(String(50), default="BASEERAH") # BASEERAH, Specialist (rows written before the 5-agent merge may say MIZAN = RIWAQ)
     affected_area_percentage = Column(Float, default=0.0)
     estimated_crack_length_cm = Column(Float, nullable=True)
     preliminary_severity = Column(String(40), default="Moderate") # Low, Moderate, High, Critical / Urgent Review Required

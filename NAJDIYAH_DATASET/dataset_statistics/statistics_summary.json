@@ -1,0 +1,25 @@
+{
+  "total_earthen_samples": 8,
+  "unique_verified_earthen_samples": 7,
+  "duplicates_filtered": 1,
+  "class_distribution": {
+    "Cracks": 2,
+    "Plaster_Peeling": 1,
+    "Mud_Erosion": 3,
+    "Material_Loss": 4,
+    "Surface_Deterioration": 3,
+    "Base_Erosion": 1,
+    "Moisture_Damage": 0,
+    "Salt_Efflorescence": 0
+  },
+  "material_breakdown": {
+    "100% Earthen / Mudbrick Vernacular Heritage": 7,
+    "Concrete / Modern Stone": 0,
+    "Synthetic Generated Images": 0
+  },
+  "splits": {
+    "train_samples": 5,
+    "val_samples": 2,
+    "test_independent": 2
+  }
+}

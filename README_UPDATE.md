@@ -24,17 +24,17 @@
 
 **الحل:**
 1. انشري مجلد `backend/` مع `Dockerfile` على خادم عام، مثل Hugging Face Space من نوع Docker على المنفذ 7860.
-2. تأكدي أن الخادم يعمل بفتح `https://<عنوان-الخادم>/health`، ويجب أن يظهر فيه `"agents_available": 6`.
+2. تأكدي أن الخادم يعمل بفتح `https://<عنوان-الخادم>/health`، ويجب أن يظهر فيه `"agents_available": 5`.
 3. في Netlify افتحي: Site configuration ← Environment variables، ثم غيّري:
    - `BACKEND_API_URL` = `https://<عنوان-الخادم>`
 4. في إعدادات الخادم أضيفي رابط الموقع إلى `ALLOWED_ORIGINS`: `https://najdiyah-ksa.netlify.app`.
 5. أعيدي النشر على Netlify (Trigger deploy)، لأن تغيير المتغيرات لا يُطبَّق إلا بعد إعادة النشر.
 
-## الواجهة الخلفية على Hugging Face (نسخة الوكلاء الستة)
+## الواجهة الخلفية على Hugging Face (نسخة الوكلاء الخمسة)
 1. خذي نسخة احتياطية من `backend/app` الحالي.
 2. استبدلي `backend/app` و`backend/tests` بالموجودين في مجلد `backend/` هنا.
    - لم تتغير قاعدة البيانات ولا ملفات `storage`.
 3. ارفعي التغييرات إلى الـ Space.
-4. للتحقق: افتحي `/health`، ويجب أن يظهر فيه `"agents_available": 6`.
+4. للتحقق: افتحي `/health`، ويجب أن يظهر فيه `"agents_available": 5`.
 
 مجلد `backend/` لا يُرفع على Netlify.

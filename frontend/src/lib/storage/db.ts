@@ -9,8 +9,7 @@
 import Dexie, { Table } from 'dexie';
 import buildingsSeed from '../data/buildings_seed.json';
 import inspectionsSeed from '../data/inspections_seed.json';
-import { analyzeSeverityAndZoning } from '../agents/mizan';
-import { retrieveConservationGuidance } from '../agents/riwaq';
+import { assessDamageAndRecommend } from '../agents/riwaq';
 import { drawDetections } from '../agents/baseerah';
 
 export interface BuildingRecord {
@@ -57,8 +56,15 @@ export interface InspectionRecord {
   mean_confidence?: number | null;
   recommendations?: any[];
   specialist_review?: { action: string; notes: string; reviewer: string; at: string };
+  intake?: any;                // رَصْد | RASD intake completeness
+  qa?: any;                    // رِواق | RIWAQ consistency check (stored by the former ITQAN stage before the DALEEL change)
+  daleel?: any;                // دَليل | DALEEL geo/twin link, comparison with the previous inspection, alerts
+  source?: 'upload' | 'vision' | 'drone' | 'offline_sync'; // how the photo reached RASD
+  stages?: any[];              // نَواة | NAWA stage states of the run that produced this record
   gps_lat?: number;
   gps_lng?: number;
+  facade_id?: number;          // building.id * 10 + 1..4 (N/E/S/W) — façade photographed
+  facade_orientation?: string; // 'North' | 'East' | 'South' | 'West'
   is_seed?: boolean;
   notes?: string;
 }
@@ -75,9 +81,111 @@ export interface AuditLogRecord {
   timestamp: string;
 }
 
-const SEED_VERSION = 'v5-real-model-2026-11-28b';
+const SEED_VERSION = 'v8-earthen-9crops-2026-11-29';
+
+/** Thermal scan analysed by BASEERAH (thermal module) and interpreted by RIWAQ. */
+export interface ThermalScanRecord {
+  id?: number;
+  building_id: number;
+  inspection_id?: number;
+  facade_id?: number;
+  created_at: string;
+  /** radiometric = real temperature matrix; scaled = thermal image + scale entered from the camera;
+   *  relative = thermal image without temperatures; simulated = DEMO pseudo-thermal (not a reading) */
+  source: 'radiometric' | 'scaled' | 'relative' | 'simulated';
+  captured_via: 'vision' | 'upload';
+  file_name?: string;
+  image_data_url: string;         // false-colour rendering shown in the UI
+  width: number;
+  height: number;
+  palette?: string;
+  scale_c?: { min: number; max: number } | null;
+  stats: any;
+  anomalies: any[];
+  interpretation?: any;           // RIWAQ
+  is_demo: boolean;
+  notes?: string;
+}
+
+export interface SensorRecord {
+  id?: number;
+  building_id: number;
+  code: string;
+  type: 'moisture' | 'temperature' | 'crack_width' | 'tilt' | 'vibration';
+  unit: string;
+  location_ar: string;
+  facade_id?: number;
+  mounting: 'surface_removable' | 'non_contact' | 'embedded_with_approval';
+  approval_ref?: string;
+  warn_above?: number;
+  alarm_above?: number;
+  warn_below?: number;
+  connection: 'file_import' | 'http_ingest' | 'demo';
+  is_demo: boolean;
+  created_at: string;
+}
+
+export interface SensorReadingRecord {
+  id?: number;
+  sensor_id: number;
+  ts: string;
+  value: number;
+  is_demo: boolean;
+}
+
+/** Imported non-destructive-testing / remote-sensing data (LiDAR, GPR, UT, drone, multispectral, InSAR). */
+export interface NdtRecord {
+  id?: number;
+  building_id: number;
+  kind: 'lidar' | 'gpr' | 'ultrasonic' | 'multispectral' | 'insar';
+  created_at: string;
+  captured_at?: string;
+  file_name: string;
+  operator?: string;
+  device?: string;
+  summary: any;
+  data?: any;                     // parsed, size-bounded payload (e.g. Float32Array of points)
+  is_demo: boolean;
+  notes?: string;
+}
+
+export interface AlertRecord {
+  id?: number;
+  building_id: number;
+  created_at: string;
+  agent: 'DALEEL';
+  origin: 'inspection' | 'thermal' | 'sensor' | 'lidar' | 'temporal';
+  level: 'info' | 'warning' | 'critical';
+  title_ar: string;
+  title_en: string;
+  detail_ar?: string;
+  ref?: { type: string; id: number };
+  status: 'open' | 'acknowledged';
+  acknowledged_by?: string;
+  acknowledged_at?: string;
+  is_demo?: boolean;
+}
+
+export interface VisionSessionRecord {
+  id?: number;
+  building_id: number;
+  started_at: string;
+  ended_at?: string;
+  source: 'camera' | 'image' | 'video';
+  inspection_ids: number[];
+  thermal_ids: number[];
+  scans: number;
+  alerts: number;
+  gps?: { lat: number; lng: number } | null;
+}
 
 class NajdiyahDatabase extends Dexie {
+  thermalScans!: Table<ThermalScanRecord, number>;
+  sensors!: Table<SensorRecord, number>;
+  sensorReadings!: Table<SensorReadingRecord, number>;
+  ndt!: Table<NdtRecord, number>;
+  alerts!: Table<AlertRecord, number>;
+  visionSessions!: Table<VisionSessionRecord, number>;
   buildings!: Table<BuildingRecord, number>;
   inspections!: Table<InspectionRecord, number>;
   auditLogs!: Table<AuditLogRecord, number>;
@@ -94,6 +202,19 @@ class NajdiyahDatabase extends Dexie {
       inspections: '++id, code, building_id, created_at, status, damage_level',
       auditLogs: '++id, entity_type, entity_id, timestamp',
       meta: 'key'
+    });
+    // v3: thermal imaging, IoT sensors, imported NDT data, DALEEL alerts, NAJDIYAH VISION sessions
+    this.version(3).stores({
+      buildings: '++id, code, name_ar, district_ar',
+      inspections: '++id, code, building_id, created_at, status, damage_level',
+      auditLogs: '++id, entity_type, entity_id, timestamp',
+      meta: 'key',
+      thermalScans: '++id, building_id, inspection_id, created_at',
+      sensors: '++id, building_id, code, type',
+      sensorReadings: '++id, sensor_id, ts, [sensor_id+ts]',
+      ndt: '++id, building_id, kind, created_at',
+      alerts: '++id, building_id, created_at, status, origin',
+      visionSessions: '++id, building_id, started_at'
     });
   }
 }
@@ -118,8 +239,7 @@ function buildSeedInspections(): InspectionRecord[] {
         color: '#E63946'
       };
     });
-    const sev = analyzeSeverityAndZoning(dets, W, H, null);
-    const classes = Array.from(new Set(dets.map((d: any) => d.damage_class))) as string[];
+    const { severity: sev, recommendations } = assessDamageAndRecommend(dets, W, H, null);
     return {
       id: s.id,
       code: s.code,
@@ -136,11 +256,11 @@ function buildSeedInspections(): InspectionRecord[] {
       detections: sev.analyzed_detections,
       quality: s.quality,
       quality_metrics: s.quality?.metrics,
-      privacy: { faces_detected_count: 0, verification_passed: false, method_ar: 'صورة أرشيفية منشورة، لم تمر على وكيل ستر' },
+      privacy: { faces_detected_count: 0, verification_passed: false, method_ar: 'صورة أرشيفية منشورة، لم تمر على خطوة الخصوصية في رَصْد' },
       scale: sev.scale,
       engine: s.engine,
       mean_confidence: dets.length ? Math.round((dets.reduce((a: number, d: any) => a + d.confidence, 0) / dets.length) * 100) / 100 : null,
-      recommendations: (classes.length ? classes : ['Sound Heritage Surface']).map((c) => retrieveConservationGuidance(c)),
+      recommendations,
       is_seed: true,
       notes: 'نتيجة فعلية لنموذج V5 على صورة أرشيفية من حي الطريف'
     } as InspectionRecord;

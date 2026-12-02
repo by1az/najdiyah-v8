@@ -12,7 +12,7 @@ from app.agents.heritage_mapping import HeritageMappingAgent
 from app.agents.temporal_monitoring import TemporalMonitoringAgent
 from app.agents.expert_review import ExpertReviewAgent
 from app.agents.rasd import RasdAgent
-from app.agents.mizan import MizanAgent
+from app.agents.riwaq import RiwaqAgent
 from app.agents.itqan import ItqanAgent
 from app.config import UPLOAD_DIR
 
@@ -148,20 +148,30 @@ def test_expert_review_agent():
 
 # --- Six-agent network: merged agents wrap the modules above without changing their output ---
 
-def test_rasd_agent_intake_and_quality_gate(sample_earthen_image):
+def test_rasd_agent_intake_quality_and_privacy(sample_earthen_image):
     agent = RasdAgent()
     intake = agent.process({"building_id": 1, "building_code": "TURAIF-SALWA-01", "gps_lat": 24.7342, "gps_lng": 46.5746})
     assert intake["status"] == "Intake Registered"
     assert intake["agent_en"] == "RASD" and intake["capability"] == "intake"
     assert "INSP-SALWA-01-" in intake["inspection_code"]
+    # no photo in this context -> completeness check reports it
+    assert intake["data_completeness"]["complete"] is False
+    assert "image" in intake["data_completeness"]["missing_fields"]
 
     quality = agent.process({"privacy_image_path": sample_earthen_image})
     assert quality["status"] == "Success" and quality["capability"] == "quality"
     assert quality["agent_en"] == "RASD"
     assert quality["quality_analysis"] == ImageQualityAgent().analyze_quality(sample_earthen_image)
-    assert agent.execution_count == 2
+
+    # Former SITR call shape now runs RASD's privacy capability
+    privacy = agent.process({"image_path": sample_earthen_image})
+    assert privacy["agent_en"] == "RASD" and privacy["capability"] == "privacy"
+    assert privacy["status"] == "Success"
+    assert os.path.exists(privacy["privacy_image_path"])
+    assert os.path.exists(sample_earthen_image)  # original kept
+    assert agent.execution_count == 3
     info = agent.get_info()
-    assert {c["key"] for c in info["capabilities"]} == {"intake", "quality"}
+    assert {c["key"] for c in info["capabilities"]} == {"intake", "quality", "privacy"}
 
 
 def test_rasd_quality_gate_rejects_unusable_photo(tmp_path):
@@ -172,54 +182,120 @@ def test_rasd_quality_gate_rejects_unusable_photo(tmp_path):
     assert res["quality_analysis"]["suitable_for_inference"] is False
 
 
-def test_mizan_agent_severity_and_temporal(sample_earthen_image):
-    agent = MizanAgent()
+def test_riwaq_agent_severity_temporal_knowledge_and_mapping(sample_earthen_image):
+    agent = RiwaqAgent()
     dets = [
         {"damage_class": "Cracks", "confidence": 0.88, "affected_area_percentage": 1.5, "bbox": [100, 100, 150, 300]},
         {"damage_class": "Visible Moisture Indicator", "confidence": 0.85, "affected_area_percentage": 6.2, "bbox": [500, 400, 200, 150]}
     ]
+    # former MIZAN: severity
     severity = agent.process({"detections": dets})
-    assert severity["agent_en"] == "MIZAN" and severity["capability"] == "severity"
+    assert severity["agent_en"] == "RIWAQ" and severity["capability"] == "severity"
     assert severity["analyzed_detections"] == DamageAnalysisAgent().process({"detections": dets})["analyzed_detections"]
 
+    # former MIZAN: temporal
     baseline = {"id": 1, "privacy_image_path": sample_earthen_image, "created_at": "2026-01-01", "detections": [{"affected_area_percentage": 2.0}]}
     current = {"id": 2, "privacy_image_path": sample_earthen_image, "created_at": "2026-06-01", "detections": [{"affected_area_percentage": 2.8}]}
     temporal = agent.process({"baseline_inspection": baseline, "current_inspection": current})
     assert temporal["capability"] == "temporal"
     assert temporal["comparison"]["is_comparable"] is True
 
+    # former RIWAQ: knowledge, now linked to the severity of each class
+    knowledge = agent.process({"analyzed_detections": severity["analyzed_detections"]})
+    assert knowledge["capability"] == "knowledge"
+    classes = {r["detected_damage_class"] for r in knowledge["recommendations"]}
+    assert classes == {"Cracks", "Visible Moisture Indicator"}
+    for r in knowledge["recommendations"]:
+        assert r["linked_severities"], r["damage_class"]
 
-def test_itqan_agent_review_mapping_and_report(tmp_path):
+    # mapping (moved from ITQAN)
+    buildings = [{"id": 1, "code": "TURAIF-SALWA-01", "name_en": "Salwa Palace", "name_ar": "قصر سلوى", "lat": 24.7342, "lng": 46.5746}]
+    inspections = [{"id": 10, "gps_lat": 24.7342, "gps_lng": 46.5746, "detections": [{"id": 1, "damage_class": "Cracks"}]}]
+    mapped = agent.process({"buildings": buildings, "inspections": inspections})
+    assert mapped["agent_en"] == "RIWAQ" and mapped["capability"] == "mapping"
+    assert mapped["geojson"] == HeritageMappingAgent().generate_geojson(buildings, inspections)
+    schematic = agent.generate_facade_schematic("TURAIF-SALWA-01", "North Wall", [{"damage_class": "Cracks", "bbox": [10, 10, 50, 50]}])
+    assert len(schematic["projected_defects"]) == 1
+
+    assert {c["key"] for c in agent.get_info()["capabilities"]} == {"severity", "temporal", "knowledge", "mapping"}
+
+
+def test_riwaq_reports_cm_only_with_scale_reference():
+    agent = RiwaqAgent()
+    crack = [{"damage_class": "Cracks", "confidence": 0.9, "affected_area_percentage": 1.0, "bbox": [0, 0, 300, 400]}]
+    no_scale = agent.analyze_damage({"detections": crack, "image_width": 1000, "image_height": 1000})
+    d = no_scale["analyzed_detections"][0]
+    assert d["estimated_crack_length_cm"] is None
+    assert d["crack_length_px"] == 500.0
+    assert d["crack_extent_pct"] == round(500 / (2 ** 0.5 * 1000) * 100, 1)
+    assert d["measurement_basis"] == "relative_to_frame"
+    assert no_scale["scale"]["available"] is False
+
+    # 1000 px across a 2 m wall -> 5 px/cm -> 500 px = 100 cm
+    scaled = agent.analyze_damage({"detections": crack, "image_width": 1000, "image_height": 1000, "visible_width_m": 2.0})
+    d = scaled["analyzed_detections"][0]
+    assert d["estimated_crack_length_cm"] == 100.0
+    assert d["measurement_basis"] == "scale_reference"
+    assert scaled["scale"]["available"] is True
+
+
+def test_itqan_agent_qa_review_and_report(tmp_path):
     agent = ItqanAgent()
     review = agent.process_review_action(inspection_id=7, reviewer_name="Reviewer", action="request_inspection", notes="Retake")
     assert review["new_inspection_status"] == "Requires Additional Inspection"
 
-    buildings = [{"id": 1, "code": "TURAIF-SALWA-01", "name_en": "Salwa Palace", "name_ar": "قصر سلوى", "lat": 24.7342, "lng": 46.5746}]
-    inspections = [{"id": 10, "gps_lat": 24.7342, "gps_lng": 46.5746, "detections": [{"id": 1, "damage_class": "Cracks"}]}]
-    mapped = agent.process({"buildings": buildings, "inspections": inspections})
-    assert mapped["agent_en"] == "ITQAN" and mapped["capability"] == "mapping"
-    assert mapped["geojson"] == HeritageMappingAgent().generate_geojson(buildings, inspections)
+    # QA: clean result still needs a human, never auto-approved
+    good = agent.check_results({
+        "quality": {"suitable_for_inference": True},
+        "privacy": {"privacy_verified": True},
+        "analyzed_detections": [{"region_id": "D-01", "damage_class": "Cracks", "confidence": 0.9, "bbox": [1, 2, 3, 4],
+                                 "preliminary_severity": "Moderate", "is_supervised_ai": True}],
+        "recommendations": [{"damage_class": "Cracks", "recommended_approach": "Lime-earth mortar injection", "materials_required": []}],
+    })
+    assert good["agent_en"] == "ITQAN" and good["capability"] == "qa"
+    assert good["qa_status"] == "passed"
+    assert good["requires_human_review"] is True
+    assert good["result_state"] == "automated"
 
-    schematic = agent.generate_facade_schematic("TURAIF-SALWA-01", "North Wall", [{"damage_class": "Cracks", "bbox": [10, 10, 50, 50]}])
-    assert len(schematic["projected_defects"]) == 1
+    # QA: conflicts and gaps are reported
+    bad = agent.check_results({
+        "quality": {"suitable_for_inference": True},
+        "privacy": {"privacy_verified": False},
+        "analyzed_detections": [
+            {"region_id": "D-01", "damage_class": "Cracks", "confidence": 0.3, "bbox": [1, 2, 3, 4],
+             "preliminary_severity": "High", "estimated_crack_length_cm": 40.0},
+            {"region_id": "D-02", "damage_class": "Erosion", "confidence": 0.8, "bbox": [], "preliminary_severity": "Low",
+             "is_supervised_ai": False, "detection_modality": "OpenCV Heuristic"},
+        ],
+        "recommendations": [{"damage_class": "Cracks", "recommended_approach": "Fill with Portland cement", "materials_required": []}],
+    })
+    codes = {i["code"] for i in bad["issues"]}
+    assert {"privacy_unverified", "low_confidence", "severity_confidence_conflict", "unscaled_measurement",
+            "detection_incomplete", "heuristic_candidate", "recommendation_missing", "forbidden_material"} <= codes
+    assert bad["qa_status"] == "incomplete"
 
     pdf = agent.generate_report({"inspection_code": "UNIT-ITQAN", "detections": [], "recommendations": []},
                                 output_filename=str(tmp_path / "itqan_report.pdf"))
     assert os.path.exists(pdf)
-    assert {c["key"] for c in agent.get_info()["capabilities"]} == {"review", "mapping", "report"}
+    assert {c["key"] for c in agent.get_info()["capabilities"]} == {"qa", "review", "report"}
 
-def test_agents_api_returns_six_agents():
+
+def test_agents_api_returns_five_agents():
     from fastapi.testclient import TestClient
     from app.main import app
     client = TestClient(app)  # no startup event: read-only against the configured DB
     res = client.get("/api/agents/")
     assert res.status_code == 200
     body = res.json()
-    assert body["agents_count"] == 6
-    assert [a["english_name"] for a in body["agents"]] == ["RASD", "SITR", "BASEERAH", "MIZAN", "RIWAQ", "ITQAN"]
+    assert body["agents_count"] == 5
+    assert [a["english_name"] for a in body["agents"]] == ["NAWA", "RASD", "BASEERAH", "RIWAQ", "ITQAN"]
+    assert body["orchestrator"]["english_name"] == "NAWA"
+    names = {a["english_name"] for a in body["agents"]}
+    assert not names & {"SITR", "MIZAN"}
     # legacy fields the frontend reads are still present
     for key in ("id", "full_identity", "arabic_name", "technical_role", "arabic_role", "description", "icon_name", "execution_status", "execution_count"):
-        assert key in body["agents"][0]
-    assert client.get("/api/agents/6").json()["english_name"] == "ITQAN"
-    assert "error" in client.get("/api/agents/7").json()
-
+        for a in body["agents"]:
+            assert key in a, (a["english_name"], key)
+    assert client.get("/api/agents/5").json()["english_name"] == "ITQAN"
+    assert client.get("/api/agents/1").json()["english_name"] == "NAWA"
+    assert "error" in client.get("/api/agents/6").json()

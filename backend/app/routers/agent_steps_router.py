@@ -1,22 +1,26 @@
 """
 Per-agent step endpoints | نقاط تشغيل كل وكيل على حدة
 
-Each of the six NAJDIYAH agents can be run on its own, so an external workflow engine
-(for example the n8n workflow in /n8n) can show every agent as a separate step:
+The NAJDIYAH network has five agents. نَواة | NAWA coordinates; the four specialists can each
+be run on their own, so an external workflow engine (for example the n8n workflow in /n8n)
+can show every stage as a separate step:
 
-  POST /api/agents/rasd/run       multipart `file`  -> intake + image quality gate
-  POST /api/agents/sitr/run       {image_ref}       -> face detection and blurring
-  POST /api/agents/baseerah/run   {image_ref}       -> damage detection
-  POST /api/agents/mizan/run      {detections, ...} -> severity + temporal comparison
-  POST /api/agents/riwaq/run      {analyzed_detections} -> conservation guidance
-  POST /api/agents/itqan/run      {...}             -> facade schematic, GeoJSON, route to review
-  POST /api/agents/itqan/review   {..., action}     -> specialist decision + unified PDF report
+  GET  /api/agents/nawa/route     -> the stage order NAWA applies and the last run's stage states
+  POST /api/agents/rasd/run       multipart `file` -> intake + face blurring + image quality gate
+  POST /api/agents/baseerah/run   {image_ref}      -> damage detection
+  POST /api/agents/riwaq/run      {detections, ...} -> measurement + severity, temporal change,
+                                                      conservation guidance, damage map
+  POST /api/agents/itqan/run      {...}            -> quality assurance, route to specialist review
+  POST /api/agents/itqan/review   {..., action}    -> specialist decision + final PDF report
 
-The endpoints reuse the agent instances of the shared orchestrator (نَواة | NAJDIYAH CORE),
-so execution counts in GET /api/agents/ reflect these runs. They do not write inspection
-rows to the database: images and reports go to the storage folders only, which keeps the
-public demo stateless. Images are passed between steps by `image_ref`, the bare file name
-inside storage/uploads or storage/processed (never an absolute path).
+Migration: /sitr/run and /mizan/run are kept, hidden from the API docs, for workflows built
+before SITR merged into RASD and MIZAN into RIWAQ. They call the same RASD / RIWAQ code.
+
+The endpoints reuse the agent instances of the shared orchestrator, so execution counts in
+GET /api/agents/ reflect these runs. They do not write inspection rows to the database: images
+and reports go to the storage folders only, which keeps the public demo stateless. Images are
+passed between steps by `image_ref`, the bare file name inside storage/uploads or
+storage/processed (never an absolute path).
 """
 import json
 import os
@@ -58,9 +62,9 @@ def _url(path: Optional[str]) -> Optional[str]:
     return f"/storage/{os.path.basename(path)}" if path else None
 
 
-def _agent_block(agent: Any, number: int, capability: Optional[str] = None) -> Dict[str, Any]:
+def _agent_block(agent: Any, capability: Optional[str] = None) -> Dict[str, Any]:
     return {
-        "number": number,
+        "number": orchestrator.agent_id(agent),
         "agent": agent.full_identity,
         "agent_en": agent.english_name,
         "agent_ar": agent.arabic_name,
@@ -76,7 +80,42 @@ def _building(db: Session, building_id: Optional[int]) -> Optional[Building]:
     return db.query(Building).filter(Building.id == building_id).first() if building_id else None
 
 
-# ---------------------------------------------------------------- 1. RASD
+def _privacy_block(res: Dict[str, Any], image_path: str) -> Dict[str, Any]:
+    privacy_path = res.get("privacy_image_path") or image_path
+    ok = res.get("status") == "Success"
+    return {
+        "status": res.get("status"),
+        "faces_count": res.get("faces_count", 0),
+        "faces_detected": res.get("faces_detected", False),
+        "privacy_verified": res.get("privacy_verified", False),
+        "face_coordinates": res.get("face_coordinates", []),
+        "deidentification_method": res.get("deidentification_method"),
+        "compliance": res.get("compliance"),
+        "error": None if ok else res.get("error"),
+        "privacy_image_ref": os.path.basename(privacy_path),
+        "privacy_image_url": _url(privacy_path),
+    }
+
+
+# ---------------------------------------------------------------- 1. NAWA
+@router.get("/nawa/route")
+def nawa_route():
+    """نَواة | NAWA: the fixed stage order and the stage states of the last full pipeline run."""
+    return {
+        **_agent_block(orchestrator, "routing"),
+        "pipeline_order": [orchestrator.english_name] + [a.english_name for a in orchestrator.agents],
+        "steps": [
+            {"stage": 2, "agent": "RASD", "endpoint": "/api/agents/rasd/run"},
+            {"stage": 3, "agent": "BASEERAH", "endpoint": "/api/agents/baseerah/run"},
+            {"stage": 4, "agent": "RIWAQ", "endpoint": "/api/agents/riwaq/run"},
+            {"stage": 5, "agent": "ITQAN", "endpoint": "/api/agents/itqan/run"},
+        ],
+        "last_pipeline_stages": orchestrator.last_stages,
+        "total_pipelines_executed": orchestrator.total_pipelines_executed,
+    }
+
+
+# ---------------------------------------------------------------- 2. RASD
 @router.post("/rasd/run")
 def run_rasd(
     file: UploadFile = File(...),
@@ -87,7 +126,7 @@ def run_rasd(
     gps_lng: Optional[float] = Form(None),
     db: Session = Depends(get_db),
 ):
-    """رَصْد | RASD: field intake (inspection code, GPS) and the image quality gate."""
+    """رَصْد | RASD: field intake (code, GPS, completeness), face blurring, then the image quality gate."""
     file_ext = os.path.splitext(file.filename or "")[1].lower()
     if file_ext not in ALLOWED_EXTS:
         raise HTTPException(status_code=400, detail="Invalid image format. Allowed: .jpg, .jpeg, .png, .webp")
@@ -116,12 +155,16 @@ def run_rasd(
     })
     intake.pop("image_path", None)
 
-    quality_res = rasd.assess_quality({"image_path": saved_path})
+    # Privacy before anything else looks at the photo; the original stays in storage/uploads
+    privacy = _privacy_block(rasd.protect_privacy({"image_path": saved_path}), saved_path)
+    privacy_path = _resolve_ref(privacy["privacy_image_ref"])
+
+    quality_res = rasd.assess_quality({"privacy_image_path": privacy_path})
     q_data = quality_res.get("quality_analysis", {})
     passed = bool(q_data.get("suitable_for_inference", False))
 
     return {
-        **_agent_block(rasd, 1, "intake+quality"),
+        **_agent_block(rasd, "intake+privacy+quality"),
         "status": "Passed" if passed else "Retake Required",
         "quality_gate_passed": passed,
         "retake_required": not passed,
@@ -136,42 +179,32 @@ def run_rasd(
         "building_name_en": building.name_en if building else None,
         "facade_id": facade_id,
         "intake": intake,
+        "data_completeness": intake.get("data_completeness"),
+        "privacy": privacy,
+        "privacy_image_ref": privacy["privacy_image_ref"],
+        "privacy_image_url": privacy["privacy_image_url"],
+        "faces_count": privacy["faces_count"],
         "quality_analysis": q_data,
     }
 
 
-# ---------------------------------------------------------------- 2. SITR
 class ImageStep(BaseModel):
     image_ref: str = Field(..., description="Bare file name returned by the previous step")
 
 
-@router.post("/sitr/run")
-def run_sitr(body: ImageStep):
-    """سِتْر | SITR: detects faces and blurs them irreversibly before any analysis."""
+@router.post("/sitr/run", include_in_schema=False)
+def run_sitr_legacy(body: ImageStep):
+    """Legacy route (SITR merged into RASD): face blurring on an already uploaded image."""
     image_path = _resolve_ref(body.image_ref)
-    sitr = orchestrator.sitr
-    res = sitr.process({"image_path": image_path})
-    privacy_path = res.pop("privacy_image_path", None) or image_path
-    ok = res.get("status") == "Success"
-    return {
-        **_agent_block(sitr, 2, "privacy"),
-        "status": res.get("status"),
-        "faces_count": res.get("faces_count", 0),
-        "faces_detected": res.get("faces_detected", False),
-        "privacy_verified": res.get("privacy_verified", False),
-        "face_coordinates": res.get("face_coordinates", []),
-        "deidentification_method": res.get("deidentification_method"),
-        "compliance": res.get("compliance"),
-        "error": None if ok else res.get("error"),
-        "privacy_image_ref": os.path.basename(privacy_path),
-        "privacy_image_url": _url(privacy_path),
-    }
+    rasd = orchestrator.rasd
+    return {**_agent_block(rasd, "privacy"), "deprecated_route": True,
+            **_privacy_block(rasd.protect_privacy({"image_path": image_path}), image_path)}
 
 
 # ---------------------------------------------------------------- 3. BASEERAH
 @router.post("/baseerah/run")
 def run_baseerah(body: ImageStep):
-    """بَصيرة | BASEERAH: YOLOv8-seg supervised detections plus morphology candidate layers."""
+    """بَصيرة | BASEERAH: YOLOv8-seg supervised detections plus labelled image-processing candidates."""
     image_path = _resolve_ref(body.image_ref)
     baseerah = orchestrator.baseerah
     res = baseerah.process({"privacy_image_path": image_path})
@@ -179,7 +212,7 @@ def run_baseerah(body: ImageStep):
         raise HTTPException(status_code=422, detail=res.get("error", "Damage detection failed"))
     mask_path = res.get("composite_mask_path")
     return {
-        **_agent_block(baseerah, 3, "detection"),
+        **_agent_block(baseerah, "detection"),
         "status": "Success",
         "model_type": res.get("model_type"),
         "weights_attached": res.get("weights_attached"),
@@ -191,6 +224,8 @@ def run_baseerah(body: ImageStep):
         "visual_candidates_count": res.get("visual_candidates_count"),
         "detected_architectural_elements": res.get("detected_architectural_elements"),
         "detections": res.get("detections", []),
+        "image_width": res.get("image_width"),
+        "image_height": res.get("image_height"),
         "mask_image_ref": os.path.basename(mask_path) if mask_path else None,
         "mask_image_url": _url(mask_path),
         "scientific_transparency": res.get("scientific_transparency"),
@@ -198,110 +233,182 @@ def run_baseerah(body: ImageStep):
     }
 
 
-# ---------------------------------------------------------------- 4. MIZAN
-class MizanStep(BaseModel):
-    detections: List[Dict[str, Any]] = Field(default_factory=list)
+# ---------------------------------------------------------------- 4. RIWAQ
+class RiwaqStep(BaseModel):
+    detections: List[Dict[str, Any]] = Field(default_factory=list, description="BASEERAH detections")
+    analyzed_detections: Optional[List[Dict[str, Any]]] = Field(
+        None, description="Already measured detections (skips measurement, guidance only)")
+    image_width: Optional[int] = None
+    image_height: Optional[int] = None
+    visible_width_m: Optional[float] = Field(None, description="Scale reference: real width (m) of the wall visible across the photo")
     building_id: Optional[int] = 1
     facade_id: Optional[int] = None
+    inspection_code: Optional[str] = None
+    gps_lat: Optional[float] = None
+    gps_lng: Optional[float] = None
     image_ref: Optional[str] = Field(None, description="Privacy image of the current inspection, for the temporal comparison")
 
 
-@router.post("/mizan/run")
-def run_mizan(body: MizanStep, db: Session = Depends(get_db)):
-    """مِيزان | MIZAN: severity scoring, then comparison with the latest earlier inspection of the same wall."""
-    mizan = orchestrator.mizan
-    analysis = mizan.analyze_damage({"detections": body.detections})
-    analyzed = analysis.get("analyzed_detections", [])
+def _temporal(db: Session, riwaq: Any, body: RiwaqStep, analyzed: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Read-only comparison against the latest earlier inspection of the same wall."""
+    temporal: Dict[str, Any] = {
+        "status": "Baseline Established",
+        "note": "No earlier inspection of this wall was found; the current photo becomes the temporal baseline.",
+    }
+    if not body.building_id:
+        return temporal
+    q = db.query(Inspection).filter(
+        Inspection.building_id == body.building_id,
+        Inspection.status.in_(["Approved", "Completed", "Specialist Review"]),
+    )
+    if body.facade_id:
+        q = q.filter(Inspection.facade_id == body.facade_id)
+    baseline = q.order_by(Inspection.created_at.desc()).first()
+    baseline_img = baseline.privacy_image_path or baseline.original_image_path if baseline else None
+    if baseline and body.image_ref and baseline_img and os.path.isfile(baseline_img):
+        current_path = _resolve_ref(body.image_ref)
+        t_eval = riwaq.compare_temporal({
+            "baseline_inspection": {
+                "id": baseline.id,
+                "privacy_image_path": baseline_img,
+                "created_at": baseline.created_at.isoformat() if baseline.created_at else None,
+                "detections": [{"affected_area_percentage": d.affected_area_percentage or 0.0} for d in baseline.detections],
+            },
+            "current_inspection": {
+                "id": None,
+                "privacy_image_path": current_path,
+                "created_at": datetime.now(timezone.utc).isoformat(),
+                "detections": analyzed,
+            },
+        })
+        return {"status": "Compared", "baseline_inspection_code": baseline.inspection_code, "comparison": t_eval.get("comparison")}
+    if baseline:
+        return {
+            "status": "Baseline Image Unavailable",
+            "baseline_inspection_code": baseline.inspection_code,
+            "note": "An earlier inspection exists but its photo is not stored on this server, so no image alignment was run.",
+        }
+    return temporal
+
+
+def _context(db: Session, building_id: Optional[int], facade_id: Optional[int], inspection_code: Optional[str]):
+    building = _building(db, building_id)
+    facade_name = "North Royal Courtyard Wall"
+    if facade_id:
+        facade = db.query(Facade).filter(Facade.id == facade_id).first()
+        if facade:
+            facade_name = facade.name
+    code = inspection_code or f"INSP-N8N-{uuid.uuid4().hex[:6].upper()}"
+    return building, facade_name, code
+
+
+@router.post("/riwaq/run")
+def run_riwaq(body: RiwaqStep, db: Session = Depends(get_db)):
+    """رِواق | RIWAQ: measurement and severity, temporal change, damage map and conservation guidance."""
+    riwaq = orchestrator.riwaq
+
+    if body.analyzed_detections is not None:
+        analyzed = body.analyzed_detections
+        analysis: Dict[str, Any] = {"aggregate_metrics": {}, "scale": {"available": False}}
+    else:
+        analysis = riwaq.analyze_damage({k: v for k, v in {
+            "detections": body.detections,
+            "image_width": body.image_width,
+            "image_height": body.image_height,
+            "visible_width_m": body.visible_width_m,
+        }.items() if v is not None})
+        analyzed = analysis.get("analyzed_detections", [])
 
     severities = [d.get("preliminary_severity") for d in analyzed]
     max_severity = max(severities, key=lambda s: SEVERITY_RANK.get(s, 0)) if severities else "None"
     critical = [d for d in analyzed if d.get("preliminary_severity") == CRITICAL_SEVERITY]
 
-    # Temporal capability: read-only comparison against the latest earlier inspection
-    temporal: Dict[str, Any] = {
-        "status": "Baseline Established",
-        "note": "No earlier inspection of this wall was found; the current photo becomes the temporal baseline.",
-    }
-    if body.building_id:
-        q = db.query(Inspection).filter(
-            Inspection.building_id == body.building_id,
-            Inspection.status.in_(["Approved", "Completed", "Specialist Review"]),
-        )
-        if body.facade_id:
-            q = q.filter(Inspection.facade_id == body.facade_id)
-        baseline = q.order_by(Inspection.created_at.desc()).first()
-        baseline_img = baseline.privacy_image_path or baseline.original_image_path if baseline else None
-        if baseline and body.image_ref and baseline_img and os.path.isfile(baseline_img):
-            current_path = _resolve_ref(body.image_ref)
-            t_eval = mizan.compare_temporal({
-                "baseline_inspection": {
-                    "id": baseline.id,
-                    "privacy_image_path": baseline_img,
-                    "created_at": baseline.created_at.isoformat() if baseline.created_at else None,
-                    "detections": [{"affected_area_percentage": d.affected_area_percentage or 0.0} for d in baseline.detections],
-                },
-                "current_inspection": {
-                    "id": None,
-                    "privacy_image_path": current_path,
-                    "created_at": datetime.now(timezone.utc).isoformat(),
-                    "detections": analyzed,
-                },
-            })
-            temporal = {
-                "status": "Compared",
-                "baseline_inspection_code": baseline.inspection_code,
-                "comparison": t_eval.get("comparison"),
-            }
-        elif baseline:
-            temporal = {
-                "status": "Baseline Image Unavailable",
-                "baseline_inspection_code": baseline.inspection_code,
-                "note": "An earlier inspection exists but its photo is not stored on this server, so no image alignment was run.",
-            }
+    guidance = riwaq.recommend({"analyzed_detections": analyzed})
+    recs = guidance.get("recommendations", [])
+
+    building, facade_name, code = _context(db, body.building_id, body.facade_id, body.inspection_code)
+    building_code = building.code if building else "TURAIF-SALWA-01"
+    schematic = riwaq.generate_facade_schematic(building_code=building_code, facade_name=facade_name, detections=analyzed)
+    lat = body.gps_lat if body.gps_lat is not None else (building.lat if building else None)
+    lng = body.gps_lng if body.gps_lng is not None else (building.lng if building else None)
+    buildings = [{
+        "id": building.id, "code": building.code, "name_en": building.name_en, "name_ar": building.name_ar,
+        "lat": building.lat, "lng": building.lng, "district": building.district,
+        "current_condition": building.current_condition, "facades": [],
+    }] if building else []
+    mapping = riwaq.build_map({
+        "buildings": buildings,
+        "inspections": [{
+            "id": None, "inspection_code": code, "gps_lat": lat, "gps_lng": lng,
+            "building_name": building.name_en if building else "At-Turaif",
+            "facade_name": facade_name, "status": "Specialist Review",
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "detections": analyzed,
+        }],
+    })
 
     return {
-        **_agent_block(mizan, 4, "severity+temporal"),
+        **_agent_block(riwaq, "severity+temporal+mapping+knowledge"),
         "status": "Success",
+        "inspection_code": code,
         "analyzed_detections": analyzed,
         "aggregate_metrics": analysis.get("aggregate_metrics", {}),
+        "scale": analysis.get("scale", {"available": False}),
         "max_severity": max_severity,
         "is_critical": len(critical) > 0,
         "critical_count": len(critical),
         "severity_counts": {s: severities.count(s) for s in SEVERITY_RANK if s in severities},
-        "temporal_monitoring": temporal,
-    }
-
-
-# ---------------------------------------------------------------- 5. RIWAQ
-class RiwaqStep(BaseModel):
-    analyzed_detections: List[Dict[str, Any]] = Field(default_factory=list)
-
-
-@router.post("/riwaq/run")
-def run_riwaq(body: RiwaqStep):
-    """رِواق | RIWAQ: conservation guidance retrieved from UNESCO / Saudi Heritage Commission sources."""
-    riwaq = orchestrator.riwaq
-    res = riwaq.process({"analyzed_detections": body.analyzed_detections})
-    recs = res.get("recommendations", [])
-    return {
-        **_agent_block(riwaq, 5, "knowledge"),
-        "status": res.get("status"),
+        "temporal_monitoring": _temporal(db, riwaq, body, analyzed),
+        "facade_schematic": schematic,
+        "geojson": mapping.get("geojson"),
+        "geojson_features_count": mapping.get("features_count"),
         "total_recommendations": len(recs),
         "recommendations": recs,
         "cited_sources": sorted({r.get("reference_source") for r in recs if r.get("reference_source")}),
-        "governing_body_compliance": res.get("governing_body_compliance"),
+        "governing_body_compliance": guidance.get("governing_body_compliance"),
     }
 
 
-# ---------------------------------------------------------------- 6. ITQAN
+class MizanLegacyStep(BaseModel):
+    detections: List[Dict[str, Any]] = Field(default_factory=list)
+    building_id: Optional[int] = 1
+    facade_id: Optional[int] = None
+    image_ref: Optional[str] = None
+
+
+@router.post("/mizan/run", include_in_schema=False)
+def run_mizan_legacy(body: MizanLegacyStep, db: Session = Depends(get_db)):
+    """Legacy route (MIZAN merged into RIWAQ): measurement, severity and temporal change only."""
+    riwaq = orchestrator.riwaq
+    analysis = riwaq.analyze_damage({"detections": body.detections})
+    analyzed = analysis.get("analyzed_detections", [])
+    severities = [d.get("preliminary_severity") for d in analyzed]
+    critical = [d for d in analyzed if d.get("preliminary_severity") == CRITICAL_SEVERITY]
+    step = RiwaqStep(detections=body.detections, building_id=body.building_id, facade_id=body.facade_id, image_ref=body.image_ref)
+    return {
+        **_agent_block(riwaq, "severity+temporal"),
+        "deprecated_route": True,
+        "status": "Success",
+        "analyzed_detections": analyzed,
+        "aggregate_metrics": analysis.get("aggregate_metrics", {}),
+        "max_severity": max(severities, key=lambda s: SEVERITY_RANK.get(s, 0)) if severities else "None",
+        "is_critical": len(critical) > 0,
+        "critical_count": len(critical),
+        "severity_counts": {s: severities.count(s) for s in SEVERITY_RANK if s in severities},
+        "temporal_monitoring": _temporal(db, riwaq, step, analyzed),
+    }
+
+
+# ---------------------------------------------------------------- 5. ITQAN
 class ItqanStep(BaseModel):
     inspection_code: Optional[str] = None
     building_id: Optional[int] = 1
     facade_id: Optional[int] = None
-    gps_lat: Optional[float] = None
-    gps_lng: Optional[float] = None
     analyzed_detections: List[Dict[str, Any]] = Field(default_factory=list)
     recommendations: List[Dict[str, Any]] = Field(default_factory=list)
+    quality_analysis: Optional[Dict[str, Any]] = Field(None, description="RASD quality_analysis")
+    privacy: Optional[Dict[str, Any]] = Field(None, description="RASD privacy block")
+    scale_available: bool = False
 
 
 class ItqanReview(ItqanStep):
@@ -314,53 +421,26 @@ class ItqanReview(ItqanStep):
     faces_count: Optional[int] = 0
 
 
-def _context(db: Session, body: ItqanStep):
-    building = _building(db, body.building_id)
-    facade_name = "North Royal Courtyard Wall"
-    if body.facade_id:
-        facade = db.query(Facade).filter(Facade.id == body.facade_id).first()
-        if facade:
-            facade_name = facade.name
-    code = body.inspection_code or f"INSP-N8N-{uuid.uuid4().hex[:6].upper()}"
-    return building, facade_name, code
-
-
 @router.post("/itqan/run")
-def run_itqan(body: ItqanStep, db: Session = Depends(get_db)):
-    """إتْقان | ITQAN: facade schematic + GeoJSON damage map, then routes the result to specialist review."""
+def run_itqan(body: ItqanStep):
+    """إتْقان | ITQAN: quality assurance on the earlier stages, then routes the result to specialist review."""
     itqan = orchestrator.itqan
-    building, facade_name, code = _context(db, body)
-    building_code = building.code if building else "TURAIF-SALWA-01"
-
-    schematic = itqan.generate_facade_schematic(
-        building_code=building_code, facade_name=facade_name, detections=body.analyzed_detections
-    )
-    lat = body.gps_lat if body.gps_lat is not None else (building.lat if building else None)
-    lng = body.gps_lng if body.gps_lng is not None else (building.lng if building else None)
-    buildings = [{
-        "id": building.id, "code": building.code, "name_en": building.name_en, "name_ar": building.name_ar,
-        "lat": building.lat, "lng": building.lng, "district": building.district,
-        "current_condition": building.current_condition, "facades": [],
-    }] if building else []
-    mapping = itqan.build_map({
-        "buildings": buildings,
-        "inspections": [{
-            "id": None, "inspection_code": code, "gps_lat": lat, "gps_lng": lng,
-            "building_name": building.name_en if building else "At-Turaif",
-            "facade_name": facade_name, "status": "Specialist Review",
-            "created_at": datetime.now(timezone.utc).isoformat(),
-            "detections": body.analyzed_detections,
-        }],
+    code = body.inspection_code or f"INSP-N8N-{uuid.uuid4().hex[:6].upper()}"
+    qa = itqan.check_results({
+        "quality": body.quality_analysis,
+        "privacy": body.privacy,
+        "analyzed_detections": body.analyzed_detections,
+        "recommendations": body.recommendations,
+        "scale_available": body.scale_available,
     })
-
     return {
-        **_agent_block(itqan, 6, "mapping+review"),
+        **_agent_block(itqan, "qa+review"),
         "status": "Awaiting Specialist Review",
         "status_ar": "بانتظار اعتماد المختص",
         "inspection_code": code,
-        "facade_schematic": schematic,
-        "geojson": mapping.get("geojson"),
-        "geojson_features_count": mapping.get("features_count"),
+        "quality_assurance": {k: qa.get(k) for k in
+                              ("qa_status", "issues", "issues_count", "severe_regions", "requires_human_review",
+                               "result_state", "result_state_ar")},
         "approved_recommendations_pending": len(body.recommendations),
         "core_principle": "AI assists heritage specialists. It does not replace professional conservation judgment.",
     }
@@ -368,12 +448,12 @@ def run_itqan(body: ItqanStep, db: Session = Depends(get_db)):
 
 @router.post("/itqan/review")
 def run_itqan_review(body: ItqanReview, db: Session = Depends(get_db)):
-    """إتْقان | ITQAN: records the specialist decision and issues the unified PDF conservation report."""
+    """إتْقان | ITQAN: records the specialist decision and issues the final PDF report."""
     action = (body.action or "").strip().lower()
     if action not in REVIEW_ACTIONS:
         raise HTTPException(status_code=400, detail=f"action must be one of {sorted(REVIEW_ACTIONS)}")
     itqan = orchestrator.itqan
-    building, _facade_name, code = _context(db, body)
+    building, _facade_name, code = _context(db, body.building_id, body.facade_id, body.inspection_code)
 
     review = itqan.review({
         "inspection_id": None,
@@ -422,7 +502,7 @@ def run_itqan_review(body: ItqanReview, db: Session = Depends(get_db)):
     report_path = itqan.generate_report(payload, output_filename=f"Najdiyah_Conservation_Report_{code}.pdf")
 
     return {
-        **_agent_block(itqan, 6, "review+report"),
+        **_agent_block(itqan, "review+report"),
         "status": new_status,
         "decision": action,
         "reviewer": body.reviewer_name,

@@ -62,19 +62,18 @@ def create_synthetic_heritage_test_image(add_face=True, blur=False, overexposed=
 
 
 def test_audit_agent_identities_and_topology():
-    """Verify Master Orchestrator and all 6 agent identities and configurations"""
+    """Verify NAWA and all 5 agent identities and configurations"""
     topo = najdiyah_orchestrator.get_network_topology()
-    assert topo["orchestrator"]["full_identity"] == "نَواة | NAJDIYAH CORE"
-    assert len(topo["agents"]) == 6
-    assert topo["agents_count"] == 6
+    assert topo["orchestrator"]["full_identity"] == "نَواة | NAWA"
+    assert len(topo["agents"]) == 5
+    assert topo["agents_count"] == 5
 
     expected_agents = [
-        ("رَصْد", "RASD", {"intake", "quality"}),
-        ("سِتْر", "SITR", None),
+        ("نَواة", "NAWA", {"routing", "stages", "assembly"}),
+        ("رَصْد", "RASD", {"intake", "quality", "privacy"}),
         ("بَصيرة", "BASEERAH", None),
-        ("مِيزان", "MIZAN", {"severity", "temporal"}),
-        ("رِواق", "RIWAQ", None),
-        ("إتْقان", "ITQAN", {"review", "mapping", "report"})
+        ("رِواق", "RIWAQ", {"severity", "temporal", "knowledge", "mapping"}),
+        ("إتْقان", "ITQAN", {"qa", "review", "report"})
     ]
     for idx, (ar, en, caps) in enumerate(expected_agents):
         agent = topo["agents"][idx]
@@ -87,7 +86,7 @@ def test_audit_agent_identities_and_topology():
 
 
 def test_audit_full_e2e_real_processing(tmp_path):
-    """Verify that an actual photographic matrix executes through the six-agent pipeline"""
+    """Verify that an actual photographic matrix executes through the five-agent pipeline"""
     db = SessionLocal()
     try:
         # Create genuine image
@@ -113,7 +112,7 @@ def test_audit_full_e2e_real_processing(tmp_path):
         db.add(inspection)
         db.commit()
 
-        # Steps 1-7: Run full pipeline via Orchestrator (نَواة | NAJDIYAH CORE)
+        # Steps 1-7: Run full pipeline via Orchestrator (نَواة | NAWA)
         orch = MasterOrchestrator()
         result = orch.run_pipeline(inspection.id, db)
 
@@ -123,9 +122,19 @@ def test_audit_full_e2e_real_processing(tmp_path):
         assert result["detections_count"] >= 1
         assert result["recommendations_count"] >= 1
         assert len(result["pipeline_log"]) >= 6
-        six_agents = {"RASD", "SITR", "BASEERAH", "MIZAN", "RIWAQ", "ITQAN"}
-        assert {step["agent_en"] for step in result["pipeline_log"]} <= six_agents
-        assert all(1 <= step["agent_id"] <= 6 for step in result["pipeline_log"])
+        five_agents = {"NAWA", "RASD", "BASEERAH", "RIWAQ", "ITQAN"}
+        assert {step["agent_en"] for step in result["pipeline_log"]} == five_agents
+        assert all(1 <= step["agent_id"] <= 5 for step in result["pipeline_log"])
+        # Data moves through the stages in order: NAWA -> RASD -> BASEERAH -> RIWAQ -> ITQAN
+        first_seen = []
+        for step in result["pipeline_log"]:
+            if step["agent_en"] not in first_seen:
+                first_seen.append(step["agent_en"])
+        assert first_seen == ["NAWA", "RASD", "BASEERAH", "RIWAQ", "ITQAN"]
+        assert [st["agent_en"] for st in result["stages"]] == first_seen
+        assert [st["status"] for st in result["stages"]][:4] == ["completed"] * 4
+        assert result["stages"][4]["status"] in {"completed", "needs_review"}
+        assert result["quality_assurance"]["result_state"] == "automated"
 
         # Verify DB Records
         db_insp = db.query(Inspection).filter(Inspection.id == inspection.id).first()
@@ -134,7 +143,7 @@ def test_audit_full_e2e_real_processing(tmp_path):
         assert db_insp.quality_score >= 50.0
         assert db_insp.quality_classification in ["Good", "Acceptable", "Excellent"]
 
-        # Verify Detections (بَصيرة | BASEERAH and مِيزان | MIZAN)
+        # Verify Detections (بَصيرة | BASEERAH and رِواق | RIWAQ)
         dets = db.query(DamageDetection).filter(DamageDetection.inspection_id == inspection.id).all()
         assert len(dets) >= 1
         for d in dets:

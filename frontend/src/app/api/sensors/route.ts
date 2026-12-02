@@ -128,7 +128,9 @@ const REGISTERED_SENSORS: SensorTelemetry[] = [
 
 export async function GET(req: NextRequest) {
   return NextResponse.json({
-    status: 'Operational',
+    status: 'DEMO',
+    is_demo: true,
+    note_integration: 'DEMO reference definitions only — no field sensor is connected. Real readings are imported on /sensors (CSV / JSON) or polled from a gateway URL the specialist configures.',
     gateway_name: 'NAJDIYAH Structural Health Monitoring Gateway (IoT Module)',
     gateway_name_ar: 'بوابة نَجْدِيّة لاستقبال مستشعرات السلامة الإنشائية (IoT)',
     note_ar: 'جميع بيانات هذه الوحدة موسومة بوضوح كبيانات محاكاة ومعايرة هندسية تجريبية لحين ربط الشبكة الميدانية الرسمية مع هيئة تطوير بوابة الدرعية.',
@@ -139,16 +141,19 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  // Readings are stored in the browser (IndexedDB) of the specialist; this static endpoint does not
+  // persist anything, so it says so instead of pretending to queue the data.
   try {
-    const body = await req.json();
-    return NextResponse.json({
-      status: 'Accepted',
-      message: 'Sensor telemetry ingested successfully into queue',
-      ingested_data: body,
-      timestamp: new Date().toISOString()
-    });
-  } catch (err: any) {
+    await req.json();
+  } catch {
     return NextResponse.json({ error: 'Invalid JSON payload' }, { status: 400 });
   }
+  return NextResponse.json(
+    {
+      status: 'Not stored',
+      message: 'This deployment has no server-side sensor store. Import readings on /sensors (CSV/JSON) or expose them on a gateway URL that /sensors polls.',
+      expected_schema: [{ sensor_code: 'MST-01', ts: '2026-12-03T10:00:00Z', value: 52.4 }]
+    },
+    { status: 501 }
+  );
 }
-

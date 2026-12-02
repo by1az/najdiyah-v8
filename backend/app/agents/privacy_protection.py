@@ -8,18 +8,18 @@ from ..config import PROCESSED_DIR
 
 class PrivacyProtectionAgent(BaseAgent):
     """
-    AGENT 2: سِتْر | SITR
-    Privacy Protection Agent | وكيل حماية الخصوصية
+    Capability module of AGENT 1: رَصْد | RASD (see rasd.py), formerly the separate SITR agent
+    Privacy Protection Module | وحدة حماية الخصوصية
     Detects human faces locally using multi-angle deep learning (MediaPipe BlazeFace)
     with Haar Cascade fallback, and applies selective Gaussian blurring and pixelation
     to strictly protect personal privacy before downstream processing, preserving historic masonry.
     """
     def __init__(self):
         super().__init__(
-            arabic_name="سِتْر",
-            english_name="SITR",
-            technical_role="Privacy Protection Agent",
-            arabic_role="وكيل حماية الخصوصية",
+            arabic_name="رَصْد",
+            english_name="RASD",
+            technical_role="Privacy Protection Module",
+            arabic_role="وحدة حماية الخصوصية",
             description="Protects individual privacy via multi-angle deep face detection (MediaPipe/Cascade) and verified selective anonymization before analysis.",
             icon_name="ShieldCheck"
         )
@@ -214,7 +214,3 @@ class PrivacyProtectionAgent(BaseAgent):
                 "privacy_image_path": image_path,
                 "privacy_verified": False
             }
-
-
-# Six-agent network name for this agent (see app/agents/__init__.py)
-SitrAgent = PrivacyProtectionAgent

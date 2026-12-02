@@ -1,0 +1,9 @@
+data/images/train/صور التلف في البيوت الطينية -1/صورة1.jpg
+data/images/train/صور التلف في البيوت الطينية -1/صورة2.png
+data/images/train/صور التلف في البيوت الطينية -1/صورة3.png
+data/images/train/صور التلف في البيوت الطينية -1/صورة4.png
+data/images/train/صور التلف في البيوت الطينية -1/صورة5.png
+data/images/train/صور التلف في البيوت الطينية -1/صورة6.png
+data/images/train/صور التلف في البيوت الطينية -1/صورة7.png
+data/images/train/صور التلف في البيوت الطينية -1/صورة8.png
+data/images/train/صور التلف في البيوت الطينية -1/صورة9.png

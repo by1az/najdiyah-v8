@@ -2,9 +2,10 @@
 (function () {
   const AR_RE = /[؀-ۿ]/, LA_RE = /[A-Za-z]/;
   const lang = () => (document.documentElement.lang === "en" ? "en" : "ar");
-  const ROBOT = { 1: "clay", 2: "clay", 3: "palm", 4: "palm", 5: "brown", 6: "brown" };
-  const SWAP = [[/Agents Registered 9\/9/g, "Agents Registered 6/6"], [/^9\/9$/g, "6/6"], [/9\/9 Agents Registered/g, "6/6 Agents Registered"], [/Coordinating 9 Specialized Agents/g, "Coordinating 6 Specialized Agents"],
-    [/Nine specialized/g, "Six specialized"], [/all 9 specialized/g, "all 6 specialized"], [/9 وكلاء/g, "6 وكلاء"], [/الوكلاء التسعة/g, "الوكلاء الستة"], [/التسعة/g, "الستة"], [/تسعة وكلاء/g, "ستة وكلاء"]];
+  const ROBOT = { 2: "clay", 3: "palm", 4: "brown", 5: "brown" };  // stage number -> robot (NAWA, stage 1, uses robot_core)
+  // Safety net for any stale text that still carries an old agent count: the network has five agents.
+  const SWAP = [[/Agents Registered (9\/9|6\/6)/g, "Agents Registered 5/5"], [/^(9\/9|6\/6)$/g, "5/5"], [/(9\/9|6\/6) Agents Registered/g, "5/5 Agents Registered"], [/Coordinating (9|6) Specialized Agents/g, "Coordinating 4 Specialist Agents"],
+    [/(Nine|Six) specialized/g, "Five"], [/all (9|6) specialized/g, "all 5"], [/(9|6) وكلاء/g, "5 وكلاء"], [/الوكلاء (التسعة|الستة)/g, "الوكلاء الخمسة"], [/(تسعة|ستة) وكلاء/g, "خمسة وكلاء"]];
 
   // ── 1. one language only ──────────────────────────────────────────
   const SEP = /^[\s|•&\/\-—:,·]+|[\s|•&\/\-—:,·]+$/g;
@@ -32,6 +33,7 @@
   function purify() {
     const L = lang(), dict = window.NJ_AR || {};
     for (const o of document.querySelectorAll("option")) {
+      if (o.closest("[data-nj-keep]")) continue; // bilingual components render their own language
       const cur = o.textContent;
       if (o.dataset.njOut !== cur) o.dataset.njOrig = cur;
       const base = o.dataset.njOrig.trim(); let v = base;
@@ -45,7 +47,7 @@
     let n;
     while ((n = w.nextNode())) {
       const p = n.parentElement;
-      if (!p || p.closest("script,style,#nj-rafiq,#nj-steps,textarea,option")) continue;
+      if (!p || p.closest("script,style,#nj-rafiq,#nj-steps,textarea,option,[data-nj-keep]")) continue;
       if (p.closest(".font-mono") && !(L === "ar" && dict[n.nodeValue.trim()] !== undefined) && !SWAP.some(([a]) => a.test(n.nodeValue))) continue;
       if (LAST.get(n) !== n.nodeValue) ORIG.set(n, n.nodeValue);
       const base = ORIG.get(n), out = convert(base, L, dict);
@@ -70,14 +72,14 @@
   }
   // React-safe: never add/remove nodes inside React trees; only set styles/attributes
   function robots() {
-    const isLab = (e) => e.children.length === 0 && /^(Agent|الوكيل)\s*[1-6]$/.test(e.textContent.trim());
+    const isLab = (e) => e.children.length === 0 && /^(Agent|الوكيل|Stage|المرحلة)\s*[2-5]$/.test(e.textContent.trim());
     for (const lab of [...document.querySelectorAll("main span, main div, main p")].filter(isLab)) {
       const k = +lab.textContent.trim().slice(-1);
       let card = lab;
       while (card.parentElement && card.parentElement.closest("main") && [...card.parentElement.querySelectorAll("*")].filter(isLab).length === 1) card = card.parentElement;
       const svg = [...card.querySelectorAll("svg")].find((s) => { const r = s.getBoundingClientRect(); return r.width > 14 && r.width < 60 && !s.closest("a,button") && !s.parentElement.contains(lab); });
-      const NC = { 1: "#B5652F", 2: "#B5652F", 3: "#4C7A5C", 4: "#4C7A5C", 5: "#8A6A45", 6: "#8A6A45" };
-      const NAMES = /^(رصد|ستر|بصيرة|ميزان|رواق|إتقان|اتقان|RASD|SITR|BASEERAH|MIZAN|RIWAQ|ITQAN)$/;
+      const NC = { 2: "#B5652F", 3: "#4C7A5C", 4: "#8A6A45", 5: "#8A6A45" };
+      const NAMES = /^(رصد|بصيرة|رواق|دليل|إتقان|اتقان|RASD|BASEERAH|RIWAQ|DALEEL|ITQAN)$/;
       for (const el of card.querySelectorAll("span,h3,h4,p,div")) {
         if (el.children.length || !NAMES.test(el.textContent.replace(/[\u064B-\u0652\s]/g, ""))) continue;
         Object.assign(el.style, { fontSize: "26px", lineHeight: "1.3", fontWeight: "700", color: NC[k],
@@ -92,7 +94,7 @@
       Object.assign(box.style, { width: "54px", height: "54px", minWidth: "54px", borderRadius: "50%", border: "0", padding: "0",
         background: "url(/__theme/robotc_" + ROBOT[k] + ".png) center/cover no-repeat", boxShadow: "0 4px 12px -4px rgba(31,59,46,.5)" });
     }
-    const core = [...document.querySelectorAll("main h3, main h4, main div, main span")].find((e) => e.children.length === 0 && /CORE|نواة|نَواة/.test(e.textContent) && e.closest("[class*='bg-najdi-dark']"));
+    const core = [...document.querySelectorAll("main h3, main h4, main div, main span")].find((e) => e.children.length === 0 && /NAWA|نواة|نَواة/.test(e.textContent) && e.closest("[class*='bg-najdi-dark']"));
     if (core) { const host = core.closest("[class*='bg-najdi-dark']"); if (host) host.dataset.njCore = "1"; }
   }
 
@@ -124,8 +126,11 @@
                  en: ["Step 3: Review", "Check each defect's class and severity, adjust if needed, then approve the plan.", [["Next: report", "/reports"]]] },
     "/reports": { ar: ["الخطوة 4: التقرير", "نزّل التقرير الرسمي بصيغة PDF لأي فحص.", [["ابدأ فحصاً جديداً", "/inspect"]]],
                   en: ["Step 4: Report", "Download the official PDF report for any inspection.", [["New inspection", "/inspect"]]] },
-    "/network": { ar: ["منظومة الوكلاء", "نواة نجديّة تستدعي الوكلاء الستة بالترتيب، ويسلّم كل وكيل نتيجته للتالي.", [["جرّب المسار كاملاً", "/inspect"]]],
-                  en: ["The agents", "Najdiyah Core calls the six agents in order; each hands its result to the next.", [["Try the full flow", "/inspect"]]] },
+    "/network": { ar: ["منظومة الوكلاء", "خمسة وكلاء: نواة تنسق رصد وبصيرة ورواق ودليل بالترتيب، ويسلّم كل وكيل نتيجته للتالي.", [["جرّب المسار كاملاً", "/inspect"]]],
+                  en: ["The agents", "Five agents: NAWA runs RASD, BASEERAH, RIWAQ and DALEEL in order; each hands its result to the next.", [["Try the full flow", "/inspect"]]] },
+    "/vision": { ar: ["النظارة الذكية", "وجّه الكاميرا نحو الجدار وابدأ المسح؛ النتائج من محرك التحليل الفعلي وتُحفظ في سجل المبنى عند الالتقاط.", [["التوأم الرقمي", "/digital-twin"]]], en: ["NAJDIYAH VISION", "Point the camera at a wall and scan; results come from the real analysis engine and are saved to the building record on capture.", [["Digital twin", "/digital-twin"]]] },
+    "/digital-twin": { ar: ["التوأم الرقمي", "النموذج مرتبط بفحوصات المبنى وصورها الأصلية؛ فعّل الطبقات واضغط على أي ضرر لبطاقته.", []], en: ["Digital twin", "Linked to the building's inspections and original photos; toggle layers and click any damage for its card.", []] },
+    "/ndt": { ar: ["الفحص غير الإتلافي", "استيراد بيانات الأجهزة المتخصصة (حراري، LiDAR، GPR، موجات فوق صوتية، استشعار عن بعد) وربطها بالمبنى.", []], en: ["NDT & remote sensing", "Import data from specialist devices and link it to the building.", []] },
     "/test-lab": { ar: ["معمل التحليل الفوري", "ارفع صورة أي جدار طيني وشاهد الأضرار تُكتشف خلال ثوانٍ.", []], en: ["Instant lab", "Upload any mud-wall photo and watch the damage being detected in seconds.", []] },
     "/map": { ar: ["خريطة التلف", "كل نقطة معلم أو موقع ضرر، اضغطها لترى بياناتها.", []], en: ["Damage map", "Each pin is a monument or a defect; click it for details.", []] },
     "/buildings": { ar: ["سجل المباني", "اختر معلماً لترى واجهاته وتبدأ فحصه.", [["ابدأ فحصاً", "/inspect"]]], en: ["Buildings", "Pick a monument to see its walls and start an inspection.", [["Start", "/inspect"]]] },
@@ -135,16 +140,15 @@
     "/knowledge": { ar: ["قاعدة المعرفة", "ابحث في أدلة الترميم المعتمدة.", []], en: ["Knowledge base", "Search the approved conservation guides.", []] },
   };
   const AG = {
-    rasd: ["robotc_clay.png", "رصد", "RASD", "يتحقق من جودة الصورة", "Checks photo quality", "#B5652F"],
-    sitr: ["robotc_clay.png", "ستر", "SITR", "يطمس الوجوه", "Blurs faces", "#B5652F"],
+    rasd: ["robotc_clay.png", "رصد", "RASD", "يتحقق من الصورة ويطمس الوجوه", "Checks the photo, blurs faces", "#B5652F"],
     baseerah: ["robotc_palm.png", "بصيرة", "BASEERAH", "يكتشف الأضرار", "Detects damage", "#4C7A5C"],
-    mizan: ["robotc_palm.png", "ميزان", "MIZAN", "يقدّر الخطورة والتطور", "Rates severity & change", "#4C7A5C"],
-    riwaq: ["robotc_brown.png", "رواق", "RIWAQ", "يقترح المعالجة", "Suggests treatment", "#8A6A45"],
-    itqan: ["robotc_brown.png", "إتقان", "ITQAN", "المراجعة والتقرير والخرائط", "Review, report & maps", "#8A6A45"],
-    core: ["robot_core.png", "نواة نجديّة", "Najdiyah Core", "ينسق الوكلاء", "Coordinates the agents", "#D6A24E"],
+    riwaq: ["robotc_brown.png", "رواق", "RIWAQ", "يقيس الخطورة ويقترح المعالجة", "Measures severity, suggests treatment", "#8A6A45"],
+    daleel: ["robotc_brown.png", "دليل", "DALEEL", "يربط النتائج بالموقع والتوأم والسجل الزمني", "Links results to place, twin & time", "#8A6A45"],
+    core: ["robot_core.png", "نواة", "NAWA", "ينسق الوكلاء", "Coordinates the agents", "#D6A24E"],
   };
-  const PAGE_AG = { "/": ["core"], "/inspect": ["rasd", "sitr"], "/analysis": ["baseerah", "mizan"], "/test-lab": ["baseerah", "mizan"],
-    "/review": ["itqan"], "/reports": ["itqan"], "/map": ["itqan"], "/monitoring": ["mizan"], "/sensors": ["mizan"],
+  const PAGE_AG = { "/": ["core"], "/inspect": ["rasd"], "/analysis": ["baseerah", "riwaq"], "/test-lab": ["baseerah", "riwaq"],
+    "/review": ["core"], "/reports": ["core"], "/map": ["daleel"], "/monitoring": ["daleel"], "/sensors": ["rasd", "daleel"],
+    "/vision": ["rasd", "baseerah"], "/digital-twin": ["daleel"], "/ndt": ["rasd", "riwaq"],
     "/conservation": ["riwaq"], "/knowledge": ["riwaq"], "/network": ["core"], "/buildings": ["rasd"] };
   function rafiq() {
     let box = document.getElementById("nj-rafiq");
@@ -180,8 +184,8 @@
   // ── 5. simplified, grouped side menu ─────────────────────────────
   const MENU = [
     ["ابدأ من هنا", "Start", [["/home", "FaHome", "الرئيسية", "Home"], ["/?app=1", "FaGauge", "لوحة التحكم", "Dashboard"]]],
-    ["خطوات الفحص", "Inspection flow", [["/inspect", "1", "التقاط الصورة", "Capture"], ["/analysis", "2", "تحليل الأضرار", "Analysis"], ["/review", "3", "مراجعة المختص", "Review"], ["/reports", "4", "التقارير", "Reports"]]],
-    ["المتابعة", "Monitoring", [["/map", "", "خريطة التلف", "Damage map"], ["/monitoring", "", "المراقبة الزمنية", "Over time"], ["/sensors", "", "المستشعرات", "Sensors"], ["/conservation", "", "توصيات الترميم", "Conservation"]]],
+    ["خطوات الفحص", "Inspection flow", [["/inspect", "1", "التقاط الصورة", "Capture"], ["/vision", "", "النظارة الذكية", "Smart glasses"], ["/analysis", "2", "تحليل الأضرار", "Analysis"], ["/review", "3", "مراجعة المختص", "Review"], ["/reports", "4", "التقارير", "Reports"]]],
+    ["المتابعة", "Monitoring", [["/map", "", "خريطة التلف", "Damage map"], ["/digital-twin", "", "التوأم الرقمي", "Digital twin"], ["/monitoring", "", "المراقبة الزمنية", "Over time"], ["/sensors", "", "المستشعرات", "Sensors"], ["/ndt", "", "الفحص غير الإتلافي", "NDT"], ["/conservation", "", "توصيات الترميم", "Conservation"]]],
     ["المنصة", "Platform", [["/network", "", "الوكلاء", "Agents"], ["/buildings", "", "المباني", "Buildings"], ["/knowledge", "", "قاعدة المعرفة", "Knowledge"], ["/test-lab", "", "التحليل الفوري", "Instant lab"]]],
     ["الإدارة", "Admin", [["/users", "", "المستخدمون", "Users"], ["/settings", "", "الإعدادات", "Settings"]]],
   ];
@@ -200,8 +204,8 @@
   // ── 6. top tabs: logical groups with dropdowns ───────────────────
   const NAV = [
     ["/home", "الرئيسية", "Home"],
-    ["الفحص", "Inspection", [["/inspect", "التقاط الصورة", "Capture"], ["/analysis", "نتائج التحليل", "Analysis results"], ["/review", "مراجعة المختص", "Specialist review"], ["/reports", "التقارير", "Reports"], ["/test-lab", "تحليل فوري لصورة", "Instant analysis"]]],
-    ["المتابعة", "Monitoring", [["/map", "خريطة الأضرار", "Damage map"], ["/monitoring", "تطور الضرر عبر الزمن", "Change over time"], ["/sensors", "المستشعرات", "Sensors"]]],
+    ["الفحص", "Inspection", [["/inspect", "التقاط الصورة", "Capture"], ["/vision", "النظارة الذكية", "NAJDIYAH VISION"], ["/analysis", "نتائج التحليل", "Analysis results"], ["/review", "مراجعة المختص", "Specialist review"], ["/reports", "التقارير", "Reports"], ["/test-lab", "تحليل فوري لصورة", "Instant analysis"]]],
+    ["المتابعة", "Monitoring", [["/map", "خريطة الأضرار", "Damage map"], ["/digital-twin", "التوأم الرقمي", "Digital twin"], ["/monitoring", "تطور الضرر عبر الزمن", "Change over time"], ["/sensors", "المستشعرات", "Sensors"], ["/ndt", "الفحص غير الإتلافي", "NDT & remote sensing"]]],
     ["الترميم", "Conservation", [["/conservation", "توصيات الترميم", "Recommendations"], ["/knowledge", "مراجع الترميم", "References"]]],
     ["/buildings", "المعالم", "Monuments"],
     ["الإدارة", "Admin", [["/?app=1", "لوحة المؤشرات", "Dashboard"], ["/users", "المستخدمون والصلاحيات", "Users & roles"], ["/settings", "الإعدادات", "Settings"]]],
@@ -251,7 +255,7 @@
   }
   const TITLES = { "/inspect": ["التقاط صورة الجدار", "Capture a wall photo"], "/analysis": ["نتائج التحليل", "Analysis results"], "/review": ["مراجعة المختص واعتماد النتائج", "Specialist review"],
     "/reports": ["التقارير", "Reports"], "/map": ["خريطة الأضرار", "Damage map"], "/network": ["الوكلاء", "The agents"], "/buildings": ["المعالم", "Monuments"],
-    "/monitoring": ["تطور الضرر عبر الزمن", "Change over time"], "/sensors": ["المستشعرات", "Sensors"], "/conservation": ["توصيات الترميم", "Conservation"], "/knowledge": ["مراجع الترميم", "Conservation references"] };
+    "/monitoring": ["تطور الضرر عبر الزمن", "Change over time"], "/sensors": ["المستشعرات", "Sensors"], "/vision": ["النظارة الذكية", "NAJDIYAH VISION"], "/digital-twin": ["التوأم الرقمي", "Digital twin"], "/ndt": ["الفحص غير الإتلافي", "NDT & remote sensing"], "/conservation": ["توصيات الترميم", "Conservation"], "/knowledge": ["مراجع الترميم", "Conservation references"] };
   function titles() {
     const t = TITLES["/" + (location.pathname.split("/")[1] || "")]; const h = document.querySelector("main h1"); if (!t || !h) return;
     const want = t[lang() === "ar" ? 0 : 1];
@@ -262,7 +266,7 @@
   const norm = (t) => t.replace(/[\u064B-\u0652\u0640]/g, "").replace(/[()\s]+/g, " ").trim();
   function dedupe() {
     for (const h of document.querySelectorAll("[data-nj-dup]")) { h.style.display = ""; delete h.dataset.njDup; }
-    const leaves = [...document.querySelectorAll("main *")].filter((e) => e.children.length === 0 && e.textContent.trim() && !e.closest("option,script,style"));
+    const leaves = [...document.querySelectorAll("main *")].filter((e) => e.children.length === 0 && e.textContent.trim() && !e.closest("option,script,style,[data-nj-keep]"));
     for (const e of leaves) {
       const t = norm(e.textContent); if (t.length < 2) continue;
       let prev = e.previousElementSibling;
@@ -280,9 +284,12 @@
     }
   }
   function placeholders() { if (lang() !== "ar") return; const dict = window.NJ_AR || {}; for (const i of document.querySelectorAll("input[placeholder],textarea[placeholder]")) { const p = i.getAttribute("placeholder"); if (dict[p] !== undefined && i.dataset.njPh !== p) { i.setAttribute("placeholder", dict[p]); i.dataset.njPh = dict[p]; } } }
-  function apply() { try { purify(); placeholders(); dedupe(); hideSections(); robots(); rafiq(); topTabs(); steps2(); titles(); } catch (e) { console.warn("nj theme", e); } }
+  // React must hydrate the server HTML before the theme rewrites any text, otherwise React throws a
+  // hydration mismatch (#418/#423/#425) and re-renders the whole page. LanguageProvider sets the flag.
+  function apply() { if (!window.__NJ_HYDRATED) return; try { purify(); placeholders(); dedupe(); hideSections(); robots(); rafiq(); topTabs(); steps2(); titles(); } catch (e) { console.warn("nj theme", e); } }
   let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(apply, 120); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["lang"] });
   document.addEventListener("DOMContentLoaded", apply); setTimeout(apply, 700);
+  window.addEventListener("nj-hydrated", apply);
 })();
 
 // ── map tiles: CARTO now requires an API key, swap tiles to OpenStreetMap ──

@@ -32,13 +32,19 @@ class ImageQualityAgent(BaseAgent):
         detected_problems: List[str] = []
         score = 100.0
 
-        # 1. Resolution Check
-        if width < 640 or height < 480:
-            score -= 30.0
-            detected_problems.append(f"Low resolution: {width}x{height} (minimum required: 640x480)")
+        # 1. Resolution & Macro Detail Check
+        min_dim = min(width, height)
+        is_macro_detail = min_dim >= 64 and (width < 640 or height < 480)
+
+        if min_dim < 64:
+            score -= 60.0
+            detected_problems.append(f"أبعاد الصورة منخفضة جداً: {width}x{height} (الحد الأدنى 64 بكسل)")
+        elif is_macro_detail:
+            score -= 5.0
+            detected_problems.append(f"لقطة تفصيلية مقربة (Macro Detail Crop: {width}x{height}) صالحة للتحليل الموضعي")
         elif width < 1024 or height < 768:
-            score -= 10.0
-            detected_problems.append(f"Sub-optimal resolution: {width}x{height} (recommended: >= 1024x768)")
+            score -= 5.0
+            detected_problems.append(f"دقة مقبولة: {width}x{height} (يُفضل >= 1024x768 للواجهات الكاملة)")
 
         # 2. Blur Analysis via Laplacian Variance
         laplacian_var = float(cv2.Laplacian(gray, cv2.CV_64F).var())
@@ -85,15 +91,15 @@ class ImageQualityAgent(BaseAgent):
         final_score = max(0.0, min(100.0, score))
 
         # Classification
-        if final_score >= 80.0:
+        if final_score >= 75.0:
             classification = "Excellent"
-            recommendation = "Image is optimal for automated computer vision damage inspection."
+            recommendation = "لقطة تفصيلية مقربة ممتازة لكشف التلف الموضعي وتحديد خصائص المادة الطينية." if is_macro_detail else "Image is optimal for automated computer vision damage inspection."
             suitable = True
-        elif final_score >= 60.0:
+        elif final_score >= 50.0 or (is_macro_detail and final_score >= 35.0):
             classification = "Acceptable"
-            recommendation = "Image is suitable for preliminary inspection, though some subtle micro-cracks may require specialist review."
+            recommendation = "لقطة تفصيلية مقربة صالحة للتحليل الموضعي المباشر." if is_macro_detail else "Image is suitable for preliminary inspection, though some subtle micro-cracks may require specialist review."
             suitable = True
-        elif final_score >= 40.0:
+        elif final_score >= 30.0:
             classification = "Poor"
             recommendation = "Photograph has significant optical defects. Retaking under diffused daylight is recommended."
             suitable = False

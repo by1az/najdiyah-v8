@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { api } from '../../lib/api';
 import { Building, Inspection } from '../../types';
 import { Badge } from '../../components/Badge';
+import { TemporalTimeline } from '../../components/TemporalTimeline';
+import { useLanguage } from '../../lib/LanguageContext';
 import {
   History,
   TrendingUp,
@@ -23,6 +25,7 @@ export default function HistoricalMonitoringPage() {
   const [selectedBuildingId, setSelectedBuildingId] = useState<number | ''>('');
   const [inspections, setInspections] = useState<Inspection[]>([]);
   const [loading, setLoading] = useState(true);
+  const { isRTL } = useLanguage();
 
   useEffect(() => {
     async function loadData() {
@@ -31,8 +34,10 @@ export default function HistoricalMonitoringPage() {
         const bList = await api.getBuildings();
         setBuildings(bList);
         if (bList.length > 0) {
-          setSelectedBuildingId(bList[0].id);
-          const iList = await api.getInspections(undefined, bList[0].id);
+          const q = Number(new URLSearchParams(window.location.search).get('building'));
+          const first = bList.find((b) => b.id === q) || bList[0];
+          setSelectedBuildingId(first.id);
+          const iList = await api.getInspections(undefined, first.id);
           setInspections(iList);
         }
       } catch (err) {
@@ -77,7 +82,7 @@ export default function HistoricalMonitoringPage() {
           <div className="flex items-center gap-2">
             <History className="w-5 h-5 text-najdi-green" />
             <h1 className="text-xl font-bold text-najdi-dark">
-              مِيزان | MIZAN — المتابعة الزمنية (Temporal Monitoring)
+              دَليل | DALEEL — المتابعة الزمنية (Temporal Monitoring)
             </h1>
           </div>
           <p className="text-xs text-najdi-muted mt-1">
@@ -101,6 +106,8 @@ export default function HistoricalMonitoringPage() {
           </select>
         </div>
       </div>
+
+      {typeof selectedBuildingId === 'number' && <TemporalTimeline buildingId={selectedBuildingId} isRTL={isRTL} />}
 
       {/* Temporal Comparison Metrics Summary */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -243,7 +250,7 @@ export default function HistoricalMonitoringPage() {
         <div className="p-4 bg-amber-50/70 border border-amber-300 rounded-lg text-xs text-amber-950 space-y-1">
           <span className="font-bold block flex items-center gap-1.5 text-amber-900">
             <AlertTriangle className="w-4 h-4 text-amber-700" />
-            <span>تقييم مِيزان للتغير الزمني:</span>
+            <span>تقييم رِواق للتغير الزمني:</span>
           </span>
           <p>
             {hasHistory

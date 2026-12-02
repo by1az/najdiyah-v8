@@ -73,7 +73,7 @@ def submit_specialist_review(
                     bbox=json.dumps(c.get("bbox", [50, 50, 100, 100])) if isinstance(c.get("bbox"), list) else c.get("bbox", "[50, 50, 100, 100]"),
                     mask_path=insp.detections[0].mask_path if insp.detections else None,
                     affected_area_percentage=c.get("affected_area_percentage", 1.0),
-                    estimated_crack_length_cm=c.get("estimated_crack_length_cm", 25.0),
+                    estimated_crack_length_cm=c.get("estimated_crack_length_cm"),  # only when the specialist measured it
                     preliminary_severity=c.get("preliminary_severity", "Moderate"),
                     is_uncertain=False,
                     specialist_corrected=True,

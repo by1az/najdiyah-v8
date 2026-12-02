@@ -1,0 +1,17 @@
+# NAJDIYAH Heritage Damage Detection Dataset (8 Classes)
+# Target: Earthen & Mudbrick Vernacular Heritage (At-Turaif, Diriyah UNESCO #1329)
+path: C:/Users/sdfra/Desktop/byader/najdiyah-8/NAJDIYAH_DATASET
+train: images/train
+val: images/val
+test: images/val
+
+nc: 8
+names:
+  0: Cracks
+  1: Plaster_Peeling
+  2: Moisture_Damage
+  3: Mud_Erosion
+  4: Material_Loss
+  5: Surface_Deterioration
+  6: Salt_Efflorescence
+  7: Base_Erosion

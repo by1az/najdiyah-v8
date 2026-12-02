@@ -25,9 +25,10 @@ echo   المنصة تعمل الآن بالكامل على الرابط الم�
 echo   http://localhost:3000
 echo.
 echo   الروابط المتاحة عبر الرابط الموحد:
-echo   - لوحة التحكم والواجهة:       http://localhost:3000
-echo   - التوأم الرقمي وخريطة التلف: http://localhost:3000/analysis
-echo   - توثيق الـ API (Swagger UI):  http://localhost:3000/docs
-echo   - حالة النظام (Health Check):  http://localhost:3000/health
+echo   - لوحة التحكم والواجهة:               http://localhost:3000
+echo   - استوديو التوأم الرقمي ثلاثي الأبعاد: http://localhost:3000/digital-twin
+echo   - تحليل التلف وخريطة التلف المدمجة:   http://localhost:3000/analysis
+echo   - توثيق الـ API (Swagger UI):          http://localhost:3000/docs
+echo   - حالة النظام (Health Check):          http://localhost:3000/health
 echo ======================================================================
 pause

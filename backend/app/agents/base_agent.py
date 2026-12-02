@@ -116,7 +116,7 @@ class CompositeAgent(BaseAgent):
     Each capability module is an existing BaseAgent implementation (for example the
     image quality gate inside رَصْد | RASD). The composite agent delegates the actual
     computation to the module unchanged and keeps one execution state for the agent
-    as a whole, so the network topology reports six agents with live status.
+    as a whole, so the network topology reports five agents with live status.
     """
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

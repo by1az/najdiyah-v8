@@ -14,9 +14,20 @@ import {
   AlertTriangle,
   HelpCircle,
   ShieldCheck,
-  MousePointer
+  MousePointer,
+  Info
 } from 'lucide-react';
 import { DamageDetection } from '../types';
+import {
+  getDamageClass,
+  getDamageColor,
+  getDamageColorRgba,
+  getSeverityColor,
+  DAMAGE_CLASSES_LIST,
+  SEVERITY_COLORS
+} from '../lib/damageColors';
+
+export { getSeverityColor, SEVERITY_COLORS as UNIFIED_COLORS };
 
 export interface Unified2DDamageMapProps {
   imageSrc: string;
@@ -30,62 +41,6 @@ export interface Unified2DDamageMapProps {
   isRTL?: boolean;
   className?: string;
   showControls?: boolean;
-}
-
-// Unified Color Palette (المفتاح اللوني الموحد)
-export const UNIFIED_COLORS = {
-  critical: {
-    hex: '#DC2626',
-    bg: 'rgba(220, 38, 38, 0.25)',
-    border: '#DC2626',
-    nameAr: 'تلف حرج / شديد',
-    nameEn: 'Critical / Severe'
-  },
-  high: {
-    hex: '#EF4444',
-    bg: 'rgba(239, 68, 68, 0.25)',
-    border: '#EF4444',
-    nameAr: 'تلف مرتفع',
-    nameEn: 'High Severity'
-  },
-  moderate: {
-    hex: '#EA580C',
-    bg: 'rgba(234, 88, 12, 0.25)',
-    border: '#EA580C',
-    nameAr: 'تلف متوسط',
-    nameEn: 'Moderate'
-  },
-  low: {
-    hex: '#CA8A04',
-    bg: 'rgba(202, 138, 4, 0.25)',
-    border: '#CA8A04',
-    nameAr: 'تلف بسيط',
-    nameEn: 'Low / Minor'
-  },
-  sound: {
-    hex: '#16A34A',
-    bg: 'rgba(22, 163, 74, 0.2)',
-    border: '#16A34A',
-    nameAr: 'مفحوص وسليم (لا يوجد تلف مرصود)',
-    nameEn: 'Sound / No Damage Detected'
-  },
-  insufficient: {
-    hex: '#6B7280',
-    bg: 'rgba(107, 114, 128, 0.25)',
-    border: '#6B7280',
-    nameAr: 'غير مفحوص / بيانات غير كافية',
-    nameEn: 'Uninspected / Inconclusive'
-  }
-};
-
-export function getSeverityColor(severity: string | undefined): { hex: string; bg: string; border: string; nameAr: string; nameEn: string } {
-  if (!severity) return UNIFIED_COLORS.moderate;
-  const s = severity.toLowerCase();
-  if (s.includes('critical') || s.includes('urgent') || s.includes('حرج')) return UNIFIED_COLORS.critical;
-  if (s.includes('high') || s.includes('مرتفع')) return UNIFIED_COLORS.high;
-  if (s.includes('moderate') || s.includes('متوسط')) return UNIFIED_COLORS.moderate;
-  if (s.includes('low') || s.includes('بسيط') || s.includes('منخفض')) return UNIFIED_COLORS.low;
-  return UNIFIED_COLORS.moderate;
 }
 
 export const Unified2DDamageMap: React.FC<Unified2DDamageMapProps> = ({
@@ -207,8 +162,8 @@ export const Unified2DDamageMap: React.FC<Unified2DDamageMapProps> = ({
           <div className="flex items-center gap-2">
             {isSoundWall || wallConditionStatus === 'sound' ? (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950 border border-emerald-600/60 text-emerald-300 font-medium">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                <span>{isRTL ? 'جدار مفحوص وسليم (0 تلفيات)' : 'Sound Wall (0 Defects)'}</span>
+                <Info className="w-3.5 h-3.5 text-amber-400" />
+                <span>{isRTL ? 'لم يتم رصد تلف بواسطة النموذج (0 عيوب)' : 'No Defects Detected by Model (0 Detected)'}</span>
               </span>
             ) : wallConditionStatus === 'inconclusive' ? (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-stone-800 border border-stone-600 text-stone-300 font-medium">
@@ -350,8 +305,9 @@ export const Unified2DDamageMap: React.FC<Unified2DDamageMapProps> = ({
               {visibleDetections.map((det) => {
                 const [x, y, w, h] = det.parsedBbox;
                 const isSelected = selectedRegionId === det.id || selectedRegionId === det.calculatedRegionId;
-                const strokeColor = det.colorInfo.border;
-                const fillColor = isSelected ? 'rgba(255, 255, 255, 0.35)' : det.colorInfo.bg;
+                const dmgClass = getDamageClass(det.damage_class);
+                const strokeColor = dmgClass.hex;
+                const fillColor = isSelected ? getDamageColorRgba(det.damage_class, 0.48) : getDamageColorRgba(det.damage_class, 0.22);
                 const strokeWidth = isSelected ? Math.max(3, imageSize.width / 250) : Math.max(2, imageSize.width / 400);
 
                 return (
@@ -428,59 +384,27 @@ export const Unified2DDamageMap: React.FC<Unified2DDamageMapProps> = ({
       {/* Unified Color Key & Legend Bar (مفتاح الألوان الموحد) */}
       <div className="bg-stone-950 border-t border-stone-800 px-4 py-3">
         <div className="text-[11px] font-bold text-stone-400 uppercase tracking-wider mb-2 flex items-center justify-between">
-          <span>{isRTL ? 'المفتاح اللوني الموحد لتقييم السلامة الإنشائية' : 'Unified Heritage Color Key'}</span>
-          <span className="text-stone-400 normal-case font-normal">
+          <span className="text-amber-400 font-bold">{isRTL ? 'المفتاح اللوني الموحد لتصنيفات التلف (CVAT Standard)' : 'Standardized Heritage Damage Color Legend'}</span>
+          <span className="text-stone-400 normal-case font-normal text-[10px]">
             {isRTL
-              ? 'ملاحظة: غياب الرصد لا يعني بالضرورة سلامة الهيكل'
-              : 'Absence of detection does not confirm structural soundess'}
+              ? 'ألوان موحدة تطابق نماذج YOLOv8 والتوأم الرقمي 3D'
+              : 'Unified Palette Matching YOLOv8 & 3D Twin'}
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 text-xs">
-          {/* Red: Critical */}
-          <div className="flex items-center gap-2 bg-stone-900/80 px-2.5 py-1.5 rounded border border-red-900/40">
-            <span className="w-3.5 h-3.5 rounded-full bg-red-600 border border-red-400 shadow-sm flex-shrink-0" />
-            <div className="flex flex-col leading-tight">
-              <span className="font-semibold text-red-300">{isRTL ? 'أحمر: تلف حرج / شديد' : 'Red: Critical / Severe'}</span>
-              <span className="text-[10px] text-stone-400">{isRTL ? 'تدخل عاجل مطلوب' : 'Urgent review'}</span>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+          {DAMAGE_CLASSES_LIST.map((item) => (
+            <div key={item.id} className="flex items-center gap-2 bg-stone-900/80 px-2 py-1.5 rounded border border-stone-800">
+              <span
+                className="w-3 h-3 rounded-full shadow-sm flex-shrink-0 border border-white/20"
+                style={{ backgroundColor: item.hex }}
+              />
+              <div className="flex flex-col leading-tight truncate">
+                <span className="font-semibold text-stone-200 truncate">{isRTL ? item.nameAr : item.nameEn}</span>
+                <span className="text-[10px] text-stone-400 font-mono truncate">{item.nameEn}</span>
+              </div>
             </div>
-          </div>
-
-          {/* Orange: Moderate */}
-          <div className="flex items-center gap-2 bg-stone-900/80 px-2.5 py-1.5 rounded border border-orange-900/40">
-            <span className="w-3.5 h-3.5 rounded-full bg-orange-500 border border-orange-300 shadow-sm flex-shrink-0" />
-            <div className="flex flex-col leading-tight">
-              <span className="font-semibold text-orange-300">{isRTL ? 'برتقالي: تلف متوسط' : 'Orange: Moderate'}</span>
-              <span className="text-[10px] text-stone-400">{isRTL ? 'مراقبة ومداواة' : 'Monitoring required'}</span>
-            </div>
-          </div>
-
-          {/* Yellow: Minor */}
-          <div className="flex items-center gap-2 bg-stone-900/80 px-2.5 py-1.5 rounded border border-yellow-900/40">
-            <span className="w-3.5 h-3.5 rounded-full bg-yellow-500 border border-yellow-300 shadow-sm flex-shrink-0" />
-            <div className="flex flex-col leading-tight">
-              <span className="font-semibold text-yellow-300">{isRTL ? 'أصفر: تلف بسيط' : 'Yellow: Minor'}</span>
-              <span className="text-[10px] text-stone-400">{isRTL ? 'صيانة دورية' : 'Periodic maintenance'}</span>
-            </div>
-          </div>
-
-          {/* Green: Inspected & Sound */}
-          <div className="flex items-center gap-2 bg-stone-900/80 px-2.5 py-1.5 rounded border border-emerald-900/40">
-            <span className="w-3.5 h-3.5 rounded-full bg-emerald-600 border border-emerald-400 shadow-sm flex-shrink-0" />
-            <div className="flex flex-col leading-tight">
-              <span className="font-semibold text-emerald-300">{isRTL ? 'أخضر: سليم بعد الفحص' : 'Green: Sound Wall'}</span>
-              <span className="text-[10px] text-stone-400">{isRTL ? 'لا تلف مرصود' : 'No defects detected'}</span>
-            </div>
-          </div>
-
-          {/* Gray: Uninspected / Inconclusive */}
-          <div className="flex items-center gap-2 bg-stone-900/80 px-2.5 py-1.5 rounded border border-stone-800">
-            <span className="w-3.5 h-3.5 rounded-full bg-stone-500 border border-stone-400 shadow-sm flex-shrink-0" />
-            <div className="flex flex-col leading-tight">
-              <span className="font-semibold text-stone-300">{isRTL ? 'رمادي: غير مفحوص' : 'Gray: Inconclusive'}</span>
-              <span className="text-[10px] text-stone-400">{isRTL ? 'بيانات غير كافية' : 'Insufficient data'}</span>
-            </div>
-          </div>
+          ))}
         </div>
 
         {qualityNotes && (

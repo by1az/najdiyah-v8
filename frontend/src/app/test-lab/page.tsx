@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { useLanguage } from '../../lib/LanguageContext';
 import { runClientSidePipeline } from '../../lib/pipeline';
 import { generateClientSidePDF } from '../../lib/agents/itqan';
+import { PipelineStagesTracker } from '../../components/PipelineStagesTracker';
+import type { PipelineStage } from '../../lib/pipelineStages';
 import {
   UploadCloud,
   Sparkles,
@@ -125,6 +127,7 @@ export default function TestLabPage() {
   const [selectedPreset, setSelectedPreset] = useState<string>('sound');
   const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
   const [progressMsg, setProgressMsg] = useState<string>('');
+  const [stages, setStages] = useState<PipelineStage[] | null>(null);
   const [analysisResult, setAnalysisResult] = useState<any>(null);
   const [activeTab, setActiveTab] = useState<'overlay' | 'original' | 'split'>('overlay');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -161,6 +164,7 @@ export default function TestLabPage() {
   const executeAnalysis = async (presetId: string | null, file: File | null, explicitSrc?: string) => {
     setIsAnalyzing(true);
     setErrorMsg(null);
+    setStages(null);
     setProgressMsg(isRTL ? 'تهيئة شبكة الوكلاء الذكية...' : 'Initializing Agent Network...');
 
     try {
@@ -176,10 +180,10 @@ export default function TestLabPage() {
         img.src = srcUrl;
       });
 
-      // Execute 100% Client-Side Sequential 6-Agent AI Pipeline
+      // NAWA runs the five agents entirely in the browser
       const fullResult = await runClientSidePipeline(
         img,
-        { buildingId: 1, inspectorName: 'معمل الذكاء الاصطناعي', persist: !!file },
+        { buildingId: 1, inspectorName: 'معمل الذكاء الاصطناعي', persist: !!file, onStages: setStages },
         'معمل الذكاء الاصطناعي',
         (agent, stepDesc) => {
           setProgressMsg(`${agent}: ${stepDesc}`);
@@ -219,6 +223,7 @@ export default function TestLabPage() {
       setAnalysisResult(adapted);
     } catch (err: any) {
       console.warn('In-browser analysis execution notice:', err);
+      if (err?.stages) setStages(err.stages);
       setErrorMsg(err.message || 'Error executing inspection analysis');
     } finally {
       setIsAnalyzing(false);
@@ -358,6 +363,12 @@ export default function TestLabPage() {
               </button>
             </div>
           </div>
+
+          {stages && (
+            <div className="mb-3">
+              <PipelineStagesTracker stages={stages} isRTL={isRTL} />
+            </div>
+          )}
 
           {/* Canvas / Viewport */}
           <div className="relative w-full h-[380px] sm:h-[460px] rounded-xl overflow-hidden bg-stone-950 flex items-center justify-center">

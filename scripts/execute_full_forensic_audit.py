@@ -117,9 +117,8 @@ def run_forensic_audit():
     for a in orch.agents:
         info = a.get_info()
         print(f"  - [{info['arabic_name']} | {info['english_name']}] Role: {info['technical_role']} | Status: {info['execution_status']}")
-    print(f"Alias check: orch.daleel is orch.itqan -> {orch.daleel is orch.itqan}")
-    print(f"Alias check: orch.miyar is orch.rasd  -> {orch.miyar is orch.rasd}")
-    print(f"Alias check: orch.wasl is orch.mizan  -> {orch.wasl is orch.mizan}")
+    print(f"Five-agent network: {[orch.english_name] + [a.english_name for a in orch.agents]}")
+    print(f"Merged capabilities: RASD={list(orch.rasd.capabilities)} RIWAQ={list(orch.riwaq.capabilities)} ITQAN={list(orch.itqan.capabilities)}")
 
     # --- PART 4: MULTI-IMAGE END-TO-END PIPELINE & DATABASE VERIFICATION ---
     print("\n[PART 4] Executing MasterOrchestrator on 3 Diverse Real Images...")

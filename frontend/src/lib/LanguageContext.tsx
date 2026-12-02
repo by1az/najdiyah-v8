@@ -32,7 +32,7 @@ const UI_TRANSLATIONS: Record<string, { ar: string; en: string }> = {
   'nav.reports': { ar: 'التقارير والتوثيق', en: 'Reports & Analytics' },
   'nav.knowledge': { ar: 'القاعدة المعرفية', en: 'Knowledge Base' },
   'nav.sensors': { ar: 'مستشعرات السلامة الإنشائية', en: 'Structural Sensors (IoT)' },
-  'nav.network': { ar: 'منظومة الوكلاء الستة', en: 'Agent Network Hub' },
+  'nav.network': { ar: 'منظومة الوكلاء الخمسة', en: 'Agent Network Hub' },
   'nav.settings': { ar: 'إعدادات النظام والخصوصية', en: 'System & Privacy' },
   'nav.users': { ar: 'إدارة المستخدمين والصلاحيات', en: 'User Management' },
 
@@ -109,6 +109,12 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>('ar');
+
+  // tell public/__theme/theme.js that hydration is done, so it only rewrites text afterwards
+  useEffect(() => {
+    (window as any).__NJ_HYDRATED = true;
+    window.dispatchEvent(new Event('nj-hydrated'));
+  }, []);
 
   useEffect(() => {
     const saved = localStorage.getItem('najdiyah_locale') as Language;

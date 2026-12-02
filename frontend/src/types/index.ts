@@ -51,7 +51,7 @@ export interface DamageDetection {
   initial_ai_class?: string;
   initial_severity?: string;
   review_status?: 'pending' | 'accepted' | 'rejected' | 'modified';
-  source_agent?: 'BASEERAH' | 'MIZAN' | 'Specialist' | 'Audited AI';
+  source_agent?: 'BASEERAH' | 'RIWAQ' | 'MIZAN' | 'Specialist' | 'Audited AI'; // MIZAN: records saved before the merge into RIWAQ
   detection_modality?: 'Supervised AI' | 'Visual Morphological' | 'Expert Annotated';
   depth_estimate_mm?: number | null; // null if unmeasured
   created_at: string;
@@ -78,6 +78,16 @@ export interface ConservationRecommendation {
 
 export interface Inspection {
   id: number;
+  /** RIWAQ consistency-check result (named after the former ITQAN stage in older records) */
+  qa?: {
+    qa_status: 'passed' | 'needs_review' | 'incomplete' | 'blocked';
+    issues: { code: string; level: string; region_id?: string; message_ar: string; message_en: string }[];
+    requires_human_review: boolean;
+    result_state: 'automated';
+    result_state_ar: string;
+  };
+  /** نَواة | NAWA stage states of the run that produced this record */
+  pipeline_stages?: import('../lib/pipelineStages').PipelineStage[];
   inspection_code: string;
   building_id: number;
   facade_id?: number;

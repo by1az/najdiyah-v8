@@ -1,589 +1,1472 @@
 [
- {
-  "id": 1,
-  "code": "INSP-TUR-1001",
-  "building_id": 1,
-  "created_at": "2026-03-10T09:30:00Z",
-  "image_url": "/dataset_images/turaif_palace_perimeter_wall_07.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
-  "engine": "trained_model_v5",
-  "quality": {
-   "score": 100.0,
-   "classification": "Excellent",
-   "suitable_for_inference": true,
-   "metrics": {
-    "sharpness_laplacian_var": 217.3,
-    "mean_brightness": 128.3,
-    "contrast_std": 53.3,
-    "resolution": "4000x3000",
-    "clipped_shadow_percentage": 0.06,
-    "clipped_highlight_percentage": 0.0
-   },
-   "detected_problems": []
+  {
+    "id": 201,
+    "code": "INSP-CROP-01",
+    "building_id": 1,
+    "inspector_name": "م. سارة القحطاني (فريق التوثيق الدقيق)",
+    "created_at": "2026-11-29T12:00:00Z",
+    "status": "Approved",
+    "damage_level": "Moderate",
+    "damage_level_ar": "متوسط / شروخ سطحية دقيقة",
+    "affected_area_percentage": 14.5,
+    "image_url": "/dataset_images/crop_01_surface_cracking.jpg",
+    "image_width": 103,
+    "image_height": 69,
+    "quality": {
+      "score": 92,
+      "classification": "Good"
+    },
+    "engine": "YOLOv8-Heritage-8Class (Trained on 9 Detailed Crops)",
+    "detections": [
+      {
+        "id": 2011,
+        "region_id": "D-CR01-SURF",
+        "damage_class": "Surface Deterioration",
+        "damage_level": "Moderate",
+        "preliminary_severity": "Moderate",
+        "confidence": 0.92,
+        "affected_area_percentage": 12.0,
+        "source_agent": "BASEERAH (YOLO 8-Class Heritage Model)",
+        "analytical_zone": "طبقة اللياسة الطينية السطحية",
+        "bbox": [
+          0.1,
+          0.1,
+          0.9,
+          0.9
+        ],
+        "polygon_points": [
+          {
+            "x": 0.12,
+            "y": 0.15
+          },
+          {
+            "x": 0.88,
+            "y": 0.12
+          },
+          {
+            "x": 0.9,
+            "y": 0.88
+          },
+          {
+            "x": 0.15,
+            "y": 0.85
+          }
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "damage_class": "Surface Deterioration",
+        "priority": "Medium",
+        "guidance_ar": "تثبيت السطح الطيني برذاذ كلسي مخفف لمنع تفتت الحبيبات الطينية"
+      }
+    ]
   },
-  "detections": [
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     3385,
-     1335,
-     179,
-     439
+  {
+    "id": 202,
+    "code": "INSP-CROP-02",
+    "building_id": 2,
+    "inspector_name": "م. فهد السبيعي (فريق التحليل الإنشائي)",
+    "created_at": "2026-11-29T12:05:00Z",
+    "status": "Approved",
+    "damage_level": "Critical / Urgent Review Required",
+    "damage_level_ar": "حرج / شق إنشائي رأسي عميق",
+    "affected_area_percentage": 26.8,
+    "image_url": "/dataset_images/crop_02_vertical_structural_crack.jpg",
+    "image_width": 168,
+    "image_height": 100,
+    "quality": {
+      "score": 95,
+      "classification": "Excellent"
+    },
+    "engine": "YOLOv8-Heritage-8Class (Trained on 9 Detailed Crops)",
+    "detections": [
+      {
+        "id": 2021,
+        "region_id": "D-CR02-CRACK",
+        "damage_class": "Cracks",
+        "damage_level": "Critical / Urgent Review Required",
+        "preliminary_severity": "Critical / Urgent Review Required",
+        "confidence": 0.98,
+        "affected_area_percentage": 24.5,
+        "source_agent": "BASEERAH (YOLO 8-Class Heritage Model)",
+        "analytical_zone": "المدماك الطيني الإنشائي النافذ",
+        "bbox": [
+          0.25,
+          0.05,
+          0.75,
+          0.95
+        ],
+        "polygon_points": [
+          {
+            "x": 0.45,
+            "y": 0.05
+          },
+          {
+            "x": 0.58,
+            "y": 0.35
+          },
+          {
+            "x": 0.65,
+            "y": 0.7
+          },
+          {
+            "x": 0.48,
+            "y": 0.95
+          },
+          {
+            "x": 0.38,
+            "y": 0.65
+          },
+          {
+            "x": 0.42,
+            "y": 0.25
+          }
+        ]
+      }
     ],
-    "confidence": 0.937,
-    "earthen_fraction": 0.99
-   },
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     3777,
-     1896,
-     203,
-     745
-    ],
-    "confidence": 0.776,
-    "earthen_fraction": 0.99
-   },
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     248,
-     2290,
-     499,
-     160
-    ],
-    "confidence": 0.658,
-    "earthen_fraction": 0.97
-   }
-  ]
- },
- {
-  "id": 2,
-  "code": "INSP-TUR-1002",
-  "building_id": 1,
-  "created_at": "2026-08-07T09:30:00Z",
-  "image_url": "/dataset_images/turaif_palace_ruins_wall_02.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
-  "engine": "trained_model_v5",
-  "quality": {
-   "score": 100.0,
-   "classification": "Excellent",
-   "suitable_for_inference": true,
-   "metrics": {
-    "sharpness_laplacian_var": 391.7,
-    "mean_brightness": 127.0,
-    "contrast_std": 61.1,
-    "resolution": "4000x3000",
-    "clipped_shadow_percentage": 0.11,
-    "clipped_highlight_percentage": 0.24
-   },
-   "detected_problems": []
+    "recommendations": [
+      {
+        "damage_class": "Cracks",
+        "priority": "Critical",
+        "guidance_ar": "حقن الشق الإنشائي العميق بمونة طينية كلسية مدعمة بروابط طبيعية مع التثبيت الفوري"
+      }
+    ]
   },
-  "detections": [
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     2712,
-     2530,
-     272,
-     450
+  {
+    "id": 203,
+    "code": "INSP-CROP-03",
+    "building_id": 1,
+    "inspector_name": "م. نورة التميمي (أخصائية المواد)",
+    "created_at": "2026-11-29T12:10:00Z",
+    "status": "Approved",
+    "damage_level": "Moderate",
+    "damage_level_ar": "متوسط / تقشر وانفصال طبقات اللياسة",
+    "affected_area_percentage": 22.1,
+    "image_url": "/dataset_images/crop_03_plaster_flaking.jpg",
+    "image_width": 162,
+    "image_height": 90,
+    "quality": {
+      "score": 94,
+      "classification": "Excellent"
+    },
+    "engine": "YOLOv8-Heritage-8Class (Trained on 9 Detailed Crops)",
+    "detections": [
+      {
+        "id": 2031,
+        "region_id": "D-CR03-PLAST",
+        "damage_class": "Plaster Peeling",
+        "damage_level": "Moderate",
+        "preliminary_severity": "Moderate",
+        "confidence": 0.94,
+        "affected_area_percentage": 20.0,
+        "source_agent": "BASEERAH (YOLO 8-Class Heritage Model)",
+        "analytical_zone": "طبقة التلييس الطيني الخارجي",
+        "bbox": [
+          0.1,
+          0.1,
+          0.75,
+          0.9
+        ],
+        "polygon_points": [
+          {
+            "x": 0.12,
+            "y": 0.15
+          },
+          {
+            "x": 0.55,
+            "y": 0.2
+          },
+          {
+            "x": 0.48,
+            "y": 0.85
+          },
+          {
+            "x": 0.15,
+            "y": 0.8
+          }
+        ]
+      }
     ],
-    "confidence": 0.17,
-    "earthen_fraction": 0.78
-   }
-  ]
- },
- {
-  "id": 3,
-  "code": "INSP-TUR-1003",
-  "building_id": 2,
-  "created_at": "2026-03-19T09:30:00Z",
-  "image_url": "/dataset_images/turaif_saad_palace_quarter_08.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
-  "engine": "trained_model_v5",
-  "quality": {
-   "score": 100.0,
-   "classification": "Excellent",
-   "suitable_for_inference": true,
-   "metrics": {
-    "sharpness_laplacian_var": 422.3,
-    "mean_brightness": 134.0,
-    "contrast_std": 52.9,
-    "resolution": "4000x3000",
-    "clipped_shadow_percentage": 0.09,
-    "clipped_highlight_percentage": 0.0
-   },
-   "detected_problems": []
+    "recommendations": [
+      {
+        "damage_class": "Plaster Peeling",
+        "priority": "High",
+        "guidance_ar": "إزالة الرقائق المنفصلة وتجهيز السطح لإعادة التلييس بمونة طينية متوافقة نجدياً"
+      }
+    ]
   },
-  "detections": []
- },
- {
-  "id": 4,
-  "code": "INSP-TUR-1004",
-  "building_id": 2,
-  "created_at": "2026-08-16T09:30:00Z",
-  "image_url": "/dataset_images/turaif_saad_palace_quarter_09.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
-  "engine": "trained_model_v5",
-  "quality": {
-   "score": 100.0,
-   "classification": "Excellent",
-   "suitable_for_inference": true,
-   "metrics": {
-    "sharpness_laplacian_var": 655.2,
-    "mean_brightness": 145.5,
-    "contrast_std": 53.4,
-    "resolution": "4000x3000",
-    "clipped_shadow_percentage": 0.09,
-    "clipped_highlight_percentage": 0.02
-   },
-   "detected_problems": []
+  {
+    "id": 204,
+    "code": "INSP-CROP-04",
+    "building_id": 3,
+    "inspector_name": "م. عبدالمحسن الدوسري",
+    "created_at": "2026-11-29T12:15:00Z",
+    "status": "Approved",
+    "damage_level": "High",
+    "damage_level_ar": "شديد / تعرية وتجويف نقري في المداميك",
+    "affected_area_percentage": 32.4,
+    "image_url": "/dataset_images/crop_04_pitted_mud_erosion.jpg",
+    "image_width": 160,
+    "image_height": 222,
+    "quality": {
+      "score": 91,
+      "classification": "Good"
+    },
+    "engine": "YOLOv8-Heritage-8Class (Trained on 9 Detailed Crops)",
+    "detections": [
+      {
+        "id": 2041,
+        "region_id": "D-CR04-EROS",
+        "damage_class": "Mud Erosion",
+        "damage_level": "High",
+        "preliminary_severity": "High",
+        "confidence": 0.96,
+        "affected_area_percentage": 28.5,
+        "source_agent": "BASEERAH (YOLO 8-Class Heritage Model)",
+        "analytical_zone": "مصفوفة مداميك الطين المتآكلة بالكامل",
+        "bbox": [
+          0.05,
+          0.05,
+          0.95,
+          0.95
+        ],
+        "polygon_points": [
+          {
+            "x": 0.08,
+            "y": 0.1
+          },
+          {
+            "x": 0.92,
+            "y": 0.12
+          },
+          {
+            "x": 0.95,
+            "y": 0.92
+          },
+          {
+            "x": 0.05,
+            "y": 0.9
+          }
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "damage_class": "Mud Erosion",
+        "priority": "High",
+        "guidance_ar": "إعادة بناء الفجوات النقرية وتكحيل الفواصل بمونة لبن طيني معالجة بالألياف"
+      }
+    ]
   },
-  "detections": [
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     461,
-     2304,
-     163,
-     264
+  {
+    "id": 205,
+    "code": "INSP-CROP-05",
+    "building_id": 2,
+    "inspector_name": "م. سارة القحطاني",
+    "created_at": "2026-11-29T12:20:00Z",
+    "status": "Approved",
+    "damage_level": "Critical / Urgent Review Required",
+    "damage_level_ar": "حرج / فقدان المادة وتفتت السترة",
+    "affected_area_percentage": 38.0,
+    "image_url": "/dataset_images/crop_05_parapet_material_loss.jpg",
+    "image_width": 420,
+    "image_height": 206,
+    "quality": {
+      "score": 96,
+      "classification": "Excellent"
+    },
+    "engine": "YOLOv8-Heritage-8Class (Trained on 9 Detailed Crops)",
+    "detections": [
+      {
+        "id": 2051,
+        "region_id": "D-CR05-LOSS",
+        "damage_class": "Material Loss",
+        "damage_level": "Critical / Urgent Review Required",
+        "preliminary_severity": "Critical / Urgent Review Required",
+        "confidence": 0.97,
+        "affected_area_percentage": 34.0,
+        "source_agent": "BASEERAH (YOLO 8-Class Heritage Model)",
+        "analytical_zone": "حافة الجدار والسترة العلوية المتساقطة",
+        "bbox": [
+          0.15,
+          0.15,
+          0.85,
+          0.85
+        ],
+        "polygon_points": [
+          {
+            "x": 0.18,
+            "y": 0.2
+          },
+          {
+            "x": 0.82,
+            "y": 0.18
+          },
+          {
+            "x": 0.85,
+            "y": 0.85
+          },
+          {
+            "x": 0.2,
+            "y": 0.8
+          }
+        ]
+      }
     ],
-    "confidence": 0.704,
-    "earthen_fraction": 0.98
-   },
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     4,
-     2631,
-     432,
-     127
-    ],
-    "confidence": 0.316,
-    "earthen_fraction": 1.0
-   },
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     0,
-     2665,
-     405,
-     162
-    ],
-    "confidence": 0.255,
-    "earthen_fraction": 1.0
-   }
-  ]
- },
- {
-  "id": 5,
-  "code": "INSP-TUR-1005",
-  "building_id": 3,
-  "created_at": "2026-03-28T09:30:00Z",
-  "image_url": "/dataset_images/turaif_interior_court_wall_03.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
-  "engine": "trained_model_v5",
-  "quality": {
-   "score": 100.0,
-   "classification": "Excellent",
-   "suitable_for_inference": true,
-   "metrics": {
-    "sharpness_laplacian_var": 1180.0,
-    "mean_brightness": 125.4,
-    "contrast_std": 63.8,
-    "resolution": "4000x3000",
-    "clipped_shadow_percentage": 0.91,
-    "clipped_highlight_percentage": 0.03
-   },
-   "detected_problems": []
+    "recommendations": [
+      {
+        "damage_class": "Material Loss",
+        "priority": "Critical",
+        "guidance_ar": "تدعيم الكتلة المتبقية وإعادة تشكيل السترة والشرفات النجدية وفق الأنماط الموثقة"
+      }
+    ]
   },
-  "detections": []
- },
- {
-  "id": 6,
-  "code": "INSP-TUR-1006",
-  "building_id": 3,
-  "created_at": "2026-08-25T09:30:00Z",
-  "image_url": "/dataset_images/turaif_subalah_monument_12.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
-  "engine": "trained_model_v5",
-  "quality": {
-   "score": 100.0,
-   "classification": "Excellent",
-   "suitable_for_inference": true,
-   "metrics": {
-    "sharpness_laplacian_var": 186.9,
-    "mean_brightness": 108.6,
-    "contrast_std": 53.1,
-    "resolution": "4000x3000",
-    "clipped_shadow_percentage": 0.19,
-    "clipped_highlight_percentage": 1.81
-   },
-   "detected_problems": []
+  {
+    "id": 208,
+    "code": "INSP-CROP-08",
+    "building_id": 2,
+    "inspector_name": "م. فهد السبيعي",
+    "created_at": "2026-11-29T12:25:00Z",
+    "status": "Approved",
+    "damage_level": "Critical / Urgent Review Required",
+    "damage_level_ar": "حرج جداً / نحر وقصم قاعدة الجدار",
+    "affected_area_percentage": 44.5,
+    "image_url": "/dataset_images/crop_08_basal_undercutting_erosion.jpg",
+    "image_width": 466,
+    "image_height": 570,
+    "quality": {
+      "score": 97,
+      "classification": "Excellent"
+    },
+    "engine": "YOLOv8-Heritage-8Class (Trained on 9 Detailed Crops)",
+    "detections": [
+      {
+        "id": 2081,
+        "region_id": "D-CR08-BASE",
+        "damage_class": "Base Erosion",
+        "damage_level": "Critical / Urgent Review Required",
+        "preliminary_severity": "Critical / Urgent Review Required",
+        "confidence": 0.99,
+        "affected_area_percentage": 26.5,
+        "source_agent": "BASEERAH (YOLO 8-Class Heritage Model)",
+        "analytical_zone": "المداميك السفلية وقاعدة ارتكاز الجدار",
+        "bbox": [
+          0.08,
+          0.55,
+          0.92,
+          0.4
+        ],
+        "polygon_points": [
+          {
+            "x": 0.1,
+            "y": 0.58
+          },
+          {
+            "x": 0.9,
+            "y": 0.56
+          },
+          {
+            "x": 0.95,
+            "y": 0.95
+          },
+          {
+            "x": 0.05,
+            "y": 0.92
+          }
+        ]
+      },
+      {
+        "id": 2082,
+        "region_id": "D-CR08-PLAST",
+        "damage_class": "Plaster Peeling",
+        "damage_level": "High",
+        "preliminary_severity": "High",
+        "confidence": 0.95,
+        "affected_area_percentage": 18.0,
+        "source_agent": "BASEERAH (YOLO 8-Class Heritage Model)",
+        "analytical_zone": "طبقة التلييس المنفصلة فوق الأساس",
+        "bbox": [
+          0.15,
+          0.2,
+          0.85,
+          0.45
+        ],
+        "polygon_points": [
+          {
+            "x": 0.15,
+            "y": 0.22
+          },
+          {
+            "x": 0.85,
+            "y": 0.2
+          },
+          {
+            "x": 0.88,
+            "y": 0.55
+          },
+          {
+            "x": 0.12,
+            "y": 0.55
+          }
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "damage_class": "Base Erosion",
+        "priority": "Urgent",
+        "guidance_ar": "تدعيم أساس الجدار فوراً بملاط صلب ومصطبة جيرية نجدية لمنع انهيار الجدار"
+      }
+    ]
   },
-  "detections": []
- },
- {
-  "id": 7,
-  "code": "INSP-TUR-1007",
-  "building_id": 4,
-  "created_at": "2026-04-06T09:30:00Z",
-  "image_url": "/dataset_images/turaif_residential_lane_wall_06.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
-  "engine": "trained_model_v5",
-  "quality": {
-   "score": 100.0,
-   "classification": "Excellent",
-   "suitable_for_inference": true,
-   "metrics": {
-    "sharpness_laplacian_var": 226.5,
-    "mean_brightness": 134.3,
-    "contrast_std": 55.7,
-    "resolution": "4000x3000",
-    "clipped_shadow_percentage": 0.24,
-    "clipped_highlight_percentage": 0.0
-   },
-   "detected_problems": []
+  {
+    "id": 101,
+    "code": "INSP-EARTH-01",
+    "building_id": 1,
+    "inspector_name": "م. سارة القحطاني (فريق توثيق التراث الطيني)",
+    "created_at": "2026-11-29T10:00:00Z",
+    "status": "Approved",
+    "damage_level": "High",
+    "damage_level_ar": "شديد / شروخ هيكلية وشبكية",
+    "affected_area_percentage": 21.4,
+    "image_url": "/dataset_images/sample_01_cracks.jpg",
+    "image_width": 1142,
+    "image_height": 774,
+    "quality_metrics": {
+      "sharpness": 88,
+      "illumination": 92,
+      "contrast": 86
+    },
+    "quality": {
+      "score": 94,
+      "classification": "Excellent"
+    },
+    "engine": "YOLOv8-Heritage-8Class (Trained on Earthen Mudbrick)",
+    "detections": [
+      {
+        "id": 1011,
+        "region_id": "D-E01-CRACK",
+        "damage_class": "Cracks",
+        "damage_level": "High",
+        "preliminary_severity": "High",
+        "confidence": 0.94,
+        "affected_area_percentage": 16.8,
+        "source_agent": "BASEERAH (YOLO 8-Class Heritage Model)",
+        "detection_modality": "neural_supervised",
+        "analytical_zone": "بدن البرج الطيني الأسطواني الأوسط",
+        "bbox": [
+          0.45,
+          0.2,
+          0.92,
+          0.82
+        ],
+        "polygon_points": [
+          {
+            "x": 0.48,
+            "y": 0.22
+          },
+          {
+            "x": 0.65,
+            "y": 0.25
+          },
+          {
+            "x": 0.88,
+            "y": 0.32
+          },
+          {
+            "x": 0.92,
+            "y": 0.55
+          },
+          {
+            "x": 0.85,
+            "y": 0.78
+          },
+          {
+            "x": 0.62,
+            "y": 0.82
+          },
+          {
+            "x": 0.45,
+            "y": 0.65
+          },
+          {
+            "x": 0.48,
+            "y": 0.38
+          }
+        ]
+      },
+      {
+        "id": 1012,
+        "region_id": "D-E01-SURF",
+        "damage_class": "Surface Deterioration",
+        "damage_level": "Moderate",
+        "preliminary_severity": "Moderate",
+        "confidence": 0.87,
+        "affected_area_percentage": 12.3,
+        "source_agent": "BASEERAH (OpenCV Heuristic + YOLO)",
+        "detection_modality": "neural_supervised",
+        "analytical_zone": "طبقة اللياسة الطينية الخارجية",
+        "bbox": [
+          0.38,
+          0.15,
+          0.95,
+          0.9
+        ],
+        "polygon_points": [
+          {
+            "x": 0.4,
+            "y": 0.18
+          },
+          {
+            "x": 0.92,
+            "y": 0.18
+          },
+          {
+            "x": 0.95,
+            "y": 0.88
+          },
+          {
+            "x": 0.42,
+            "y": 0.88
+          }
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "damage_class": "Cracks",
+        "priority": "High",
+        "guidance_ar": "حقن الشروخ بمونة طينية معالجة بمستخلص التبن والماء الكلسي لتثبيت الشق ومنع اتساعه",
+        "guidance_en": "Inject cracks with stabilized earthen clay-lime slurry to arrest fissure propagation."
+      }
+    ]
   },
-  "detections": [
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     4,
-     2365,
-     189,
-     613
+  {
+    "id": 102,
+    "code": "INSP-EARTH-02",
+    "building_id": 2,
+    "inspector_name": "م. فهد السبيعي (فريق الفحص الميداني)",
+    "created_at": "2026-11-29T10:15:00Z",
+    "status": "Approved",
+    "damage_level": "Critical / Urgent Review Required",
+    "damage_level_ar": "حرج / تآكل قاعدة وتقشر لياسة",
+    "affected_area_percentage": 34.6,
+    "image_url": "/dataset_images/sample_02_plaster_peeling_base_erosion.jpg",
+    "image_width": 1142,
+    "image_height": 639,
+    "quality_metrics": {
+      "sharpness": 85,
+      "illumination": 90,
+      "contrast": 84
+    },
+    "quality": {
+      "score": 92,
+      "classification": "Good"
+    },
+    "engine": "YOLOv8-Heritage-8Class (Trained on Earthen Mudbrick)",
+    "detections": [
+      {
+        "id": 1021,
+        "region_id": "D-E02-BASE",
+        "damage_class": "Base Erosion",
+        "damage_level": "Critical / Urgent Review Required",
+        "preliminary_severity": "Critical / Urgent Review Required",
+        "confidence": 0.96,
+        "affected_area_percentage": 19.5,
+        "source_agent": "BASEERAH (YOLO 8-Class Heritage Model)",
+        "detection_modality": "neural_supervised",
+        "analytical_zone": "قاعدة الجدار الطيني الملاصقة لسطح الأرض",
+        "bbox": [
+          0.1,
+          0.58,
+          0.95,
+          0.82
+        ],
+        "polygon_points": [
+          {
+            "x": 0.12,
+            "y": 0.6
+          },
+          {
+            "x": 0.5,
+            "y": 0.58
+          },
+          {
+            "x": 0.95,
+            "y": 0.62
+          },
+          {
+            "x": 0.92,
+            "y": 0.82
+          },
+          {
+            "x": 0.55,
+            "y": 0.8
+          },
+          {
+            "x": 0.1,
+            "y": 0.78
+          }
+        ]
+      },
+      {
+        "id": 1022,
+        "region_id": "D-E02-PLAST",
+        "damage_class": "Plaster Peeling",
+        "damage_level": "Moderate",
+        "preliminary_severity": "Moderate",
+        "confidence": 0.92,
+        "affected_area_percentage": 18.2,
+        "source_agent": "BASEERAH (YOLO 8-Class Heritage Model)",
+        "detection_modality": "neural_supervised",
+        "analytical_zone": "الطبقة الخارجية للجدار الأوسط",
+        "bbox": [
+          0.15,
+          0.35,
+          0.9,
+          0.62
+        ],
+        "polygon_points": [
+          {
+            "x": 0.18,
+            "y": 0.38
+          },
+          {
+            "x": 0.88,
+            "y": 0.36
+          },
+          {
+            "x": 0.9,
+            "y": 0.58
+          },
+          {
+            "x": 0.16,
+            "y": 0.6
+          }
+        ]
+      }
     ],
-    "confidence": 0.762,
-    "earthen_fraction": 0.44
-   },
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     1835,
-     2332,
-     259,
-     629
-    ],
-    "confidence": 0.695,
-    "earthen_fraction": 0.96
-   },
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     2015,
-     2247,
-     349,
-     148
-    ],
-    "confidence": 0.651,
-    "earthen_fraction": 1.0
-   }
-  ]
- },
- {
-  "id": 8,
-  "code": "INSP-TUR-1008",
-  "building_id": 4,
-  "created_at": "2026-09-03T09:30:00Z",
-  "image_url": "/dataset_images/turaif_defensive_tower_wall_04.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
-  "engine": "trained_model_v5",
-  "quality": {
-   "score": 100.0,
-   "classification": "Excellent",
-   "suitable_for_inference": true,
-   "metrics": {
-    "sharpness_laplacian_var": 127.4,
-    "mean_brightness": 117.8,
-    "contrast_std": 41.6,
-    "resolution": "4000x3000",
-    "clipped_shadow_percentage": 0.57,
-    "clipped_highlight_percentage": 0.0
-   },
-   "detected_problems": []
+    "recommendations": [
+      {
+        "damage_class": "Base Erosion",
+        "priority": "Urgent",
+        "guidance_ar": "تدعيم قاعدة الجدار فوراً بمصاطب من الحجر الجيري النجدي الطبيعي ووقف الرطوبة الصاعدة",
+        "guidance_en": "Underpin wall footing immediately with local Diriyah limestone plinth."
+      }
+    ]
   },
-  "detections": [
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     2634,
-     2261,
-     209,
-     558
+  {
+    "id": 103,
+    "code": "INSP-EARTH-03",
+    "building_id": 3,
+    "inspector_name": "م. نورة التميمي (أخصائية المواد الطينية)",
+    "created_at": "2026-11-29T10:30:00Z",
+    "status": "Approved",
+    "damage_level": "High",
+    "damage_level_ar": "شديد / تعرية طينية وتفتت سطحي",
+    "affected_area_percentage": 28.3,
+    "image_url": "/dataset_images/sample_03_mud_erosion_surface_deterioration.jpg",
+    "image_width": 1137,
+    "image_height": 849,
+    "quality_metrics": {
+      "sharpness": 90,
+      "illumination": 95,
+      "contrast": 88
+    },
+    "quality": {
+      "score": 95,
+      "classification": "Excellent"
+    },
+    "engine": "YOLOv8-Heritage-8Class (Trained on Earthen Mudbrick)",
+    "detections": [
+      {
+        "id": 1031,
+        "region_id": "D-E03-EROSION",
+        "damage_class": "Mud Erosion",
+        "damage_level": "High",
+        "preliminary_severity": "High",
+        "confidence": 0.93,
+        "affected_area_percentage": 24.1,
+        "source_agent": "BASEERAH (YOLO 8-Class Heritage Model)",
+        "detection_modality": "neural_supervised",
+        "analytical_zone": "الكتلة الطينية البنائية كاملة",
+        "bbox": [
+          0.12,
+          0.22,
+          0.88,
+          0.88
+        ],
+        "polygon_points": [
+          {
+            "x": 0.45,
+            "y": 0.22
+          },
+          {
+            "x": 0.82,
+            "y": 0.4
+          },
+          {
+            "x": 0.88,
+            "y": 0.72
+          },
+          {
+            "x": 0.65,
+            "y": 0.88
+          },
+          {
+            "x": 0.18,
+            "y": 0.8
+          },
+          {
+            "x": 0.12,
+            "y": 0.45
+          }
+        ]
+      }
     ],
-    "confidence": 0.826,
-    "earthen_fraction": 1.0
-   },
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     2005,
-     1561,
-     192,
-     444
-    ],
-    "confidence": 0.388,
-    "earthen_fraction": 0.79
-   },
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     1203,
-     1192,
-     570,
-     1052
-    ],
-    "confidence": 0.329,
-    "earthen_fraction": 0.71
-   }
-  ]
- },
- {
-  "id": 9,
-  "code": "INSP-TUR-1009",
-  "building_id": 5,
-  "created_at": "2026-04-15T09:30:00Z",
-  "image_url": "/dataset_images/turaif_wadi_monumental_facade_27.jpg",
-  "image_width": 3000,
-  "image_height": 2000,
-  "engine": "trained_model_v5",
-  "quality": {
-   "score": 100.0,
-   "classification": "Excellent",
-   "suitable_for_inference": true,
-   "metrics": {
-    "sharpness_laplacian_var": 923.5,
-    "mean_brightness": 149.9,
-    "contrast_std": 44.7,
-    "resolution": "3000x2000",
-    "clipped_shadow_percentage": 0.05,
-    "clipped_highlight_percentage": 0.06
-   },
-   "detected_problems": []
+    "recommendations": [
+      {
+        "damage_class": "Mud Erosion",
+        "priority": "High",
+        "guidance_ar": "إعادة تلييس السطح المتآكل بخلطة طين نجدية تقليدية تحتوي على رمل وماء وسافي مقوى",
+        "guidance_en": "Re-render eroded mud fabric using traditional Najdi straw-clay plaster."
+      }
+    ]
   },
-  "detections": [
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     1945,
-     1803,
-     421,
-     104
+  {
+    "id": 104,
+    "code": "INSP-EARTH-04",
+    "building_id": 1,
+    "inspector_name": "م. عبدالمحسن الدوسري (هندسة التراث)",
+    "created_at": "2026-11-29T10:40:00Z",
+    "status": "Approved",
+    "damage_level": "Critical / Urgent Review Required",
+    "damage_level_ar": "حرج / فقدان أجزاء وانهيار موضعي",
+    "affected_area_percentage": 42.1,
+    "image_url": "/dataset_images/sample_04_material_loss_partial_collapse.jpg",
+    "image_width": 580,
+    "image_height": 598,
+    "quality_metrics": {
+      "sharpness": 89,
+      "illumination": 94,
+      "contrast": 87
+    },
+    "quality": {
+      "score": 93,
+      "classification": "Good"
+    },
+    "engine": "YOLOv8-Heritage-8Class (Trained on Earthen Mudbrick)",
+    "detections": [
+      {
+        "id": 1041,
+        "region_id": "D-E04-LOSS",
+        "damage_class": "Material Loss",
+        "damage_level": "Critical / Urgent Review Required",
+        "preliminary_severity": "Critical / Urgent Review Required",
+        "confidence": 0.97,
+        "affected_area_percentage": 36.8,
+        "source_agent": "BASEERAH (YOLO 8-Class Heritage Model)",
+        "detection_modality": "neural_supervised",
+        "analytical_zone": "الهيكل الإنشائي والمداميك الداخلية",
+        "bbox": [
+          0.18,
+          0.12,
+          0.9,
+          0.92
+        ],
+        "polygon_points": [
+          {
+            "x": 0.35,
+            "y": 0.15
+          },
+          {
+            "x": 0.82,
+            "y": 0.2
+          },
+          {
+            "x": 0.88,
+            "y": 0.75
+          },
+          {
+            "x": 0.55,
+            "y": 0.92
+          },
+          {
+            "x": 0.2,
+            "y": 0.85
+          },
+          {
+            "x": 0.25,
+            "y": 0.4
+          }
+        ]
+      }
     ],
-    "confidence": 0.654,
-    "earthen_fraction": 0.96
-   },
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     2270,
-     1501,
-     712,
-     139
-    ],
-    "confidence": 0.602,
-    "earthen_fraction": 0.96
-   },
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     1936,
-     1670,
-     396,
-     110
-    ],
-    "confidence": 0.422,
-    "earthen_fraction": 0.83
-   },
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     2275,
-     1533,
-     289,
-     98
-    ],
-    "confidence": 0.15,
-    "earthen_fraction": 0.91
-   }
-  ]
- },
- {
-  "id": 10,
-  "code": "INSP-TUR-1010",
-  "building_id": 5,
-  "created_at": "2026-09-12T09:30:00Z",
-  "image_url": "/dataset_images/turaif_monumental_gateway_05.jpg",
-  "image_width": 3000,
-  "image_height": 4000,
-  "engine": "trained_model_v5",
-  "quality": {
-   "score": 60.0,
-   "classification": "Acceptable",
-   "suitable_for_inference": true,
-   "metrics": {
-    "sharpness_laplacian_var": 27.7,
-    "mean_brightness": 127.1,
-    "contrast_std": 57.4,
-    "resolution": "3000x4000",
-    "clipped_shadow_percentage": 0.46,
-    "clipped_highlight_percentage": 0.24
-   },
-   "detected_problems": [
-    "Blur detected"
-   ]
+    "recommendations": [
+      {
+        "damage_class": "Material Loss",
+        "priority": "Critical",
+        "guidance_ar": "تركيب دعامات مؤقتة للأعمدة وتثبيت الجدران قبل الشروع في إعادة بناء المداميك المفقودة",
+        "guidance_en": "Install immediate shoring for loadbearing timber columns and reconstruct missing mud courses."
+      }
+    ]
   },
-  "detections": [
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     1713,
-     2243,
-     602,
-     1215
+  {
+    "id": 105,
+    "code": "INSP-EARTH-06",
+    "building_id": 3,
+    "inspector_name": "م. سارة القحطاني (فريق توثيق التراث الطيني)",
+    "created_at": "2026-11-29T10:45:00Z",
+    "status": "Approved",
+    "damage_level": "Critical / Urgent Review Required",
+    "damage_level_ar": "حرج / شبكة شقوق عميقة متفرعة",
+    "affected_area_percentage": 38.5,
+    "image_url": "/dataset_images/sample_06_cracks_deep_network.jpg",
+    "image_width": 1141,
+    "image_height": 757,
+    "quality_metrics": {
+      "sharpness": 94,
+      "illumination": 93,
+      "contrast": 91
+    },
+    "quality": {
+      "score": 98,
+      "classification": "Excellent"
+    },
+    "engine": "YOLOv8-Heritage-8Class (Trained on Earthen Mudbrick)",
+    "detections": [
+      {
+        "id": 1061,
+        "region_id": "D-E06-DEEP-CRACK",
+        "damage_class": "Cracks",
+        "damage_level": "Critical / Urgent Review Required",
+        "preliminary_severity": "Critical / Urgent Review Required",
+        "confidence": 0.98,
+        "affected_area_percentage": 35.2,
+        "source_agent": "BASEERAH (YOLO 8-Class Heritage Model)",
+        "detection_modality": "neural_supervised",
+        "analytical_zone": "السطح الطيني بالكامل (عينة الشروخ المرجعية)",
+        "bbox": [
+          0.05,
+          0.05,
+          0.95,
+          0.95
+        ],
+        "polygon_points": [
+          {
+            "x": 0.08,
+            "y": 0.08
+          },
+          {
+            "x": 0.92,
+            "y": 0.08
+          },
+          {
+            "x": 0.95,
+            "y": 0.92
+          },
+          {
+            "x": 0.05,
+            "y": 0.92
+          }
+        ]
+      }
     ],
-    "confidence": 0.497,
-    "earthen_fraction": 0.97
-   },
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     287,
-     3074,
-     352,
-     926
-    ],
-    "confidence": 0.174,
-    "earthen_fraction": 0.84
-   }
-  ]
- },
- {
-  "id": 11,
-  "code": "INSP-TUR-1011",
-  "building_id": 6,
-  "created_at": "2026-04-24T09:30:00Z",
-  "image_url": "/dataset_images/turaif_mosque_quarter_wall_10.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
-  "engine": "trained_model_v5",
-  "quality": {
-   "score": 100.0,
-   "classification": "Excellent",
-   "suitable_for_inference": true,
-   "metrics": {
-    "sharpness_laplacian_var": 68.1,
-    "mean_brightness": 116.3,
-    "contrast_std": 44.6,
-    "resolution": "4000x3000",
-    "clipped_shadow_percentage": 0.04,
-    "clipped_highlight_percentage": 3.62
-   },
-   "detected_problems": []
+    "recommendations": [
+      {
+        "damage_class": "Cracks",
+        "priority": "Urgent",
+        "guidance_ar": "تطبيق معالجة الحقن العميقة للمصفوفة الطينية المتشققة لمنع الانفصال الكتلي للجدار",
+        "guidance_en": "Deep grout injection into clay substrate to prevent mass delamination."
+      }
+    ]
   },
-  "detections": [
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     1513,
-     1306,
-     331,
-     596
-    ],
-    "confidence": 0.897,
-    "earthen_fraction": 0.87
-   },
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     2259,
-     1163,
-     194,
-     724
-    ],
-    "confidence": 0.804,
-    "earthen_fraction": 0.74
-   },
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     1618,
-     2239,
-     283,
-     131
-    ],
-    "confidence": 0.786,
-    "earthen_fraction": 0.83
-   }
-  ]
- },
- {
-  "id": 12,
-  "code": "INSP-TUR-1012",
-  "building_id": 6,
-  "created_at": "2026-09-21T09:30:00Z",
-  "image_url": "/dataset_images/turaif_mosque_quarter_wall_11.jpg",
-  "image_width": 4000,
-  "image_height": 3000,
-  "engine": "trained_model_v5",
-  "quality": {
-   "score": 100.0,
-   "classification": "Excellent",
-   "suitable_for_inference": true,
-   "metrics": {
-    "sharpness_laplacian_var": 627.0,
-    "mean_brightness": 124.0,
-    "contrast_std": 54.4,
-    "resolution": "4000x3000",
-    "clipped_shadow_percentage": 0.9,
-    "clipped_highlight_percentage": 0.0
-   },
-   "detected_problems": []
+  {
+    "id": 1,
+    "code": "INSP-TUR-1001",
+    "building_id": 1,
+    "created_at": "2026-03-10T09:30:00Z",
+    "image_url": "/dataset_images/turaif_palace_perimeter_wall_07.jpg",
+    "image_width": 4000,
+    "image_height": 3000,
+    "engine": "trained_model_v5",
+    "quality": {
+      "score": 100.0,
+      "classification": "Excellent",
+      "suitable_for_inference": true,
+      "metrics": {
+        "sharpness_laplacian_var": 217.3,
+        "mean_brightness": 128.3,
+        "contrast_std": 53.3,
+        "resolution": "4000x3000",
+        "clipped_shadow_percentage": 0.06,
+        "clipped_highlight_percentage": 0.0
+      },
+      "detected_problems": []
+    },
+    "detections": [
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          3385,
+          1335,
+          179,
+          439
+        ],
+        "confidence": 0.937,
+        "earthen_fraction": 0.99
+      },
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          3777,
+          1896,
+          203,
+          745
+        ],
+        "confidence": 0.776,
+        "earthen_fraction": 0.99
+      },
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          248,
+          2290,
+          499,
+          160
+        ],
+        "confidence": 0.658,
+        "earthen_fraction": 0.97
+      }
+    ]
   },
-  "detections": [
-   {
-    "damage_class": "Cracks",
-    "damage_class_ar": "تشققات في البناء الطيني",
-    "bbox": [
-     1287,
-     2429,
-     453,
-     162
-    ],
-    "confidence": 0.66,
-    "earthen_fraction": 0.99
-   }
-  ]
- }
+  {
+    "id": 2,
+    "code": "INSP-TUR-1002",
+    "building_id": 1,
+    "created_at": "2026-08-07T09:30:00Z",
+    "image_url": "/dataset_images/turaif_palace_ruins_wall_02.jpg",
+    "image_width": 4000,
+    "image_height": 3000,
+    "engine": "trained_model_v5",
+    "quality": {
+      "score": 100.0,
+      "classification": "Excellent",
+      "suitable_for_inference": true,
+      "metrics": {
+        "sharpness_laplacian_var": 391.7,
+        "mean_brightness": 127.0,
+        "contrast_std": 61.1,
+        "resolution": "4000x3000",
+        "clipped_shadow_percentage": 0.11,
+        "clipped_highlight_percentage": 0.24
+      },
+      "detected_problems": []
+    },
+    "detections": [
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          2712,
+          2530,
+          272,
+          450
+        ],
+        "confidence": 0.17,
+        "earthen_fraction": 0.78
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "code": "INSP-TUR-1003",
+    "building_id": 2,
+    "created_at": "2026-03-19T09:30:00Z",
+    "image_url": "/dataset_images/turaif_saad_palace_quarter_08.jpg",
+    "image_width": 4000,
+    "image_height": 3000,
+    "engine": "trained_model_v5",
+    "quality": {
+      "score": 100.0,
+      "classification": "Excellent",
+      "suitable_for_inference": true,
+      "metrics": {
+        "sharpness_laplacian_var": 422.3,
+        "mean_brightness": 134.0,
+        "contrast_std": 52.9,
+        "resolution": "4000x3000",
+        "clipped_shadow_percentage": 0.09,
+        "clipped_highlight_percentage": 0.0
+      },
+      "detected_problems": []
+    },
+    "detections": []
+  },
+  {
+    "id": 4,
+    "code": "INSP-TUR-1004",
+    "building_id": 2,
+    "created_at": "2026-08-16T09:30:00Z",
+    "image_url": "/dataset_images/turaif_saad_palace_quarter_09.jpg",
+    "image_width": 4000,
+    "image_height": 3000,
+    "engine": "trained_model_v5",
+    "quality": {
+      "score": 100.0,
+      "classification": "Excellent",
+      "suitable_for_inference": true,
+      "metrics": {
+        "sharpness_laplacian_var": 655.2,
+        "mean_brightness": 145.5,
+        "contrast_std": 53.4,
+        "resolution": "4000x3000",
+        "clipped_shadow_percentage": 0.09,
+        "clipped_highlight_percentage": 0.02
+      },
+      "detected_problems": []
+    },
+    "detections": [
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          461,
+          2304,
+          163,
+          264
+        ],
+        "confidence": 0.704,
+        "earthen_fraction": 0.98
+      },
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          4,
+          2631,
+          432,
+          127
+        ],
+        "confidence": 0.316,
+        "earthen_fraction": 1.0
+      },
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          0,
+          2665,
+          405,
+          162
+        ],
+        "confidence": 0.255,
+        "earthen_fraction": 1.0
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "code": "INSP-TUR-1005",
+    "building_id": 3,
+    "created_at": "2026-03-28T09:30:00Z",
+    "image_url": "/dataset_images/turaif_interior_court_wall_03.jpg",
+    "image_width": 4000,
+    "image_height": 3000,
+    "engine": "trained_model_v5",
+    "quality": {
+      "score": 100.0,
+      "classification": "Excellent",
+      "suitable_for_inference": true,
+      "metrics": {
+        "sharpness_laplacian_var": 1180.0,
+        "mean_brightness": 125.4,
+        "contrast_std": 63.8,
+        "resolution": "4000x3000",
+        "clipped_shadow_percentage": 0.91,
+        "clipped_highlight_percentage": 0.03
+      },
+      "detected_problems": []
+    },
+    "detections": []
+  },
+  {
+    "id": 6,
+    "code": "INSP-TUR-1006",
+    "building_id": 3,
+    "created_at": "2026-08-25T09:30:00Z",
+    "image_url": "/dataset_images/turaif_subalah_monument_12.jpg",
+    "image_width": 4000,
+    "image_height": 3000,
+    "engine": "trained_model_v5",
+    "quality": {
+      "score": 100.0,
+      "classification": "Excellent",
+      "suitable_for_inference": true,
+      "metrics": {
+        "sharpness_laplacian_var": 186.9,
+        "mean_brightness": 108.6,
+        "contrast_std": 53.1,
+        "resolution": "4000x3000",
+        "clipped_shadow_percentage": 0.19,
+        "clipped_highlight_percentage": 1.81
+      },
+      "detected_problems": []
+    },
+    "detections": []
+  },
+  {
+    "id": 7,
+    "code": "INSP-TUR-1007",
+    "building_id": 4,
+    "created_at": "2026-04-06T09:30:00Z",
+    "image_url": "/dataset_images/turaif_residential_lane_wall_06.jpg",
+    "image_width": 4000,
+    "image_height": 3000,
+    "engine": "trained_model_v5",
+    "quality": {
+      "score": 100.0,
+      "classification": "Excellent",
+      "suitable_for_inference": true,
+      "metrics": {
+        "sharpness_laplacian_var": 226.5,
+        "mean_brightness": 134.3,
+        "contrast_std": 55.7,
+        "resolution": "4000x3000",
+        "clipped_shadow_percentage": 0.24,
+        "clipped_highlight_percentage": 0.0
+      },
+      "detected_problems": []
+    },
+    "detections": [
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          4,
+          2365,
+          189,
+          613
+        ],
+        "confidence": 0.762,
+        "earthen_fraction": 0.44
+      },
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          1835,
+          2332,
+          259,
+          629
+        ],
+        "confidence": 0.695,
+        "earthen_fraction": 0.96
+      },
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          2015,
+          2247,
+          349,
+          148
+        ],
+        "confidence": 0.651,
+        "earthen_fraction": 1.0
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "code": "INSP-TUR-1008",
+    "building_id": 4,
+    "created_at": "2026-09-03T09:30:00Z",
+    "image_url": "/dataset_images/turaif_defensive_tower_wall_04.jpg",
+    "image_width": 4000,
+    "image_height": 3000,
+    "engine": "trained_model_v5",
+    "quality": {
+      "score": 100.0,
+      "classification": "Excellent",
+      "suitable_for_inference": true,
+      "metrics": {
+        "sharpness_laplacian_var": 127.4,
+        "mean_brightness": 117.8,
+        "contrast_std": 41.6,
+        "resolution": "4000x3000",
+        "clipped_shadow_percentage": 0.57,
+        "clipped_highlight_percentage": 0.0
+      },
+      "detected_problems": []
+    },
+    "detections": [
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          2634,
+          2261,
+          209,
+          558
+        ],
+        "confidence": 0.826,
+        "earthen_fraction": 1.0
+      },
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          2005,
+          1561,
+          192,
+          444
+        ],
+        "confidence": 0.388,
+        "earthen_fraction": 0.79
+      },
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          1203,
+          1192,
+          570,
+          1052
+        ],
+        "confidence": 0.329,
+        "earthen_fraction": 0.71
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "code": "INSP-TUR-1009",
+    "building_id": 5,
+    "created_at": "2026-04-15T09:30:00Z",
+    "image_url": "/dataset_images/turaif_wadi_monumental_facade_27.jpg",
+    "image_width": 3000,
+    "image_height": 2000,
+    "engine": "trained_model_v5",
+    "quality": {
+      "score": 100.0,
+      "classification": "Excellent",
+      "suitable_for_inference": true,
+      "metrics": {
+        "sharpness_laplacian_var": 923.5,
+        "mean_brightness": 149.9,
+        "contrast_std": 44.7,
+        "resolution": "3000x2000",
+        "clipped_shadow_percentage": 0.05,
+        "clipped_highlight_percentage": 0.06
+      },
+      "detected_problems": []
+    },
+    "detections": [
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          1945,
+          1803,
+          421,
+          104
+        ],
+        "confidence": 0.654,
+        "earthen_fraction": 0.96
+      },
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          2270,
+          1501,
+          712,
+          139
+        ],
+        "confidence": 0.602,
+        "earthen_fraction": 0.96
+      },
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          1936,
+          1670,
+          396,
+          110
+        ],
+        "confidence": 0.422,
+        "earthen_fraction": 0.83
+      },
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          2275,
+          1533,
+          289,
+          98
+        ],
+        "confidence": 0.15,
+        "earthen_fraction": 0.91
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "code": "INSP-TUR-1010",
+    "building_id": 5,
+    "created_at": "2026-09-12T09:30:00Z",
+    "image_url": "/dataset_images/turaif_monumental_gateway_05.jpg",
+    "image_width": 3000,
+    "image_height": 4000,
+    "engine": "trained_model_v5",
+    "quality": {
+      "score": 60.0,
+      "classification": "Acceptable",
+      "suitable_for_inference": true,
+      "metrics": {
+        "sharpness_laplacian_var": 27.7,
+        "mean_brightness": 127.1,
+        "contrast_std": 57.4,
+        "resolution": "3000x4000",
+        "clipped_shadow_percentage": 0.46,
+        "clipped_highlight_percentage": 0.24
+      },
+      "detected_problems": [
+        "Blur detected"
+      ]
+    },
+    "detections": [
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          1713,
+          2243,
+          602,
+          1215
+        ],
+        "confidence": 0.497,
+        "earthen_fraction": 0.97
+      },
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          287,
+          3074,
+          352,
+          926
+        ],
+        "confidence": 0.174,
+        "earthen_fraction": 0.84
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "code": "INSP-TUR-1011",
+    "building_id": 6,
+    "created_at": "2026-04-24T09:30:00Z",
+    "image_url": "/dataset_images/turaif_mosque_quarter_wall_10.jpg",
+    "image_width": 4000,
+    "image_height": 3000,
+    "engine": "trained_model_v5",
+    "quality": {
+      "score": 100.0,
+      "classification": "Excellent",
+      "suitable_for_inference": true,
+      "metrics": {
+        "sharpness_laplacian_var": 68.1,
+        "mean_brightness": 116.3,
+        "contrast_std": 44.6,
+        "resolution": "4000x3000",
+        "clipped_shadow_percentage": 0.04,
+        "clipped_highlight_percentage": 3.62
+      },
+      "detected_problems": []
+    },
+    "detections": [
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          1513,
+          1306,
+          331,
+          596
+        ],
+        "confidence": 0.897,
+        "earthen_fraction": 0.87
+      },
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          2259,
+          1163,
+          194,
+          724
+        ],
+        "confidence": 0.804,
+        "earthen_fraction": 0.74
+      },
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          1618,
+          2239,
+          283,
+          131
+        ],
+        "confidence": 0.786,
+        "earthen_fraction": 0.83
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "code": "INSP-TUR-1012",
+    "building_id": 6,
+    "created_at": "2026-09-21T09:30:00Z",
+    "image_url": "/dataset_images/turaif_mosque_quarter_wall_11.jpg",
+    "image_width": 4000,
+    "image_height": 3000,
+    "engine": "trained_model_v5",
+    "quality": {
+      "score": 100.0,
+      "classification": "Excellent",
+      "suitable_for_inference": true,
+      "metrics": {
+        "sharpness_laplacian_var": 627.0,
+        "mean_brightness": 124.0,
+        "contrast_std": 54.4,
+        "resolution": "4000x3000",
+        "clipped_shadow_percentage": 0.9,
+        "clipped_highlight_percentage": 0.0
+      },
+      "detected_problems": []
+    },
+    "detections": [
+      {
+        "damage_class": "Cracks",
+        "damage_class_ar": "تشققات في البناء الطيني",
+        "bbox": [
+          1287,
+          2429,
+          453,
+          162
+        ],
+        "confidence": 0.66,
+        "earthen_fraction": 0.99
+      }
+    ]
+  }
 ]

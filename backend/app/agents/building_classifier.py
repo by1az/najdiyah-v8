@@ -269,7 +269,7 @@ class NajdiBuildingClassifier:
                 "match_rationale": match_rationale
             },
             "geographic_association": geo_info,
-            "condition_vs_identity_note": "Building identity classified independently from physical deterioration. Pathology analysis performed by BASEERAH & MIZAN."
+            "condition_vs_identity_note": "Building identity classified independently from physical deterioration. Pathology analysis performed by BASEERAH & RIWAQ."
         }
 
 # Global singleton

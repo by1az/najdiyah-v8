@@ -135,11 +135,10 @@ def analyze_direct_photo(
     with open(saved_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
-    # 1. Agent 2: سِتْر | SITR (privacy protection)
-    privacy_res = orchestrator.sitr.process({"image_path": saved_path})
+    # Stage 2: رَصْد | RASD (privacy protection, then the image quality gate)
+    privacy_res = orchestrator.rasd.protect_privacy({"image_path": saved_path})
     privacy_path = privacy_res.get("privacy_image_path", saved_path)
 
-    # 2. Agent 1: رَصْد | RASD (image quality gate)
     quality_res = orchestrator.rasd.assess_quality({"privacy_image_path": privacy_path})
     q_data = quality_res.get("quality_analysis", {})
 
@@ -155,19 +154,21 @@ def analyze_direct_photo(
             "reason": f"Quality Gate Rejection: {q_data.get('recommendation')}"
         }
 
-    # 3. Agent 3: بَصيرة | BASEERAH (damage detection)
+    # Stage 3: بَصيرة | BASEERAH (damage detection)
     detection_res = orchestrator.baseerah.process({"privacy_image_path": privacy_path})
     raw_detections = detection_res.get("detections", [])
 
-    # 4. Agent 4: مِيزان | MIZAN (damage severity analysis)
-    analysis_res = orchestrator.mizan.analyze_damage({"detections": raw_detections})
+    # Stage 4: رِواق | RIWAQ (measurement + severity, conservation guidance, facade schematic)
+    analysis_res = orchestrator.riwaq.analyze_damage({
+        "detections": raw_detections,
+        "image_width": detection_res.get("image_width"),
+        "image_height": detection_res.get("image_height"),
+    })
     analyzed_detections = analysis_res.get("analyzed_detections", [])
 
-    # 5. Agent 5: رِواق | RIWAQ (conservation knowledge)
-    cons_res = orchestrator.riwaq.process({"analyzed_detections": analyzed_detections})
+    cons_res = orchestrator.riwaq.recommend({"analyzed_detections": analyzed_detections})
     recommendations = cons_res.get("recommendations", [])
 
-    # 6. Agent 6: إتْقان | ITQAN (facade elevation schematic, mapping capability)
     building = db.query(Building).filter(Building.id == building_id).first() if building_id else None
     building_code = building.code if building else "TURAIF-SALWA-01"
     facade_name = "North Royal Courtyard Wall"
@@ -176,11 +177,20 @@ def analyze_direct_photo(
         if facade_obj:
             facade_name = facade_obj.name
 
-    schematic = orchestrator.itqan.generate_facade_schematic(
+    schematic = orchestrator.riwaq.generate_facade_schematic(
         building_code=building_code,
         facade_name=facade_name,
         detections=analyzed_detections
     )
+
+    # Stage 5: إتْقان | ITQAN (quality assurance; nothing is approved automatically)
+    qa = orchestrator.itqan.check_results({
+        "quality": q_data,
+        "privacy": privacy_res,
+        "analyzed_detections": analyzed_detections,
+        "recommendations": recommendations,
+        "scale_available": analysis_res.get("scale", {}).get("available", False),
+    })
 
     mask_path = detection_res.get("composite_mask_path")
     mask_url = f"/storage/processed/{os.path.basename(mask_path)}" if mask_path else None
@@ -201,6 +211,8 @@ def analyze_direct_photo(
         "recommendations_count": len(recommendations),
         "recommendations": recommendations,
         "facade_schematic": schematic,
+        "measurement_scale": analysis_res.get("scale"),
+        "quality_assurance": {k: qa.get(k) for k in ("qa_status", "issues", "issues_count", "requires_human_review", "result_state", "result_state_ar")},
         "model_architecture": detection_res.get("model_type"),
         "scientific_transparency": detection_res.get("scientific_transparency")
     }

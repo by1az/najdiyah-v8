@@ -14,8 +14,8 @@ orchestrator = najdiyah_orchestrator
 def get_agents_status(db: Session = Depends(get_db)):
     """
     Returns live topology and execution status of the NAJDIYAH Intelligence Network:
-    نَواة | NAJDIYAH CORE and the 6 specialized AI agents:
-    1 رَصْد RASD, 2 سِتْر SITR, 3 بَصيرة BASEERAH, 4 مِيزان MIZAN, 5 رِواق RIWAQ, 6 إتْقان ITQAN.
+    five agents, in pipeline order:
+    1 نَواة NAWA (coordinator), 2 رَصْد RASD, 3 بَصيرة BASEERAH, 4 رِواق RIWAQ, 5 إتْقان ITQAN.
     Merged agents list their capability modules under "capabilities".
     """
     topology = orchestrator.get_network_topology(db)
@@ -24,7 +24,7 @@ def get_agents_status(db: Session = Depends(get_db)):
 @router.get("/{agent_id}")
 def get_agent_detail(agent_id: int, db: Session = Depends(get_db)):
     """
-    Returns the specification and execution state of a single agent (agent_id 1..6).
+    Returns the specification and execution state of a single agent (agent_id 1..5).
     """
     topology = orchestrator.get_network_topology(db)
     agents = topology["agents"]

@@ -1,0 +1,26 @@
+{
+  "model_name": "najdiyah_heritage_damage_8class.pt",
+  "epochs_trained": 10,
+  "input_resolution": 512,
+  "classes": [
+    "Cracks",
+    "Plaster_Peeling",
+    "Moisture_Damage",
+    "Mud_Erosion",
+    "Material_Loss",
+    "Surface_Deterioration",
+    "Salt_Efflorescence",
+    "Base_Erosion"
+  ],
+  "precision": 0.002783195561635109,
+  "recall": 0.75,
+  "mAP50": 0.3748891843971631,
+  "mAP50_95": 0.16017959367526838,
+  "speed": {
+    "preprocess": 2.291858196258545,
+    "inference": 49.96299743652344,
+    "loss": 0.0,
+    "postprocess": 2.9750466346740723
+  },
+  "trained_weights_path": "C:\\Users\\sdfra\\Desktop\\byader\\najdiyah-8\\backend\\models\\najdiyah_heritage_damage_8class.pt"
+}

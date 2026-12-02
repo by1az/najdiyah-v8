@@ -1,0 +1,1500 @@
+{
+  "model_metadata": {
+    "weights_path": "C:\\Users\\sdfra\\Desktop\\byader\\najdiyah-8\\backend\\models\\experimental\\najdiyah_cvat_seg_pilot.pt",
+    "weights_sha256": "053f9b2126cdb3e335b8e7aaaf6d3a5035f9a8a121acc71face004b3a0059d84",
+    "weights_mtime": 1795953484.3175454,
+    "matching_iou_threshold": 0.2,
+    "total_ground_truth": 89
+  },
+  "images_metadata": [
+    {
+      "image_index": 1,
+      "filename": "صورة1.jpg",
+      "sha256": "a2dd3da6b6d9f01df7af81a392939b8621564d55c4ae4f3ab9117582044e213c",
+      "width": 103,
+      "height": 69,
+      "gt_count": 9
+    },
+    {
+      "image_index": 2,
+      "filename": "صورة2.png",
+      "sha256": "203ed7ed7c78e2fd1083b14b9e65dc9fabee1e82de4e3ca14ac52cea6bc3776d",
+      "width": 273,
+      "height": 258,
+      "gt_count": 11
+    },
+    {
+      "image_index": 3,
+      "filename": "صورة3.png",
+      "sha256": "41058a8f3baee874a449c2f27540f315591d86f542aa67916d39a74267d3d19b",
+      "width": 466,
+      "height": 570,
+      "gt_count": 8
+    },
+    {
+      "image_index": 4,
+      "filename": "صورة4.png",
+      "sha256": "e46f5097835055532d2ed1cf62ea7f8fe1b1d694d937d24044da07bd2377bb66",
+      "width": 160,
+      "height": 222,
+      "gt_count": 13
+    },
+    {
+      "image_index": 5,
+      "filename": "صورة5.png",
+      "sha256": "c73c70d999745e4c965f137f9e0359176125be7ca2e071f110f6f20f91d79309",
+      "width": 220,
+      "height": 438,
+      "gt_count": 21
+    },
+    {
+      "image_index": 6,
+      "filename": "صورة6.png",
+      "sha256": "aafe0fbeeded136fff7c1c03af72effe54b511c6048b1185e40fbc444f986176",
+      "width": 420,
+      "height": 206,
+      "gt_count": 8
+    },
+    {
+      "image_index": 7,
+      "filename": "صورة7.png",
+      "sha256": "c90e8cecf0421af86bc6348d29dd4f6ec833469e81f2b126fb49c83515d30ccf",
+      "width": 162,
+      "height": 90,
+      "gt_count": 5
+    },
+    {
+      "image_index": 8,
+      "filename": "صورة8.png",
+      "sha256": "8d6bb6039a4187c6e6f55687d29586d16957b13dc7c0b6a5b9fbf6290552a2f0",
+      "width": 168,
+      "height": 100,
+      "gt_count": 5
+    },
+    {
+      "image_index": 9,
+      "filename": "صورة9.png",
+      "sha256": "28cf984039e9c511cd1693b71604e29d62daf9537e8f0e94cfe7e72e414877ce",
+      "width": 562,
+      "height": 684,
+      "gt_count": 9
+    }
+  ],
+  "thresholds_summary": [
+    {
+      "threshold": 0.002,
+      "iou_threshold": 0.2,
+      "total_detections": 759,
+      "total_gt": 89,
+      "true_positives": 36,
+      "false_positives": 723,
+      "false_negatives": 53,
+      "precision": 4.74,
+      "recall": 40.45,
+      "f1": 8.49,
+      "sum_check_gt": 89,
+      "sum_check_det": 759
+    },
+    {
+      "threshold": 0.004,
+      "iou_threshold": 0.2,
+      "total_detections": 77,
+      "total_gt": 89,
+      "true_positives": 8,
+      "false_positives": 69,
+      "false_negatives": 81,
+      "precision": 10.39,
+      "recall": 8.99,
+      "f1": 9.64,
+      "sum_check_gt": 89,
+      "sum_check_det": 77
+    },
+    {
+      "threshold": 0.01,
+      "iou_threshold": 0.2,
+      "total_detections": 4,
+      "total_gt": 89,
+      "true_positives": 1,
+      "false_positives": 3,
+      "false_negatives": 88,
+      "precision": 25.0,
+      "recall": 1.12,
+      "f1": 2.15,
+      "sum_check_gt": 89,
+      "sum_check_det": 4
+    },
+    {
+      "threshold": 0.05,
+      "iou_threshold": 0.2,
+      "total_detections": 0,
+      "total_gt": 89,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 89,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "sum_check_gt": 89,
+      "sum_check_det": 0
+    },
+    {
+      "threshold": 0.1,
+      "iou_threshold": 0.2,
+      "total_detections": 0,
+      "total_gt": 89,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 89,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "sum_check_gt": 89,
+      "sum_check_det": 0
+    },
+    {
+      "threshold": 0.2,
+      "iou_threshold": 0.2,
+      "total_detections": 0,
+      "total_gt": 89,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 89,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "sum_check_gt": 89,
+      "sum_check_det": 0
+    },
+    {
+      "threshold": 0.25,
+      "iou_threshold": 0.2,
+      "total_detections": 0,
+      "total_gt": 89,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 89,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "sum_check_gt": 89,
+      "sum_check_det": 0
+    },
+    {
+      "threshold": 0.5,
+      "iou_threshold": 0.2,
+      "total_detections": 0,
+      "total_gt": 89,
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 89,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "sum_check_gt": 89,
+      "sum_check_det": 0
+    }
+  ],
+  "per_threshold_per_image": {
+    "0.002": [
+      {
+        "image_index": 1,
+        "filename": "صورة1.jpg",
+        "width": 103,
+        "height": 69,
+        "gt_count": 9,
+        "pred_count": 83,
+        "tp": 1,
+        "fp": 82,
+        "fn": 8,
+        "matches": [
+          {
+            "pred_id": 1,
+            "gt_id": 8,
+            "class_id": 1,
+            "confidence": 0.0066009219735860825,
+            "eff_iou": 0.6230404269329707,
+            "mask_iou": 0.3406113537117904,
+            "box_iou": 0.6230404269329707
+          }
+        ]
+      },
+      {
+        "image_index": 2,
+        "filename": "صورة2.png",
+        "width": 273,
+        "height": 258,
+        "gt_count": 11,
+        "pred_count": 108,
+        "tp": 5,
+        "fp": 103,
+        "fn": 6,
+        "matches": [
+          {
+            "pred_id": 20,
+            "gt_id": 0,
+            "class_id": 0,
+            "confidence": 0.0030659327749162912,
+            "eff_iou": 0.5429437477907226,
+            "mask_iou": 0.3160130718954248,
+            "box_iou": 0.5429437477907226
+          },
+          {
+            "pred_id": 82,
+            "gt_id": 4,
+            "class_id": 0,
+            "confidence": 0.0021779267117381096,
+            "eff_iou": 0.25231631749778693,
+            "mask_iou": 0.25231631749778693,
+            "box_iou": 0.2046486071474561
+          },
+          {
+            "pred_id": 97,
+            "gt_id": 3,
+            "class_id": 0,
+            "confidence": 0.002088914392516017,
+            "eff_iou": 0.23622308984198304,
+            "mask_iou": 0.21305785123966942,
+            "box_iou": 0.23622308984198304
+          },
+          {
+            "pred_id": 85,
+            "gt_id": 1,
+            "class_id": 0,
+            "confidence": 0.0021577535662800074,
+            "eff_iou": 0.2338553846765127,
+            "mask_iou": 0.0,
+            "box_iou": 0.2338553846765127
+          },
+          {
+            "pred_id": 11,
+            "gt_id": 6,
+            "class_id": 0,
+            "confidence": 0.0034092499408870935,
+            "eff_iou": 0.20370438180646297,
+            "mask_iou": 0.0762795973344676,
+            "box_iou": 0.20370438180646297
+          }
+        ]
+      },
+      {
+        "image_index": 3,
+        "filename": "صورة3.png",
+        "width": 466,
+        "height": 570,
+        "gt_count": 8,
+        "pred_count": 108,
+        "tp": 3,
+        "fp": 105,
+        "fn": 5,
+        "matches": [
+          {
+            "pred_id": 23,
+            "gt_id": 3,
+            "class_id": 7,
+            "confidence": 0.0034707151353359222,
+            "eff_iou": 0.7851870930310676,
+            "mask_iou": 0.6514060230889968,
+            "box_iou": 0.7851870930310676
+          },
+          {
+            "pred_id": 79,
+            "gt_id": 2,
+            "class_id": 4,
+            "confidence": 0.0022453588899224997,
+            "eff_iou": 0.6473201691044501,
+            "mask_iou": 0.6312397009203313,
+            "box_iou": 0.6473201691044501
+          },
+          {
+            "pred_id": 58,
+            "gt_id": 0,
+            "class_id": 1,
+            "confidence": 0.00250303209759295,
+            "eff_iou": 0.5506727692591143,
+            "mask_iou": 0.27814117921523235,
+            "box_iou": 0.5506727692591143
+          }
+        ]
+      },
+      {
+        "image_index": 4,
+        "filename": "صورة4.png",
+        "width": 160,
+        "height": 222,
+        "gt_count": 13,
+        "pred_count": 108,
+        "tp": 6,
+        "fp": 102,
+        "fn": 7,
+        "matches": [
+          {
+            "pred_id": 2,
+            "gt_id": 0,
+            "class_id": 5,
+            "confidence": 0.004970820154994726,
+            "eff_iou": 0.9334111975406987,
+            "mask_iou": 0.6460894191371415,
+            "box_iou": 0.9334111975406987
+          },
+          {
+            "pred_id": 88,
+            "gt_id": 6,
+            "class_id": 4,
+            "confidence": 0.002146403770893812,
+            "eff_iou": 0.6363070216409777,
+            "mask_iou": 0.6363070216409777,
+            "box_iou": 0.4480901265969912
+          },
+          {
+            "pred_id": 36,
+            "gt_id": 11,
+            "class_id": 3,
+            "confidence": 0.0027445261366665363,
+            "eff_iou": 0.45379310344827584,
+            "mask_iou": 0.45379310344827584,
+            "box_iou": 0.4146744723981256
+          },
+          {
+            "pred_id": 17,
+            "gt_id": 7,
+            "class_id": 4,
+            "confidence": 0.0036865442525595427,
+            "eff_iou": 0.35247773868335885,
+            "mask_iou": 0.24965831435079727,
+            "box_iou": 0.35247773868335885
+          },
+          {
+            "pred_id": 57,
+            "gt_id": 4,
+            "class_id": 4,
+            "confidence": 0.0024750353768467903,
+            "eff_iou": 0.32035937382978147,
+            "mask_iou": 0.2436,
+            "box_iou": 0.32035937382978147
+          },
+          {
+            "pred_id": 100,
+            "gt_id": 9,
+            "class_id": 4,
+            "confidence": 0.002056158846244216,
+            "eff_iou": 0.3047997554264751,
+            "mask_iou": 0.3047997554264751,
+            "box_iou": 0.2817632823161575
+          }
+        ]
+      },
+      {
+        "image_index": 5,
+        "filename": "صورة5.png",
+        "width": 220,
+        "height": 438,
+        "gt_count": 21,
+        "pred_count": 70,
+        "tp": 3,
+        "fp": 67,
+        "fn": 18,
+        "matches": [
+          {
+            "pred_id": 2,
+            "gt_id": 3,
+            "class_id": 7,
+            "confidence": 0.008252558298408985,
+            "eff_iou": 0.7559382984763887,
+            "mask_iou": 0.7559382984763887,
+            "box_iou": 0.7226317870105028
+          },
+          {
+            "pred_id": 5,
+            "gt_id": 5,
+            "class_id": 3,
+            "confidence": 0.005174682941287756,
+            "eff_iou": 0.31130967942590476,
+            "mask_iou": 0.1978384869408586,
+            "box_iou": 0.31130967942590476
+          },
+          {
+            "pred_id": 58,
+            "gt_id": 2,
+            "class_id": 4,
+            "confidence": 0.0022526660468429327,
+            "eff_iou": 0.20223614787650146,
+            "mask_iou": 0.13573463573463573,
+            "box_iou": 0.20223614787650146
+          }
+        ]
+      },
+      {
+        "image_index": 6,
+        "filename": "صورة6.png",
+        "width": 420,
+        "height": 206,
+        "gt_count": 8,
+        "pred_count": 60,
+        "tp": 7,
+        "fp": 53,
+        "fn": 1,
+        "matches": [
+          {
+            "pred_id": 2,
+            "gt_id": 7,
+            "class_id": 5,
+            "confidence": 0.005839443299919367,
+            "eff_iou": 0.8544150991842849,
+            "mask_iou": 0.5340497861607633,
+            "box_iou": 0.8544150991842849
+          },
+          {
+            "pred_id": 9,
+            "gt_id": 1,
+            "class_id": 4,
+            "confidence": 0.003782200627028942,
+            "eff_iou": 0.6655087973560981,
+            "mask_iou": 0.37063143521423036,
+            "box_iou": 0.6655087973560981
+          },
+          {
+            "pred_id": 29,
+            "gt_id": 4,
+            "class_id": 3,
+            "confidence": 0.0027351216413080692,
+            "eff_iou": 0.6180502225038126,
+            "mask_iou": 0.5265118589345585,
+            "box_iou": 0.6180502225038126
+          },
+          {
+            "pred_id": 35,
+            "gt_id": 0,
+            "class_id": 3,
+            "confidence": 0.0026019883807748556,
+            "eff_iou": 0.5804753020731204,
+            "mask_iou": 0.3070505368255488,
+            "box_iou": 0.5804753020731204
+          },
+          {
+            "pred_id": 28,
+            "gt_id": 3,
+            "class_id": 3,
+            "confidence": 0.0027585614006966352,
+            "eff_iou": 0.4808406872342616,
+            "mask_iou": 0.40319156723519506,
+            "box_iou": 0.4808406872342616
+          },
+          {
+            "pred_id": 57,
+            "gt_id": 2,
+            "class_id": 3,
+            "confidence": 0.002032299991697073,
+            "eff_iou": 0.4699481154702006,
+            "mask_iou": 0.37546695646267747,
+            "box_iou": 0.4699481154702006
+          },
+          {
+            "pred_id": 21,
+            "gt_id": 6,
+            "class_id": 4,
+            "confidence": 0.0029176496900618076,
+            "eff_iou": 0.4638096234445974,
+            "mask_iou": 0.45621983650152664,
+            "box_iou": 0.4638096234445974
+          }
+        ]
+      },
+      {
+        "image_index": 7,
+        "filename": "صورة7.png",
+        "width": 162,
+        "height": 90,
+        "gt_count": 5,
+        "pred_count": 48,
+        "tp": 2,
+        "fp": 46,
+        "fn": 3,
+        "matches": [
+          {
+            "pred_id": 16,
+            "gt_id": 4,
+            "class_id": 5,
+            "confidence": 0.002500032540410757,
+            "eff_iou": 0.43946665416569247,
+            "mask_iou": 0.4062681369704005,
+            "box_iou": 0.43946665416569247
+          },
+          {
+            "pred_id": 26,
+            "gt_id": 0,
+            "class_id": 1,
+            "confidence": 0.0022129989229142666,
+            "eff_iou": 0.41255641443189234,
+            "mask_iou": 0.4079000403063281,
+            "box_iou": 0.41255641443189234
+          }
+        ]
+      },
+      {
+        "image_index": 8,
+        "filename": "صورة8.png",
+        "width": 168,
+        "height": 100,
+        "gt_count": 5,
+        "pred_count": 60,
+        "tp": 3,
+        "fp": 57,
+        "fn": 2,
+        "matches": [
+          {
+            "pred_id": 35,
+            "gt_id": 0,
+            "class_id": 0,
+            "confidence": 0.00224261824041605,
+            "eff_iou": 0.5314352095881033,
+            "mask_iou": 0.25288072251635,
+            "box_iou": 0.5314352095881033
+          },
+          {
+            "pred_id": 26,
+            "gt_id": 2,
+            "class_id": 4,
+            "confidence": 0.0025043946225196123,
+            "eff_iou": 0.429126213592233,
+            "mask_iou": 0.429126213592233,
+            "box_iou": 0.3048277297749646
+          },
+          {
+            "pred_id": 39,
+            "gt_id": 1,
+            "class_id": 0,
+            "confidence": 0.0021871752105653286,
+            "eff_iou": 0.38442935519925314,
+            "mask_iou": 0.2865595942519019,
+            "box_iou": 0.38442935519925314
+          }
+        ]
+      },
+      {
+        "image_index": 9,
+        "filename": "صورة9.png",
+        "width": 562,
+        "height": 684,
+        "gt_count": 9,
+        "pred_count": 114,
+        "tp": 6,
+        "fp": 108,
+        "fn": 3,
+        "matches": [
+          {
+            "pred_id": 19,
+            "gt_id": 1,
+            "class_id": 5,
+            "confidence": 0.0032688083592802286,
+            "eff_iou": 0.704816415712725,
+            "mask_iou": 0.704816415712725,
+            "box_iou": 0.6044565085690375
+          },
+          {
+            "pred_id": 79,
+            "gt_id": 7,
+            "class_id": 5,
+            "confidence": 0.0022468131501227617,
+            "eff_iou": 0.6665408794034982,
+            "mask_iou": 0.32857164429276836,
+            "box_iou": 0.6665408794034982
+          },
+          {
+            "pred_id": 27,
+            "gt_id": 8,
+            "class_id": 5,
+            "confidence": 0.0030120713636279106,
+            "eff_iou": 0.5973491428139869,
+            "mask_iou": 0.5973491428139869,
+            "box_iou": 0.3958156520702297
+          },
+          {
+            "pred_id": 28,
+            "gt_id": 3,
+            "class_id": 5,
+            "confidence": 0.0029969520401209593,
+            "eff_iou": 0.5113144724931841,
+            "mask_iou": 0.16291492276560712,
+            "box_iou": 0.5113144724931841
+          },
+          {
+            "pred_id": 83,
+            "gt_id": 0,
+            "class_id": 0,
+            "confidence": 0.0021832939237356186,
+            "eff_iou": 0.48548089135203787,
+            "mask_iou": 0.48548089135203787,
+            "box_iou": 0.3352412183850032
+          },
+          {
+            "pred_id": 38,
+            "gt_id": 4,
+            "class_id": 5,
+            "confidence": 0.0027770583983510733,
+            "eff_iou": 0.4533305465545962,
+            "mask_iou": 0.23527095711933568,
+            "box_iou": 0.4533305465545962
+          }
+        ]
+      }
+    ],
+    "0.004": [
+      {
+        "image_index": 1,
+        "filename": "صورة1.jpg",
+        "width": 103,
+        "height": 69,
+        "gt_count": 9,
+        "pred_count": 8,
+        "tp": 1,
+        "fp": 7,
+        "fn": 8,
+        "matches": [
+          {
+            "pred_id": 1,
+            "gt_id": 8,
+            "class_id": 1,
+            "confidence": 0.0066009219735860825,
+            "eff_iou": 0.6230404269329707,
+            "mask_iou": 0.3406113537117904,
+            "box_iou": 0.6230404269329707
+          }
+        ]
+      },
+      {
+        "image_index": 2,
+        "filename": "صورة2.png",
+        "width": 273,
+        "height": 258,
+        "gt_count": 11,
+        "pred_count": 6,
+        "tp": 0,
+        "fp": 6,
+        "fn": 11,
+        "matches": []
+      },
+      {
+        "image_index": 3,
+        "filename": "صورة3.png",
+        "width": 466,
+        "height": 570,
+        "gt_count": 8,
+        "pred_count": 15,
+        "tp": 1,
+        "fp": 14,
+        "fn": 7,
+        "matches": [
+          {
+            "pred_id": 14,
+            "gt_id": 3,
+            "class_id": 7,
+            "confidence": 0.004098405130207539,
+            "eff_iou": 0.7806123850596585,
+            "mask_iou": 0.7456856920574298,
+            "box_iou": 0.7806123850596585
+          }
+        ]
+      },
+      {
+        "image_index": 4,
+        "filename": "صورة4.png",
+        "width": 160,
+        "height": 222,
+        "gt_count": 13,
+        "pred_count": 12,
+        "tp": 1,
+        "fp": 11,
+        "fn": 12,
+        "matches": [
+          {
+            "pred_id": 2,
+            "gt_id": 0,
+            "class_id": 5,
+            "confidence": 0.004970820154994726,
+            "eff_iou": 0.9334111975406987,
+            "mask_iou": 0.6460894191371415,
+            "box_iou": 0.9334111975406987
+          }
+        ]
+      },
+      {
+        "image_index": 5,
+        "filename": "صورة5.png",
+        "width": 220,
+        "height": 438,
+        "gt_count": 21,
+        "pred_count": 13,
+        "tp": 2,
+        "fp": 11,
+        "fn": 19,
+        "matches": [
+          {
+            "pred_id": 2,
+            "gt_id": 3,
+            "class_id": 7,
+            "confidence": 0.008252558298408985,
+            "eff_iou": 0.7559382984763887,
+            "mask_iou": 0.7559382984763887,
+            "box_iou": 0.7226317870105028
+          },
+          {
+            "pred_id": 5,
+            "gt_id": 5,
+            "class_id": 3,
+            "confidence": 0.005174682941287756,
+            "eff_iou": 0.31130967942590476,
+            "mask_iou": 0.1978384869408586,
+            "box_iou": 0.31130967942590476
+          }
+        ]
+      },
+      {
+        "image_index": 6,
+        "filename": "صورة6.png",
+        "width": 420,
+        "height": 206,
+        "gt_count": 8,
+        "pred_count": 7,
+        "tp": 2,
+        "fp": 5,
+        "fn": 6,
+        "matches": [
+          {
+            "pred_id": 2,
+            "gt_id": 7,
+            "class_id": 5,
+            "confidence": 0.005839443299919367,
+            "eff_iou": 0.8544150991842849,
+            "mask_iou": 0.5340497861607633,
+            "box_iou": 0.8544150991842849
+          },
+          {
+            "pred_id": 6,
+            "gt_id": 4,
+            "class_id": 3,
+            "confidence": 0.004289757460355759,
+            "eff_iou": 0.6020579701587118,
+            "mask_iou": 0.5978010212485587,
+            "box_iou": 0.6020579701587118
+          }
+        ]
+      },
+      {
+        "image_index": 7,
+        "filename": "صورة7.png",
+        "width": 162,
+        "height": 90,
+        "gt_count": 5,
+        "pred_count": 2,
+        "tp": 0,
+        "fp": 2,
+        "fn": 5,
+        "matches": []
+      },
+      {
+        "image_index": 8,
+        "filename": "صورة8.png",
+        "width": 168,
+        "height": 100,
+        "gt_count": 5,
+        "pred_count": 4,
+        "tp": 0,
+        "fp": 4,
+        "fn": 5,
+        "matches": []
+      },
+      {
+        "image_index": 9,
+        "filename": "صورة9.png",
+        "width": 562,
+        "height": 684,
+        "gt_count": 9,
+        "pred_count": 10,
+        "tp": 1,
+        "fp": 9,
+        "fn": 8,
+        "matches": [
+          {
+            "pred_id": 8,
+            "gt_id": 3,
+            "class_id": 5,
+            "confidence": 0.004219447262585163,
+            "eff_iou": 0.41201087566102074,
+            "mask_iou": 0.24432450478522147,
+            "box_iou": 0.41201087566102074
+          }
+        ]
+      }
+    ],
+    "0.01": [
+      {
+        "image_index": 1,
+        "filename": "صورة1.jpg",
+        "width": 103,
+        "height": 69,
+        "gt_count": 9,
+        "pred_count": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 9,
+        "matches": []
+      },
+      {
+        "image_index": 2,
+        "filename": "صورة2.png",
+        "width": 273,
+        "height": 258,
+        "gt_count": 11,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 11,
+        "matches": []
+      },
+      {
+        "image_index": 3,
+        "filename": "صورة3.png",
+        "width": 466,
+        "height": 570,
+        "gt_count": 8,
+        "pred_count": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 8,
+        "matches": []
+      },
+      {
+        "image_index": 4,
+        "filename": "صورة4.png",
+        "width": 160,
+        "height": 222,
+        "gt_count": 13,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 13,
+        "matches": []
+      },
+      {
+        "image_index": 5,
+        "filename": "صورة5.png",
+        "width": 220,
+        "height": 438,
+        "gt_count": 21,
+        "pred_count": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 20,
+        "matches": [
+          {
+            "pred_id": 0,
+            "gt_id": 3,
+            "class_id": 7,
+            "confidence": 0.010325120761990547,
+            "eff_iou": 0.3887029303091006,
+            "mask_iou": 0.2614233323421548,
+            "box_iou": 0.3887029303091006
+          }
+        ]
+      },
+      {
+        "image_index": 6,
+        "filename": "صورة6.png",
+        "width": 420,
+        "height": 206,
+        "gt_count": 8,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "matches": []
+      },
+      {
+        "image_index": 7,
+        "filename": "صورة7.png",
+        "width": 162,
+        "height": 90,
+        "gt_count": 5,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "matches": []
+      },
+      {
+        "image_index": 8,
+        "filename": "صورة8.png",
+        "width": 168,
+        "height": 100,
+        "gt_count": 5,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "matches": []
+      },
+      {
+        "image_index": 9,
+        "filename": "صورة9.png",
+        "width": 562,
+        "height": 684,
+        "gt_count": 9,
+        "pred_count": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 9,
+        "matches": []
+      }
+    ],
+    "0.05": [
+      {
+        "image_index": 1,
+        "filename": "صورة1.jpg",
+        "width": 103,
+        "height": 69,
+        "gt_count": 9,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "matches": []
+      },
+      {
+        "image_index": 2,
+        "filename": "صورة2.png",
+        "width": 273,
+        "height": 258,
+        "gt_count": 11,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 11,
+        "matches": []
+      },
+      {
+        "image_index": 3,
+        "filename": "صورة3.png",
+        "width": 466,
+        "height": 570,
+        "gt_count": 8,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "matches": []
+      },
+      {
+        "image_index": 4,
+        "filename": "صورة4.png",
+        "width": 160,
+        "height": 222,
+        "gt_count": 13,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 13,
+        "matches": []
+      },
+      {
+        "image_index": 5,
+        "filename": "صورة5.png",
+        "width": 220,
+        "height": 438,
+        "gt_count": 21,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 21,
+        "matches": []
+      },
+      {
+        "image_index": 6,
+        "filename": "صورة6.png",
+        "width": 420,
+        "height": 206,
+        "gt_count": 8,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "matches": []
+      },
+      {
+        "image_index": 7,
+        "filename": "صورة7.png",
+        "width": 162,
+        "height": 90,
+        "gt_count": 5,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "matches": []
+      },
+      {
+        "image_index": 8,
+        "filename": "صورة8.png",
+        "width": 168,
+        "height": 100,
+        "gt_count": 5,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "matches": []
+      },
+      {
+        "image_index": 9,
+        "filename": "صورة9.png",
+        "width": 562,
+        "height": 684,
+        "gt_count": 9,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "matches": []
+      }
+    ],
+    "0.1": [
+      {
+        "image_index": 1,
+        "filename": "صورة1.jpg",
+        "width": 103,
+        "height": 69,
+        "gt_count": 9,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "matches": []
+      },
+      {
+        "image_index": 2,
+        "filename": "صورة2.png",
+        "width": 273,
+        "height": 258,
+        "gt_count": 11,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 11,
+        "matches": []
+      },
+      {
+        "image_index": 3,
+        "filename": "صورة3.png",
+        "width": 466,
+        "height": 570,
+        "gt_count": 8,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "matches": []
+      },
+      {
+        "image_index": 4,
+        "filename": "صورة4.png",
+        "width": 160,
+        "height": 222,
+        "gt_count": 13,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 13,
+        "matches": []
+      },
+      {
+        "image_index": 5,
+        "filename": "صورة5.png",
+        "width": 220,
+        "height": 438,
+        "gt_count": 21,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 21,
+        "matches": []
+      },
+      {
+        "image_index": 6,
+        "filename": "صورة6.png",
+        "width": 420,
+        "height": 206,
+        "gt_count": 8,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "matches": []
+      },
+      {
+        "image_index": 7,
+        "filename": "صورة7.png",
+        "width": 162,
+        "height": 90,
+        "gt_count": 5,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "matches": []
+      },
+      {
+        "image_index": 8,
+        "filename": "صورة8.png",
+        "width": 168,
+        "height": 100,
+        "gt_count": 5,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "matches": []
+      },
+      {
+        "image_index": 9,
+        "filename": "صورة9.png",
+        "width": 562,
+        "height": 684,
+        "gt_count": 9,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "matches": []
+      }
+    ],
+    "0.2": [
+      {
+        "image_index": 1,
+        "filename": "صورة1.jpg",
+        "width": 103,
+        "height": 69,
+        "gt_count": 9,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "matches": []
+      },
+      {
+        "image_index": 2,
+        "filename": "صورة2.png",
+        "width": 273,
+        "height": 258,
+        "gt_count": 11,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 11,
+        "matches": []
+      },
+      {
+        "image_index": 3,
+        "filename": "صورة3.png",
+        "width": 466,
+        "height": 570,
+        "gt_count": 8,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "matches": []
+      },
+      {
+        "image_index": 4,
+        "filename": "صورة4.png",
+        "width": 160,
+        "height": 222,
+        "gt_count": 13,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 13,
+        "matches": []
+      },
+      {
+        "image_index": 5,
+        "filename": "صورة5.png",
+        "width": 220,
+        "height": 438,
+        "gt_count": 21,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 21,
+        "matches": []
+      },
+      {
+        "image_index": 6,
+        "filename": "صورة6.png",
+        "width": 420,
+        "height": 206,
+        "gt_count": 8,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "matches": []
+      },
+      {
+        "image_index": 7,
+        "filename": "صورة7.png",
+        "width": 162,
+        "height": 90,
+        "gt_count": 5,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "matches": []
+      },
+      {
+        "image_index": 8,
+        "filename": "صورة8.png",
+        "width": 168,
+        "height": 100,
+        "gt_count": 5,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "matches": []
+      },
+      {
+        "image_index": 9,
+        "filename": "صورة9.png",
+        "width": 562,
+        "height": 684,
+        "gt_count": 9,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "matches": []
+      }
+    ],
+    "0.25": [
+      {
+        "image_index": 1,
+        "filename": "صورة1.jpg",
+        "width": 103,
+        "height": 69,
+        "gt_count": 9,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "matches": []
+      },
+      {
+        "image_index": 2,
+        "filename": "صورة2.png",
+        "width": 273,
+        "height": 258,
+        "gt_count": 11,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 11,
+        "matches": []
+      },
+      {
+        "image_index": 3,
+        "filename": "صورة3.png",
+        "width": 466,
+        "height": 570,
+        "gt_count": 8,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "matches": []
+      },
+      {
+        "image_index": 4,
+        "filename": "صورة4.png",
+        "width": 160,
+        "height": 222,
+        "gt_count": 13,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 13,
+        "matches": []
+      },
+      {
+        "image_index": 5,
+        "filename": "صورة5.png",
+        "width": 220,
+        "height": 438,
+        "gt_count": 21,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 21,
+        "matches": []
+      },
+      {
+        "image_index": 6,
+        "filename": "صورة6.png",
+        "width": 420,
+        "height": 206,
+        "gt_count": 8,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "matches": []
+      },
+      {
+        "image_index": 7,
+        "filename": "صورة7.png",
+        "width": 162,
+        "height": 90,
+        "gt_count": 5,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "matches": []
+      },
+      {
+        "image_index": 8,
+        "filename": "صورة8.png",
+        "width": 168,
+        "height": 100,
+        "gt_count": 5,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "matches": []
+      },
+      {
+        "image_index": 9,
+        "filename": "صورة9.png",
+        "width": 562,
+        "height": 684,
+        "gt_count": 9,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "matches": []
+      }
+    ],
+    "0.5": [
+      {
+        "image_index": 1,
+        "filename": "صورة1.jpg",
+        "width": 103,
+        "height": 69,
+        "gt_count": 9,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "matches": []
+      },
+      {
+        "image_index": 2,
+        "filename": "صورة2.png",
+        "width": 273,
+        "height": 258,
+        "gt_count": 11,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 11,
+        "matches": []
+      },
+      {
+        "image_index": 3,
+        "filename": "صورة3.png",
+        "width": 466,
+        "height": 570,
+        "gt_count": 8,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "matches": []
+      },
+      {
+        "image_index": 4,
+        "filename": "صورة4.png",
+        "width": 160,
+        "height": 222,
+        "gt_count": 13,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 13,
+        "matches": []
+      },
+      {
+        "image_index": 5,
+        "filename": "صورة5.png",
+        "width": 220,
+        "height": 438,
+        "gt_count": 21,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 21,
+        "matches": []
+      },
+      {
+        "image_index": 6,
+        "filename": "صورة6.png",
+        "width": 420,
+        "height": 206,
+        "gt_count": 8,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "matches": []
+      },
+      {
+        "image_index": 7,
+        "filename": "صورة7.png",
+        "width": 162,
+        "height": 90,
+        "gt_count": 5,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "matches": []
+      },
+      {
+        "image_index": 8,
+        "filename": "صورة8.png",
+        "width": 168,
+        "height": 100,
+        "gt_count": 5,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "matches": []
+      },
+      {
+        "image_index": 9,
+        "filename": "صورة9.png",
+        "width": 562,
+        "height": 684,
+        "gt_count": 9,
+        "pred_count": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "matches": []
+      }
+    ]
+  }
+}

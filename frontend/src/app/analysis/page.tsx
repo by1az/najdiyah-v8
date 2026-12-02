@@ -9,6 +9,7 @@ import { Badge } from '../../components/Badge';
 import { DamageLegend } from '../../components/DamageLegend';
 import { useLanguage } from '../../lib/LanguageContext';
 import { DigitalTwinSection } from '../../components/DigitalTwinSection';
+import { PipelineStagesTracker } from '../../components/PipelineStagesTracker';
 import {
   ScanEye,
   ShieldCheck,
@@ -31,12 +32,19 @@ import {
 } from 'lucide-react';
 
 const CHALLENGE_COLORS: Record<string, { hex: string; nameAr: string; border: string; bg: string }> = {
-  'Cracks': { hex: '#E63946', nameAr: 'التشققات والشروخ', border: 'border-red-500', bg: 'bg-red-500/20' },
-  'Surface Coating Deterioration': { hex: '#F97316', nameAr: 'تساقط الطلاء أو الطبقات السطحية', border: 'border-orange-500', bg: 'bg-orange-500/20' },
-  'Visible Moisture Indicator': { hex: '#2563EB', nameAr: 'آثار الرطوبة على الجدران', border: 'border-blue-500', bg: 'bg-blue-500/20' },
-  'Erosion': { hex: '#9333EA', nameAr: 'التآكل أو التفتت السطحي', border: 'border-purple-500', bg: 'bg-purple-500/20' },
-  'Loss of Earthen Material': { hex: '#7C3AED', nameAr: 'تدهور وتجويف المادة الطينية', border: 'border-purple-600', bg: 'bg-purple-600/20' },
-  'Sound Heritage Surface': { hex: '#10B981', nameAr: 'جدار تراثي سليم ومستقر', border: 'border-emerald-500', bg: 'bg-emerald-500/20' }
+  'Cracks': { hex: '#FF0000', nameAr: 'التشققات والشروخ', border: 'border-red-500', bg: 'bg-red-500/20' },
+  'Plaster Peeling': { hex: '#FF8C00', nameAr: 'تقشر النورة واللياسة', border: 'border-orange-500', bg: 'bg-orange-500/20' },
+  'Moisture Damage': { hex: '#007BFF', nameAr: 'أضرار الرطوبة والتشريب', border: 'border-blue-500', bg: 'bg-blue-500/20' },
+  'Mud Erosion': { hex: '#8B4513', nameAr: 'التعرية الطينية وتآكل الحواف', border: 'border-amber-800', bg: 'bg-amber-900/30' },
+  'Material Loss': { hex: '#FFD700', nameAr: 'فقدان المادة والانهيار الموضعي', border: 'border-yellow-500', bg: 'bg-yellow-500/20' },
+  'Surface Deterioration': { hex: '#9370DB', nameAr: 'تدهور وتفتت السطح', border: 'border-purple-400', bg: 'bg-purple-500/20' },
+  'Salt Efflorescence': { hex: '#FFFFFF', nameAr: 'التزهير والأملاح السطحية', border: 'border-stone-300', bg: 'bg-white/20' },
+  'Base Erosion': { hex: '#00A651', nameAr: 'تآكل قاعدة الجدار', border: 'border-emerald-500', bg: 'bg-emerald-500/20' },
+  'Surface Coating Deterioration': { hex: '#FF8C00', nameAr: 'تقشر النورة واللياسة', border: 'border-orange-500', bg: 'bg-orange-500/20' },
+  'Visible Moisture Indicator': { hex: '#007BFF', nameAr: 'أضرار الرطوبة والتشريب', border: 'border-blue-500', bg: 'bg-blue-500/20' },
+  'Erosion': { hex: '#8B4513', nameAr: 'التعرية الطينية وتآكل الحواف', border: 'border-amber-800', bg: 'bg-amber-900/30' },
+  'Loss of Earthen Material': { hex: '#FFD700', nameAr: 'فقدان المادة والانهيار الموضعي', border: 'border-yellow-500', bg: 'bg-yellow-500/20' },
+  'Sound Heritage Surface': { hex: '#00A651', nameAr: 'جدار تراثي سليم ومستقر', border: 'border-emerald-500', bg: 'bg-emerald-500/20' }
 };
 
 function AnalysisContent() {
@@ -410,17 +418,59 @@ function AnalysisContent() {
                 <div className="flex items-center gap-4">
                   <span>
                     <b className="text-najdi-dark">{isRTL ? 'مؤشر جودة الصورة (رَصْد):' : 'Quality Score:'}</b>{' '}
-                    <span className="text-emerald-700 font-bold">{selectedInspection.quality_score ?? 90}/100</span>
+                    <span className="text-emerald-700 font-bold">{selectedInspection.quality_score != null ? `${selectedInspection.quality_score}/100` : '—'}</span>
                   </span>
                   <span>
                     <b className="text-najdi-dark">{isRTL ? 'التصنيف الهيكلي:' : 'Condition:'}</b>{' '}
-                    <Badge variant="quality" value={selectedInspection.quality_classification || 'Acceptable'} />
+                    {selectedInspection.quality_classification ? <Badge variant="quality" value={selectedInspection.quality_classification} /> : '—'}
                   </span>
                 </div>
 
                 <span className="text-najdi-muted text-[11px]">
                   {isRTL ? 'حالة دورة العمل:' : 'Workflow Status:'} <b>{selectedInspection.status}</b>
                 </span>
+              </div>
+
+              {/* NAWA stages and the RIWAQ consistency check for this record */}
+              <div className="border border-najdi-border rounded-xl p-4 mb-6 space-y-3 bg-white">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <b className="text-xs text-najdi-dark">{isRTL ? 'مراحل المعالجة (نَواة) والتحقق من الاتساق (رِواق)' : 'Pipeline stages (NAWA) and consistency check (RIWAQ)'}</b>
+                  <span className="text-[11px] px-2 py-0.5 rounded-full border bg-amber-50 text-amber-800 border-amber-300">
+                    {selectedInspection.reviewed_by
+                      ? (isRTL ? `راجعه المختص: ${selectedInspection.reviewed_by}` : `Reviewed by ${selectedInspection.reviewed_by}`)
+                      : (isRTL ? 'نتيجة آلية لم يعتمدها مختص بعد' : 'Automated result, not yet approved by a specialist')}
+                  </span>
+                </div>
+                {selectedInspection.pipeline_stages?.length ? (
+                  <PipelineStagesTracker stages={selectedInspection.pipeline_stages} isRTL={isRTL} />
+                ) : (
+                  <p className="text-[11px] text-najdi-muted">
+                    {isRTL ? 'سُجّل هذا الفحص قبل تتبع المراحل، فلا تتوفر حالة كل مرحلة له.' : 'This record predates stage tracking, so per-stage states are not available.'}
+                  </p>
+                )}
+                {selectedInspection.qa ? (
+                  <div className="text-[11.5px] space-y-1">
+                    <div>
+                      <b className="text-najdi-dark">{isRTL ? 'حالة التحقق:' : 'QA status:'}</b>{' '}
+                      {isRTL
+                        ? ({ passed: 'مكتملة ومتسقة', needs_review: 'تحتاج مراجعة بشرية', incomplete: 'غير مكتملة', blocked: 'متوقفة' } as Record<string, string>)[selectedInspection.qa.qa_status]
+                        : selectedInspection.qa.qa_status}
+                      {' • '}
+                      {isRTL ? `${selectedInspection.qa.issues.length} ملاحظة` : `${selectedInspection.qa.issues.length} issue(s)`}
+                    </div>
+                    {selectedInspection.qa.issues.length > 0 && (
+                      <ul className="list-disc ps-5 text-gray-700 space-y-0.5">
+                        {selectedInspection.qa.issues.map((i, k) => (
+                          <li key={k}>{i.region_id ? `${i.region_id}: ` : ''}{isRTL ? i.message_ar : i.message_en}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ) : (
+                  <p className="text-[11px] text-najdi-muted">
+                    {isRTL ? 'لا يتوفر تقرير ضمان جودة محفوظ لهذا الفحص (سجل سابق).' : 'No stored QA report for this record (created earlier).'}
+                  </p>
+                )}
               </div>
 
               {/* Selected Defect Treatment Card (Opens on clicking region) */}

@@ -5,8 +5,8 @@ from ..database import get_db, Building, Inspection, DamageDetection
 from ..orchestrator import najdiyah_orchestrator
 
 router = APIRouter(prefix="/api/maps", tags=["Heritage GIS & Spatial Damage Mapping"])
-# إتْقان | ITQAN owns heritage mapping (GeoJSON + facade schematics)
-mapping_agent = najdiyah_orchestrator.itqan
+# رِواق | RIWAQ owns the unified damage map (GeoJSON + facade schematics)
+mapping_agent = najdiyah_orchestrator.riwaq
 
 @router.get("/geojson")
 def get_heritage_map_geojson(

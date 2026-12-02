@@ -36,7 +36,7 @@ from ..config import PROCESSED_DIR, BASE_DIR
 
 class DamageDetectionAgent(BaseAgent):
     """
-    AGENT 3: بَصيرة | BASEERAH
+    AGENT 3: بَصيرة | BASEERAH (stage 3 of the NAWA pipeline)
     Heritage Damage Detection & Architectural Feature Analysis Agent.
     """
     def __init__(
@@ -649,10 +649,12 @@ class DamageDetectionAgent(BaseAgent):
             "detections": combined_detections,
             "detected_architectural_elements": detected_architectural_elements,
             "composite_mask_path": mask_path,
+            "image_width": int(w),
+            "image_height": int(h),
             "scientific_transparency": "Strict separation between YOLO supervised neural detections and OpenCV heuristic candidates. Preserves horizontal crack evidence without destructive filtering.",
             "measurement_disclaimer_ar": "نسبة المساحة المتأثرة ضمن الصورة تمثل نسبة بكسلات ثنائية الأبعاد (2D Pixel Ratio) وليست مساحة مساحية بالمتر المربع (m²).",
             "measurement_disclaimer_en": "Image Area Affected (%) represents a 2D optical frame pixel ratio and is NOT a physical calibrated metric survey (m²)."
         }
 
-# Six-agent network alias
+# Five-agent network name for this agent (see app/agents/__init__.py)
 BaseerahAgent = DamageDetectionAgent

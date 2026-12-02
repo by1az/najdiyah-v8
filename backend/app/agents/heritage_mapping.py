@@ -20,7 +20,7 @@ ARCHITECTURAL_ZONES = [
 
 class HeritageMappingAgent(BaseAgent):
     """
-    Capability module of AGENT 6: إتْقان | ITQAN (see itqan.py), formerly the separate DALEEL agent
+    Capability module of AGENT 4: رِواق | RIWAQ (see riwaq.py), formerly the separate DALEEL agent
     Heritage Mapping Module | وحدة الخرائط التراثية
     Converts architectural deterioration detections into structured GeoJSON feature collections
     for interactive Leaflet visualization and generates authentic 2D Façade Elevation Schematics.
@@ -33,8 +33,8 @@ class HeritageMappingAgent(BaseAgent):
     """
     def __init__(self):
         super().__init__(
-            arabic_name="إتْقان",
-            english_name="ITQAN",
+            arabic_name="رِواق",
+            english_name="RIWAQ",
             technical_role="Heritage Mapping Module",
             arabic_role="وحدة الخرائط التراثية",
             description="Transforms architectural deterioration detections into standard GeoJSON layers and 2D facade elevation maps with unified color legends.",

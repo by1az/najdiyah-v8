@@ -55,10 +55,10 @@ export default function SystemSettingsPage() {
             <Cpu className="w-5 h-5 text-najdi-green" />
             <div>
               <h2 className="text-sm font-bold text-najdi-dark">
-                منظومة نَجْدِيّة الذكية — 9 Specialized Agents &amp; نَواة | NAJDIYAH CORE
+                منظومة نَجْدِيّة الذكية — 5 Agents coordinated by نَواة | NAWA
               </h2>
               <span className="text-[11px] text-najdi-muted">
-                Central Orchestration Hub: <b>نَواة | NAJDIYAH CORE</b>
+                Main coordinator: <b>نَواة | NAWA</b>
               </span>
             </div>
           </div>
@@ -76,16 +76,16 @@ export default function SystemSettingsPage() {
                 <span className="bg-najdi-gold text-najdi-dark text-[10px] font-black px-2 py-0.5 rounded uppercase">
                   Central Orchestrator
                 </span>
-                <span className="text-sm font-bold text-white">{agentsData.orchestrator.name}</span>
+                <span className="text-sm font-bold text-white">{agentsData.orchestrator.full_identity}</span>
                 <span className="text-xs text-najdi-gold font-medium">({agentsData.orchestrator.arabic_role})</span>
               </div>
               <p className="text-xs text-najdi-border/80 mt-1">
-                {agentsData.orchestrator.role} — Full execution coordinator connecting all 9 specialized intelligence agents.
+                {agentsData.orchestrator.technical_role} — routes every inspection through RASD, BASEERAH, RIWAQ and DALEEL.
               </p>
             </div>
             <div className="text-right flex-shrink-0">
               <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold px-2 py-1 rounded">
-                Status: {agentsData.orchestrator.status}
+                Status: {agentsData.orchestrator.execution_status}
               </span>
             </div>
           </div>
@@ -99,13 +99,13 @@ export default function SystemSettingsPage() {
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10px] font-bold text-najdi-brown">
-                  Agent #{agent.id}
+                  Agent {agent.id} / {agentsData.agents.length}
                 </span>
                 <span className="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-1.5 py-0.5 rounded border border-emerald-200">
-                  {agent.status}
+                  {agent.execution_status}
                 </span>
               </div>
-              <h3 className="font-bold text-najdi-dark text-sm">{agent.name}</h3>
+              <h3 className="font-bold text-najdi-dark text-sm">{agent.full_identity}</h3>
               <span className="text-[11px] text-najdi-brown font-semibold block" style={{ fontFamily: 'Tahoma, Arial, sans-serif' }}>
                 {agent.arabic_role || agent.arabic_name}
               </span>

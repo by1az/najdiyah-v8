@@ -72,9 +72,9 @@ html[lang=en] .ag b{font-family:"Tajawal";font-weight:800;font-size:19px}
 .core{display:flex;flex-direction:column;align-items:center}
 .core img{width:170px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
 .core b{font-family:"Aref Ruqaa";font-size:32px;color:var(--gold)}.core > span{color:#CBB99D}
-.bus{height:34px;margin:10px 8.3% 0;border:2px dashed rgba(214,162,78,.6);border-bottom:0;border-radius:14px 14px 0 0;position:relative}
+.bus{height:34px;margin:10px 12.5% 0;border:2px dashed rgba(214,162,78,.6);border-bottom:0;border-radius:14px 14px 0 0;position:relative}
 .bus::before{content:"";position:absolute;left:50%;top:-12px;height:12px;border-left:2px dashed rgba(214,162,78,.6)}
-.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:-2px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-2px}
 .ag{position:relative;background:rgba(255,255,255,.05);border:1.5px solid rgba(214,162,78,.35);border-top-width:4px;border-radius:18px;padding:18px 12px 16px;text-align:center;transition:transform .2s,background .2s}
 .ag:hover{transform:translateY(-6px);background:rgba(214,162,78,.1)}
 .ag.p1{border-top-color:#D4793F}.ag.p2{border-top-color:#5FA37E}.ag.p3{border-top-color:#C8A06A}
@@ -87,7 +87,7 @@ html[lang=en] .ag b{font-family:"Tajawal";font-weight:800;font-size:19px}
 .legend{display:flex;justify-content:center;gap:22px;margin-top:22px;font-weight:700;color:#CBB99D}
 .legend > span::before{content:"";display:inline-block;width:22px;height:8px;border-radius:4px;margin-inline-end:8px;vertical-align:middle}
 .l1::before{background:#D4793F}.l2::before{background:#5FA37E}.l3::before{background:#C8A06A}
-@media(max-width:1000px){.flow{grid-template-columns:repeat(3,1fr)}.ag::after{display:none}.bus{display:none}}
+@media(max-width:1000px){.flow{grid-template-columns:repeat(2,1fr)}.ag::after{display:none}.bus{display:none}}
 .foot{text-align:center;padding:40px 7vw;color:var(--muted);font-size:14px}
 .foot .btn{margin-top:14px}
 @media(max-width:1000px){.hero{grid-template-columns:1fr}.mascot{display:none}.stats,.steps{grid-template-columns:1fr 1fr}.grid6{grid-template-columns:repeat(3,1fr)}.top nav{display:none}}
@@ -139,7 +139,7 @@ h1{margin:14px 0 30px!important;line-height:1.15!important}.tag{margin-bottom:18
     <span class="kicker"><span data-ar>حي الطريف • الدرعية • موقع تراث عالمي</span><span data-en>At-Turaif • Diriyah • UNESCO World Heritage</span></span>
     <h1><span data-ar>نجديّة</span><span data-en>NAJDIYAH</span></h1>
     <p class="tag"><span data-ar>تحمي إرث الماضي بذكاء المستقبل</span><span data-en>Protecting the past with the intelligence of the future</span></p>
-    <p class="lead"><span data-ar>منصة <b>ذكاء اصطناعي وكيلي</b> لرصد أضرار الجدران الطينية: صوّر الجدار، فتتولى ستة وكلاء أذكياء اكتشاف التلف وتقدير خطورته واقتراح المعالجة، ويبقى القرار للمختص.</span><span data-en>An <b>agentic AI</b> platform for mud-wall damage: photograph a wall, and six AI agents detect the damage, rate its severity and suggest a treatment, while the specialist keeps the final say.</span></p>
+    <p class="lead"><span data-ar>منصة <b>ذكاء اصطناعي وكيلي</b> لرصد أضرار الجدران الطينية: صوّر الجدار، فيتولى خمسة وكلاء أذكياء حماية الخصوصية واكتشاف التلف وتقدير خطورته واقتراح المعالجة ومراجعة الجودة، ويبقى القرار للمختص.</span><span data-en>An <b>agentic AI</b> platform for mud-wall damage: photograph a wall, and five AI agents protect privacy, detect the damage, rate its severity, suggest a treatment and check the results, while the specialist keeps the final say.</span></p>
     <div class="ctas">
       <a class="btn gold" href="/inspect"><span data-ar>ابدأ فحصاً جديداً</span><span data-en>Start an inspection</span> ←</a>
       <a class="btn ghost" href="/"><span data-ar>لوحة المؤشرات</span><span data-en>Dashboard</span></a>
@@ -154,16 +154,14 @@ h1{margin:14px 0 30px!important;line-height:1.15!important}.tag{margin-bottom:18
 
 <section class="agents" id="agents">
   <h2 class="h2"><span data-ar>وكلاء نجديّة</span><span data-en>Najdiyah's AI agents</span></h2>
-  <p class="sub"><span data-ar>نواة نجديّة تنسق ستة وكلاء ذكاء اصطناعي، يعمل كل منهم باستقلالية ويسلّم نتيجته للتالي</span><span data-en>Najdiyah Core orchestrates six autonomous AI agents, each handing its result to the next</span></p>
-  <div class="core"><img src="/__theme/robot_core_cut.png" alt=""><b><span data-ar>نواة نجديّة</span><span data-en>Najdiyah Core</span></b><span><span data-ar>المنسق الرئيسي للوكلاء</span><span data-en>Master orchestrator</span></span></div>
+  <p class="sub"><span data-ar>خمسة وكلاء: نواة تنسق أربعة وكلاء متخصصين، يعمل كل منهم باستقلالية ويسلّم نتيجته للتالي</span><span data-en>Five agents: NAWA coordinates four specialist agents, each handing its result to the next</span></p>
+  <div class="core"><img src="/__theme/robot_core_cut.png" alt=""><b><span data-ar>نواة</span><span data-en>NAWA</span></b><span><span data-ar>1 • المنسق الرئيسي</span><span data-en>1 • Main coordinator</span></span></div>
   <div class="bus"></div>
   <div class="flow">
-    <div class="ag p1"><em>1</em><img src="/__theme/robot_clay.png" alt=""><b><span data-ar>رصد</span><span data-en>RASD</span></b><small><span data-ar>يستقبل الصورة ويتحقق من جودتها</span><span data-en>Takes the photo and checks its quality</span></small></div>
-    <div class="ag p1"><em>2</em><img src="/__theme/robot_clay.png" alt=""><b><span data-ar>سِتر</span><span data-en>SITR</span></b><small><span data-ar>يطمس الوجوه لحماية الخصوصية</span><span data-en>Blurs faces to protect privacy</span></small></div>
-    <div class="ag p2"><em>3</em><img src="/__theme/robot_palm.png" alt=""><b><span data-ar>بصيرة</span><span data-en>BASEERAH</span></b><small><span data-ar>يكتشف التشققات والرطوبة والتآكل</span><span data-en>Detects cracks, moisture and erosion</span></small></div>
-    <div class="ag p2"><em>4</em><img src="/__theme/robot_palm.png" alt=""><b><span data-ar>ميزان</span><span data-en>MIZAN</span></b><small><span data-ar>يقدّر الخطورة ويقارن بالفحوص السابقة</span><span data-en>Rates severity and compares over time</span></small></div>
-    <div class="ag p3"><em>5</em><img src="/__theme/robot_brown.png" alt=""><b><span data-ar>رواق</span><span data-en>RIWAQ</span></b><small><span data-ar>يقترح معالجة موثقة المصدر</span><span data-en>Suggests a sourced treatment</span></small></div>
-    <div class="ag p3"><em>6</em><img src="/__theme/robot_brown.png" alt=""><b><span data-ar>إتقان</span><span data-en>ITQAN</span></b><small><span data-ar>يحيل النتائج للمختص ويصدر التقرير</span><span data-en>Routes to the specialist and issues the report</span></small></div>
+    <div class="ag p1"><em>2</em><img src="/__theme/robot_clay.png" alt=""><b><span data-ar>رصد</span><span data-en>RASD</span></b><small><span data-ar>الفحص الميداني والخصوصية: يتحقق من الصورة وبياناتها ويطمس الوجوه</span><span data-en>Field inspection and privacy: checks the photo and data, blurs faces</span></small></div>
+    <div class="ag p2"><em>3</em><img src="/__theme/robot_palm.png" alt=""><b><span data-ar>بصيرة</span><span data-en>BASEERAH</span></b><small><span data-ar>يكتشف التشققات والتقشر والتآكل والرطوبة</span><span data-en>Detects cracks, flaking, erosion and moisture</span></small></div>
+    <div class="ag p3"><em>4</em><img src="/__theme/robot_brown.png" alt=""><b><span data-ar>رواق</span><span data-en>RIWAQ</span></b><small><span data-ar>يقيس الخطورة ويقترح معالجة موثقة المصدر</span><span data-en>Measures severity and suggests a sourced treatment</span></small></div>
+    <div class="ag p3"><em>5</em><img src="/__theme/robot_brown.png" alt=""><b><span data-ar>دليل</span><span data-en>DALEEL</span></b><small><span data-ar>يربط النتائج بالموقع والتوأم الرقمي ويدير السجل الزمني والتنبيهات</span><span data-en>Links results to location and the digital twin, keeps the time record and alerts</span></small></div>
   </div>
   <div class="legend"><span class="l1"><span data-ar>الجمع والتهيئة</span><span data-en>Intake</span></span><span class="l2"><span data-ar>التحليل</span><span data-en>Analysis</span></span><span class="l3"><span data-ar>المعالجة والاعتماد</span><span data-en>Treatment & approval</span></span></div>
   <div style="text-align:center;margin-top:26px"><a class="btn gold" href="/network"><span data-ar>شاهد الوكلاء أثناء العمل</span><span data-en>See the agents at work</span></a></div>

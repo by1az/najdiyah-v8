@@ -1,0 +1,13 @@
+path: C:\Users\sdfra\Desktop\byader\najdiyah-8\data\yolo_seg_cvat
+train: images/train
+val: images/val
+
+names:
+  0: "Cracks"
+  1: "Plaster Peeling"
+  2: "Moisture Damage"
+  3: "Mud Erosion"
+  4: "Material Loss"
+  5: "Surface Deterioration"
+  6: "Salt Efflorescence"
+  7: "Base Erosion"

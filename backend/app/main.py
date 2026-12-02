@@ -22,6 +22,8 @@ from .routers import (
     evaluation_router
 )
 
+from .orchestrator import najdiyah_orchestrator
+
 app = FastAPI(
     title=PROJECT_NAME,
     description="Institutional AI heritage conservation platform for At-Turaif District, Diriyah, Saudi Arabia (UNESCO World Heritage Site #1329).",
@@ -98,7 +100,8 @@ def health_check():
             "root": str(STORAGE_DIR),
             "writable": storage_writable
         },
-        "agents_available": 6,
+        "agents_available": 1 + len(najdiyah_orchestrator.agents),  # NAWA + RASD, BASEERAH, RIWAQ, ITQAN
+        "agents": [najdiyah_orchestrator.english_name] + [a.english_name for a in najdiyah_orchestrator.agents],
         "memory_rss_mb": rss_mb
     }
 

@@ -1,0 +1,98 @@
+{
+  "metrics_comparison": {
+    "baseline_v1": {
+      "weights": "najdiyah_cvat_seg_pilot.pt",
+      "epochs": 40,
+      "precision": 10.39,
+      "recall": 8.99,
+      "f1": 9.64,
+      "tp": 8,
+      "fp": 69,
+      "fn": 81
+    },
+    "improved_v2": {
+      "weights": "najdiyah_cvat_seg_v2_improved.pt",
+      "epochs": 100,
+      "precision": 3.69,
+      "recall": 75.28,
+      "f1": 7.03,
+      "tp": 67,
+      "fp": 1750,
+      "fn": 22
+    }
+  },
+  "per_class_comparison": {
+    "Cracks": {
+      "ground_truth": 30,
+      "v1_tp": 0,
+      "v2_tp": 29,
+      "v1_fp": 1,
+      "v2_fp": 1075,
+      "v1_fn": 30,
+      "v2_fn": 1
+    },
+    "Plaster Peeling": {
+      "ground_truth": 6,
+      "v1_tp": 1,
+      "v2_tp": 4,
+      "v1_fp": 6,
+      "v2_fp": 68,
+      "v1_fn": 5,
+      "v2_fn": 2
+    },
+    "Moisture Damage": {
+      "ground_truth": 5,
+      "v1_tp": 0,
+      "v2_tp": 3,
+      "v1_fp": 2,
+      "v2_fp": 22,
+      "v1_fn": 5,
+      "v2_fn": 2
+    },
+    "Mud Erosion": {
+      "ground_truth": 11,
+      "v1_tp": 2,
+      "v2_tp": 4,
+      "v1_fp": 5,
+      "v2_fp": 6,
+      "v1_fn": 9,
+      "v2_fn": 7
+    },
+    "Material Loss": {
+      "ground_truth": 18,
+      "v1_tp": 0,
+      "v2_tp": 12,
+      "v1_fp": 8,
+      "v2_fp": 194,
+      "v1_fn": 18,
+      "v2_fn": 6
+    },
+    "Surface Deterioration": {
+      "ground_truth": 17,
+      "v1_tp": 3,
+      "v2_tp": 13,
+      "v1_fp": 33,
+      "v2_fp": 294,
+      "v1_fn": 14,
+      "v2_fn": 4
+    },
+    "Salt Efflorescence": {
+      "ground_truth": 0,
+      "v1_tp": 0,
+      "v2_tp": 0,
+      "v1_fp": 8,
+      "v2_fp": 0,
+      "v1_fn": 0,
+      "v2_fn": 0
+    },
+    "Base Erosion": {
+      "ground_truth": 2,
+      "v1_tp": 2,
+      "v2_tp": 2,
+      "v1_fp": 6,
+      "v2_fp": 91,
+      "v1_fn": 0,
+      "v2_fn": 0
+    }
+  }
+}

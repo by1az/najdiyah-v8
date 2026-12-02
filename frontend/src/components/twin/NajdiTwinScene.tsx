@@ -16,55 +16,11 @@ import {
   createHeatmapTexture
 } from './ProceduralNajdiTextures';
 import { DamageDetection } from '../../types';
-import { getSeverityColor } from '../Unified2DDamageMap';
+import { getDamageClass, getDamageHexNumber, getSeverityColor } from '../../lib/damageColors';
+import { TwinVisualizationMode, CameraPresetView, CAMERA_PRESETS } from './twinTypes';
 
-export type TwinVisualizationMode = 'heritage' | 'damage' | 'heatmap' | 'restoration';
-
-export interface CameraPresetView {
-  labelAr: string;
-  labelEn: string;
-  position: [number, number, number];
-  target: [number, number, number];
-}
-
-export const CAMERA_PRESETS: Record<string, CameraPresetView> = {
-  isometric: {
-    labelAr: 'منظور عام',
-    labelEn: 'Isometric Hero',
-    position: [4.8, 3.6, 6.2],
-    target: [0, 2.4, 0]
-  },
-  north: {
-    labelAr: 'الواجهة الشمالية (البوابة)',
-    labelEn: 'North Facade',
-    position: [0, 2.5, 6.5],
-    target: [0, 2.5, 0]
-  },
-  tower: {
-    labelAr: 'برج المراقبة الزاوي',
-    labelEn: 'Corner Watchtower',
-    position: [4.8, 3.8, 4.4],
-    target: [2.4, 3.2, 1.9]
-  },
-  west: {
-    labelAr: 'الجدار الغربي والدعامة',
-    labelEn: 'West Buttress Wall',
-    position: [-6.2, 2.6, 0.5],
-    target: [-2.0, 2.4, 0]
-  },
-  south: {
-    labelAr: 'الواجهة الجنوبية الخلفية',
-    labelEn: 'South Facade',
-    position: [0, 2.6, -6.5],
-    target: [0, 2.5, 0]
-  },
-  top: {
-    labelAr: 'المسقط الأفقي العلوي',
-    labelEn: 'Top Plan View',
-    position: [0, 9.5, 0.1],
-    target: [0, 0, 0]
-  }
-};
+export type { TwinVisualizationMode, CameraPresetView };
+export { CAMERA_PRESETS };
 
 export interface NajdiTwinSceneProps {
   mode: TwinVisualizationMode;
@@ -101,6 +57,7 @@ export const NajdiTwinScene: React.FC<NajdiTwinSceneProps> = ({
   className = ''
 }) => {
   const mountRef = useRef<HTMLDivElement>(null);
+  const canvasContainerRef = useRef<HTMLDivElement>(null);
   const [webGLSupported, setWebGLSupported] = useState<boolean>(true);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
@@ -182,19 +139,29 @@ export const NajdiTwinScene: React.FC<NajdiTwinSceneProps> = ({
     cameraRef.current = camera;
     updateCameraPosition();
 
-    // 3. Renderer with Soft Shadows & Clipping Planes
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+    // 3. Renderer with Soft Shadows & Clipping Planes (with WebGL Context Crash Safety)
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+    } catch (e) {
+      console.warn('WebGL initialization failed in NajdiTwinScene:', e);
+      setWebGLSupported(false);
+      setIsLoading(false);
+      return;
+    }
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.localClippingEnabled = true;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
     rendererRef.current = renderer;
 
-    mountRef.current.innerHTML = '';
-    mountRef.current.appendChild(renderer.domElement);
+    if (canvasContainerRef.current) {
+      canvasContainerRef.current.innerHTML = '';
+      canvasContainerRef.current.appendChild(renderer.domElement);
+    }
 
     // 4. Lighting Setup (Cinematic Diriyah Sun & Warm Ambient)
     const ambient = new THREE.AmbientLight(0xffecd6, 0.55);
@@ -405,6 +372,9 @@ export const NajdiTwinScene: React.FC<NajdiTwinSceneProps> = ({
     return () => {
       window.removeEventListener('resize', handleResize);
       if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current);
+      if (canvasContainerRef.current && renderer.domElement && canvasContainerRef.current.contains(renderer.domElement)) {
+        canvasContainerRef.current.removeChild(renderer.domElement);
+      }
       renderer.dispose();
       mudTexture.dispose();
       mudBump.dispose();
@@ -538,9 +508,12 @@ export const NajdiTwinScene: React.FC<NajdiTwinSceneProps> = ({
 
     // Distribute actual AI damage detections across building facade surfaces
     detections.forEach((det, idx) => {
-      const isSelected = selectedDetectionId === det.id || selectedDetectionId === det.region_id;
-      const colorDef = getSeverityColor(det.preliminary_severity);
-      const colorHex = parseInt(colorDef.hex.replace('#', '0x'), 16);
+      const isSelected = selectedDetectionId !== null && selectedDetectionId !== undefined && (
+        (det.id !== undefined && selectedDetectionId === det.id) ||
+        (det.region_id !== undefined && selectedDetectionId === det.region_id)
+      );
+      // Use official unified damage class color (#FF0000 for Cracks, #FF8C00 for Plaster, etc.)
+      const colorHex = getDamageHexNumber(det.damage_class);
 
       // Facade assignment based on analytical zone or sequential distribution
       let surfaceX = 0;
@@ -755,6 +728,7 @@ export const NajdiTwinScene: React.FC<NajdiTwinSceneProps> = ({
       onContextMenu={(e) => e.preventDefault()}
       className={`relative w-full h-full cursor-grab active:cursor-grabbing select-none outline-none ${className}`}
     >
+      <div ref={canvasContainerRef} className="absolute inset-0 w-full h-full pointer-events-none" />
       {isLoading && (
         <div className="absolute inset-0 bg-stone-950/80 backdrop-blur-md flex flex-col items-center justify-center text-amber-400 gap-3 z-20">
           <div className="w-10 h-10 border-2 border-amber-500 border-t-transparent rounded-full animate-spin" />

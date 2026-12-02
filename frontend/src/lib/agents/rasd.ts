@@ -1,9 +1,48 @@
 /**
- * AGENT 1: رَصْد | RASD
- * Field Intelligence & Image Quality Gate
- * Evaluates photographic sharpness, illumination, contrast, and exposure extremes directly via HTML5 Canvas.
+ * AGENT 2: رَصْد | RASD
+ * Field Inspection & Privacy Agent | وكيل الرصد الميداني وحماية الخصوصية
+ *
+ * Stage 2 of the NAWA pipeline. Everything here runs in the browser:
+ *  - Field intake: checks that the basic inspection data is complete (photo, building, GPS).
+ *  - Quality gate: sharpness, illumination, contrast and exposure via HTML5 Canvas; an unusable
+ *    photo stops the pipeline and asks for a retake.
+ *  - Privacy (formerly the separate SITR agent): people are located with YOLOv8n (COCO "person",
+ *    /models/yolov8n-seg.onnx), faces with the browser FaceDetector when available, and only the
+ *    head / face regions are pixelated. Wall areas, cracks and damage are not touched. If no
+ *    detector can run, the result says so (verification_passed = false) instead of claiming the
+ *    photo was checked. The anonymised copy is the only image that reaches analysis and storage.
  */
 
+import { runYolo, iou } from '../ai/onnx-infer';
+
+// ------------------------------------------------------------------ field intake
+export interface IntakeCompleteness {
+  complete: boolean;
+  missing_fields: Array<'image' | 'building' | 'gps'>;
+  note_ar: string;
+  note_en: string;
+}
+
+export function checkIntakeCompleteness(input: {
+  hasImage: boolean;
+  buildingId?: number | null;
+  gps?: { lat: number; lng: number } | null;
+}): IntakeCompleteness {
+  const missing: IntakeCompleteness['missing_fields'] = [];
+  if (!input.hasImage) missing.push('image');
+  if (input.buildingId == null) missing.push('building');
+  if (!input.gps) missing.push('gps');
+  const ar: Record<string, string> = { image: 'الصورة', building: 'المبنى', gps: 'الإحداثيات' };
+  return {
+    // GPS is optional in the field; photo and building are required
+    complete: !missing.some(m => m !== 'gps'),
+    missing_fields: missing,
+    note_ar: missing.length ? `حقول ناقصة: ${missing.map(m => ar[m]).join('، ')}` : 'بيانات الفحص الأساسية مكتملة',
+    note_en: missing.length ? `Missing: ${missing.join(', ')}` : 'Basic inspection data complete'
+  };
+}
+
+// ------------------------------------------------------------------ quality gate
 export interface QualityAnalysisResult {
   score: number;
   classification: 'Excellent' | 'Acceptable' | 'Poor' | 'Unusable';
@@ -41,13 +80,19 @@ export function analyzeImageQuality(
   const detected_problems: string[] = [];
   let score = 100.0;
 
-  // 1. Resolution Check
-  if (width < 640 || height < 480) {
-    score -= 30.0;
-    detected_problems.push(`Low resolution: ${width}x${height} (minimum required: 640x480)`);
+  // 1. Resolution & Macro Detail Check
+  const minDim = Math.min(width, height);
+  const isMacroDetail = minDim >= 64 && (width < 640 || height < 480);
+
+  if (minDim < 64) {
+    score -= 60.0;
+    detected_problems.push(`أبعاد الصورة منخفضة جداً: ${width}x${height} (الحد الأدنى 64 بكسل)`);
+  } else if (isMacroDetail) {
+    score -= 5.0;
+    detected_problems.push(`لقطة تفصيلية مقربة (${width}x${height}) صالحة للتحليل الموضعي الدقيق`);
   } else if (width < 1024 || height < 768) {
-    score -= 10.0;
-    detected_problems.push(`Sub-optimal resolution: ${width}x${height} (recommended: >= 1024x768)`);
+    score -= 5.0;
+    detected_problems.push(`دقة مقبولة: ${width}x${height} (يُفضل >= 1024x768 للواجهات الكاملة)`);
   }
 
   // 2. Grayscale, Luminance, Contrast & Clipping
@@ -155,15 +200,19 @@ export function analyzeImageQuality(
   let recommendation: string;
   let suitable: boolean;
 
-  if (final_score >= 80.0) {
+  if (final_score >= 75.0) {
     classification = 'Excellent';
-    recommendation = 'Image is optimal for automated computer vision damage inspection.';
+    recommendation = isMacroDetail
+      ? 'لقطة تفصيلية مقربة ممتازة لكشف التلف الموضعي وتحديد خصائص المادة الطينية.'
+      : 'Image is optimal for automated computer vision damage inspection.';
     suitable = true;
-  } else if (final_score >= 60.0) {
+  } else if (final_score >= 50.0 || (isMacroDetail && final_score >= 35.0)) {
     classification = 'Acceptable';
-    recommendation = 'Image is suitable for preliminary inspection, though micro-cracks may require specialist review.';
+    recommendation = isMacroDetail
+      ? 'لقطة تفصيلية مقربة صالحة للتحليل الموضعي المباشر.'
+      : 'Image is suitable for preliminary inspection, though micro-cracks may require specialist review.';
     suitable = true;
-  } else if (final_score >= 40.0) {
+  } else if (final_score >= 30.0) {
     classification = 'Poor';
     recommendation = 'Photograph has significant optical defects. Retaking under diffused daylight is recommended.';
     suitable = false;
@@ -187,5 +236,120 @@ export function analyzeImageQuality(
     },
     detected_problems,
     recommendation
+  };
+}
+
+
+// ------------------------------------------------------------------ privacy (formerly SITR)
+const PERSON_MODEL = { url: '/models/yolov8n-seg.onnx', imgsz: 640, nc: 80, personClass: 0, minScore: 0.35 };
+
+export interface PrivacyRegion {
+  bbox: [number, number, number, number];
+  source: 'person_detector' | 'face_detector';
+  confidence?: number;
+}
+
+export interface PrivacyResult {
+  faces_detected_count: number;   // people / faces anonymised
+  regions: PrivacyRegion[];
+  anonymized_data_url: string;
+  verification_passed: boolean;   // false when no detector could run
+  method: string;
+  method_ar: string;
+}
+
+/** Head region of a person box: top ~22% (more for close-ups), slightly widened. */
+function headRegion(b: [number, number, number, number], W: number, H: number): [number, number, number, number] {
+  const [x, y, w, h] = b;
+  const closeUp = h > H * 0.6;
+  const hh = h * (closeUp ? 0.4 : 0.22);
+  const hw = Math.min(w, Math.max(hh * 0.9, w * 0.6));
+  const cx = x + w / 2;
+  const nx = Math.max(0, cx - hw / 2 - hw * 0.1);
+  const ny = Math.max(0, y - hh * 0.05);
+  return [nx, ny, Math.min(W - nx, hw * 1.2), Math.min(H - ny, hh * 1.1)];
+}
+
+function pixelate(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, r: [number, number, number, number]) {
+  const [x, y, w, h] = r.map(Math.round) as [number, number, number, number];
+  if (w < 2 || h < 2) return;
+  const cells = Math.max(4, Math.min(12, Math.round(Math.min(w, h) / 6)));
+  const tmp = document.createElement('canvas');
+  tmp.width = cells;
+  tmp.height = cells;
+  const t = tmp.getContext('2d');
+  if (!t) return;
+  t.drawImage(canvas, x, y, w, h, 0, 0, cells, cells);
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.filter = 'blur(2px)';
+  ctx.drawImage(tmp, 0, 0, cells, cells, x, y, w, h);
+  ctx.restore();
+}
+
+export async function anonymizeCanvas(
+  sourceCanvas: HTMLCanvasElement,
+  targetCanvas: HTMLCanvasElement
+): Promise<PrivacyResult> {
+  const W = sourceCanvas.width;
+  const H = sourceCanvas.height;
+  targetCanvas.width = W;
+  targetCanvas.height = H;
+  const ctx = targetCanvas.getContext('2d');
+  if (!ctx) throw new Error('Target canvas context not available');
+  ctx.drawImage(sourceCanvas, 0, 0);
+
+  const regions: PrivacyRegion[] = [];
+  const methods: string[] = [];
+  let anyDetectorRan = false;
+
+  // 1) People (YOLOv8n COCO)
+  try {
+    const people = await runYolo(
+      sourceCanvas, PERSON_MODEL.url, PERSON_MODEL.imgsz, PERSON_MODEL.nc,
+      () => PERSON_MODEL.minScore,
+      (c) => c === PERSON_MODEL.personClass
+    );
+    anyDetectorRan = true;
+    methods.push('YOLOv8n person detection');
+    for (const p of people) {
+      regions.push({ bbox: headRegion(p.bbox, W, H), source: 'person_detector', confidence: Math.round(p.score * 100) / 100 });
+    }
+  } catch (err) {
+    console.warn('RASD privacy: person detector unavailable:', err);
+  }
+
+  // 2) Faces (native Shape Detection API, when the browser supports it)
+  const FD = (window as any).FaceDetector;
+  if (FD) {
+    try {
+      const faces = await new FD({ fastMode: false, maxDetectedFaces: 50 }).detect(sourceCanvas);
+      anyDetectorRan = true;
+      methods.push('Browser FaceDetector');
+      for (const f of faces) {
+        const b = f.boundingBox;
+        const pad = Math.max(b.width, b.height) * 0.25;
+        const r: [number, number, number, number] = [
+          Math.max(0, b.x - pad), Math.max(0, b.y - pad),
+          Math.min(W, b.width + 2 * pad), Math.min(H, b.height + 2 * pad)
+        ];
+        if (!regions.some((g) => iou(g.bbox, r) > 0.3)) regions.push({ bbox: r, source: 'face_detector' });
+      }
+    } catch (err) {
+      console.warn('FaceDetector failed:', err);
+    }
+  }
+
+  for (const r of regions) pixelate(ctx, targetCanvas, r.bbox);
+
+  return {
+    faces_detected_count: regions.length,
+    regions,
+    anonymized_data_url: targetCanvas.toDataURL('image/jpeg', 0.88),
+    verification_passed: anyDetectorRan,
+    method: anyDetectorRan ? methods.join(' + ') + ' + pixelation' : 'Detector unavailable - photo NOT verified',
+    method_ar: anyDetectorRan
+      ? 'كشف الأشخاص بنموذج YOLOv8n وطمس منطقة الرأس'
+      : 'تعذر تشغيل كاشف الأشخاص، ولم يتم التحقق من خصوصية الصورة'
   };
 }

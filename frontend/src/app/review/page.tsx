@@ -192,8 +192,8 @@ function ReviewContent() {
             <CheckCircle2 className="w-5 h-5 text-najdi-green" />
             <h1 className="text-xl font-bold text-najdi-dark">
               {isRTL
-                ? 'استوديو مراجعة المختص والاعتماد النهائي • إتْقان | ITQAN'
-                : 'Specialist Review & Official Approval • ITQAN'}
+                ? 'استوديو مراجعة المختص والاعتماد النهائي • نَواة | NAWA'
+                : 'Specialist Review & Official Approval • NAWA'}
             </h1>
           </div>
           <p className="text-xs text-najdi-muted mt-1">
@@ -289,7 +289,7 @@ function ReviewContent() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <span className="text-xs font-bold text-najdi-dark block">
-                      {isRTL ? 'شكل 1: صورة الواجهة مع حماية الخصوصية (سِتْر)' : 'Figure A: Privacy-Anonymized Photo'}
+                      {isRTL ? 'شكل 1: صورة الواجهة مع حماية الخصوصية (رَصْد)' : 'Figure A: Privacy-Anonymized Photo'}
                     </span>
                     <div className="h-52 bg-stone-950 rounded-lg overflow-hidden flex items-center justify-center p-1">
                       {selectedInspection.privacy_image_path ? (

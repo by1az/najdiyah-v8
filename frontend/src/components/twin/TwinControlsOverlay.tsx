@@ -33,9 +33,9 @@ import {
   BuildingComponentMeta,
   NAJDI_COMPONENTS_META
 } from './NajdiBuildingGeometry';
-import { TwinVisualizationMode, CAMERA_PRESETS } from './NajdiTwinScene';
+import { TwinVisualizationMode, CAMERA_PRESETS } from './twinTypes';
 import { DamageDetection, Building, Inspection } from '../../types';
-import { getSeverityColor, UNIFIED_COLORS } from '../Unified2DDamageMap';
+import { getDamageClass, getDamageColor, getSeverityColor, NAJDIYAH_DAMAGE_CLASSES } from '../../lib/damageColors';
 
 export interface TwinControlsOverlayProps {
   mode: TwinVisualizationMode;
@@ -108,8 +108,9 @@ export const TwinControlsOverlay: React.FC<TwinControlsOverlayProps> = ({
   const detections = currentInspection?.detections || [];
   const severeCount = detections.filter(
     (d) =>
-      d.preliminary_severity?.toLowerCase().includes('critical') ||
-      d.preliminary_severity?.toLowerCase().includes('high')
+      typeof d?.preliminary_severity === 'string' &&
+      (d.preliminary_severity.toLowerCase().includes('critical') ||
+       d.preliminary_severity.toLowerCase().includes('high'))
   ).length;
 
   // 8-Step Judging Presentation Flow Tour
@@ -506,17 +507,28 @@ export const TwinControlsOverlay: React.FC<TwinControlsOverlayProps> = ({
               {/* Defect Cards List */}
               <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
                 {detections.length === 0 ? (
-                  <div className="p-4 text-center text-stone-500 bg-stone-900/30 rounded-xl">
-                    <CheckCircle2 className="w-6 h-6 text-emerald-500 mx-auto mb-1.5" />
-                    <span>{isRTL ? 'الجدار سليم ولا توجد أضرار مرصودة' : 'No defects detected on this wall'}</span>
+                  <div className="p-4 text-center text-stone-400 bg-stone-900/40 rounded-xl border border-stone-800">
+                    <Info className="w-5 h-5 text-amber-400 mx-auto mb-2" />
+                    <p className="font-semibold text-stone-200 mb-1">
+                      {isRTL ? 'لم يتم رصد تلف بواسطة النموذج' : 'No defects detected by model'}
+                    </p>
+                    <p className="text-[10px] text-stone-400 leading-relaxed">
+                      {isRTL
+                        ? 'ملاحظة تراثية: عدم رصد تلف آلياً لا يُعد دليلاً قاطعاً على السلامة الإنشائية الشاملة للجدار.'
+                        : 'Heritage note: Absence of automated detection does not confirm complete structural soundness.'}
+                    </p>
                   </div>
                 ) : (
-                  detections.map((det) => {
-                    const colorDef = getSeverityColor(det.preliminary_severity);
-                    const isSelected = selectedDetection?.id === det.id || selectedDetection?.region_id === det.region_id;
+                  detections.map((det, idx) => {
+                    const dmgClass = getDamageClass(det.damage_class);
+                    const detId = det.id ?? det.region_id ?? idx + 1;
+                    const isSelected = selectedDetection && (
+                      (selectedDetection.id !== undefined && selectedDetection.id === det.id) ||
+                      (selectedDetection.region_id !== undefined && selectedDetection.region_id === det.region_id)
+                    );
                     return (
                       <button
-                        key={det.id || det.region_id}
+                        key={String(detId)}
                         onClick={() => onSelectDetection(det)}
                         className={`w-full text-right p-2 rounded-xl border flex items-center justify-between text-xs transition ${
                           isSelected
@@ -526,15 +538,15 @@ export const TwinControlsOverlay: React.FC<TwinControlsOverlayProps> = ({
                       >
                         <div className="flex items-center gap-2">
                           <span
-                            className="w-2.5 h-2.5 rounded-full shrink-0"
-                            style={{ backgroundColor: colorDef.hex }}
+                            className="w-2.5 h-2.5 rounded-full shrink-0 shadow-sm"
+                            style={{ backgroundColor: dmgClass.hex }}
                           />
                           <div className="truncate">
                             <p className="font-semibold truncate">
-                              {det.damage_class}
+                              {isRTL ? dmgClass.nameAr : dmgClass.nameEn}
                             </p>
                             <p className="text-[10px] text-stone-400 font-mono">
-                              {det.region_id || `DEF-#${det.id}`}
+                              {det.region_id || `DEF-#${detId}`}
                             </p>
                           </div>
                         </div>
@@ -551,8 +563,9 @@ export const TwinControlsOverlay: React.FC<TwinControlsOverlayProps> = ({
               {selectedDetection && (
                 <div className="p-3 bg-stone-900/80 rounded-xl border border-stone-700/80 space-y-2 text-[11px]">
                   <div className="flex items-center justify-between border-b border-stone-800 pb-1.5">
-                    <span className="font-bold text-amber-300">
-                      {selectedDetection.damage_class}
+                    <span className="font-bold flex items-center gap-2" style={{ color: getDamageClass(selectedDetection.damage_class).hex }}>
+                      <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: getDamageClass(selectedDetection.damage_class).hex }} />
+                      <span>{isRTL ? getDamageClass(selectedDetection.damage_class).nameAr : getDamageClass(selectedDetection.damage_class).nameEn}</span>
                     </span>
                     <button
                       onClick={() => onSelectDetection(null)}
@@ -569,7 +582,7 @@ export const TwinControlsOverlay: React.FC<TwinControlsOverlayProps> = ({
                         className="font-bold"
                         style={{ color: getSeverityColor(selectedDetection.preliminary_severity).hex }}
                       >
-                        {selectedDetection.preliminary_severity}
+                        {selectedDetection.preliminary_severity || (isRTL ? 'متوسط' : 'Moderate')}
                       </span>
                     </div>
                     <div>
@@ -591,10 +604,10 @@ export const TwinControlsOverlay: React.FC<TwinControlsOverlayProps> = ({
                   {/* Scientific Disclaimer note */}
                   <div className="bg-stone-950/60 p-2 rounded-lg border border-stone-800 text-[10px] text-stone-400">
                     <span className="text-amber-400 font-semibold block mb-0.5">
-                      {isRTL ? 'المعايرة الهندسية (Approximate 2D-to-3D Projection):' : 'Spatial Projection:'}
+                      {isRTL ? 'المعايرة الهندسية (Spatial Projection):' : 'Spatial Projection:'}
                     </span>
                     {isRTL
-                      ? 'تم إسقاط قناع التلف بصرياً على السطح ثلاثي الأبعاد بناءً على إحداثيات الصورة الأصلية ومحاذاة الواجهة المعمارية.'
+                      ? 'تم إسقاط قناع التلف بصرياً على السطح ثلاثي الأبعاد باللون المعتمد للفئة طبقاً لتصنيف CVAT.'
                       : 'Damage mask geometrically correlated from 2D coordinates onto the corresponding 3D wall face.'}
                   </div>
                 </div>

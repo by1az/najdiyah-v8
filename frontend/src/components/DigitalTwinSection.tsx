@@ -111,11 +111,11 @@ export const DigitalTwinSection: React.FC<DigitalTwinSectionProps> = ({
           </div>
 
           <Link
-            href="/digital-twin"
+            href={`/digital-twin?building=${inspection.building_id}&inspection=${inspection.id}`}
             className="flex items-center gap-1.5 bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-stone-950 font-bold px-3 py-1.5 rounded-lg text-xs shadow-md transition active:scale-95"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>{isRTL ? 'استوديو التوأم الرقمي الكامل 3D' : 'Open 3D Studio'}</span>
+            <span>{isRTL ? 'فتح هذا الفحص في التوأم الرقمي' : 'Open this inspection in the digital twin'}</span>
           </Link>
         </div>
       </div>

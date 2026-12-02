@@ -22,7 +22,8 @@ import {
   Activity,
   ShieldCheck,
   Scale,
-  Box
+  Box,
+  FileCheck2
 } from 'lucide-react';
 
 interface NavItem {
@@ -36,18 +37,19 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { nameEn: '3D Heritage Digital Twin', nameAr: 'التوأم الرقمي ثلاثي الأبعاد', href: '/digital-twin', icon: Box, highlight: true, badge: '3D' },
+  { nameEn: 'CVAT Pilot Benchmark', nameAr: 'معمل تدقيق عينات CVAT التجريبي', href: '/dataset-benchmark', icon: FileCheck2, highlight: true, badge: 'CVAT' },
   { nameEn: 'Live AI Test Lab', nameAr: 'معمل اختبار الذكاء الاصطناعي', href: '/test-lab', icon: Sparkles, highlight: true, badge: 'PRO' },
   { nameEn: 'Dataset Expert Review', nameAr: 'مراجعة وتجميد البيانات (Phase 2.2)', href: '/dataset-review', icon: ShieldCheck, highlight: true, badge: 'FREEZE' },
   { nameEn: 'Dashboard', nameAr: 'لوحة التحكم والمؤشرات', href: '/', icon: LayoutDashboard },
-  { nameEn: 'NAJDIYAH Network', nameAr: 'منظومة نَجْدِيّة الذكية', href: '/network', icon: Cpu, badge: 'CORE' },
+  { nameEn: 'NAJDIYAH Network', nameAr: 'منظومة نَجْدِيّة الذكية', href: '/network', icon: Cpu, badge: 'NAWA' },
   { nameEn: 'Buildings Registry', nameAr: 'سجل المباني والمعالم', href: '/buildings', icon: Building2 },
   { nameEn: 'Field Inspection', nameAr: 'الفحص الميداني (رَصْد)', href: '/inspect', icon: Camera },
-  { nameEn: 'AI Damage Analysis', nameAr: 'تحليل التلف (بَصيرة ومِيزان)', href: '/analysis', icon: ScanEye },
+  { nameEn: 'AI Damage Analysis', nameAr: 'تحليل التلف (بَصيرة ورِواق)', href: '/analysis', icon: ScanEye },
   { nameEn: 'Damage Map', nameAr: 'خريطة التلف (دَليل)', href: '/map', icon: MapPin },
   { nameEn: 'Structural Sensors', nameAr: 'مستشعرات السلامة (IoT)', href: '/sensors', icon: Activity, badge: 'IoT' },
   { nameEn: 'Conservation Guidance', nameAr: 'توصيات الترميم (رِواق)', href: '/conservation', icon: BookOpen },
-  { nameEn: 'Historical Monitoring', nameAr: 'المراقبة الزمنية (وَصْل)', href: '/monitoring', icon: History },
-  { nameEn: 'Specialist Review', nameAr: 'مراجعة المختص (إتْقان)', href: '/review', icon: CheckCircle2, badge: 'Active' },
+  { nameEn: 'Historical Monitoring', nameAr: 'المراقبة الزمنية (دَليل)', href: '/monitoring', icon: History },
+  { nameEn: 'Specialist Review', nameAr: 'مراجعة المختص (نَواة)', href: '/review', icon: CheckCircle2, badge: 'Active' },
   { nameEn: 'Specialist Benchmark', nameAr: 'المقارنة مع تقييم المختصين', href: '/evaluation', icon: Scale, highlight: true, badge: 'EVAL' },
   { nameEn: 'Reports & Analytics', nameAr: 'التقارير والتوثيق', href: '/reports', icon: FileText },
   { nameEn: 'Knowledge Base', nameAr: 'قاعدة المعرفة التراثية', href: '/knowledge', icon: Library },
@@ -68,7 +70,7 @@ export const Sidebar: React.FC = () => {
           <span>{isRTL ? 'منظومة نَجْدِيّة الذكية' : 'NAJDIYAH Intelligence'}</span>
         </div>
         <p className="text-[10px] text-gray-300 mt-0.5">
-          {isRTL ? 'نَواة | المنسق الرئيسي • 9 وكلاء' : 'NAJDIYAH CORE • 9 Agents'}
+          {isRTL ? 'نَواة | المنسق الرئيسي • 5 وكلاء' : 'NAWA Coordinator • 5 Agents'}
         </p>
       </div>
 

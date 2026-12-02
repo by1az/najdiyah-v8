@@ -5,6 +5,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { api, offlineStorage, OfflineDraft } from '../../lib/api';
 import { Building, Facade, Inspection } from '../../types';
 import { useLanguage } from '../../lib/LanguageContext';
+import { PipelineStagesTracker } from '../../components/PipelineStagesTracker';
+import type { PipelineStage } from '../../lib/pipelineStages';
 import {
   Camera,
   Upload,
@@ -66,6 +68,7 @@ function InspectContent() {
   // Pipeline execution & submission state
   const [submitting, setSubmitting] = useState(false);
   const [pipelineStep, setPipelineStep] = useState<string>('');
+  const [stages, setStages] = useState<PipelineStage[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   // Offline queue state
@@ -254,7 +257,8 @@ function InspectContent() {
     try {
       setSubmitting(true);
       setError(null);
-      setPipelineStep('رَصْد | RASD (وكيل الفحص الميداني): تسجيل الفحص وإحداثيات الموقع وتصنيف العنصر المعماري...');
+      setStages(null);
+      setPipelineStep('نَواة | NAWA: استقبال طلب الفحص وتجهيز البيانات...');
 
       const formData = new FormData();
       formData.append('building_id', selectedBuildingId.toString());
@@ -268,8 +272,8 @@ function InspectContent() {
       formData.append('file', currentPhoto.file);
       if (visibleWidthM && Number(visibleWidthM) > 0) formData.append('visible_width_m', visibleWidthM);
 
-      setPipelineStep('نَواة | NAJDIYAH CORE يشغّل الوكلاء الستة في المتصفح: رَصْد (الجودة) ثم سِتْر (طمس الوجوه) ثم بَصيرة ومِيزان ورِواق وإتْقان...');
-      const result = await api.submitInspection(formData);
+      setPipelineStep('نَواة | NAWA يشغّل الوكلاء في المتصفح: رَصْد ← بَصيرة ← رِواق ← دَليل');
+      const result = await api.submitInspection(formData, setStages);
 
       if (typeof window !== 'undefined') {
         try {
@@ -277,13 +281,14 @@ function InspectContent() {
         } catch {}
       }
 
-      setPipelineStep('اكتمل التحليل عبر بَصيرة | BASEERAH ورِواق | RIWAQ! جاري فتح الخريطة البصرية...');
+      setPipelineStep('اكتملت المراحل الخمس، والنتيجة بانتظار مراجعة المختص. جاري فتح الخريطة البصرية...');
 
       setTimeout(() => {
         router.push(`/analysis?id=${result.id}`);
       }, 1000);
     } catch (err: any) {
       console.error('Submission error:', err);
+      if (err?.stages) setStages(err.stages);
       setError(err.message || 'Failed to submit inspection.');
       setSubmitting(false);
     }
@@ -600,7 +605,7 @@ function InspectContent() {
           />
         </div>
 
-        {/* 6. Optional scale reference for MIZAN measurements */}
+        {/* 6. Optional scale reference for RIWAQ measurements */}
         <div>
           <label className="block text-xs font-bold text-najdi-dark uppercase tracking-wider mb-1.5">
             {isRTL ? '6. مرجع القياس: عرض الجزء الظاهر من الجدار في الصورة بالمتر (اختياري)' : '6. Scale reference: real width of the wall visible in the photo, metres (optional)'}
@@ -616,19 +621,20 @@ function InspectContent() {
           />
           <p className="text-[11px] text-najdi-muted mt-1">
             {isRTL
-              ? 'عند إدخاله يحسب مِيزان أطوال الشقوق بالسنتيمتر تقريبياً، وبدونه تظهر الأطوال نسبة إلى أبعاد الصورة'
-              : 'With it, MIZAN converts crack lengths to approximate centimetres; without it, lengths are relative to the photo.'}
+              ? 'عند إدخاله يحسب رِواق أطوال الشقوق بالسنتيمتر تقريبياً، وبدونه تظهر الأطوال نسبة إلى أبعاد الصورة'
+              : 'With it, RIWAQ converts crack lengths to approximate centimetres; without it, lengths are relative to the photo.'}
           </p>
         </div>
 
         {/* Pipeline Execution Display */}
-        {submitting && (
-          <div className="p-4 bg-najdi-dark text-white rounded-xl space-y-2 animate-pulse">
+        {(submitting || stages) && (
+          <div className="p-4 bg-najdi-dark text-white rounded-xl space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold text-najdi-gold">
               <Sparkles className="w-4 h-4" />
-              <span>{isRTL ? 'منظومة نَجْدِيّة الذكية تنفذ مسار العمل المتسلسل:' : 'Pipeline Running:'}</span>
+              <span>{isRTL ? 'مراحل المعالجة التي يديرها نَواة | NAWA:' : 'Pipeline stages coordinated by NAWA:'}</span>
             </div>
-            <p className="text-xs font-mono text-gray-200">{pipelineStep}</p>
+            {pipelineStep && <p className="text-xs font-mono text-gray-200">{pipelineStep}</p>}
+            <PipelineStagesTracker stages={stages} isRTL={isRTL} />
           </div>
         )}
 

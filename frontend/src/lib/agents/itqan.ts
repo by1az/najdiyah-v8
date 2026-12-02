@@ -1,6 +1,14 @@
 /**
- * AGENT 6: إتْقان | ITQAN
- * Specialist review, map layer and the unified PDF report.
+ * Consistency checks + final report (formerly the ITQAN agent).
+ * The checks now run inside RIWAQ (stage 4); the specialist hand-off and the PDF report
+ * are assembled by NAWA. The file name is kept so stored records and imports stay stable.
+ *
+ *  - runQualityAssurance(): checks the outputs of RASD, BASEERAH and RIWAQ for completeness and
+ *    consistency, lists conflicting or incomplete results and the cases that need a person.
+ *    Nothing is approved automatically: every result stays "automated" until a specialist acts.
+ *  - Specialist review (corrections, approval, notes) is stored with an audit log entry
+ *    (lib/storage/db.ts, lib/api.ts).
+ *  - generateClientSidePDF(): the final report.
  *
  * The report is produced entirely in the browser. Pages are drawn on a canvas with the site's
  * Arabic font (the browser shapes Arabic text correctly) and assembled into an A4 PDF with jsPDF,
@@ -30,6 +38,90 @@ const STATUS_AR: Record<string, string> = {
   Reviewed: 'مكتمل'
 };
 const REVIEW_AR: Record<string, string> = { pending: 'بانتظار المراجعة', accepted: 'مقبول', rejected: 'مرفوض', modified: 'معدّل' };
+
+
+// ------------------------------------------------------------------ quality assurance
+export type QALevel = 'blocking' | 'incomplete' | 'conflict' | 'review';
+export interface QAIssue { code: string; level: QALevel; region_id?: string; message_ar: string; message_en: string; }
+export interface QAResult {
+  qa_status: 'passed' | 'needs_review' | 'incomplete' | 'blocked';
+  issues: QAIssue[];
+  severe_regions: string[];
+  requires_human_review: boolean;
+  result_state: 'automated';
+  result_state_ar: string;
+}
+export const QA_STATUS_AR: Record<QAResult['qa_status'], string> = {
+  passed: 'مكتملة ومتسقة', needs_review: 'تحتاج مراجعة بشرية', incomplete: 'غير مكتملة', blocked: 'متوقفة'
+};
+
+const QA_UNCERTAIN_BELOW = 0.5;
+const SEVERE = new Set(['High', 'Critical / Urgent Review Required']);
+// Never recommended for historic earthen fabric. Precautions may mention them ("do not use ..."),
+// so only the approach, steps and materials are checked.
+const FORBIDDEN = ['portland', 'epoxy', 'إيبوكسي', 'ايبوكسي', 'الأسمنت البورتلاندي', 'اسمنت بورتلاندي'];
+
+export function runQualityAssurance(input: {
+  quality?: any; privacy?: any; analyzed_detections?: any[]; recommendations?: any[]; scale_available?: boolean;
+}): QAResult {
+  const issues: QAIssue[] = [];
+  const add = (code: string, level: QALevel, message_ar: string, message_en: string, region_id?: string) =>
+    issues.push({ code, level, message_ar, message_en, region_id });
+  const dets = input.analyzed_detections || [];
+  const recs = input.recommendations || [];
+
+  if (!input.quality) add('quality_missing', 'incomplete', 'نتيجة فحص جودة الصورة غير موجودة', 'Image quality result is missing');
+  else if (input.quality.suitable_for_inference === false) add('quality_rejected', 'blocking', 'الصورة لم تجتز بوابة الجودة', 'The photo failed the quality gate');
+  if (!input.privacy) add('privacy_missing', 'incomplete', 'نتيجة حماية الخصوصية غير موجودة', 'Privacy step result is missing');
+  else if (!(input.privacy.verification_passed ?? input.privacy.privacy_verified)) {
+    add('privacy_unverified', 'review', 'تعذر التحقق الآلي من خصوصية الصورة، ويجب أن يتحقق منها شخص قبل مشاركتها',
+      'The person detector could not run; a person must check the photo before sharing');
+  }
+
+  for (const d of dets) {
+    const rid = d.region_id;
+    const missing = ['damage_class', 'confidence', 'bbox', 'preliminary_severity'].filter(k => d[k] == null || d[k] === '' || (Array.isArray(d[k]) && !d[k].length));
+    if (missing.length) add('detection_incomplete', 'incomplete', `حقول ناقصة في نتيجة الكشف: ${missing.join('، ')}`, `Missing fields: ${missing.join(', ')}`, rid);
+    if (typeof d.confidence === 'number' && d.confidence < QA_UNCERTAIN_BELOW) {
+      add('low_confidence', 'review', `ثقة النموذج ${Math.round(d.confidence * 100)}% أقل من 50%`, `Model confidence ${d.confidence.toFixed(2)} is below 0.5`, rid);
+      if (SEVERE.has(d.preliminary_severity)) add('severity_confidence_conflict', 'conflict', 'خطورة مرتفعة مبنية على اكتشاف منخفض الثقة', 'High severity on a low-confidence detection', rid);
+    }
+    if (d.estimated_crack_length_cm != null && !input.scale_available && d.measurement_basis !== 'scale_reference') {
+      add('unscaled_measurement', 'conflict', 'تم إعطاء طول بالسنتيمتر دون مرجع قياس', 'A length in cm was given without a scale reference', rid);
+    }
+    if (d.review_status === 'rejected') add('rejected_by_specialist', 'review', 'رفض المختص هذا الاكتشاف', 'The specialist rejected this detection', rid);
+  }
+
+  const classes = new Set(dets.filter(d => d.review_status !== 'rejected').map(d => d.damage_class).filter(Boolean));
+  const covered = new Set(recs.map(r => r.detected_damage_class || r.damage_class));
+  classes.forEach(cls => {
+    if (!covered.has(cls) && !recs.some(r => findKnowledgeEntry(cls)?.damage_class === r.damage_class)) {
+      add('recommendation_missing', 'incomplete', `لا توجد توصية ترميم لنوع التلف: ${cls}`, `No conservation guidance for ${cls}`);
+    }
+  });
+  for (const r of recs) {
+    const text = [r.treatment_rationale, r.recommended_approach_en, r.recommended_approach_ar,
+      ...(r.treatment_steps || []), ...(r.treatment_steps_ar || []),
+      ...(r.materials_required_en || []), ...(r.materials_required_ar || [])].filter(Boolean).join(' ').toLowerCase();
+    if (FORBIDDEN.some(t => text.includes(t))) {
+      add('forbidden_material', 'conflict', `توصية ${r.damage_class_ar || r.damage_class} تذكر مادة غير مناسبة للمباني الطينية`, `Guidance for ${r.damage_class} mentions an unsuitable material`);
+    }
+  }
+
+  const levels = new Set(issues.map(i => i.level));
+  const qa_status: QAResult['qa_status'] = levels.has('blocking') ? 'blocked'
+    : levels.has('incomplete') ? 'incomplete'
+    : (levels.has('conflict') || levels.has('review')) ? 'needs_review' : 'passed';
+  return {
+    qa_status,
+    issues,
+    severe_regions: dets.filter(d => SEVERE.has(d.preliminary_severity)).map(d => d.region_id),
+    // Damage findings always go to a specialist; QA only says how urgent and why.
+    requires_human_review: dets.length > 0 || qa_status !== 'passed',
+    result_state: 'automated',
+    result_state_ar: 'نتيجة آلية لم يعتمدها مختص بعد'
+  };
+}
 
 function fontFamily(): string {
   return 'Tajawal, "Segoe UI", Tahoma, Arial, sans-serif';
@@ -245,8 +337,9 @@ export async function generateClientSidePDF(inspection: InspectionRecord, buildi
     ['المساحة المتأثرة', `${r.affected_area_percentage ?? 0}% من مساحة الصورة (اتحاد مربعات الكشف)`],
     ['نموذج الكشف', `${r.engine === 'trained_model_v5' || r.engine === 'trained_model' ? 'نموذج نجديّة المدرّب V5' : (r.engine || '—')}${r.mean_confidence != null ? `، متوسط الثقة ${Math.round(r.mean_confidence * 100)}%` : ''}`],
     ['جودة الصورة (رَصْد)', r.quality ? `${r.quality.score} / 100 (${r.quality.classification})` : '—'],
-    ['الخصوصية (سِتْر)', r.privacy ? `${r.privacy.method_ar}، عدد المناطق المطموسة ${r.privacy.faces_detected_count}` : '—'],
-    ['أساس القياس (مِيزان)', scaleTxt]
+    ['الخصوصية (رَصْد)', r.privacy ? `${r.privacy.method_ar}، عدد المناطق المطموسة ${r.privacy.faces_detected_count}` : '—'],
+    ['أساس القياس (رِواق)', scaleTxt],
+    ['حالة النتيجة', r.specialist_review ? 'تمت مراجعتها من المختص' : 'نتيجة آلية لم يعتمدها مختص بعد']
   ]);
 
   // Photo
@@ -300,8 +393,17 @@ export async function generateClientSidePDF(inspection: InspectionRecord, buildi
     if (k.reference_source_ar || k.reference_source) P.text('المرجع: ' + (k.reference_source_ar || k.reference_source), { size: 19, indent: 14, color: C.muted });
   }
 
+  // Quality assurance
+  const qa: QAResult = r.qa || runQualityAssurance({
+    quality: r.quality, privacy: r.privacy, analyzed_detections: dets,
+    recommendations: r.recommendations, scale_available: !!r.scale?.available
+  });
+  P.heading('التحقق من الاتساق (رِواق)');
+  P.text(`حالة التحقق: ${QA_STATUS_AR[qa.qa_status]}، عدد الملاحظات ${qa.issues.length}`, { size: 22, bold: true, color: C.clay, gap: 2 });
+  qa.issues.forEach(i => P.text(`• ${i.region_id ? i.region_id + ': ' : ''}${i.message_ar}`, { size: 20, indent: 14, gap: 0 }));
+
   // Specialist decision
-  P.heading('قرار المختص (إتْقان)');
+  P.heading('قرار المختص (نَواة)');
   if (r.specialist_review) {
     P.kv([
       ['القرار', STATUS_AR[r.status] || r.status],

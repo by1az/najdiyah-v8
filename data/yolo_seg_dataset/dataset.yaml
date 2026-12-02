@@ -1,0 +1,13 @@
+path: C:\Users\sdfra\Desktop\byader\najdiyah-8\data\yolo_seg_dataset
+train: images/train
+val: images/val
+
+names:
+  0: "التشققات والشروخ (Cracks)"
+  1: "تقشر النورة (Plaster Peeling)"
+  2: "الرطوبة (Moisture Damage)"
+  3: "التعرية الطينية (Mud Erosion)"
+  4: "فقدان أجزاء من الجدار (Material Loss)"
+  5: "تآكل السطح (Surface Deterioration)"
+  6: "التزهير الملحي (Salt Efflorescence)"
+  7: "تآكل قاعدة الجدار (Base Erosion)"
