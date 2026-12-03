@@ -23,6 +23,7 @@ import {
 } from '../../lib/twin/damageTwin';
 import { db, ThermalScanRecord, NdtRecord } from '../../lib/storage/db';
 import { THERMAL_SOURCE_LABEL } from '../../lib/thermalService';
+import { photoSource } from '../../lib/photoSources';
 import type { ViewerCommand, ViewerDamage, TwinLayers, ThermalDrape } from './DamageTwinViewer';
 import { DamageDetailCard } from './DamageDetailCard';
 import { DigitalTwinErrorBoundary } from '../twin/DigitalTwinErrorBoundary';
@@ -61,6 +62,62 @@ function measurementLabel(det: any, isRTL: boolean): string {
   return isRTL ? `${det.affected_area_percentage ?? 0}% من الإطار` : `${det.affected_area_percentage ?? 0}% of frame`;
 }
 
+/** The inspection photo with its damage outlines (normalized SVG over the photo's own aspect). */
+const PhotoDamageView: React.FC<{
+  image: string;
+  imgW?: number;
+  imgH?: number;
+  placed: PlacedDamage[];
+  showDamage: boolean;
+  colorBy: 'class' | 'severity';
+  labels: Record<string, string>;
+  showLabels: boolean;
+  selectedKey: string | null;
+  onSelect: (k: string) => void;
+  maxH: number;
+  alt: string;
+}> = ({ image, imgW, imgH, placed, showDamage, colorBy, labels, showLabels, selectedKey, onSelect, maxH, alt }) => {
+  const aspect = imgW && imgH ? imgW / imgH : 4 / 3;
+  return (
+    <div className="relative mx-auto" style={{ width: `min(100%, ${Math.round(maxH * aspect)}px)`, aspectRatio: `${aspect}` }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={image} alt={alt} className="absolute inset-0 w-full h-full object-fill rounded-md" />
+      {showDamage && (
+        <svg viewBox="0 0 1 1" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
+          {placed.map((p) => {
+            const color = colorBy === 'class' ? p.color : getSeverityColor(p.detection.preliminary_severity).hex;
+            const sel = selectedKey === p.key;
+            const poly = (p.detection as any).polygon as [number, number][] | undefined;
+            const common = {
+              fill: `${color}${sel ? '66' : '33'}`,
+              stroke: sel ? '#ffffff' : color,
+              strokeWidth: sel ? 3 : 2,
+              vectorEffect: 'non-scaling-stroke' as const,
+              strokeDasharray: p.detection.is_uncertain ? '6 4' : undefined,
+              style: { cursor: 'pointer' },
+              onClick: () => onSelect(p.key)
+            };
+            if (poly && poly.length > 2 && imgW && imgH && Math.max(...poly.flat()) > 1.5) {
+              return <polygon key={p.key} points={poly.map(([x, y]) => `${x / imgW},${y / imgH}`).join(' ')} {...common} />;
+            }
+            const b = normalizedBox(p.detection, imgW, imgH);
+            if (!b) return null;
+            return <rect key={p.key} x={b[0]} y={b[1]} width={b[2]} height={b[3]} {...common} />;
+          })}
+        </svg>
+      )}
+      {showDamage && showLabels && placed.map((p) => {
+        const b = normalizedBox(p.detection, imgW, imgH);
+        if (!b) return null;
+        return (
+          <span key={p.key} className="absolute pointer-events-none whitespace-nowrap text-[10px] font-bold bg-black/75 text-amber-200 px-1 rounded"
+            style={{ left: `${b[0] * 100}%`, top: `calc(${b[1] * 100}% - 18px)` }}>{labels[p.key]}</span>
+        );
+      })}
+    </div>
+  );
+};
+
 export const DamageTwinPanel: React.FC<Props> = ({
   buildings, inspections, buildingId, focusKey, onBuildingChange, isRTL, initialInspectionId = null, onInspectionChange, variant = 'embedded'
 }) => {
@@ -82,6 +139,8 @@ export const DamageTwinPanel: React.FC<Props> = ({
   const [layers, setLayers] = useState<TwinLayers>({ damage: true, severity: false, measurements: false, thermal: false, temporal: false });
   const [photoRef, setPhotoRef] = useState(true);
   const [showZones, setShowZones] = useState(false);
+  // the original photo is the primary reference: open on the photo with its damage layer
+  const [viewMode, setViewMode] = useState<'damage' | 'photo' | '3d'>('damage');
   const [showScan, setShowScan] = useState(false);
   const [autoRotate, setAutoRotate] = useState(false);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
@@ -376,7 +435,54 @@ export const DamageTwinPanel: React.FC<Props> = ({
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div className="lg:col-span-2 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex max-w-full overflow-x-auto rounded-lg border border-najdi-border text-xs font-semibold" role="tablist">
+                  {([
+                    ['damage', t('طبقات التلف على الصورة', 'Damage on photo')],
+                    ['photo', t('الصورة الأصلية', 'Original photo')],
+                    ['3d', t('العرض ثلاثي الأبعاد', '3D view')]
+                  ] as const).map(([k, label]) => (
+                    <button key={k} role="tab" aria-selected={viewMode === k} onClick={() => setViewMode(k)}
+                      className={`px-2.5 sm:px-3 py-1.5 whitespace-nowrap text-[11px] sm:text-xs transition-colors ${viewMode === k ? 'bg-najdi-green text-white' : 'bg-white text-najdi-dark hover:bg-najdi-cream'}`}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                {current && (
+                  <span className="text-[10.5px] text-najdi-muted">
+                    <span className="font-mono">{current.inspection_code}</span> · {fmtDate(current.created_at)} · <Link href={`/analysis?id=${current.id}`} className="text-najdi-green font-bold underline">{t('التحليل', 'Analysis')}</Link>
+                  </span>
+                )}
+              </div>
+
               <div className={`relative ${full ? 'h-[62vh] max-h-[680px]' : 'h-[58vh] max-h-[620px]'} min-h-[340px] rounded-xl overflow-hidden border border-stone-800 bg-stone-950`}>
+                {viewMode !== '3d' && (
+                  <div className="absolute inset-0 z-10 bg-stone-950 flex items-center justify-center p-2">
+                    {currentImage ? (
+                      <PhotoDamageView
+                        image={currentImage}
+                        imgW={(current as any)?.image_width}
+                        imgH={(current as any)?.image_height}
+                        placed={currentPlaced.filter((p) => !facadeFilter || p.facade === facadeFilter)}
+                        showDamage={viewMode === 'damage'}
+                        colorBy={layers.damage ? 'class' : 'severity'}
+                        labels={labels}
+                        showLabels={layers.measurements}
+                        selectedKey={selectedKey}
+                        onSelect={setSelectedKey}
+                        maxH={full ? 640 : 580}
+                        alt={t('الصورة الأصلية للفحص', 'Original inspection photo')}
+                      />
+                    ) : (
+                      <p className="text-xs text-stone-400">{t('لا توجد صورة محفوظة لهذا الفحص.', 'No photo stored for this inspection.')}</p>
+                    )}
+                    <span className="absolute bottom-2 start-2 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded">
+                      {viewMode === 'damage'
+                        ? t('مواضع التلف كما أخرجها التحليل على هذه الصورة نفسها (بعد طمس الوجوه)', 'Damage exactly as the analysis output it on this photo (faces anonymised)')
+                        : t('الصورة الأصلية للفحص بعد طمس الوجوه (رَصْد)', 'Original inspection photo, faces anonymised (RASD)')}
+                    </span>
+                  </div>
+                )}
                 <DigitalTwinErrorBoundary>
                   <DamageTwinViewer
                     profile={profile}
@@ -437,12 +543,51 @@ export const DamageTwinPanel: React.FC<Props> = ({
                   ))}
                 </div>
               </div>
+              {current && currentImage && (() => {
+                const src = photoSource(currentImage);
+                if (!src) return (
+                  <p className="text-[10.5px] text-najdi-muted">{t('صورة رفعها الفاحص لهذا المبنى.', 'Photo uploaded by the inspector for this building.')}</p>
+                );
+                return (
+                  <p className="text-[10.5px] text-najdi-muted leading-relaxed">
+                    {src.source ? (
+                      <>
+                        {t('مصدر الصورة: ', 'Photo: ')}
+                        <a href={src.url} target="_blank" rel="noreferrer" className="underline font-mono">{src.source}</a>
+                        {' — '}<span className="font-mono">{src.license}</span>
+                        {src.place_ar && <>{t(' · الموقع الموصوف للصورة: ', ' · described location: ')}{src.place_ar}</>}
+                      </>
+                    ) : t('مصدر هذه الصورة الأرشيفية غير موثق في بيانات المشروع.', 'This archive photo has no documented source in the project data.')}
+                    {(current as any).is_seed && (
+                      <span className="block text-amber-800">
+                        {t('سجل أرشيفي تجريبي: نسبة هذه الصورة إلى هذا المعلم بعينه غير موثقة، ونتائج التحليل عليها حقيقية من النموذج.', 'Archive demo record: attributing this photo to this specific monument is not documented; the analysis results on it are real model output.')}
+                      </span>
+                    )}
+                  </p>
+                );
+              })()}
               <p className="text-[10px] text-najdi-muted">
                 {t('السحب للتدوير · Shift أو الزر الأيمن أو إصبعان للتحريك · العجلة أو القرص بإصبعين للتكبير · اضغط على جدار لتحديد واجهته، وعلى علامة الضرر لعرض بطاقته.',
                   'Drag to orbit · Shift / right-drag / two fingers to pan · wheel or pinch to zoom · tap a wall to select its façade, tap a marker to open its card.')}
               </p>
 
-              {current && (
+              {buildingInspections.some((i) => (i as any).privacy_image_path || i.original_image_path) && (
+                <div className="rounded-xl border border-najdi-border bg-white p-2.5">
+                  <div className="text-[11px] font-bold text-najdi-dark mb-1.5">{t('الصور الحقيقية لهذا المبنى من فحوصاته', 'Real photos of this building from its inspections')}</div>
+                  <div className="flex gap-2 overflow-x-auto pb-1">
+                    {buildingInspections.filter((i) => (i as any).privacy_image_path || i.original_image_path).map((i) => (
+                      <button key={i.id} onClick={() => { setInspectionId(i.id); setSelectedKey(null); }} title={i.inspection_code}
+                        className={`relative shrink-0 w-28 h-20 rounded-md overflow-hidden border-2 transition ${i.id === inspectionId ? 'border-najdi-gold' : 'border-transparent opacity-80 hover:opacity-100'}`}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={(i as any).privacy_image_path || i.original_image_path} alt="" loading="lazy" className="w-full h-full object-cover" />
+                        <span className="absolute bottom-0 inset-x-0 bg-black/60 text-white text-[9px] px-1 truncate">{fmtDate(i.created_at)} · {(i.detections || []).length}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {current && viewMode === '3d' && (
                 <div className="rounded-xl border border-najdi-border bg-najdi-cream/40 p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-najdi-dark">
@@ -456,29 +601,21 @@ export const DamageTwinPanel: React.FC<Props> = ({
                     </div>
                   </div>
                   {currentImage ? (
-                    <div className="flex justify-center bg-stone-900 rounded-lg overflow-hidden">
-                      <div className="relative" style={{ width: (current as any).image_width && (current as any).image_height ? `min(100%, ${Math.round((360 * (current as any).image_width) / (current as any).image_height)}px)` : '100%' }}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={currentImage} alt={t('الصورة الأصلية للفحص', 'Original inspection photo')} className="block w-full h-auto" />
-                        {currentPlaced.map((p) => {
-                          const b = normalizedBox(p.detection, (current as any).image_width, (current as any).image_height);
-                          if (!b) return null;
-                          const sev = getSeverityColor(p.detection.preliminary_severity).hex;
-                          const color = layers.damage ? p.color : sev;
-                          return (
-                            <button key={p.key} onClick={() => setSelectedKey(p.key)} title={getDamageClass(p.detection.damage_class)[isRTL ? 'nameAr' : 'nameEn']}
-                              className={`absolute border-2 rounded-sm ${selectedKey === p.key ? 'ring-2 ring-white' : ''}`}
-                              style={{ left: `${b[0] * 100}%`, top: `${b[1] * 100}%`, width: `${b[2] * 100}%`, height: `${b[3] * 100}%`, borderColor: color, backgroundColor: `${color}22` }}>
-                              {layers.measurements && (
-                                <span className="absolute -top-5 start-0 whitespace-nowrap text-[9.5px] font-bold bg-black/75 text-amber-200 px-1 rounded">{labels[p.key]}</span>
-                              )}
-                            </button>
-                          );
-                        })}
-                        <span className="absolute bottom-1 start-1 bg-black/60 text-white text-[9px] px-1.5 py-0.5 rounded">
-                          {t('بعد طمس الوجوه (رَصْد)', 'Faces anonymised (RASD)')}
-                        </span>
-                      </div>
+                    <div className="bg-stone-900 rounded-lg p-1.5">
+                      <PhotoDamageView
+                        image={currentImage}
+                        imgW={(current as any).image_width}
+                        imgH={(current as any).image_height}
+                        placed={currentPlaced}
+                        showDamage
+                        colorBy={layers.damage ? 'class' : 'severity'}
+                        labels={labels}
+                        showLabels={layers.measurements}
+                        selectedKey={selectedKey}
+                        onSelect={setSelectedKey}
+                        maxH={360}
+                        alt={t('الصورة الأصلية للفحص', 'Original inspection photo')}
+                      />
                     </div>
                   ) : (
                     <p className="text-[11px] text-najdi-muted">{t('لا توجد صورة محفوظة لهذا الفحص.', 'No photo stored for this inspection.')}</p>

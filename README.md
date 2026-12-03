@@ -32,13 +32,13 @@ The system has **five agents**. **نَواة | NAWA** is the main coordinator: i
    3. بَصيرة | BASEERAH (اكتشاف التلف)                  ◄── [Trained YOLO model on the anonymised photo]
               │
               ▼
-   4. رِواق | RIWAQ (القياس والمعرفة والترميم)          ◄── [Area %, crack extent, severity, map, change over time, cited guidance]
-              │  (Critical → urgent alert)
-              ▼
-   5. إتْقان | ITQAN (المراجعة وضمان الجودة)            ◄── [QA checks, specialist sign-off, audit log, PDF report]
+   4. رِواق | RIWAQ (التفسير والقياس والترميم)          ◄── [Area %, crack extent, severity, cited guidance, consistency checks]
               │
               ▼
-    [Specialist-approved PDF Conservation Report]
+   5. دَليل | DALEEL (الربط المكاني والتوأم والسجل الزمني) ◄── [Map location, digital-twin façade, comparison with the previous inspection, alerts]
+              │
+              ▼
+   NAWA assembles the record → specialist approval → PDF Conservation Report
 ```
 
 ### The 5 Agents
@@ -48,16 +48,30 @@ The system has **five agents**. **نَواة | NAWA** is the main coordinator: i
 | نواة | NAWA | Main coordination |
 | رصد | RASD | Field inspection and privacy |
 | بصيرة | BASEERAH | Damage detection |
-| رواق | RIWAQ | Measurement, knowledge and restoration |
-| إتقان | ITQAN | Review and quality assurance |
+| رواق | RIWAQ | Damage interpretation, severity, measurements, restoration knowledge |
+| دليل | DALEEL | Spatial mapping, damage locations, digital twin link, time record, alerts |
 
-1. **نَواة | NAWA (Main Coordinator):** Opens the inspection, routes it to RASD, BASEERAH, RIWAQ and ITQAN in order, passes the data between them, shows each stage's state and assembles the unified record. It does not replace the specialists' work. Code: `frontend/src/lib/pipeline.ts` (browser) and `backend/app/orchestrator.py` (server).
+1. **نَواة | NAWA (Main Coordinator):** Opens the inspection, routes it to RASD, BASEERAH, RIWAQ and DALEEL in order, passes the data between them, shows each stage's state, assembles the unified record, hands it to the specialist (nothing is approved automatically) and issues the PDF report. It does not replace the specialists' work. Code: `frontend/src/lib/pipeline.ts` (browser) and `backend/app/orchestrator.py` (server).
 2. **رَصْد | RASD (Field Inspection & Privacy Agent):** Field intake (inspection code, building, GPS, offline drafts) with a completeness check; photographic quality gate (variance of the Laplacian, illumination, clipping, resolution) that stops the pipeline with a retake request; and privacy protection: people and faces are detected (YOLOv8n person detector + browser FaceDetector in the browser; MediaPipe BlazeFace + Haar cascade on the server) and only head / face regions are blurred, before any analysis or storage, leaving wall surfaces and damage untouched. If no detector could run, the photo is marked as not verified. The original photo is not stored by the browser pipeline; on the server it stays in `storage/uploads` and analysis uses the anonymised copy.
 3. **بَصيرة | BASEERAH (AI Damage Detection Agent):** Detects cracks, surface coating / plaster deterioration, erosion, loss of earthen material and visible moisture indicators with the trained Najdiyah YOLO model (in the browser via ONNX). Every detection keeps the model's real confidence; below 0.5 it is flagged for specialist confirmation. There is no rule-based fallback that invents findings. (The server version additionally reports OpenCV image-processing candidates, labelled `is_supervised_ai: false`.)
 4. **رِواق | RIWAQ (Damage Assessment & Restoration Knowledge Agent):** Measures each region's share of the photo and crack extent, assigns preliminary severity (*Low, Moderate, High, Critical*) with its basis, and gives centimetres **only** when a scale reference (visible wall width) is provided. Shows the damage on the unified 2D map and the digital twin with one colour legend, compares a wall with its previous inspection, and links each damage class to conservation guidance (causes, treatment steps, traditional materials, tools, precautions, references) together with the severity of its regions and the reason for the choice. Portland cement and impermeable epoxy / sealers are never recommended. Severity is an inspection triage priority, not a structural engineering declaration.
-5. **إتْقان | ITQAN (Quality Assurance & Expert Review Agent):** Checks the other agents' results for completeness and consistency (missing data, low confidence, high severity on low confidence, centimetres without a scale, heuristic candidates, damage without guidance, unsuitable materials) and flags what needs a person. Routes every result to a heritage specialist to approve, correct or reject, records an audit trail, and issues the final PDF report. It never approves a result automatically: each result is shown as automated until a specialist acts.
+5. **دَليل | DALEEL (Spatial Mapping, Digital Twin & Time Record Agent):** Links every result to its map location (inspection GPS or the monument's registry point) and to the photographed façade of the building's digital twin, compares the inspection with the building's previous one (new / increased / unchanged / not observed), keeps the building's time record and condition trend, and raises alerts to the specialist. Forecasts are shown only with at least three inspections, labelled as analytical projections with their reliability (R²). Code: `frontend/src/lib/agents/daleel.ts`.
 
-> **Migration (five-agent structure).** SITR (privacy) merged into RASD; MIZAN (measurement, severity, temporal monitoring) merged into RIWAQ, and the damage map moved from ITQAN to RIWAQ. Earlier merges: MI'YAR → RASD, WASL → MIZAN → RIWAQ, DALEEL → RIWAQ. The old names appear only in migration notes and in the hidden legacy endpoints `/api/agents/sitr/run` and `/api/agents/mizan/run`, which now answer as RASD and RIWAQ. Inspection records saved before the change are unchanged. Details: `AGENTS_5_RESTRUCTURE_REPORT.md`.
+### What is real and what is simulated
+
+| Feature | Status |
+|---|---|
+| Photo inspection, damage detection, severity, guidance, twin placement | **Real** — trained models in the browser on the uploaded photo |
+| Centimetre measurements | **Real only with a scale reference** (visible wall width); otherwise relative to the frame |
+| 3D twin geometry | **Approximate** procedural massing of the building type, labelled as such; materials sampled from a real At-Turaif photo (`public/textures/SOURCE.md`). Measured dimensions only when a LiDAR scan is imported |
+| NAJDIYAH VISION | **Simulation of the glasses** in the browser; findings come from the real engine |
+| Thermal | **Real** for imported radiometric CSV / thermal images; **DEMO / SIMULATED** otherwise (labelled, no alerts). Never reports confirmed moisture |
+| LiDAR, GPR, ultrasonic, InSAR, multispectral | **File-import interfaces**; no device connection |
+| IoT sensors | **Import / gateway polling interface**; DEMO data labelled and never alerting |
+| Forecasts | Only with ≥ 3 inspections, with an explicit reliability warning |
+| Archive inspection records | Real model output on real At-Turaif photos (Wikimedia Commons, credited); attributing each photo to a specific monument is not documented |
+
+> **Migration (five-agent structure, current).** SITR (privacy) merged into RASD; MIZAN (measurement, severity) merged into RIWAQ; the former ITQAN stage was redistributed — its consistency checks run inside RIWAQ (`lib/agents/itqan.ts` keeps the file name for stored records) and the specialist hand-off and PDF report are assembled by NAWA; stage 5 is DALEEL. None of the former names is shown as an agent. The browser pipeline is the one the site uses; the Python backend and the n8n workflow still describe the earlier server pipeline. Earlier merges: MI'YAR → RASD, WASL → MIZAN → RIWAQ, DALEEL → RIWAQ. The old names appear only in migration notes and in the hidden legacy endpoints `/api/agents/sitr/run` and `/api/agents/mizan/run`, which now answer as RASD and RIWAQ. Inspection records saved before the change are unchanged. Details: `AGENTS_5_RESTRUCTURE_REPORT.md`.
 
 ### Seeing the agents work (n8n)
 The `n8n/` folder contains an importable workflow in which each agent is a separate node calling its own endpoint (`POST /api/agents/{rasd|baseerah|riwaq|itqan}/run`, plus `GET /api/agents/nawa/route`). See `n8n/README_AR.md`.

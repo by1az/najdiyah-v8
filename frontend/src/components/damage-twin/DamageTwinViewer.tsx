@@ -9,6 +9,7 @@
  */
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {
   createMudBrickTexture,
   createMudBumpTexture,
@@ -229,22 +230,31 @@ export const DamageTwinViewer: React.FC<DamageTwinViewerProps> = ({
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMappingExposure = 1.3;
     renderer.domElement.style.display = 'block';
     renderer.domElement.style.touchAction = 'none';
     mount.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x15110d);
-    scene.fog = new THREE.Fog(0x15110d, 60, 160);
+    // Diriyah daylight: clear sky fading to a warm dusty horizon (as in the At-Turaif photos)
+    const sky = document.createElement('canvas');
+    sky.width = 4; sky.height = 256;
+    const sg = sky.getContext('2d')!;
+    const grad = sg.createLinearGradient(0, 0, 0, 256);
+    grad.addColorStop(0, '#6fa3d6'); grad.addColorStop(0.55, '#b9d3e8'); grad.addColorStop(1, '#eadfcd');
+    sg.fillStyle = grad; sg.fillRect(0, 0, 4, 256);
+    const skyTex = new THREE.CanvasTexture(sky);
+    skyTex.colorSpace = THREE.SRGBColorSpace;
+    scene.background = skyTex;
+    scene.fog = new THREE.Fog(0xe6dccb, 70, 190);
     sceneRef.current = scene;
 
     const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 400);
     cameraRef.current = camera;
 
-    scene.add(new THREE.HemisphereLight(0xffe9cf, 0x4a3524, 0.75));
-    const sun = new THREE.DirectionalLight(0xffd2a0, 1.9);
+    scene.add(new THREE.HemisphereLight(0xc9ddf0, 0x8a6a4a, 0.95));
+    const sun = new THREE.DirectionalLight(0xfff0dc, 2.3);
     sun.position.set(18, 26, 22);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
@@ -257,16 +267,18 @@ export const DamageTwinViewer: React.FC<DamageTwinViewerProps> = ({
     scene.add(fill);
 
     // Desert ground
+    // gravel ground: material sampled from a real At-Turaif photo (public/textures/SOURCE.md)
+    const gravelTex = new THREE.TextureLoader().load('/textures/turaif_gravel.jpg');
+    gravelTex.colorSpace = THREE.SRGBColorSpace;
+    gravelTex.wrapS = gravelTex.wrapT = THREE.MirroredRepeatWrapping;
+    gravelTex.repeat.set(55, 55);
     const ground = new THREE.Mesh(
       new THREE.CircleGeometry(120, 64),
-      new THREE.MeshStandardMaterial({ color: 0x6b5238, roughness: 1 })
+      new THREE.MeshStandardMaterial({ map: gravelTex, roughness: 1 })
     );
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
     scene.add(ground);
-    const grid = new THREE.PolarGridHelper(40, 16, 8, 64, 0x7a5f40, 0x5a442d);
-    grid.position.y = 0.01;
-    scene.add(grid);
 
     const damageGroup = new THREE.Group();
     damageGroupRef.current = damageGroup;
@@ -336,6 +348,8 @@ export const DamageTwinViewer: React.FC<DamageTwinViewerProps> = ({
       [buildingRef.current, damageGroup, overlayGroup, drapeGroup, cloudGroup].forEach((g) => g && disposeObject(g));
       ground.geometry.dispose();
       (ground.material as THREE.Material).dispose();
+      gravelTex.dispose();
+      skyTex.dispose();
       texturesRef.current.forEach((t) => t.dispose());
       renderer.dispose();
       if (mount.contains(renderer.domElement)) mount.removeChild(renderer.domElement);
@@ -358,24 +372,42 @@ export const DamageTwinViewer: React.FC<DamageTwinViewerProps> = ({
     const { width: W, depth: D, height: H, stories } = profile;
     const group = new THREE.Group();
 
-    const mudBase = createMudBrickTexture();
+    // Earthen plaster sampled from a real At-Turaif wall photo (public/textures/SOURCE.md);
+    // falls back to the procedural texture if the file cannot be loaded.
+    const mudClones: THREE.Texture[] = [];
+    const mudMats: THREE.MeshStandardMaterial[] = [];
+    const mudBase = new THREE.TextureLoader().load(
+      '/textures/turaif_mud_wall.jpg',
+      () => mudClones.forEach((t) => (t.needsUpdate = true)),
+      undefined,
+      () => {
+        const proc = createMudBrickTexture();
+        texturesRef.current.push(proc);
+        mudMats.forEach((m) => { m.map = proc; m.needsUpdate = true; });
+      }
+    );
+    mudBase.colorSpace = THREE.SRGBColorSpace;
     const bump = createMudBumpTexture();
     const stoneTex = createStoneFoundationTexture();
     const woodTex = createWoodTexture();
-    const mudFor = (len: number, hgt: number) => {
+    const mudFor = (len: number, hgt: number, tint = 0xffffff) => {
       const t = mudBase.clone();
-      t.needsUpdate = true;
-      t.wrapS = t.wrapT = THREE.RepeatWrapping;
-      t.repeat.set(len / 5, hgt / 5);
+      t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping;
+      t.repeat.set(len / 2.6, hgt / 2.6);
+      mudClones.push(t);
       texturesRef.current.push(t);
-      return new THREE.MeshStandardMaterial({ map: t, bumpMap: bump, bumpScale: 0.04, roughness: 0.95 });
+      const m = new THREE.MeshStandardMaterial({ map: t, color: tint, bumpMap: bump, bumpScale: 0.025, roughness: 0.97 });
+      mudMats.push(m);
+      return m;
     };
     texturesRef.current.push(mudBase, bump, stoneTex, woodTex);
+    const timberMat = new THREE.MeshStandardMaterial({ color: 0x5a3b22, roughness: 0.9 });
+    const gypsumMat = new THREE.MeshStandardMaterial({ color: 0xeee3cf, roughness: 0.85 });
 
     // Main earthen mass — material order: +x(E), -x(W), +y, -y, +z(N), -z(S)
     const matNS = mudFor(W, H);
     const matEW = mudFor(D, H);
-    const roofMat = new THREE.MeshStandardMaterial({ color: 0x8a6440, roughness: 1 });
+    const roofMat = mudFor(W, D, 0xe9dccb);
     const wall = new THREE.Mesh(new THREE.BoxGeometry(W, H, D), [matEW, matEW, roofMat, roofMat, matNS, matNS]);
     wall.position.y = H / 2;
     wall.castShadow = true;
@@ -394,7 +426,7 @@ export const DamageTwinViewer: React.FC<DamageTwinViewerProps> = ({
     group.add(plinth);
 
     // Story bands (horizontal mud ribs)
-    const bandMat = new THREE.MeshStandardMaterial({ color: 0x7a5233, roughness: 1 });
+    const bandMat = mudFor(W, 0.4, 0xd9c6ad);
     for (let s = 1; s < stories; s++) {
       const y = (H / stories) * s;
       const band = new THREE.Mesh(new THREE.BoxGeometry(W + 0.16, 0.18, D + 0.16), bandMat);
@@ -403,8 +435,13 @@ export const DamageTwinViewer: React.FC<DamageTwinViewerProps> = ({
     }
 
     // Parapet crenellations (shurfat): stepped pyramids along the roof edge
-    const crenGeo = new THREE.ConeGeometry(0.36, 0.5, 4);
-    const crenMat = new THREE.MeshStandardMaterial({ color: 0x8c5d39, roughness: 1 });
+    // stepped triangular shurfat, the characteristic Najdi parapet profile
+    const crenGeo = mergeGeometries([
+      new THREE.BoxGeometry(0.72, 0.18, 0.32).translate(0, -0.16, 0),
+      new THREE.BoxGeometry(0.48, 0.18, 0.32).translate(0, 0.02, 0),
+      new THREE.BoxGeometry(0.24, 0.2, 0.32).translate(0, 0.21, 0)
+    ])!;
+    const crenMat = mudFor(1, 1, 0xf1e6d6);
     const crenPositions: THREE.Vector3[] = [];
     const step = 0.9;
     for (let x = -W / 2 + 0.45; x <= W / 2 - 0.3; x += step) {
@@ -415,8 +452,10 @@ export const DamageTwinViewer: React.FC<DamageTwinViewerProps> = ({
     }
     const cren = new THREE.InstancedMesh(crenGeo, crenMat, crenPositions.length);
     const m4 = new THREE.Matrix4();
-    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI / 4, 0));
-    crenPositions.forEach((p, i) => cren.setMatrixAt(i, m4.compose(p, q, new THREE.Vector3(1, 1, 1))));
+    const qNS = new THREE.Quaternion();
+    const qEW = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI / 2, 0));
+    crenPositions.forEach((p, i) =>
+      cren.setMatrixAt(i, m4.compose(p, Math.abs(Math.abs(p.z) - (D / 2 - 0.2)) < 1e-3 ? qNS : qEW, new THREE.Vector3(1, 1, 1))));
     cren.castShadow = true;
     group.add(cren);
 
@@ -447,6 +486,60 @@ export const DamageTwinViewer: React.FC<DamageTwinViewerProps> = ({
         }
       }
     });
+
+    // Protruding timber joist ends (athel / palm trunks) below each floor and the roof
+    const joistGeo = new THREE.CylinderGeometry(0.065, 0.075, 0.42, 7).rotateX(Math.PI / 2);
+    const joistSpots: { p: THREE.Vector3; n: THREE.Vector3 }[] = [];
+    (['N', 'E', 'S', 'W'] as FacadeKey[]).forEach((f) => {
+      const fr = facadeFrame(f, W, D);
+      const nJ = Math.floor(fr.len / 0.7);
+      for (let st = 1; st <= stories; st++) {
+        const y = (H / stories) * st - 0.32;
+        for (let i = 1; i < nJ; i++) joistSpots.push({ p: fr.point(i / nJ).setY(y).addScaledVector(fr.normal, 0.17), n: fr.normal });
+      }
+    });
+    const joists = new THREE.InstancedMesh(joistGeo, timberMat, joistSpots.length);
+    joistSpots.forEach(({ p, n }, i) =>
+      joists.setMatrixAt(i, m4.compose(p, new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), n), new THREE.Vector3(1, 1, 1))));
+    group.add(joists);
+
+    // Water spouts (marazim) at roof level
+    (['N', 'E', 'S', 'W'] as FacadeKey[]).forEach((f) => {
+      const fr = facadeFrame(f, W, D);
+      [0.22, 0.78].forEach((u) => {
+        const spout = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.12, 0.7), timberMat);
+        spout.position.copy(fr.point(u).setY(H - 0.12).addScaledVector(fr.normal, 0.3));
+        spout.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), fr.normal);
+        group.add(spout);
+      });
+    });
+
+    // Tapered mud buttresses at the front corners
+    [[W / 2, D / 2], [-W / 2, D / 2]].forEach(([x, z]) => {
+      const bH = H * 0.82;
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.7, bH, 4), mudFor(1.4, bH));
+      b.rotation.y = Math.PI / 4;
+      b.position.set(x + Math.sign(x) * 0.12, bH / 2, z + 0.12);
+      group.add(b);
+    });
+
+    // Gypsum (juss) frame and triangular frieze around the main door
+    const frameParts = [
+      { g: new THREE.BoxGeometry(0.16, 2.7, 0.06), x: -0.86, y: 1.35 },
+      { g: new THREE.BoxGeometry(0.16, 2.7, 0.06), x: 0.86, y: 1.35 },
+      { g: new THREE.BoxGeometry(1.88, 0.16, 0.06), x: 0, y: 2.62 }
+    ];
+    frameParts.forEach(({ g, x, y }) => {
+      const m = new THREE.Mesh(g, gypsumMat);
+      m.position.set(x, y, D / 2 + 0.05);
+      group.add(m);
+    });
+    for (let i = -3; i <= 3; i++) {
+      const tri = new THREE.Mesh(new THREE.CircleGeometry(0.13, 3), gypsumMat);
+      tri.position.set(i * 0.26, 2.92, D / 2 + 0.03);
+      tri.rotation.z = Math.PI / 2;
+      group.add(tri);
+    }
 
     // Timber door on the front (north) façade
     const doorMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.8 });

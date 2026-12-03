@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { api } from '../../lib/api';
 import { Building } from '../../types';
 import { Badge } from '../../components/Badge';
+import { photoSource } from '../../lib/photoSources';
 import {
   Building2,
   MapPin,
@@ -21,6 +22,8 @@ export default function BuildingsRegistryPage() {
   const [buildings, setBuildings] = useState<Building[]>([]);
   const [selectedBuilding, setSelectedBuilding] = useState<Building | null>(null);
   const [loading, setLoading] = useState(true);
+  // real photos of each monument, taken from its own inspections (never generated images)
+  const [photos, setPhotos] = useState<Record<number, { src: string; code: string; inspectionId: number }[]>>({});
 
   useEffect(() => {
     async function loadBuildings() {
@@ -28,6 +31,13 @@ export default function BuildingsRegistryPage() {
         setLoading(true);
         const data = await api.getBuildings();
         setBuildings(data);
+        const ins = await api.getInspections().catch(() => []);
+        const map: Record<number, { src: string; code: string; inspectionId: number }[]> = {};
+        for (const i of ins) {
+          const src = (i as any).privacy_image_path || i.original_image_path;
+          if (src) (map[i.building_id] = map[i.building_id] || []).push({ src, code: i.inspection_code, inspectionId: i.id });
+        }
+        setPhotos(map);
         if (data.length > 0) setSelectedBuilding(data[0]);
       } catch (err) {
         console.error('Failed to load buildings:', err);
@@ -80,16 +90,33 @@ export default function BuildingsRegistryPage() {
                 <div
                   key={b.id}
                   onClick={() => setSelectedBuilding(b)}
-                  className={`p-4 rounded-xl border transition-all cursor-pointer text-left ${
+                  className={`p-4 pt-0 rounded-xl border overflow-hidden transition-all cursor-pointer text-left ${
                     isSelected
                       ? 'bg-najdi-cream border-najdi-green shadow-sm ring-1 ring-najdi-green'
                       : 'bg-white border-najdi-border hover:border-najdi-sand hover:bg-najdi-cream/30'
                   }`}
                 >
+                  {photos[b.id]?.[0] ? (
+                    <div className="-mx-4 mb-3 h-32 relative">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={photos[b.id][0].src} alt={b.name_ar} loading="lazy" className="w-full h-full object-cover" />
+                      <span className="absolute bottom-1 start-1 bg-black/60 text-white text-[9px] px-1.5 py-0.5 rounded font-mono">
+                        {photos[b.id].length} {photos[b.id].length === 1 ? 'photo' : 'photos'} · {photos[b.id][0].code}
+                      </span>
+                      {photoSource(photos[b.id][0].src)?.source && (
+                        <span className="absolute bottom-1 end-1 bg-black/60 text-white text-[8.5px] px-1.5 py-0.5 rounded font-mono">
+                          © {photoSource(photos[b.id][0].src)!.source!.replace('Wikimedia Commons / ', '')} · {photoSource(photos[b.id][0].src)!.license}
+                        </span>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="-mx-4 mb-3 h-10 bg-najdi-cream/60 text-[10px] text-najdi-muted flex items-center justify-center">No inspection photo yet</div>
+                  )}
                   <div className="flex items-start justify-between">
                     <div>
                       <span className="text-[10px] font-mono text-najdi-muted block">{b.code}</span>
                       <h3 className="text-sm font-bold text-najdi-dark mt-0.5">{b.name_en}</h3>
+                      <Link href={`/digital-twin?building=${b.id}`} onClick={(e) => e.stopPropagation()} className="text-[10.5px] text-najdi-green font-bold underline">Digital twin</Link>
                       <span className="text-xs text-najdi-brown font-medium" style={{ fontFamily: 'Tahoma, Arial, sans-serif' }}>
                         {b.name_ar}
                       </span>

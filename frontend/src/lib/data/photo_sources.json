@@ -1,0 +1,107 @@
+{
+ "crop_01_surface_cracking.jpg": {
+  "source": null
+ },
+ "crop_02_vertical_structural_crack.jpg": {
+  "source": null
+ },
+ "crop_03_plaster_flaking.jpg": {
+  "source": null
+ },
+ "crop_04_pitted_mud_erosion.jpg": {
+  "source": null
+ },
+ "crop_05_parapet_material_loss.jpg": {
+  "source": null
+ },
+ "crop_08_basal_undercutting_erosion.jpg": {
+  "source": null
+ },
+ "sample_01_cracks.jpg": {
+  "source": null
+ },
+ "sample_02_plaster_peeling_base_erosion.jpg": {
+  "source": null
+ },
+ "sample_03_mud_erosion_surface_deterioration.jpg": {
+  "source": null
+ },
+ "sample_04_material_loss_partial_collapse.jpg": {
+  "source": null
+ },
+ "sample_06_cracks_deep_network.jpg": {
+  "source": null
+ },
+ "turaif_palace_perimeter_wall_07.jpg": {
+  "source": "Wikimedia Commons / Radosław Botev",
+  "license": "CC BY 3.0 pl",
+  "url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(6).jpg",
+  "place_ar": "مباني وقصور حي الطريف التاريخي (الأزقة التراثية)"
+ },
+ "turaif_palace_ruins_wall_02.jpg": {
+  "source": "Wikimedia Commons / Radosław Botev",
+  "license": "CC BY 3.0 pl",
+  "url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(1).jpg",
+  "place_ar": "مباني وقصور حي الطريف التاريخي (غير محددة كاداسترياً)"
+ },
+ "turaif_saad_palace_quarter_08.jpg": {
+  "source": "Wikimedia Commons / Radosław Botev",
+  "license": "CC BY 3.0 pl",
+  "url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(7).jpg",
+  "place_ar": "قصر سعد بن سعود - حي الطريف"
+ },
+ "turaif_saad_palace_quarter_09.jpg": {
+  "source": "Wikimedia Commons / Radosław Botev",
+  "license": "CC BY 3.0 pl",
+  "url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(8).jpg",
+  "place_ar": "قصر سعد بن سعود - حي الطريف"
+ },
+ "turaif_interior_court_wall_03.jpg": {
+  "source": "Wikimedia Commons / Radosław Botev",
+  "license": "CC BY 3.0 pl",
+  "url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(2).jpg",
+  "place_ar": "مباني وقصور حي الطريف التاريخي (غير محددة كاداسترياً)"
+ },
+ "turaif_subalah_monument_12.jpg": {
+  "source": "Wikimedia Commons / Radosław Botev",
+  "license": "CC BY 3.0 pl",
+  "url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(11).jpg",
+  "place_ar": "سبالة موضي - حي الطريف"
+ },
+ "turaif_residential_lane_wall_06.jpg": {
+  "source": "Wikimedia Commons / Radosław Botev",
+  "license": "CC BY 3.0 pl",
+  "url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(5).jpg",
+  "place_ar": "مباني وقصور حي الطريف التاريخي (الأزقة التراثية)"
+ },
+ "turaif_defensive_tower_wall_04.jpg": {
+  "source": "Wikimedia Commons / Radosław Botev",
+  "license": "CC BY 3.0 pl",
+  "url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(3).jpg",
+  "place_ar": "أبراج المراقبة وسور الطريف"
+ },
+ "turaif_wadi_monumental_facade_27.jpg": {
+  "source": "Wikimedia Commons / xiquinhosilva",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District.jpg",
+  "place_ar": "واجهة قصور الطريف المطلة على الوادي"
+ },
+ "turaif_monumental_gateway_05.jpg": {
+  "source": "Wikimedia Commons / Radosław Botev",
+  "license": "CC BY 3.0 pl",
+  "url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(4).jpg",
+  "place_ar": "أبراج المراقبة وسور الطريف"
+ },
+ "turaif_mosque_quarter_wall_10.jpg": {
+  "source": "Wikimedia Commons / Radosław Botev",
+  "license": "CC BY 3.0 pl",
+  "url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(9).jpg",
+  "place_ar": "جامع الإمام محمد بن سعود - حي الطريف"
+ },
+ "turaif_mosque_quarter_wall_11.jpg": {
+  "source": "Wikimedia Commons / Radosław Botev",
+  "license": "CC BY 3.0 pl",
+  "url": "https://commons.wikimedia.org/wiki/File:At-Turaif_District_in_ad-Dir%27iyah_(10).jpg",
+  "place_ar": "جامع الإمام محمد بن سعود - حي الطريف"
+ }
+}

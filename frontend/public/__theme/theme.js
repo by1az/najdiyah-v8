@@ -2,7 +2,7 @@
 (function () {
   const AR_RE = /[؀-ۿ]/, LA_RE = /[A-Za-z]/;
   const lang = () => (document.documentElement.lang === "en" ? "en" : "ar");
-  const ROBOT = { 2: "clay", 3: "palm", 4: "brown", 5: "brown" };  // stage number -> robot (NAWA, stage 1, uses robot_core)
+  const ROBOT = { 2: "clay", 3: "palm", 4: "brown", 5: "daleel" };  // stage number -> robot (NAWA, stage 1, uses robot_core)
   // Safety net for any stale text that still carries an old agent count: the network has five agents.
   const SWAP = [[/Agents Registered (9\/9|6\/6)/g, "Agents Registered 5/5"], [/^(9\/9|6\/6)$/g, "5/5"], [/(9\/9|6\/6) Agents Registered/g, "5/5 Agents Registered"], [/Coordinating (9|6) Specialized Agents/g, "Coordinating 4 Specialist Agents"],
     [/(Nine|Six) specialized/g, "Five"], [/all (9|6) specialized/g, "all 5"], [/(9|6) وكلاء/g, "5 وكلاء"], [/الوكلاء (التسعة|الستة)/g, "الوكلاء الخمسة"], [/(تسعة|ستة) وكلاء/g, "خمسة وكلاء"]];
@@ -78,8 +78,8 @@
       let card = lab;
       while (card.parentElement && card.parentElement.closest("main") && [...card.parentElement.querySelectorAll("*")].filter(isLab).length === 1) card = card.parentElement;
       const svg = [...card.querySelectorAll("svg")].find((s) => { const r = s.getBoundingClientRect(); return r.width > 14 && r.width < 60 && !s.closest("a,button") && !s.parentElement.contains(lab); });
-      const NC = { 2: "#B5652F", 3: "#4C7A5C", 4: "#8A6A45", 5: "#8A6A45" };
-      const NAMES = /^(رصد|بصيرة|رواق|دليل|إتقان|اتقان|RASD|BASEERAH|RIWAQ|DALEEL|ITQAN)$/;
+      const NC = { 2: "#B5652F", 3: "#4C7A5C", 4: "#8A6A45", 5: "#2F6F8F" };
+      const NAMES = /^(رصد|بصيرة|رواق|دليل|RASD|BASEERAH|RIWAQ|DALEEL)$/;
       for (const el of card.querySelectorAll("span,h3,h4,p,div")) {
         if (el.children.length || !NAMES.test(el.textContent.replace(/[\u064B-\u0652\s]/g, ""))) continue;
         Object.assign(el.style, { fontSize: "26px", lineHeight: "1.3", fontWeight: "700", color: NC[k],
@@ -143,7 +143,7 @@
     rasd: ["robotc_clay.png", "رصد", "RASD", "يتحقق من الصورة ويطمس الوجوه", "Checks the photo, blurs faces", "#B5652F"],
     baseerah: ["robotc_palm.png", "بصيرة", "BASEERAH", "يكتشف الأضرار", "Detects damage", "#4C7A5C"],
     riwaq: ["robotc_brown.png", "رواق", "RIWAQ", "يقيس الخطورة ويقترح المعالجة", "Measures severity, suggests treatment", "#8A6A45"],
-    daleel: ["robotc_brown.png", "دليل", "DALEEL", "يربط النتائج بالموقع والتوأم والسجل الزمني", "Links results to place, twin & time", "#8A6A45"],
+    daleel: ["robotc_daleel.png", "دليل", "DALEEL", "يربط النتائج بالموقع والتوأم والسجل الزمني", "Links results to place, twin & time", "#2F6F8F"],
     core: ["robot_core.png", "نواة", "NAWA", "ينسق الوكلاء", "Coordinates the agents", "#D6A24E"],
   };
   const PAGE_AG = { "/": ["core"], "/inspect": ["rasd"], "/analysis": ["baseerah", "riwaq"], "/test-lab": ["baseerah", "riwaq"],
