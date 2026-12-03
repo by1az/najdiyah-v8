@@ -82,11 +82,11 @@ export default function ConservationGuidancePage() {
           <span className="text-najdi-muted font-bold mr-1">Filter by Defect:</span>
           {[
             { label: 'All Protocols', val: '' },
-            { label: 'Cracks (شروخ)', val: 'Cracks' },
-            { label: 'Moisture Indicators (رطوبة)', val: 'Visible Moisture Indicator' },
-            { label: 'Erosion (تعرية)', val: 'Erosion' },
-            { label: 'Material Loss (فقدان مادة الطين)', val: 'Loss of Earthen Material' },
-            { label: 'Surface Plaster (لياسة الطين والنورة)', val: 'Surface Coating Deterioration' },
+            { label: 'التشققات والشروخ (Cracks)', val: 'Cracks' },
+            { label: 'الرطوبة (Moisture Damage)', val: 'Visible Moisture Indicator' },
+            { label: 'التعرية الطينية (Mud Erosion)', val: 'Erosion' },
+            { label: 'فقدان أجزاء من الجدار (Material Loss)', val: 'Loss of Earthen Material' },
+            { label: 'تقشر النورة (Plaster Peeling)', val: 'Surface Coating Deterioration' },
           ].map((cat) => (
             <button
               key={cat.val}

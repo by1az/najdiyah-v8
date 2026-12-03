@@ -27,14 +27,9 @@ import {
   Package,
   Sparkles
 } from 'lucide-react';
+import { DAMAGE_KEY, canonicalDamageClass } from '../../lib/damageKey';
 
-const CHALLENGE_CLASSES = [
-  { id: 'Cracks', nameAr: 'التشققات والشروخ (أحمر)', hex: '#E63946' },
-  { id: 'Surface Coating Deterioration', nameAr: 'تساقط الطلاء أو الطبقات السطحية (برتقالي)', hex: '#F97316' },
-  { id: 'Visible Moisture Indicator', nameAr: 'آثار الرطوبة على الجدران (أزرق)', hex: '#2563EB' },
-  { id: 'Erosion', nameAr: 'التآكل أو التفتت السطحي (بنفسجي)', hex: '#9333EA' },
-  { id: 'Loss of Earthen Material', nameAr: 'تدهور وتجويف المادة الطينية (بنفسجي غامق)', hex: '#7C3AED' }
-];
+const CHALLENGE_CLASSES = DAMAGE_KEY;
 
 function ReviewContent() {
   const searchParams = useSearchParams();
@@ -401,7 +396,7 @@ function ReviewContent() {
                             {/* Specialist Classification Override */}
                             <td className="py-3 px-3">
                               <select
-                                value={d.damage_class}
+                                value={canonicalDamageClass(d.damage_class)}
                                 disabled={isRejected}
                                 onChange={(e) => handleDetectionChange(idx, 'damage_class', e.target.value)}
                                 className="text-xs p-1.5 bg-white border border-najdi-border rounded font-semibold focus:outline-none w-full max-w-[200px]"

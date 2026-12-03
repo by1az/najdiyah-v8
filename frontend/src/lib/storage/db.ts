@@ -7,6 +7,7 @@
  * marked as awaiting specialist review because model detections are candidates.
  */
 import Dexie, { Table } from 'dexie';
+import { damageKey } from '../damageKey';
 import buildingsSeed from '../data/buildings_seed.json';
 import inspectionsSeed from '../data/inspections_seed.json';
 import { assessDamageAndRecommend } from '../agents/riwaq';
@@ -81,7 +82,7 @@ export interface AuditLogRecord {
   timestamp: string;
 }
 
-const SEED_VERSION = 'v8-earthen-9crops-2026-11-29';
+const SEED_VERSION = 'v5-real-model-2026-11-29-key';
 
 /** Thermal scan analysed by BASEERAH (thermal module) and interpreted by RIWAQ. */
 export interface ThermalScanRecord {
@@ -236,7 +237,7 @@ function buildSeedInspections(): InspectionRecord[] {
         earthen_fraction: d.earthen_fraction,
         is_uncertain: d.confidence < 0.5,
         uncertainty_note_ar: d.confidence < 0.5 ? 'ثقة منخفضة: اكتشاف مرشح يحتاج تأكيد المختص' : 'اكتشاف آلي يحتاج اعتماد المختص',
-        color: '#E63946'
+        color: damageKey('Cracks').color
       };
     });
     const { severity: sev, recommendations } = assessDamageAndRecommend(dets, W, H, null);

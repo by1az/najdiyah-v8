@@ -37,6 +37,7 @@ export interface DamageDetection {
   damage_class: string;
   confidence: number;
   bbox?: string; // JSON: [x, y, w, h]
+  polygon?: [number, number][];
   mask_path?: string;
   polygon_points?: [number, number][]; // optional polygon boundary points [[x, y], ...]
   affected_area_percentage: number;

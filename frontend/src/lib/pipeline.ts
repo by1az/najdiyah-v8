@@ -89,6 +89,9 @@ export interface FullInspectionResult {
   persisted_record: InspectionRecord;
 }
 
+/** lets the browser paint the progress message before the next heavy step */
+const nextFrame = () => new Promise<void>((r) => setTimeout(r, 0));
+
 function newCode(): string {
   const d = new Date();
   const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
@@ -127,6 +130,7 @@ export async function runClientSidePipeline(
 
   // 2) RASD - intake completeness, quality gate on the original photo, then privacy
   setStage('RASD', 'running', 'التحقق من بيانات الفحص وجودة الصورة...');
+  await nextFrame();
   const intake = checkIntakeCompleteness({ hasImage: !!img, buildingId, gps: opts.gps });
   const fullCanvas = document.createElement('canvas');
   const quality = analyzeImageQuality(img, fullCanvas);
@@ -143,6 +147,7 @@ export async function runClientSidePipeline(
   workCanvas.getContext('2d')!.drawImage(fullCanvas, 0, 0, workCanvas.width, workCanvas.height);
 
   setStage('RASD', 'running', 'كشف الأشخاص وطمس الوجوه قبل التحليل...');
+  await nextFrame();
   const privacyCanvas = document.createElement('canvas');
   const privacy = await anonymizeCanvas(workCanvas, privacyCanvas);
   setStage('RASD', privacy.verification_passed ? 'completed' : 'needs_review',
@@ -152,6 +157,7 @@ export async function runClientSidePipeline(
 
   // 3) BASEERAH - trained model on the anonymised image
   setStage('BASEERAH', 'running', 'تشغيل نموذج نجديّة المدرّب...');
+  await nextFrame();
   let detection: BaseerahResult;
   try {
     detection = await detectHeritageDamages(privacyCanvas, msg => onProgress?.('بَصيرة | BASEERAH', msg));
@@ -163,6 +169,7 @@ export async function runClientSidePipeline(
 
   // 4) RIWAQ - measurement, severity and linked conservation guidance
   setStage('RIWAQ', 'running', 'قياس الامتداد وتقدير الخطورة واسترجاع إرشادات الترميم...');
+  await nextFrame();
   const { severity, recommendations } = assessDamageAndRecommend(
     detection.detections, privacyCanvas.width, privacyCanvas.height, opts.scale);
   // RIWAQ also checks the completeness and consistency of all results before they move on

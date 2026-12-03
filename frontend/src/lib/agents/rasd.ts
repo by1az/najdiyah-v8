@@ -59,12 +59,19 @@ export interface QualityAnalysisResult {
   recommendation: string;
 }
 
+const MAX_SIDE = 2048;
+
 export function analyzeImageQuality(
   img: HTMLImageElement,
   canvas: HTMLCanvasElement
 ): QualityAnalysisResult {
-  const width = img.naturalWidth || img.width;
-  const height = img.naturalHeight || img.height;
+  // Resolution is judged on the original photo; the pixel statistics are computed on a copy
+  // of at most MAX_SIDE px (a 12 MP phone photo would otherwise block the page).
+  const natW = img.naturalWidth || img.width;
+  const natH = img.naturalHeight || img.height;
+  const k = Math.min(1, MAX_SIDE / Math.max(natW, natH));
+  const width = Math.round(natW * k);
+  const height = Math.round(natH * k);
   canvas.width = width;
   canvas.height = height;
 
@@ -81,18 +88,18 @@ export function analyzeImageQuality(
   let score = 100.0;
 
   // 1. Resolution & Macro Detail Check
-  const minDim = Math.min(width, height);
-  const isMacroDetail = minDim >= 64 && (width < 640 || height < 480);
+  const minDim = Math.min(natW, natH);
+  const isMacroDetail = minDim >= 64 && (natW < 640 || natH < 480);
 
   if (minDim < 64) {
     score -= 60.0;
-    detected_problems.push(`أبعاد الصورة منخفضة جداً: ${width}x${height} (الحد الأدنى 64 بكسل)`);
+    detected_problems.push(`أبعاد الصورة منخفضة جداً: ${natW}x${natH} (الحد الأدنى 64 بكسل)`);
   } else if (isMacroDetail) {
     score -= 5.0;
-    detected_problems.push(`لقطة تفصيلية مقربة (${width}x${height}) صالحة للتحليل الموضعي الدقيق`);
-  } else if (width < 1024 || height < 768) {
+    detected_problems.push(`لقطة تفصيلية مقربة (${natW}x${natH}) صالحة للتحليل الموضعي الدقيق`);
+  } else if (natW < 1024 || natH < 768) {
     score -= 5.0;
-    detected_problems.push(`دقة مقبولة: ${width}x${height} (يُفضل >= 1024x768 للواجهات الكاملة)`);
+    detected_problems.push(`دقة مقبولة: ${natW}x${natH} (يُفضل >= 1024x768 للواجهات الكاملة)`);
   }
 
   // 2. Grayscale, Luminance, Contrast & Clipping
@@ -230,7 +237,7 @@ export function analyzeImageQuality(
       sharpness_laplacian_var: Math.round(laplacian_var * 10) / 10,
       mean_brightness: Math.round(mean_brightness * 10) / 10,
       contrast_std: Math.round(contrast_std * 10) / 10,
-      resolution: `${width}x${height}`,
+      resolution: `${natW}x${natH}`,
       clipped_shadow_percentage: Math.round(under_ratio * 1000) / 10,
       clipped_highlight_percentage: Math.round(over_ratio * 1000) / 10
     },

@@ -7,6 +7,7 @@ import { Building, Facade, Inspection } from '../../types';
 import { useLanguage } from '../../lib/LanguageContext';
 import { PipelineStagesTracker } from '../../components/PipelineStagesTracker';
 import type { PipelineStage } from '../../lib/pipelineStages';
+import { warmUpModels } from '../../lib/ai/onnx-infer';
 import {
   Camera,
   Upload,
@@ -77,6 +78,9 @@ function InspectContent() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
+
+  // download and prepare the models in the background while the form is being filled
+  useEffect(() => { warmUpModels(); }, []);
 
   useEffect(() => {
     async function loadData() {

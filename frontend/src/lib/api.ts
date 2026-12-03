@@ -6,6 +6,7 @@
  */
 import { standardFacadesFor, effectiveAreaPct } from './twin/damageTwin';
 import { Building, Inspection, DashboardStats, AuditLog, DamageDetection } from '../types';
+import { damageKey, canonicalDamageClass } from './damageKey';
 import { db, ensureSeeded, addAuditLog, InspectionRecord, BuildingRecord } from './storage/db';
 import knowledgeEntries from './data/at_turaif_data.json';
 import { findKnowledgeEntry } from './agents/riwaq';
@@ -19,23 +20,8 @@ export const SEVERITY_COLORS: Record<string, string> = {
   Low: '#2A9D8F'
 };
 
-import { getDamageClass, getDamageColor } from './damageColors';
-
-/** Same palette as the map legend (DamageLegend). */
-export const DAMAGE_COLORS: Record<string, string> = {
-  Cracks: '#FF0000',
-  'Plaster Peeling': '#FF8C00',
-  'Moisture Damage': '#007BFF',
-  'Mud Erosion': '#8B4513',
-  'Material Loss': '#FFD700',
-  'Surface Deterioration': '#9370DB',
-  'Salt Efflorescence': '#FFFFFF',
-  'Base Erosion': '#00A651',
-  'Visible Moisture Indicator': '#007BFF',
-  Erosion: '#8B4513',
-  'Loss of Earthen Material': '#FFD700',
-  'Surface Coating Deterioration': '#FF8C00'
-};
+/** Colour of a damage class (single key shared by the whole site). */
+export const damageColor = (cls?: string) => damageKey(cls).color;
 
 const STATUS_BY_ACTION: Record<string, string> = {
   approve: 'Approved',
@@ -349,7 +335,7 @@ export const api = {
       if (!b) continue;
       (i.detections || []).forEach((d: any, idx: number) => {
         if (d.review_status === 'rejected') return;
-        if (category && d.damage_class !== category) return;
+        if (category && canonicalDamageClass(d.damage_class) !== category) return;
         if (severity && d.preliminary_severity !== severity) return;
         // spread markers around the monument so they do not stack; position is indicative only
         const ang = ((i.id as number) * 7 + idx * 2.3) % (2 * Math.PI);
@@ -369,7 +355,7 @@ export const api = {
             building_name: `${b.name_ar} | ${b.name_en}`,
             damage_class: `${d.damage_class_ar || d.damage_class}${d.is_uncertain ? ' (مرشح)' : ''}`,
             severity: d.preliminary_severity_ar || d.preliminary_severity,
-            color: getDamageColor(d.damage_class),
+            color: damageColor(d.damage_class),
             affected_area_percentage: d.affected_area_percentage,
             review_status: d.review_status || 'pending'
           }

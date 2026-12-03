@@ -320,9 +320,10 @@ export const Unified2DDamageMap: React.FC<Unified2DDamageMapProps> = ({
                     className="cursor-pointer transition-opacity hover:opacity-90"
                   >
                     {/* If polygon coordinates are provided */}
-                    {det.polygon_points && det.polygon_points.length > 2 ? (
+                    {/* segmentation outlines arrive as `polygon` (pixel pairs) from the 8-class model */}
+                    {(() => { const pts = (det.polygon_points && det.polygon_points.length > 2 ? det.polygon_points : (det as any).polygon) as [number, number][] | undefined; return pts && pts.length > 2 && Array.isArray(pts[0]); })() ? (
                       <polygon
-                        points={det.polygon_points.map(([px, py]) => `${px},${py}`).join(' ')}
+                        points={((det.polygon_points && det.polygon_points.length > 2 ? det.polygon_points : (det as any).polygon) as [number, number][]).map(([px, py]) => `${px},${py}`).join(' ')}
                         fill={fillColor}
                         stroke={strokeColor}
                         strokeWidth={strokeWidth}

@@ -30,22 +30,10 @@ import {
   AlertOctagon,
   Sparkles
 } from 'lucide-react';
+import { DAMAGE_KEY, damageKey, canonicalDamageClass, isDamageClass } from '../../lib/damageKey';
+import { ModelScopeNote } from '../../components/ModelScopeNote';
 
-const CHALLENGE_COLORS: Record<string, { hex: string; nameAr: string; border: string; bg: string }> = {
-  'Cracks': { hex: '#FF0000', nameAr: 'التشققات والشروخ', border: 'border-red-500', bg: 'bg-red-500/20' },
-  'Plaster Peeling': { hex: '#FF8C00', nameAr: 'تقشر النورة واللياسة', border: 'border-orange-500', bg: 'bg-orange-500/20' },
-  'Moisture Damage': { hex: '#007BFF', nameAr: 'أضرار الرطوبة والتشريب', border: 'border-blue-500', bg: 'bg-blue-500/20' },
-  'Mud Erosion': { hex: '#8B4513', nameAr: 'التعرية الطينية وتآكل الحواف', border: 'border-amber-800', bg: 'bg-amber-900/30' },
-  'Material Loss': { hex: '#FFD700', nameAr: 'فقدان المادة والانهيار الموضعي', border: 'border-yellow-500', bg: 'bg-yellow-500/20' },
-  'Surface Deterioration': { hex: '#9370DB', nameAr: 'تدهور وتفتت السطح', border: 'border-purple-400', bg: 'bg-purple-500/20' },
-  'Salt Efflorescence': { hex: '#FFFFFF', nameAr: 'التزهير والأملاح السطحية', border: 'border-stone-300', bg: 'bg-white/20' },
-  'Base Erosion': { hex: '#00A651', nameAr: 'تآكل قاعدة الجدار', border: 'border-emerald-500', bg: 'bg-emerald-500/20' },
-  'Surface Coating Deterioration': { hex: '#FF8C00', nameAr: 'تقشر النورة واللياسة', border: 'border-orange-500', bg: 'bg-orange-500/20' },
-  'Visible Moisture Indicator': { hex: '#007BFF', nameAr: 'أضرار الرطوبة والتشريب', border: 'border-blue-500', bg: 'bg-blue-500/20' },
-  'Erosion': { hex: '#8B4513', nameAr: 'التعرية الطينية وتآكل الحواف', border: 'border-amber-800', bg: 'bg-amber-900/30' },
-  'Loss of Earthen Material': { hex: '#FFD700', nameAr: 'فقدان المادة والانهيار الموضعي', border: 'border-yellow-500', bg: 'bg-yellow-500/20' },
-  'Sound Heritage Surface': { hex: '#00A651', nameAr: 'جدار تراثي سليم ومستقر', border: 'border-emerald-500', bg: 'bg-emerald-500/20' }
-};
+const colorOf = (cls: string) => damageKey(cls);
 
 function AnalysisContent() {
   const searchParams = useSearchParams();
@@ -57,10 +45,7 @@ function AnalysisContent() {
   const [loading, setLoading] = useState(true);
 
   // Layer filters
-  const [showCracks, setShowCracks] = useState(true);
-  const [showPlaster, setShowPlaster] = useState(true);
-  const [showMoisture, setShowMoisture] = useState(true);
-  const [showErosion, setShowErosion] = useState(true);
+  const [hiddenClasses, setHiddenClasses] = useState<string[]>([]);
   const [zoneFilter, setZoneFilter] = useState<'all' | 'upper' | 'mid' | 'lower'>('all');
 
   // Selected detection for detailed inspection drawer
@@ -116,10 +101,7 @@ function AnalysisContent() {
 
   // Filter detections based on layer toggles and zone
   const visibleDetections = (selectedInspection?.detections || []).filter((d) => {
-    if (d.damage_class === 'Cracks' && !showCracks) return false;
-    if (d.damage_class === 'Surface Coating Deterioration' && !showPlaster) return false;
-    if (d.damage_class === 'Visible Moisture Indicator' && !showMoisture) return false;
-    if ((d.damage_class === 'Erosion' || d.damage_class === 'Loss of Earthen Material') && !showErosion) return false;
+    if (hiddenClasses.includes(canonicalDamageClass(d.damage_class))) return false;
 
     if (zoneFilter !== 'all') {
       const zoneStr = (d.analytical_zone || '').toLowerCase();
@@ -132,10 +114,7 @@ function AnalysisContent() {
   });
 
   // Calculate count breakdown
-  const countCracks = (selectedInspection?.detections || []).filter((d) => d.damage_class === 'Cracks').length;
-  const countPlaster = (selectedInspection?.detections || []).filter((d) => d.damage_class === 'Surface Coating Deterioration').length;
-  const countMoisture = (selectedInspection?.detections || []).filter((d) => d.damage_class === 'Visible Moisture Indicator').length;
-  const countErosion = (selectedInspection?.detections || []).filter((d) => d.damage_class === 'Erosion' || d.damage_class === 'Loss of Earthen Material').length;
+  const countOf = (id: string) => (selectedInspection?.detections || []).filter((d) => isDamageClass(d.damage_class, id)).length;
 
   // Find matching recommendation for selected detection
   const matchingRecommendation = selectedDetection && selectedInspection?.recommendations
@@ -232,7 +211,7 @@ function AnalysisContent() {
           {selectedInspection ? (
             <>
               {/* Summary Metrics Bar */}
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <div className="grid grid-cols-3 sm:grid-cols-9 gap-2">
                 <div className="bg-white p-3.5 rounded-xl border border-najdi-border shadow-xs">
                   <span className="text-[10px] text-najdi-muted font-medium block">
                     {isRTL ? 'إجمالي المناطق المكتشفة' : 'Total Defect Areas'}
@@ -242,54 +221,18 @@ function AnalysisContent() {
                   </span>
                 </div>
 
-                <div className="bg-red-50/60 p-3.5 rounded-xl border border-red-200 shadow-xs">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-red-600" />
-                    <span className="text-[10px] text-red-900 font-bold">
-                      {isRTL ? 'التشققات (أحمر)' : 'Cracks'}
-                    </span>
+                {DAMAGE_KEY.map((c) => (
+                  <div key={c.id} className="bg-white p-2.5 rounded-xl border shadow-xs" style={{ borderColor: c.color }}>
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full shrink-0 border border-black/10" style={{ backgroundColor: c.color }} />
+                      <span className="text-[10px] text-najdi-dark font-bold leading-tight">{isRTL ? c.nameAr : c.nameEn}</span>
+                    </div>
+                    <span className="text-lg font-extrabold text-najdi-dark mt-0.5 block">{countOf(c.id)}</span>
                   </div>
-                  <span className="text-lg font-extrabold text-red-900 mt-0.5 block">
-                    {countCracks}
-                  </span>
-                </div>
-
-                <div className="bg-orange-50/60 p-3.5 rounded-xl border border-orange-200 shadow-xs">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-orange-500" />
-                    <span className="text-[10px] text-orange-900 font-bold">
-                      {isRTL ? 'تساقط اللياسة (برتقالي)' : 'Plaster Flaking'}
-                    </span>
-                  </div>
-                  <span className="text-lg font-extrabold text-orange-900 mt-0.5 block">
-                    {countPlaster}
-                  </span>
-                </div>
-
-                <div className="bg-blue-50/60 p-3.5 rounded-xl border border-blue-200 shadow-xs">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
-                    <span className="text-[10px] text-blue-900 font-bold">
-                      {isRTL ? 'آثار الرطوبة (أزرق)' : 'Moisture'}
-                    </span>
-                  </div>
-                  <span className="text-lg font-extrabold text-blue-900 mt-0.5 block">
-                    {countMoisture}
-                  </span>
-                </div>
-
-                <div className="bg-purple-50/60 p-3.5 rounded-xl border border-purple-200 shadow-xs">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-purple-600" />
-                    <span className="text-[10px] text-purple-900 font-bold">
-                      {isRTL ? 'التآكل والتفتت (بنفسجي)' : 'Erosion/Loss'}
-                    </span>
-                  </div>
-                  <span className="text-lg font-extrabold text-purple-900 mt-0.5 block">
-                    {countErosion}
-                  </span>
-                </div>
+                ))}
               </div>
+
+              <ModelScopeNote isRTL={isRTL} engine={(selectedInspection as any)?.engine} />
 
               {/* Layer Controls & View Switcher */}
               <div className="bg-white p-4 rounded-xl border border-najdi-border shadow-xs flex flex-wrap items-center justify-between gap-3 text-xs">
@@ -334,45 +277,19 @@ function AnalysisContent() {
                     <span>{isRTL ? 'طبقات التلف:' : 'Layers:'}</span>
                   </span>
 
-                  <label className="flex items-center gap-1.5 cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={showCracks}
-                      onChange={(e) => setShowCracks(e.target.checked)}
-                      className="rounded text-red-600 focus:ring-red-500"
-                    />
-                    <span className="text-[11px] font-semibold text-red-700">{isRTL ? 'تشققات' : 'Cracks'}</span>
-                  </label>
-
-                  <label className="flex items-center gap-1.5 cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={showPlaster}
-                      onChange={(e) => setShowPlaster(e.target.checked)}
-                      className="rounded text-orange-500 focus:ring-orange-500"
-                    />
-                    <span className="text-[11px] font-semibold text-orange-700">{isRTL ? 'تساقط طلاء' : 'Plaster'}</span>
-                  </label>
-
-                  <label className="flex items-center gap-1.5 cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={showMoisture}
-                      onChange={(e) => setShowMoisture(e.target.checked)}
-                      className="rounded text-blue-600 focus:ring-blue-500"
-                    />
-                    <span className="text-[11px] font-semibold text-blue-700">{isRTL ? 'رطوبة' : 'Moisture'}</span>
-                  </label>
-
-                  <label className="flex items-center gap-1.5 cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={showErosion}
-                      onChange={(e) => setShowErosion(e.target.checked)}
-                      className="rounded text-purple-600 focus:ring-purple-500"
-                    />
-                    <span className="text-[11px] font-semibold text-purple-700">{isRTL ? 'تآكل وتفتت' : 'Erosion'}</span>
-                  </label>
+                  {DAMAGE_KEY.map((c) => (
+                    <label key={c.id} className="flex items-center gap-1.5 cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={!hiddenClasses.includes(c.id)}
+                        onChange={(e) => setHiddenClasses((h) => (e.target.checked ? h.filter((x) => x !== c.id) : [...h, c.id]))}
+                        className="rounded"
+                        style={{ accentColor: c.color }}
+                      />
+                      <span className="w-2.5 h-2.5 rounded-full border border-black/10" style={{ backgroundColor: c.color }} />
+                      <span className="text-[11px] font-semibold text-najdi-dark">{isRTL ? c.nameAr : c.nameEn}</span>
+                    </label>
+                  ))}
 
                   {/* Zone Filter */}
                   <select
@@ -480,7 +397,7 @@ function AnalysisContent() {
                     <div className="flex items-center gap-2.5">
                       <span
                         className="w-3.5 h-3.5 rounded-full shrink-0 shadow-xs"
-                        style={{ backgroundColor: CHALLENGE_COLORS[selectedDetection.damage_class]?.hex || '#E63946' }}
+                        style={{ backgroundColor: colorOf(selectedDetection.damage_class).color }}
                       />
                       <div>
                         <div className="flex items-center gap-2">
@@ -488,7 +405,7 @@ function AnalysisContent() {
                             {selectedDetection.region_id || `D-${selectedDetection.id}`}
                           </span>
                           <h3 className="text-base font-extrabold text-najdi-dark">
-                            {CHALLENGE_COLORS[selectedDetection.damage_class]?.nameAr || selectedDetection.damage_class}
+                            {colorOf(selectedDetection.damage_class).nameAr}
                           </h3>
                         </div>
                         <span className="text-xs text-najdi-brown font-semibold block mt-0.5">
@@ -672,7 +589,7 @@ function AnalysisContent() {
                                 )}
                               </div>
                               <span className="block text-[11px] text-stone-600 mt-0.5">
-                                {CHALLENGE_COLORS[d.damage_class]?.nameAr || d.damage_class}
+                                {colorOf(d.damage_class).nameAr}
                               </span>
                             </td>
                             <td className="py-3 px-3 text-najdi-brown text-[11px]">
