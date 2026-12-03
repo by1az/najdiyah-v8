@@ -284,7 +284,7 @@ function ReviewContent() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <span className="text-xs font-bold text-najdi-dark block">
-                      {isRTL ? 'شكل 1: صورة الواجهة مع حماية الخصوصية (سِتْر)' : 'Figure A: Privacy-Anonymized Photo'}
+                      {isRTL ? 'شكل 1: صورة الواجهة مع حماية الخصوصية (رَصْد)' : 'Figure A: Privacy-Anonymized Photo (RASD)'}
                     </span>
                     <div className="h-52 bg-stone-950 rounded-lg overflow-hidden flex items-center justify-center p-1">
                       {selectedInspection.privacy_image_path ? (

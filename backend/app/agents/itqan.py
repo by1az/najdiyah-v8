@@ -6,34 +6,35 @@ from .heritage_mapping import HeritageMappingAgent
 
 class ItqanAgent(CompositeAgent):
     """
-    AGENT 6: إتْقان | ITQAN
-    Specialist Review, Mapping & Reporting Agent | وكيل مراجعة المختص والخرائط والتقرير الموحد
+    AGENT 5: إتقان | ITQAN
+    Quality Assurance & Expert Review Agent | وكيل المراجعة وضمان الجودة
 
     Enforces the core principle: 'AI assists heritage specialists. It does not replace
     professional conservation judgment.'
 
-    Capabilities (composed from the existing implementations, logic unchanged):
-    - review: specialist approve / reject / request re-inspection, classification
-      overrides and audit entries (ExpertReviewAgent).
-    - mapping: GeoJSON feature collections and 2D facade elevation schematics
-      (HeritageMappingAgent, formerly DALEEL).
-    - report: the unified PDF conservation report (app.reports.pdf_generator).
+    Responsibilities:
+    - Validates completeness of prior analysis across all agents.
+    - Evaluates logical consistency between detected damages, severity measurements, and materials.
+    - Flags contradictory or uncertain results requiring human intervention.
+    - Enables specialists to approve, modify, reject, or request re-inspections.
+    - Generates GeoJSON heritage maps and facade elevation schematics.
+    - Compiles official PDF conservation reports with comprehensive audit trail.
     """
     def __init__(self):
         super().__init__(
-            arabic_name="إتْقان",
+            arabic_name="إتقان",
             english_name="ITQAN",
-            technical_role="Specialist Review, Mapping & Reporting Agent",
-            arabic_role="وكيل مراجعة المختص والخرائط والتقرير الموحد",
-            description="Routes every result to specialist verification and audit, publishes approved findings as GeoJSON heritage maps and facade schematics, and issues the unified conservation report.",
+            technical_role="Quality Assurance & Expert Review Agent",
+            arabic_role="وكيل المراجعة وضمان الجودة",
+            description="Validates analytical completeness and consistency, routes results to specialist verification and audit, generates GeoJSON maps and facade schematics, and issues the official conservation report.",
             icon_name="CheckSquare"
         )
         self.review_module = self.register_capability(
-            "review", ExpertReviewAgent(), "Specialist Review", "مراجعة المختص")
+            "review", ExpertReviewAgent(), "Quality Assurance & Specialist Review", "ضمان الجودة ومراجعة المختص")
         self.mapping_module = self.register_capability(
-            "mapping", HeritageMappingAgent(), "Heritage Mapping (GeoJSON)", "الخرائط التراثية")
+            "mapping", HeritageMappingAgent(), "Heritage Mapping (GeoJSON)", "الخرائط التراثية والتوثيق")
 
-    # --- review ---
+    # --- review & quality assurance ---
     def process_review_action(
         self,
         inspection_id: int,
@@ -57,7 +58,7 @@ class ItqanAgent(CompositeAgent):
         result = self.run_capability("review", "process", context)
         return self.stamp_identity(result, "review")
 
-    # --- mapping ---
+    # --- mapping & schematics ---
     def build_map(self, context: Dict[str, Any]) -> Dict[str, Any]:
         """Returns {"geojson", "features_count", "facade_schematic", ...} for buildings + inspections."""
         result = self.run_capability("mapping", "process", context)
@@ -81,7 +82,7 @@ class ItqanAgent(CompositeAgent):
             img_dims=img_dims,
         )
 
-    # --- unified report ---
+    # --- unified report & audit trail ---
     def generate_report(self, inspection_data: Dict[str, Any], output_filename: Optional[str] = None) -> str:
         """Generates the unified PDF conservation report and returns its path."""
         from ..reports.pdf_generator import generate_inspection_pdf
@@ -99,9 +100,9 @@ class ItqanAgent(CompositeAgent):
         info["capabilities"].append({
             "key": "report",
             "name_en": "Unified Conservation Report (PDF)",
-            "name_ar": "التقرير الموحد",
-            "technical_role": "Report Generator",
-            "description": "Compiles quality, privacy, detections, severity and approved conservation protocols into one PDF report.",
+            "name_ar": "التقرير الموحد وسجل التدقيق",
+            "technical_role": "Report Generator & Audit Logger",
+            "description": "Compiles quality, privacy, detections, severity and approved conservation protocols into one signed PDF report.",
             "execution_status": self.status,
             "execution_count": None,
             "last_execution_time": None,
@@ -112,7 +113,7 @@ class ItqanAgent(CompositeAgent):
         """
         Dispatches on context["task"]: "review", "mapping" or "report".
         Without a task, a context carrying buildings/inspections is treated as mapping,
-        otherwise as a specialist review action (the original ITQAN behaviour).
+        otherwise as a specialist review action.
         """
         task = context.get("task")
         if task is None:

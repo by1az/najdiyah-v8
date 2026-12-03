@@ -1,19 +1,32 @@
 """
 NAJDIYAH Intelligence Network agents (منظومة نَجْدِيّة الذكية).
 
-Six agents, coordinated by نَواة | NAJDIYAH CORE (app.orchestrator):
-  1. رَصْد   | RASD      rasd.RasdAgent                     (field intake + image quality gate)
-  2. سِتْر   | SITR      privacy_protection.SitrAgent       (privacy protection)
-  3. بَصيرة  | BASEERAH  damage_detection.BaseerahAgent     (damage detection)
-  4. مِيزان  | MIZAN     mizan.MizanAgent                   (damage severity analysis + temporal monitoring)
-  5. رِواق   | RIWAQ     conservation_knowledge.RiwaqAgent  (conservation knowledge, RAG)
-  6. إتْقان  | ITQAN     itqan.ItqanAgent                   (specialist review + heritage maps + unified report)
+The 5 specialized agents, coordinated by نواة | NAWA (app.orchestrator):
+  1. نواة   | NAWA      nawa.NawaAgent                     (main coordinator, routing, workflow stages)
+  2. رصد   | RASD      rasd.RasdAgent                     (field intake, privacy protection, image quality gate)
+  3. بصيرة  | BASEERAH  damage_detection.BaseerahAgent     (AI damage detection and segmentation)
+  4. رواق   | RIWAQ     riwaq.RiwaqAgent                   (damage assessment, severity, scale, temporal, conservation knowledge RAG)
+  5. إتقان  | ITQAN     itqan.ItqanAgent                   (quality assurance, specialist review, mapping, unified PDF report)
 
-SitrAgent, BaseerahAgent and RiwaqAgent are aliases of PrivacyProtectionAgent,
-DamageDetectionAgent and ConservationKnowledgeAgent. Nothing is imported here so that
-importing one agent module does not load the heavy models of the others.
-
-The original implementation classes (FieldIntelligenceAgent, ImageQualityAgent,
-DamageAnalysisAgent, TemporalMonitoringAgent, ExpertReviewAgent, HeritageMappingAgent)
-stay importable from their modules; the merged agents wrap them as capability modules.
+Backward compatibility bridges:
+- SitrAgent points to RasdAgent (merged privacy)
+- MizanAgent points to RiwaqAgent (merged damage assessment & temporal)
 """
+from .nawa import NawaAgent
+from .rasd import RasdAgent
+from .damage_detection import DamageDetectionAgent, BaseerahAgent
+from .riwaq import RiwaqAgent, MizanAgent
+from .itqan import ItqanAgent
+from .privacy_protection import PrivacyProtectionAgent, SitrAgent
+
+__all__ = [
+    "NawaAgent",
+    "RasdAgent",
+    "DamageDetectionAgent",
+    "BaseerahAgent",
+    "RiwaqAgent",
+    "MizanAgent",
+    "ItqanAgent",
+    "PrivacyProtectionAgent",
+    "SitrAgent"
+]

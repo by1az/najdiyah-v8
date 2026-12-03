@@ -205,9 +205,9 @@ export default function DashboardPage() {
             { step: '2', titleAr: 'اختيار مبنى بالطريف', titleEn: 'Select Monument', href: '/buildings', badge: 'Turaif' },
             { step: '3', titleAr: 'رفع الصور وتصنيفها', titleEn: 'Multi-photo Intake', href: '/inspect', badge: 'RASD' },
             { step: '4', titleAr: 'فحص جودة الصورة', titleEn: 'Quality Gating', href: '/inspect', badge: 'RASD' },
-            { step: '5', titleAr: 'طمس الوجوه بالذكاء', titleEn: 'Face Anonymization', href: '/inspect', badge: 'SITR' },
+            { step: '5', titleAr: 'طمس الوجوه بالذكاء', titleEn: 'Face Anonymization', href: '/inspect', badge: 'RASD' },
             { step: '6', titleAr: 'كشف أنواع التلف', titleEn: 'Multi-scale CV', href: '/analysis', badge: 'BASEERAH' },
-            { step: '7', titleAr: 'ترقيم وتقسيم المناطق', titleEn: 'Indexed Zones', href: '/analysis', badge: 'MIZAN' },
+            { step: '7', titleAr: 'ترقيم وتقسيم المناطق', titleEn: 'Indexed Zones', href: '/analysis', badge: 'RIWAQ' },
             { step: '8', titleAr: 'اقتراح المواد والأدوات', titleEn: 'UNESCO Materials', href: '/analysis', badge: 'RIWAQ' },
             { step: '9', titleAr: 'الخريطة الموحدة', titleEn: 'Unified Color Map', href: '/map', badge: 'ITQAN' },
             { step: '10', titleAr: 'مراجعة المختص والتعديل', titleEn: 'Specialist Studio', href: '/review', badge: 'ITQAN' },
@@ -243,10 +243,10 @@ export default function DashboardPage() {
             <div className="flex items-center justify-between pb-4 border-b border-najdi-border/60">
               <div>
                 <h2 className="text-sm font-bold text-najdi-dark tracking-wide uppercase">
-                  {isRTL ? 'منظومة نَجْدِيّة الذكية — الوكلاء الستة' : 'NAJDIYAH Intelligence Network — 6 Specialized Agents'}
+                  {isRTL ? 'منظومة نَجْدِيّة الذكية: النواة والوكلاء الأربعة' : 'NAJDIYAH Intelligence Network: Core and 4 Agents'}
                 </h2>
                 <p className="text-xs text-najdi-muted mt-0.5">
-                  {isRTL ? 'تحت إشراف وتنسيق: نَواة | NAJDIYAH CORE (المنسق الرئيسي للوكلاء)' : 'Coordinated by نَواة | NAJDIYAH CORE (Master Orchestrator)'}
+                  {isRTL ? 'تعمل بالتسلسل من الخطوة 1 إلى الخطوة 15 داخل المتصفح' : 'Working in sequence from step 1 to step 15 inside the browser'}
                 </p>
               </div>
               <Link
@@ -259,7 +259,7 @@ export default function DashboardPage() {
             </div>
 
             <div className="mt-4">
-              <AgentHubVisualization />
+              <AgentHubVisualization embedded />
             </div>
           </div>
 

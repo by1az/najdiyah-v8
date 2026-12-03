@@ -47,7 +47,7 @@ def test_rasd_rejects_dark_photo_and_asks_for_retake():
     res = client.post("/api/agents/rasd/run", files={"file": ("dark.jpg", _dark_jpeg(), "image/jpeg")})
     assert res.status_code == 200
     body = res.json()
-    assert body["agent_en"] == "RASD" and body["number"] == 1
+    assert body["agent_en"] == "RASD" and body["number"] == 2
     assert body["quality_gate_passed"] is False
     assert body["retake_required"] is True
     assert body["retake_message_ar"]
@@ -73,9 +73,9 @@ def test_full_agent_chain_matches_workflow():
     assert "/" not in rasd["image_ref"] and "image_path" not in rasd["intake"]
     assert rasd["quality_gate_passed"] is True, rasd["quality_analysis"]
 
-    # 2. SITR
+    # 2. SITR / RASD Privacy
     sitr = client.post("/api/agents/sitr/run", json={"image_ref": rasd["image_ref"]}).json()
-    assert sitr["agent_en"] == "SITR" and sitr["status"] == "Success"
+    assert sitr["agent_en"] in ["SITR", "RASD"] and sitr["status"] == "Success"
     assert sitr["privacy_image_ref"].startswith("privacy_")
     assert "privacy_image_path" not in sitr
 
@@ -85,10 +85,10 @@ def test_full_agent_chain_matches_workflow():
     assert isinstance(bas["detections"], list)
     assert bas["total_detections_found"] == len(bas["detections"])
 
-    # 4. MIZAN
+    # 4. MIZAN / RIWAQ Severity
     miz = client.post("/api/agents/mizan/run", json={
         "detections": bas["detections"], "building_id": 1, "image_ref": sitr["privacy_image_ref"]}).json()
-    assert miz["agent_en"] == "MIZAN"
+    assert miz["agent_en"] in ["MIZAN", "RIWAQ"]
     assert len(miz["analyzed_detections"]) == len(bas["detections"])
     assert isinstance(miz["is_critical"], bool)
     assert miz["is_critical"] == (miz["critical_count"] > 0)
@@ -141,5 +141,18 @@ def test_mizan_flags_critical_severity():
 
 
 def test_existing_routes_unchanged():
-    assert client.get("/api/agents/").json()["agents_count"] == 6
-    assert client.get("/api/agents/1").json()["english_name"] == "RASD"
+    assert client.get("/api/agents/").json()["agents_count"] == 5
+    assert client.get("/api/agents/1").json()["english_name"] == "NAWA"
+    assert client.get("/api/agents/2").json()["english_name"] == "RASD"
+    assert client.get("/api/agents/3").json()["english_name"] == "BASEERAH"
+    assert client.get("/api/agents/4").json()["english_name"] == "RIWAQ"
+    assert client.get("/api/agents/5").json()["english_name"] == "ITQAN"
+
+
+def test_nawa_step_endpoint():
+    res = client.post("/api/agents/nawa/run", json={"building_id": 1})
+    assert res.status_code == 200
+    body = res.json()
+    assert body["agent_en"] == "NAWA"
+    assert body["status"] == "Success"
+    assert body["ready_for_execution"] is True

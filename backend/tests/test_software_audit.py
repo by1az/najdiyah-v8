@@ -62,19 +62,18 @@ def create_synthetic_heritage_test_image(add_face=True, blur=False, overexposed=
 
 
 def test_audit_agent_identities_and_topology():
-    """Verify Master Orchestrator and all 6 agent identities and configurations"""
+    """Verify Master Orchestrator and all 5 agent identities and configurations"""
     topo = najdiyah_orchestrator.get_network_topology()
-    assert topo["orchestrator"]["full_identity"] == "نَواة | NAJDIYAH CORE"
-    assert len(topo["agents"]) == 6
-    assert topo["agents_count"] == 6
+    assert topo["orchestrator"]["full_identity"] == "نواة | NAWA"
+    assert len(topo["agents"]) == 5
+    assert topo["agents_count"] == 5
 
     expected_agents = [
-        ("رَصْد", "RASD", {"intake", "quality"}),
-        ("سِتْر", "SITR", None),
-        ("بَصيرة", "BASEERAH", None),
-        ("مِيزان", "MIZAN", {"severity", "temporal"}),
-        ("رِواق", "RIWAQ", None),
-        ("إتْقان", "ITQAN", {"review", "mapping", "report"})
+        ("نواة", "NAWA", {"coordination"}),
+        ("رصد", "RASD", {"intake", "privacy", "quality"}),
+        ("بصيرة", "BASEERAH", None),
+        ("رواق", "RIWAQ", {"severity", "temporal", "knowledge"}),
+        ("إتقان", "ITQAN", {"review", "mapping", "report"})
     ]
     for idx, (ar, en, caps) in enumerate(expected_agents):
         agent = topo["agents"][idx]
@@ -123,8 +122,8 @@ def test_audit_full_e2e_real_processing(tmp_path):
         assert result["detections_count"] >= 1
         assert result["recommendations_count"] >= 1
         assert len(result["pipeline_log"]) >= 6
-        six_agents = {"RASD", "SITR", "BASEERAH", "MIZAN", "RIWAQ", "ITQAN"}
-        assert {step["agent_en"] for step in result["pipeline_log"]} <= six_agents
+        five_agents = {"NAWA", "RASD", "BASEERAH", "RIWAQ", "ITQAN"}
+        assert {step["agent_en"] for step in result["pipeline_log"]} <= five_agents
         assert all(1 <= step["agent_id"] <= 6 for step in result["pipeline_log"])
 
         # Verify DB Records
@@ -134,7 +133,7 @@ def test_audit_full_e2e_real_processing(tmp_path):
         assert db_insp.quality_score >= 50.0
         assert db_insp.quality_classification in ["Good", "Acceptable", "Excellent"]
 
-        # Verify Detections (بَصيرة | BASEERAH and مِيزان | MIZAN)
+        # Verify Detections (بصيرة | BASEERAH and رواق | RIWAQ)
         dets = db.query(DamageDetection).filter(DamageDetection.inspection_id == inspection.id).all()
         assert len(dets) >= 1
         for d in dets:

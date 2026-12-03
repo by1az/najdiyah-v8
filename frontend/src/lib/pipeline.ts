@@ -1,21 +1,18 @@
 /**
  * NAJDIYAH Intelligence Network | منظومة نَجْدِيّة الذكية
- * Client-side orchestrator (نَواة | CORE): runs the six agents entirely in the browser.
- * No request is sent to any server; results are stored in the browser (IndexedDB).
+ * Client-side preservation pipeline coordinated across the 5 specialized agents:
  *
- * 1. رَصْد (RASD)       quality gate: an unusable photo stops the pipeline and asks for a retake
- * 2. سِتْر (SITR)       person detection + head blurring before any analysis or storage
- * 3. بَصيرة (BASEERAH)  trained Najdiyah YOLO model (onnxruntime-web)
- * 4. مِيزان (MIZAN)     measurement (with or without a scale reference), zoning, severity
- * 5. رِواق (RIWAQ)      conservation guidance with references
- * 6. إتْقان (ITQAN)     record awaiting specialist review, map layer, PDF report
+ * 1. نواة (NAWA): Main Coordinator — coordinates request, verifies inputs, and tracks stage progress.
+ * 2. رصد (RASD): Field Inspection & Privacy Agent — photo quality gate and facial privacy anonymization.
+ * 3. بصيرة (BASEERAH): AI Damage Detection Agent — trained Najdiyah YOLO model (onnxruntime-web).
+ * 4. رواق (RIWAQ): Damage Assessment & Restoration Knowledge Agent — severity rating, scale measurement, zoning, and conservation RAG.
+ * 5. إتقان (ITQAN): Quality Assurance & Expert Review Agent — specialist verification, audit logging, and unified PDF report.
  */
 
-import { analyzeImageQuality, QualityAnalysisResult } from './agents/rasd';
-import { anonymizeCanvas, PrivacyResult } from './agents/sitr';
+import { analyzeImageQuality, anonymizeCanvas, QualityAnalysisResult, PrivacyResult } from './agents/rasd';
 import { detectHeritageDamages, BaseerahResult } from './agents/baseerah';
-import { analyzeSeverityAndZoning, MizanResult, ScaleReference } from './agents/mizan';
-import { retrieveConservationGuidance, ConservationGuidance } from './agents/riwaq';
+import { analyzeSeverityAndZoning, retrieveConservationGuidance, AssessmentResult, ScaleReference, ConservationGuidance } from './agents/riwaq';
+import { initializeWorkflow, WorkflowPlan } from './agents/nawa';
 import { db, InspectionRecord, addAuditLog } from './storage/db';
 
 const MAX_WORK_SIDE = 2048;
@@ -23,7 +20,7 @@ const MAX_WORK_SIDE = 2048;
 export class RetakeRequiredError extends Error {
   quality: QualityAnalysisResult;
   constructor(quality: QualityAnalysisResult) {
-    super('رَصْد: الصورة غير صالحة للتحليل، يرجى إعادة التصوير. ' + (quality.detected_problems || []).join(' | '));
+    super('رصد: الصورة غير صالحة للتحليل، يرجى إعادة التصوير. ' + (quality.detected_problems || []).join(' | '));
     this.name = 'RetakeRequiredError';
     this.quality = quality;
   }
@@ -44,10 +41,11 @@ export interface FullInspectionResult {
   timestamp: string;
   building_id: number;
   inspector_name: string;
+  workflow: WorkflowPlan;
   quality: QualityAnalysisResult;
   privacy: PrivacyResult;
   detection: BaseerahResult;
-  severity: MizanResult;
+  severity: AssessmentResult;
   recommendations: ConservationGuidance[];
   summary: {
     status: string;
@@ -84,46 +82,48 @@ export async function runClientSidePipeline(
   const code = newCode();
   const timestamp = new Date().toISOString();
 
-  // 1) RASD - quality gate on the original photo
-  onProgress?.('رَصْد | RASD', 'فحص جودة الصورة والحدة والتعريض الضوئي...');
+  // ---------------------------------------------------------------- STAGE 1: نواة | NAWA
+  onProgress?.('نواة | NAWA', 'بدء تنسيق مسار الفحص والتحقق من صحة المدخلات...');
+  await nextFrame();
+  const workflow = initializeWorkflow(code, buildingId);
+
+  // ---------------------------------------------------------------- STAGE 2: رصد | RASD
+  onProgress?.('رصد | RASD', 'فحص جودة الصورة والحدة ومستوى الإضاءة...');
   await nextFrame();
   const fullCanvas = document.createElement('canvas');
   const quality = analyzeImageQuality(img, fullCanvas);
   if (!quality.suitable_for_inference) throw new RetakeRequiredError(quality);
 
-  // Working copy (bounded size keeps memory and storage reasonable)
+  // Working copy
   const k = Math.min(1, MAX_WORK_SIDE / Math.max(fullCanvas.width, fullCanvas.height));
   const workCanvas = document.createElement('canvas');
   workCanvas.width = Math.round(fullCanvas.width * k);
   workCanvas.height = Math.round(fullCanvas.height * k);
   workCanvas.getContext('2d')!.drawImage(fullCanvas, 0, 0, workCanvas.width, workCanvas.height);
 
-  // 2) SITR - privacy before analysis
-  onProgress?.('سِتْر | SITR', 'كشف الأشخاص وطمس الوجوه قبل التحليل...');
+  // Privacy Protection (face de-identification before analysis)
+  onProgress?.('رصد | RASD', 'تطبيق حماية الخصوصية وطمس الوجوه مع الحفاظ على النسيج الطيني...');
   await nextFrame();
   const privacyCanvas = document.createElement('canvas');
   const privacy = await anonymizeCanvas(workCanvas, privacyCanvas);
 
-  // 3) BASEERAH - trained model on the anonymised image
-  onProgress?.('بَصيرة | BASEERAH', 'تشغيل نموذج نجديّة المدرّب...');
+  // ---------------------------------------------------------------- STAGE 3: بصيرة | BASEERAH
+  onProgress?.('بصيرة | BASEERAH', 'تشغيل نموذج الذكاء الاصطناعي لاكتشاف الشروخ والتلف الطيني...');
   await nextFrame();
-  const detection = await detectHeritageDamages(privacyCanvas, msg => onProgress?.('بَصيرة | BASEERAH', msg));
+  const detection = await detectHeritageDamages(privacyCanvas, msg => onProgress?.('بصيرة | BASEERAH', msg));
 
-  // 4) MIZAN - measurement and severity
-  onProgress?.('مِيزان | MIZAN', 'قياس الامتداد وتحديد الخطورة الأولية...');
+  // ---------------------------------------------------------------- STAGE 4: رواق | RIWAQ
+  onProgress?.('رواق | RIWAQ', 'قياس امتداد التلف وتقدير الشدة واسترجاع أدلة الترميم المعتمدة...');
   await nextFrame();
   const severity = analyzeSeverityAndZoning(detection.detections, privacyCanvas.width, privacyCanvas.height, opts.scale);
 
-  // 5) RIWAQ - conservation guidance
-  onProgress?.('رِواق | RIWAQ', 'استرجاع إرشادات الترميم الموثقة...');
-  await nextFrame();
   const uniqueClasses = Array.from(new Set(detection.detections.map(d => d.damage_class)));
   const recommendations: ConservationGuidance[] = uniqueClasses.length > 0
     ? uniqueClasses.map(cls => retrieveConservationGuidance(cls))
     : [retrieveConservationGuidance('Sound Heritage Surface')];
 
-  // 6) ITQAN - record awaiting specialist review
-  onProgress?.('إتْقان | ITQAN', 'حفظ السجل وإحالته لمراجعة المختص...');
+  // ---------------------------------------------------------------- STAGE 5: إتقان | ITQAN
+  onProgress?.('إتقان | ITQAN', 'التحقق من اكتمال البيانات وحفظ السجل وإحالته لمراجعة المختص...');
   await nextFrame();
   const damage_level = severity.overall_severity === 'None' ? 'Low' : severity.overall_severity;
   const damage_level_ar = severity.overall_severity_ar;
@@ -159,7 +159,7 @@ export async function runClientSidePipeline(
     try {
       const id = await db.inspections.add(persisted_record);
       persisted_record.id = Number(id);
-      await addAuditLog('Inspection', persisted_record.id, 'CREATED', inspector, `تم إنشاء الفحص ${code} وتحليله في المتصفح`);
+      await addAuditLog('Inspection', persisted_record.id, 'CREATED', inspector, `تم إنشاء الفحص ${code} وتنسيقه عبر الوكلاء الخمسة`);
     } catch (err) {
       console.warn('Could not persist to IndexedDB:', err);
     }
@@ -171,6 +171,7 @@ export async function runClientSidePipeline(
     timestamp,
     building_id: buildingId,
     inspector_name: inspector,
+    workflow,
     quality,
     privacy,
     detection,

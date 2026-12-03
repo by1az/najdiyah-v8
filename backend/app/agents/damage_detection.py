@@ -45,7 +45,7 @@ class DamageDetectionAgent(BaseAgent):
         model_version: Optional[str] = "v2_experimental"
     ):
         super().__init__(
-            arabic_name="بَصيرة",
+            arabic_name="بصيرة",
             english_name="BASEERAH",
             technical_role="Damage Detection Agent",
             arabic_role="وكيل اكتشاف التلف",

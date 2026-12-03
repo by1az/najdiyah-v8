@@ -77,7 +77,7 @@ export default function HistoricalMonitoringPage() {
           <div className="flex items-center gap-2">
             <History className="w-5 h-5 text-najdi-green" />
             <h1 className="text-xl font-bold text-najdi-dark">
-              مِيزان | MIZAN — المتابعة الزمنية (Temporal Monitoring)
+              رِواق | RIWAQ — القياس والمتابعة الزمنية (Damage Assessment & Temporal Monitoring)
             </h1>
           </div>
           <p className="text-xs text-najdi-muted mt-1">
@@ -243,7 +243,7 @@ export default function HistoricalMonitoringPage() {
         <div className="p-4 bg-amber-50/70 border border-amber-300 rounded-lg text-xs text-amber-950 space-y-1">
           <span className="font-bold block flex items-center gap-1.5 text-amber-900">
             <AlertTriangle className="w-4 h-4 text-amber-700" />
-            <span>تقييم مِيزان للتغير الزمني:</span>
+            <span>تقييم رِواق للتغير الزمني:</span>
           </span>
           <p>
             {hasHistory

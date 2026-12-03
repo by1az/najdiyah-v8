@@ -410,9 +410,9 @@ function AnalysisContent() {
                     <span>
                       {(selectedInspection as any).privacy?.verification_passed
                         ? (isRTL
-                          ? `سِتْر | تم فحص الصورة وطمس ${selectedInspection.faces_detected_count} منطقة`
-                          : `SITR: checked, ${selectedInspection.faces_detected_count} regions anonymised`)
-                        : (isRTL ? 'سِتْر | صورة أرشيفية منشورة لم تمر على وكيل الخصوصية' : 'SITR: published archive photo, not processed')}
+                          ? `رَصْد | تم التحقق وطمس ${selectedInspection.faces_detected_count} منطقة لحماية الخصوصية`
+                          : `RASD: privacy verified, ${selectedInspection.faces_detected_count} regions anonymised`)
+                        : (isRTL ? 'رَصْد | صورة أرشيفية منشورة لم تتطلب معالجة خصوصية' : 'RASD: published archive photo, privacy bypass')}
                     </span>
                   </div>
 

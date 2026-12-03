@@ -39,13 +39,13 @@ const navItems: NavItem[] = [
   { nameEn: 'Dashboard', nameAr: 'لوحة التحكم والمؤشرات', href: '/', icon: LayoutDashboard },
   { nameEn: 'NAJDIYAH Network', nameAr: 'منظومة نَجْدِيّة الذكية', href: '/network', icon: Cpu, badge: 'CORE' },
   { nameEn: 'Buildings Registry', nameAr: 'سجل المباني والمعالم', href: '/buildings', icon: Building2 },
-  { nameEn: 'Field Inspection', nameAr: 'الفحص الميداني (رَصْد)', href: '/inspect', icon: Camera },
-  { nameEn: 'AI Damage Analysis', nameAr: 'تحليل التلف (بَصيرة ومِيزان)', href: '/analysis', icon: ScanEye },
-  { nameEn: 'Damage Map', nameAr: 'خريطة التلف (دَليل)', href: '/map', icon: MapPin },
+  { nameEn: 'Field Inspection & Privacy', nameAr: 'الفحص الميداني والخصوصية (رصد)', href: '/inspect', icon: Camera },
+  { nameEn: 'AI Damage Detection', nameAr: 'اكتشاف التلف (بصيرة)', href: '/analysis', icon: ScanEye },
+  { nameEn: 'Damage Map', nameAr: 'خريطة التلف والتوثيق', href: '/map', icon: MapPin },
   { nameEn: 'Structural Sensors', nameAr: 'مستشعرات السلامة (IoT)', href: '/sensors', icon: Activity, badge: 'IoT' },
-  { nameEn: 'Conservation Guidance', nameAr: 'توصيات الترميم (رِواق)', href: '/conservation', icon: BookOpen },
-  { nameEn: 'Historical Monitoring', nameAr: 'المراقبة الزمنية (وَصْل)', href: '/monitoring', icon: History },
-  { nameEn: 'Specialist Review', nameAr: 'مراجعة المختص (إتْقان)', href: '/review', icon: CheckCircle2, badge: 'Active' },
+  { nameEn: 'Assessment & Conservation', nameAr: 'القياس والترميم (رواق)', href: '/conservation', icon: BookOpen },
+  { nameEn: 'Historical Monitoring', nameAr: 'المراقبة الزمنية (رواق)', href: '/monitoring', icon: History },
+  { nameEn: 'QA & Specialist Review', nameAr: 'المراجعة وضمان الجودة (إتقان)', href: '/review', icon: CheckCircle2, badge: 'Active' },
   { nameEn: 'Specialist Benchmark', nameAr: 'المقارنة مع تقييم المختصين', href: '/evaluation', icon: Scale, highlight: true, badge: 'EVAL' },
   { nameEn: 'Reports & Analytics', nameAr: 'التقارير والتوثيق', href: '/reports', icon: FileText },
   { nameEn: 'Knowledge Base', nameAr: 'قاعدة المعرفة التراثية', href: '/knowledge', icon: Library },
@@ -66,7 +66,7 @@ export const Sidebar: React.FC = () => {
           <span>{isRTL ? 'منظومة نَجْدِيّة الذكية' : 'NAJDIYAH Intelligence'}</span>
         </div>
         <p className="text-[10px] text-gray-300 mt-0.5">
-          {isRTL ? 'نَواة | المنسق الرئيسي • 9 وكلاء' : 'NAJDIYAH CORE • 9 Agents'}
+          {isRTL ? 'نَواة | المنسق الرئيسي • 4 وكلاء' : 'NAJDIYAH CORE • 4 Agents'}
         </p>
       </div>
 

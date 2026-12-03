@@ -8,63 +8,62 @@ from .database import (
     Inspection, Building, Facade, DamageDetection, 
     ConservationRecommendation, TemporalComparison, AuditLog
 )
+from .agents.nawa import NawaAgent
 from .agents.rasd import RasdAgent
-from .agents.privacy_protection import SitrAgent
 from .agents.damage_detection import BaseerahAgent
-from .agents.mizan import MizanAgent
-from .agents.conservation_knowledge import RiwaqAgent
+from .agents.riwaq import RiwaqAgent
 from .agents.itqan import ItqanAgent
 
 NETWORK_NAME = "NAJDIYAH Intelligence Network | منظومة نَجْدِيّة الذكية"
-ORCHESTRATOR_NAME = "نَواة | NAJDIYAH CORE"
-ORCHESTRATOR_ROLE = "Master Orchestrator | المنسق الرئيسي للوكلاء"
+ORCHESTRATOR_NAME = "نواة | NAWA"
+ORCHESTRATOR_ROLE = "Main Coordinator | المنسق الرئيسي للنظام"
 
 class MasterOrchestrator:
     """
-    نَواة | NAJDIYAH CORE
-    Master Orchestrator | المنسق الرئيسي للوكلاء
+    نواة | NAWA
+    Main Coordinator | المنسق الرئيسي للنظام
     Central coordination layer of the NAJDIYAH Intelligence Network (منظومة نَجْدِيّة الذكية).
-    Directs the six specialized agents in a strict, verified heritage preservation workflow:
+    Directs the 5 specialized agents in a verified heritage preservation workflow:
 
-      1. رَصْد | RASD        field intake + image quality gate
-      2. سِتْر | SITR        privacy protection
-      3. بَصيرة | BASEERAH   damage detection
-      4. مِيزان | MIZAN      damage severity analysis + temporal monitoring
-      5. رِواق | RIWAQ      conservation knowledge (RAG)
-      6. إتْقان | ITQAN      specialist review + heritage maps + unified report
+      1. نواة   | NAWA       Main Coordinator (receives request, routes workflow, tracks progress)
+      2. رصد   | RASD       Field Inspection & Privacy Agent (field intake, privacy anonymization, quality gate)
+      3. بصيرة  | BASEERAH   AI Damage Detection Agent (multi-scale defect segmentation & building profile)
+      4. رواق   | RIWAQ      Damage Assessment & Restoration Knowledge Agent (severity, zoning, temporal, UNESCO RAG)
+      5. إتقان  | ITQAN      Quality Assurance & Expert Review Agent (QA audit, specialist studio, mapping, PDF report)
 
-    Pipeline order (run_pipeline; RASD intake happens at upload time, before the pipeline):
-      SITR privacy -> RASD quality gate -> BASEERAH detection -> MIZAN severity
-      -> RIWAQ guidance -> MIZAN temporal comparison -> ITQAN specialist review.
+    Pipeline order (run_pipeline):
+      Stage 1: NAWA (coordination & validation)
+      Stage 2: RASD (privacy anonymization + quality gate)
+      Stage 3: BASEERAH (earthen damage detection)
+      Stage 4: RIWAQ (metric measurement, severity, temporal & conservation guidance)
+      Stage 5: ITQAN (validation, specialist review routing & unified report)
     """
     def __init__(self):
-        self.arabic_name = "نَواة"
-        self.english_name = "NAJDIYAH CORE"
+        self.arabic_name = "نواة"
+        self.english_name = "NAWA"
         self.full_identity = ORCHESTRATOR_NAME
-        self.technical_role = "Master Orchestrator"
-        self.arabic_role = "المنسق الرئيسي للوكلاء"
+        self.technical_role = "Main Coordinator"
+        self.arabic_role = "المنسق الرئيسي للنظام"
         self.network_name = NETWORK_NAME
 
-        # The six specialized AI agents (order = agent id in the network topology)
-        self.rasd = RasdAgent()            # 1. رَصْد | RASD
-        self.sitr = SitrAgent()            # 2. سِتْر | SITR
-        self.baseerah = BaseerahAgent()    # 3. بَصيرة | BASEERAH
-        self.mizan = MizanAgent()          # 4. مِيزان | MIZAN
-        self.riwaq = RiwaqAgent()          # 5. رِواق | RIWAQ
-        self.itqan = ItqanAgent()          # 6. إتْقان | ITQAN
-        self.agents = [self.rasd, self.sitr, self.baseerah, self.mizan, self.riwaq, self.itqan]
+        # The 5 specialized AI agents
+        self.nawa = NawaAgent()          # 1. نواة | NAWA
+        self.rasd = RasdAgent()          # 2. رصد | RASD (absorbed SITR)
+        self.baseerah = BaseerahAgent()  # 3. بصيرة | BASEERAH
+        self.riwaq = RiwaqAgent()        # 4. رواق | RIWAQ (absorbed MIZAN)
+        self.itqan = ItqanAgent()        # 5. إتقان | ITQAN
+        self.agents = [self.nawa, self.rasd, self.baseerah, self.riwaq, self.itqan]
 
-        # Aliases for backwards compatibility with tests and callers.
-        # Former standalone agents now point at the agent that absorbed them; each merged
-        # agent's process() dispatches the legacy call shapes to the right capability.
+        # Backward compatibility aliases
+        self.coordinator_agent = self.nawa
         self.field_agent = self.rasd
-        self.privacy_agent = self.sitr
-        self.quality_agent = self.miyar = self.rasd        # was مِعْيار | MI’YAR
+        self.privacy_agent = self.sitr = self.rasd
+        self.quality_agent = self.miyar = self.rasd
         self.detection_agent = self.baseerah
-        self.analysis_agent = self.mizan
+        self.analysis_agent = self.mizan = self.riwaq
         self.conservation_agent = self.riwaq
-        self.mapping_agent = self.daleel = self.itqan      # was دَليل | DALEEL
-        self.temporal_agent = self.wasl = self.mizan       # was وَصْل | WASL
+        self.mapping_agent = self.daleel = self.itqan
+        self.temporal_agent = self.wasl = self.riwaq
         self.review_agent = self.itqan
 
         self.status = "Operational"
@@ -73,20 +72,22 @@ class MasterOrchestrator:
 
     def get_network_topology(self, db: Optional[Session] = None) -> Dict[str, Any]:
         """
-        Returns the live topological execution status of NAJDIYAH CORE and the 6 specialized agents.
+        Returns the live topological execution status of NAWA and the 5 specialized agents.
         Calculates real state based on backend activity and database records.
-        Merged agents also list their capability modules under "capabilities".
         """
         agents_list = [agent.get_info() for agent in self.agents]
 
-        # Add index numbers (1..6, pipeline-deck order)
+        # Number agents 1..5 in order
         for idx, a in enumerate(agents_list, 1):
             a["id"] = idx
 
-        # Determine if any inspections currently require specialist review
+        # Determine pending specialist reviews
         pending_review_count = 0
         if db:
-            pending_review_count = db.query(Inspection).filter(Inspection.status == "Specialist Review").count()
+            try:
+                pending_review_count = db.query(Inspection).filter(Inspection.status == "Specialist Review").count()
+            except Exception:
+                pending_review_count = 0
             if pending_review_count > 0:
                 agents_list[self.agents.index(self.itqan)]["execution_status"] = "Requires specialist review"
 
@@ -109,7 +110,7 @@ class MasterOrchestrator:
 
     def run_pipeline(self, inspection_id: int, db: Session) -> Dict[str, Any]:
         """
-        Executes the end-to-end multi-agent preservation workflow for a given inspection ID.
+        Executes the end-to-end 5-agent heritage preservation workflow for a given inspection ID.
         """
         self.status = "Processing"
         self.last_pipeline_run = datetime.now(timezone.utc).isoformat()
@@ -138,28 +139,47 @@ class MasterOrchestrator:
                 "details": details
             })
 
-        # --- STEP 1: سِتْر | SITR (Privacy Protection Agent) ---
+        # =====================================================================
+        # STAGE 1: نواة | NAWA (Workflow Coordination & Intake Routing)
+        # =====================================================================
+        inspection.status = "Coordinating"
+        db.commit()
+        log_step("Stage 1: Workflow Coordination & Intake Routing", self.nawa, "Processing", capability="coordination")
+        coord_res = self.nawa.process({
+            "inspection_id": inspection.id,
+            "building_id": inspection.building_id,
+            "task": "route_request"
+        })
+        log_step("Stage 1: Workflow Coordination & Intake Routing", self.nawa, "Completed", {
+            "coordination_id": coord_res.get("coordination_id"),
+            "ready_for_execution": coord_res.get("ready_for_execution")
+        }, capability="coordination")
+
+        # =====================================================================
+        # STAGE 2: رصد | RASD (Field Intake, Privacy Protection & Quality Gate)
+        # =====================================================================
+        # 2a. Privacy Protection (de-identify faces, preserving masonry)
         inspection.status = "Privacy Processing"
         db.commit()
-        log_step("Step 1: Privacy Protection", self.sitr, "Processing", capability="privacy")
+        log_step("Stage 2a: Privacy Protection & Face Anonymization", self.rasd, "Processing", capability="privacy")
 
-        privacy_res = self.sitr.process({"image_path": inspection.original_image_path})
+        privacy_res = self.rasd.protect_privacy({"image_path": inspection.original_image_path})
         if privacy_res.get("status") == "Success":
             inspection.privacy_image_path = privacy_res["privacy_image_path"]
-            inspection.faces_detected_count = privacy_res["faces_count"]
-            log_step("Step 1: Privacy Protection", self.sitr, "Completed", {
-                "faces_detected": privacy_res["faces_count"]
+            inspection.faces_detected_count = privacy_res.get("faces_count", 0)
+            log_step("Stage 2a: Privacy Protection & Face Anonymization", self.rasd, "Completed", {
+                "faces_detected": privacy_res.get("faces_count", 0),
+                "privacy_verified": privacy_res.get("privacy_verified", True)
             }, capability="privacy")
         else:
             inspection.privacy_image_path = inspection.original_image_path
-            log_step("Step 1: Privacy Protection", self.sitr, "Warning", privacy_res.get("error"), capability="privacy")
-
+            log_step("Stage 2a: Privacy Protection & Face Anonymization", self.rasd, "Warning", privacy_res.get("error"), capability="privacy")
         db.commit()
 
-        # --- STEP 2: رَصْد | RASD (Image Quality Gate) ---
+        # 2b. Photographic Quality Gate
         inspection.status = "Image Quality Review"
         db.commit()
-        log_step("Step 2: Image Quality Gate", self.rasd, "Processing", capability="quality")
+        log_step("Stage 2b: Photographic Quality Gate", self.rasd, "Processing", capability="quality")
 
         quality_res = self.rasd.assess_quality({"privacy_image_path": inspection.privacy_image_path})
         q_data = quality_res.get("quality_analysis", {})
@@ -172,12 +192,12 @@ class MasterOrchestrator:
         if not q_data.get("suitable_for_inference", True):
             inspection.status = "Requires Additional Inspection"
             inspection.specialist_review_notes = (
-                f"Automated Quality Gate Rejected by رَصْد | RASD: {q_data.get('recommendation')} "
+                f"Automated Quality Gate Rejected by رصد | RASD: {q_data.get('recommendation')} "
                 f"Defects: {', '.join(q_data.get('detected_problems', []))}"
             )
             db.commit()
             self.status = "Operational"
-            log_step("Step 2: Image Quality Gate", self.rasd, "Gated - Stopped", q_data, capability="quality")
+            log_step("Stage 2b: Photographic Quality Gate", self.rasd, "Gated - Stopped", q_data, capability="quality")
             return {
                 "inspection_id": inspection.id,
                 "status": inspection.status,
@@ -186,12 +206,14 @@ class MasterOrchestrator:
                 "pipeline_log": pipeline_log
             }
 
-        log_step("Step 2: Image Quality Gate", self.rasd, "Passed", {
+        log_step("Stage 2b: Photographic Quality Gate", self.rasd, "Passed", {
             "score": inspection.quality_score,
             "classification": inspection.quality_classification
         }, capability="quality")
 
-        # --- BUILDING CLASSIFICATION & AT-TURAIF ENTITY ASSOCIATION (PHASE 3) ---
+        # =====================================================================
+        # STAGE 3: بصيرة | BASEERAH (AI Damage Detection & Feature Analysis)
+        # =====================================================================
         from .agents.building_classifier import get_building_classifier
         classifier = get_building_classifier()
         building_analysis = classifier.match_building_record(
@@ -213,20 +235,23 @@ class MasterOrchestrator:
             capability="building_classification"
         )
 
-        # --- STEP 3: بَصيرة | BASEERAH (Damage Detection) ---
         inspection.status = "AI Analysis"
         db.commit()
-        log_step("Step 3: Multi-Scale Damage Detection", self.baseerah, "Processing", capability="detection")
+        log_step("Stage 3: Multi-Scale Damage Detection", self.baseerah, "Processing", capability="detection")
 
         detection_res = self.baseerah.process({"privacy_image_path": inspection.privacy_image_path})
         raw_detections = detection_res.get("detections", [])
-        log_step("Step 3: Multi-Scale Damage Detection", self.baseerah, "Completed", {
-            "detections_count": len(raw_detections)
+        log_step("Stage 3: Multi-Scale Damage Detection", self.baseerah, "Completed", {
+            "detections_count": len(raw_detections),
+            "is_sound_wall": detection_res.get("is_sound_wall", False)
         }, capability="detection")
 
-        # --- STEP 4: مِيزان | MIZAN (Damage Severity Analysis) ---
-        log_step("Step 4: Damage Metric & Severity Analysis", self.mizan, "Processing", capability="severity")
-        analysis_res = self.mizan.analyze_damage({"detections": raw_detections})
+        # =====================================================================
+        # STAGE 4: رواق | RIWAQ (Damage Assessment & Restoration Knowledge)
+        # =====================================================================
+        # 4a. Damage Severity Analysis, Scale & Zoning (absorbed MIZAN)
+        log_step("Stage 4a: Damage Metric & Severity Analysis", self.riwaq, "Processing", capability="severity")
+        analysis_res = self.riwaq.analyze_damage({"detections": raw_detections})
         analyzed_detections = analysis_res.get("analyzed_detections", [])
 
         # Persist detections in DB
@@ -252,14 +277,14 @@ class MasterOrchestrator:
             )
             db.add(det_record)
         db.commit()
-        log_step("Step 4: Damage Metric & Severity Analysis", self.mizan, "Completed", analysis_res.get("aggregate_metrics"), capability="severity")
+        log_step("Stage 4a: Damage Metric & Severity Analysis", self.riwaq, "Completed", analysis_res.get("aggregate_metrics"), capability="severity")
 
-        # --- STEP 5: رِواق | RIWAQ (Conservation Knowledge) ---
+        # 4b. Conservation Knowledge Retrieval (RAG)
         inspection.status = "Conservation Guidance"
         db.commit()
-        log_step("Step 5: Conservation Knowledge Retrieval (RAG)", self.riwaq, "Processing", capability="knowledge")
+        log_step("Stage 4b: Conservation Knowledge Retrieval (RAG)", self.riwaq, "Processing", capability="knowledge")
 
-        cons_res = self.riwaq.process({"analyzed_detections": analyzed_detections})
+        cons_res = self.riwaq.retrieve_protocols({"analyzed_detections": analyzed_detections})
         recommendations = cons_res.get("recommendations", [])
 
         db.query(ConservationRecommendation).filter(ConservationRecommendation.inspection_id == inspection.id).delete()
@@ -282,12 +307,12 @@ class MasterOrchestrator:
             )
             db.add(rec_record)
         db.commit()
-        log_step("Step 5: Conservation Knowledge Retrieval (RAG)", self.riwaq, "Completed", {
+        log_step("Stage 4b: Conservation Knowledge Retrieval (RAG)", self.riwaq, "Completed", {
             "recommendations_count": len(recommendations)
         }, capability="knowledge")
 
-        # --- STEP 6: مِيزان | MIZAN (Temporal Change Monitoring) ---
-        log_step("Step 6: Longitudinal Temporal Comparison", self.mizan, "Processing", capability="temporal")
+        # 4c. Longitudinal Temporal Change Monitoring
+        log_step("Stage 4c: Longitudinal Temporal Comparison", self.riwaq, "Processing", capability="temporal")
         baseline_insp = db.query(Inspection).filter(
             Inspection.building_id == inspection.building_id,
             Inspection.id != inspection.id,
@@ -309,7 +334,7 @@ class MasterOrchestrator:
                 "created_at": inspection.created_at.isoformat(),
                 "detections": analyzed_detections
             }
-            t_eval = self.mizan.compare_temporal({
+            t_eval = self.riwaq.compare_temporal({
                 "baseline_inspection": baseline_data,
                 "current_inspection": current_data
             })
@@ -326,13 +351,15 @@ class MasterOrchestrator:
                 )
                 db.add(comp_record)
                 db.commit()
-            log_step("Step 6: Longitudinal Temporal Comparison", self.mizan, "Completed", temporal_res, capability="temporal")
+            log_step("Stage 4c: Longitudinal Temporal Comparison", self.riwaq, "Completed", temporal_res, capability="temporal")
         else:
-            log_step("Step 6: Longitudinal Temporal Comparison", self.mizan, "Baseline Established", {
+            log_step("Stage 4c: Longitudinal Temporal Comparison", self.riwaq, "Baseline Established", {
                 "note": "First recorded inspection for this wall; established as temporal baseline."
             }, capability="temporal")
 
-        # --- STEP 7: Route to إتْقان | ITQAN (Specialist Review) ---
+        # =====================================================================
+        # STAGE 5: إتقان | ITQAN (Quality Assurance & Specialist Review Routing)
+        # =====================================================================
         inspection.status = "Specialist Review"
         db.commit()
 
@@ -340,14 +367,17 @@ class MasterOrchestrator:
             entity_type="inspection",
             entity_id=inspection.id,
             action="pipeline_executed",
-            performed_by=f"{ORCHESTRATOR_NAME} (Master Orchestrator)",
+            performed_by=f"{ORCHESTRATOR_NAME} (Main Coordinator)",
             new_state=inspection.status,
-            remarks=f"Pipeline coordinated by {ORCHESTRATOR_NAME}: photo gated by رَصْد | RASD, anonymized by سِتْر | SITR, {len(analyzed_detections)} detections by بَصيرة | BASEERAH measured by مِيزان | MIZAN, {len(recommendations)} conservation citations retrieved by رِواق | RIWAQ. Routed to إتْقان | ITQAN for specialist verification."
+            remarks=f"5-Agent preservation pipeline coordinated by {ORCHESTRATOR_NAME}: photo intake and privacy gated by رصد | RASD, {len(analyzed_detections)} defects detected by بصيرة | BASEERAH, quantified and matched with UNESCO protocols by رواق | RIWAQ. Routed to إتقان | ITQAN for specialist verification."
         )
         db.add(audit)
         db.commit()
 
-        log_step("Step 7: Route to Specialist Review", self.itqan, "Awaiting Specialist Review", capability="review")
+        log_step("Stage 5: Quality Assurance & Specialist Review Routing", self.itqan, "Awaiting Specialist Review", {
+            "review_status": "Specialist Review",
+            "audit_logged": True
+        }, capability="review")
 
         self.total_pipelines_executed += 1
         self.status = "Operational"
@@ -366,4 +396,3 @@ class MasterOrchestrator:
         }
 
 najdiyah_orchestrator = MasterOrchestrator()
-

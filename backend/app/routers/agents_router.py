@@ -6,7 +6,6 @@ from ..schemas import NetworkTopology
 from ..orchestrator import MasterOrchestrator, NETWORK_NAME, ORCHESTRATOR_NAME, ORCHESTRATOR_ROLE, najdiyah_orchestrator
 
 router = APIRouter(prefix="/api/agents", tags=["NAJDIYAH Intelligence Network & Agents"])
-# Shared network instance, so execution counts reflect the pipelines actually run by the other routers
 orchestrator = najdiyah_orchestrator
 
 @router.get("/", response_model=NetworkTopology)
@@ -14,9 +13,9 @@ orchestrator = najdiyah_orchestrator
 def get_agents_status(db: Session = Depends(get_db)):
     """
     Returns live topology and execution status of the NAJDIYAH Intelligence Network:
-    نَواة | NAJDIYAH CORE and the 6 specialized AI agents:
-    1 رَصْد RASD, 2 سِتْر SITR, 3 بَصيرة BASEERAH, 4 مِيزان MIZAN, 5 رِواق RIWAQ, 6 إتْقان ITQAN.
-    Merged agents list their capability modules under "capabilities".
+    نواة | NAWA and the 5 specialized AI agents:
+    1 نواة NAWA, 2 رصد RASD, 3 بصيرة BASEERAH, 4 رواق RIWAQ, 5 إتقان ITQAN.
+    Merged capabilities are listed under 'capabilities'.
     """
     topology = orchestrator.get_network_topology(db)
     return topology
@@ -24,7 +23,7 @@ def get_agents_status(db: Session = Depends(get_db)):
 @router.get("/{agent_id}")
 def get_agent_detail(agent_id: int, db: Session = Depends(get_db)):
     """
-    Returns the specification and execution state of a single agent (agent_id 1..6).
+    Returns the specification and execution state of a single agent (agent_id 1..5).
     """
     topology = orchestrator.get_network_topology(db)
     agents = topology["agents"]

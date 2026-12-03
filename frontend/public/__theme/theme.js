@@ -1,10 +1,10 @@
-// Najdiyah theme layer: one language at a time, shemagh robots, journey stepper, companion robot
+// Najdiyah theme layer: one language at a time, agent characters, journey stepper, companion guide
 (function () {
   const AR_RE = /[؀-ۿ]/, LA_RE = /[A-Za-z]/;
   const lang = () => (document.documentElement.lang === "en" ? "en" : "ar");
-  const ROBOT = { 1: "clay", 2: "clay", 3: "palm", 4: "palm", 5: "brown", 6: "brown" };
-  const SWAP = [[/Agents Registered 9\/9/g, "Agents Registered 6/6"], [/^9\/9$/g, "6/6"], [/9\/9 Agents Registered/g, "6/6 Agents Registered"], [/Coordinating 9 Specialized Agents/g, "Coordinating 6 Specialized Agents"],
-    [/Nine specialized/g, "Six specialized"], [/all 9 specialized/g, "all 6 specialized"], [/9 وكلاء/g, "6 وكلاء"], [/الوكلاء التسعة/g, "الوكلاء الستة"], [/التسعة/g, "الستة"], [/تسعة وكلاء/g, "ستة وكلاء"]];
+  const ROBOT = { 1: "rasd", 2: "baseerah", 3: "riwaq", 4: "itqan" };
+  const SWAP = [[/Agents Registered (9\/9|6\/6)/g, "Agents Registered 4/4"], [/^(9\/9|6\/6)$/g, "4/4"], [/(9\/9|6\/6) Agents Registered/g, "4/4 Agents Registered"], [/Coordinating (9|6) Specialized Agents/g, "Coordinating 4 Specialized Agents"],
+    [/(Nine|Six) specialized/g, "Four specialized"], [/all (9|6) specialized/g, "all 4 specialized"], [/(9|6) وكلاء/g, "4 وكلاء"], [/الوكلاء (التسعة|الستة)/g, "الوكلاء الأربعة"], [/التسعة/g, "الأربعة"], [/(تسعة|ستة) وكلاء/g, "أربعة وكلاء"]];
 
   // ── 1. one language only ──────────────────────────────────────────
   const SEP = /^[\s|•&\/\-—:,·]+|[\s|•&\/\-—:,·]+$/g;
@@ -70,14 +70,14 @@
   }
   // React-safe: never add/remove nodes inside React trees; only set styles/attributes
   function robots() {
-    const isLab = (e) => e.children.length === 0 && /^(Agent|الوكيل)\s*[1-6]$/.test(e.textContent.trim());
+    const isLab = (e) => e.children.length === 0 && /^(Agent|الوكيل)\s*[1-4]$/.test(e.textContent.trim());
     for (const lab of [...document.querySelectorAll("main span, main div, main p")].filter(isLab)) {
       const k = +lab.textContent.trim().slice(-1);
       let card = lab;
       while (card.parentElement && card.parentElement.closest("main") && [...card.parentElement.querySelectorAll("*")].filter(isLab).length === 1) card = card.parentElement;
       const svg = [...card.querySelectorAll("svg")].find((s) => { const r = s.getBoundingClientRect(); return r.width > 14 && r.width < 60 && !s.closest("a,button") && !s.parentElement.contains(lab); });
-      const NC = { 1: "#B5652F", 2: "#B5652F", 3: "#4C7A5C", 4: "#4C7A5C", 5: "#8A6A45", 6: "#8A6A45" };
-      const NAMES = /^(رصد|ستر|بصيرة|ميزان|رواق|إتقان|اتقان|RASD|SITR|BASEERAH|MIZAN|RIWAQ|ITQAN)$/;
+      const NC = { 1: "#C0533A", 2: "#2E7D74", 3: "#B5832F", 4: "#8A6A45" };
+      const NAMES = /^(رصد|بصيرة|رواق|إتقان|اتقان|RASD|BASEERAH|RIWAQ|ITQAN)$/;
       for (const el of card.querySelectorAll("span,h3,h4,p,div")) {
         if (el.children.length || !NAMES.test(el.textContent.replace(/[\u064B-\u0652\s]/g, ""))) continue;
         Object.assign(el.style, { fontSize: "26px", lineHeight: "1.3", fontWeight: "700", color: NC[k],
@@ -90,7 +90,7 @@
       box.dataset.njBot = String(k);
       svg.style.visibility = "hidden";
       Object.assign(box.style, { width: "54px", height: "54px", minWidth: "54px", borderRadius: "50%", border: "0", padding: "0",
-        background: "url(/__theme/robotc_" + ROBOT[k] + ".png) center/cover no-repeat", boxShadow: "0 4px 12px -4px rgba(31,59,46,.5)" });
+        background: "url(/agents/" + ROBOT[k] + "_face.webp) center/cover no-repeat", boxShadow: "0 4px 12px -4px rgba(31,59,46,.5)" });
     }
     const core = [...document.querySelectorAll("main h3, main h4, main div, main span")].find((e) => e.children.length === 0 && /CORE|نواة|نَواة/.test(e.textContent) && e.closest("[class*='bg-najdi-dark']"));
     if (core) { const host = core.closest("[class*='bg-najdi-dark']"); if (host) host.dataset.njCore = "1"; }
@@ -124,8 +124,8 @@
                  en: ["Step 3: Review", "Check each defect's class and severity, adjust if needed, then approve the plan.", [["Next: report", "/reports"]]] },
     "/reports": { ar: ["الخطوة 4: التقرير", "نزّل التقرير الرسمي بصيغة PDF لأي فحص.", [["ابدأ فحصاً جديداً", "/inspect"]]],
                   en: ["Step 4: Report", "Download the official PDF report for any inspection.", [["New inspection", "/inspect"]]] },
-    "/network": { ar: ["منظومة الوكلاء", "نواة نجديّة تستدعي الوكلاء الستة بالترتيب، ويسلّم كل وكيل نتيجته للتالي.", [["جرّب المسار كاملاً", "/inspect"]]],
-                  en: ["The agents", "Najdiyah Core calls the six agents in order; each hands its result to the next.", [["Try the full flow", "/inspect"]]] },
+    "/network": { ar: ["منظومة الوكلاء", "نواة نجديّة تستقبل الصورة وتفتح سجل الفحص، ثم تستدعي رصد وبصيرة ورواق وإتقان بالترتيب، وتصدر التقرير وخريطة الأضرار.", [["جرّب المسار كاملاً", "/inspect"]]],
+                  en: ["The agents", "Najdiyah Core receives the photo and opens the record, calls RASD, BASEERAH, RIWAQ and ITQAN in order, then issues the report and damage map.", [["Try the full flow", "/inspect"]]] },
     "/test-lab": { ar: ["معمل التحليل الفوري", "ارفع صورة أي جدار طيني وشاهد الأضرار تُكتشف خلال ثوانٍ.", []], en: ["Instant lab", "Upload any mud-wall photo and watch the damage being detected in seconds.", []] },
     "/map": { ar: ["خريطة التلف", "كل نقطة معلم أو موقع ضرر، اضغطها لترى بياناتها.", []], en: ["Damage map", "Each pin is a monument or a defect; click it for details.", []] },
     "/buildings": { ar: ["سجل المباني", "اختر معلماً لترى واجهاته وتبدأ فحصه.", [["ابدأ فحصاً", "/inspect"]]], en: ["Buildings", "Pick a monument to see its walls and start an inspection.", [["Start", "/inspect"]]] },
@@ -135,23 +135,21 @@
     "/knowledge": { ar: ["قاعدة المعرفة", "ابحث في أدلة الترميم المعتمدة.", []], en: ["Knowledge base", "Search the approved conservation guides.", []] },
   };
   const AG = {
-    rasd: ["robotc_clay.png", "رصد", "RASD", "يتحقق من جودة الصورة", "Checks photo quality", "#B5652F"],
-    sitr: ["robotc_clay.png", "ستر", "SITR", "يطمس الوجوه", "Blurs faces", "#B5652F"],
-    baseerah: ["robotc_palm.png", "بصيرة", "BASEERAH", "يكتشف الأضرار", "Detects damage", "#4C7A5C"],
-    mizan: ["robotc_palm.png", "ميزان", "MIZAN", "يقدّر الخطورة والتطور", "Rates severity & change", "#4C7A5C"],
-    riwaq: ["robotc_brown.png", "رواق", "RIWAQ", "يقترح المعالجة", "Suggests treatment", "#8A6A45"],
-    itqan: ["robotc_brown.png", "إتقان", "ITQAN", "المراجعة والتقرير والخرائط", "Review, report & maps", "#8A6A45"],
-    core: ["robot_core.png", "نواة نجديّة", "Najdiyah Core", "ينسق الوكلاء", "Coordinates the agents", "#D6A24E"],
+    rasd: ["/agents/rasd_face.webp", "رصد", "RASD", "يجهز الصور ويحمي الخصوصية", "Prepares images & protects privacy", "#C0533A"],
+    baseerah: ["/agents/baseerah_face.webp", "بصيرة", "BASEERAH", "يكشف التلف ويحدد مواقعه", "Detects & locates damage", "#2E7D74"],
+    riwaq: ["/agents/riwaq_face.webp", "رواق", "RIWAQ", "يقدّر الخطورة ويقترح المعالجة", "Rates severity & suggests treatment", "#B5832F"],
+    itqan: ["/agents/itqan_face.webp", "إتقان", "ITQAN", "مراجعة المختص والاعتماد", "Specialist review & approval", "#8A6A45"],
+    core: ["/agents/core_face.webp", "نواة نجديّة", "Najdiyah Core", "تنسق الوكلاء وتصدر التقرير والخريطة", "Coordinates agents, issues report & map", "#4C7A5C"],
   };
-  const PAGE_AG = { "/": ["core"], "/inspect": ["rasd", "sitr"], "/analysis": ["baseerah", "mizan"], "/test-lab": ["baseerah", "mizan"],
-    "/review": ["itqan"], "/reports": ["itqan"], "/map": ["itqan"], "/monitoring": ["mizan"], "/sensors": ["mizan"],
-    "/conservation": ["riwaq"], "/knowledge": ["riwaq"], "/network": ["core"], "/buildings": ["rasd"] };
+  const PAGE_AG = { "/": ["core"], "/inspect": ["rasd"], "/analysis": ["baseerah", "riwaq"], "/test-lab": ["baseerah", "riwaq"],
+    "/review": ["itqan"], "/reports": ["core"], "/map": ["core"], "/monitoring": ["riwaq"], "/sensors": ["riwaq"],
+    "/conservation": ["riwaq"], "/knowledge": ["riwaq"], "/network": ["core"], "/buildings": ["rasd"], "/home": ["core"] };
   function rafiq() {
     let box = document.getElementById("nj-rafiq");
     if (!box) {
       box = document.createElement("div"); box.id = "nj-rafiq";
       box.innerHTML = `<div class="nj-bubble"><button class="nj-x" aria-label="close">×</button><h4></h4><p></p><div class="nj-acts"></div></div>
-        <button class="nj-bot" aria-label="assistant"><img src="/__theme/robot_core.png" alt=""><span class="nj-name"></span></button>`;
+        <button class="nj-bot" aria-label="assistant"><img src="/agents/core_face.webp" alt=""><span class="nj-name"></span></button>`;
       document.body.appendChild(box);
       box.querySelector(".nj-bot").onclick = () => { box.classList.toggle("closed"); try { localStorage.setItem("nj_rafiq_closed", box.classList.contains("closed") ? "1" : "0"); } catch (e) {} };
       box.querySelector(".nj-x").onclick = () => box.querySelector(".nj-bot").click();
@@ -165,11 +163,11 @@
     box.dataset.key = key;
     box.querySelector(".nj-name").textContent = "";
     const ids = PAGE_AG[path] || ["core"];
-    box.querySelector(".nj-bot img").src = "/__theme/" + AG[ids[0]][0];
+    box.querySelector(".nj-bot img").src = AG[ids[0]][0];
     let crew = box.querySelector(".nj-crew");
     if (!crew) { crew = document.createElement("div"); crew.className = "nj-crew"; box.querySelector(".nj-bubble").insertBefore(crew, box.querySelector(".nj-bubble h4")); }
     crew.innerHTML = '<span class="lbl">' + (L === "ar" ? (ids.length > 1 ? "يعمل هنا الوكيلان" : "يعمل هنا") : (ids.length > 1 ? "Agents at work here" : "Agent at work here")) + "</span>" +
-      ids.map((id) => { const a = AG[id]; return '<div class="ag"><img src="/__theme/' + a[0] + '" alt=""><div><b style="color:' + a[5] + '">' + (L === "ar" ? a[1] : a[2]) + "</b><small>" + (L === "ar" ? a[3] : a[4]) + "</small></div></div>"; }).join("");
+      ids.map((id) => { const a = AG[id]; return '<div class="ag"><img src="' + a[0] + '" alt=""><div><b style="color:' + a[5] + '">' + (L === "ar" ? a[1] : a[2]) + "</b><small>" + (L === "ar" ? a[3] : a[4]) + "</small></div></div>"; }).join("");
     box.querySelector("h4").textContent = g[0];
     box.querySelector("p").textContent = g[1];
     box.querySelector(".nj-acts").innerHTML = g[2].map(([t, h]) => `<button data-href="${h}">${t}</button>`).join("");
@@ -224,7 +222,7 @@
     }
     bar.dataset.key = key; bar.dir = L === "ar" ? "rtl" : "ltr";
     const t = (ar, en) => (L === "ar" ? ar : en);
-    bar.innerHTML = '<div class="row"><a class="brand" data-href="/home"><img src="/__theme/robot_core.png" alt="">' + t("نجديّة", "Najdiyah") + '</a><div class="tabs">' +
+    bar.innerHTML = '<div class="row"><a class="brand" data-href="/home"><img src="/agents/core_face.webp" alt="">' + t("نجديّة", "Najdiyah") + '</a><div class="tabs">' +
       NAV.map((n) => Array.isArray(n[2])
         ? '<span class="dd ' + (n[2].some(([h]) => isOn(h, path)) ? "on" : "") + '">' + t(n[0], n[1]) + ' ▾<div class="menu">' +
           n[2].map(([h, ar, en]) => '<a data-href="' + h + '" class="' + (isOn(h, path) ? "on" : "") + '">' + t(ar, en) + "</a>").join("") + "</div></span>"
@@ -280,7 +278,28 @@
     }
   }
   function placeholders() { if (lang() !== "ar") return; const dict = window.NJ_AR || {}; for (const i of document.querySelectorAll("input[placeholder],textarea[placeholder]")) { const p = i.getAttribute("placeholder"); if (dict[p] !== undefined && i.dataset.njPh !== p) { i.setAttribute("placeholder", dict[p]); i.dataset.njPh = dict[p]; } } }
-  function apply() { try { purify(); placeholders(); dedupe(); hideSections(); robots(); rafiq(); topTabs(); steps2(); titles(); } catch (e) { console.warn("nj theme", e); } }
+
+  // ── 5. the agents blink: swap each face for its closed-eyes image for a moment ──
+  function blinkOnce() {
+    const open = /_face\.webp/, closed = (u) => u.replace("_face.webp", "_face_closed.webp");
+    for (const im of document.querySelectorAll("img[src*='_face.webp']")) {
+      const src = im.getAttribute("src"); im.setAttribute("src", closed(src));
+      setTimeout(() => { if (im.getAttribute("src") === closed(src)) im.setAttribute("src", src); }, 150);
+    }
+    for (const el of document.querySelectorAll("[data-nj-bot]")) {
+      const bg = el.style.backgroundImage; if (!open.test(bg)) continue;
+      el.style.backgroundImage = closed(bg);
+      setTimeout(() => { el.style.backgroundImage = bg; }, 150);
+    }
+  }
+  function startBlink() {
+    if (window.__njBlink) return; window.__njBlink = 1;
+    for (const k of ["core", "rasd", "baseerah", "riwaq", "itqan"]) { const i = new Image(); i.src = "/agents/" + k + "_face_closed.webp"; }
+    const loop = () => { blinkOnce(); if (Math.random() < 0.25) setTimeout(blinkOnce, 260); setTimeout(loop, 2800 + Math.random() * 2600); };
+    setTimeout(loop, 1800);
+  }
+
+  function apply() { try { purify(); placeholders(); dedupe(); hideSections(); robots(); rafiq(); startBlink(); topTabs(); steps2(); titles(); } catch (e) { console.warn("nj theme", e); } }
   let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(apply, 120); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["lang"] });
   document.addEventListener("DOMContentLoaded", apply); setTimeout(apply, 700);
 })();

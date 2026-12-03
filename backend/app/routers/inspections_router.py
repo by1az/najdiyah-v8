@@ -135,11 +135,11 @@ def analyze_direct_photo(
     with open(saved_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
-    # 1. Agent 2: سِتْر | SITR (privacy protection)
-    privacy_res = orchestrator.sitr.process({"image_path": saved_path})
+    # 1. Agent 2: رصد | RASD (privacy protection)
+    privacy_res = orchestrator.rasd.protect_privacy({"image_path": saved_path})
     privacy_path = privacy_res.get("privacy_image_path", saved_path)
 
-    # 2. Agent 1: رَصْد | RASD (image quality gate)
+    # 2. Agent 2: رصد | RASD (image quality gate)
     quality_res = orchestrator.rasd.assess_quality({"privacy_image_path": privacy_path})
     q_data = quality_res.get("quality_analysis", {})
 
@@ -155,19 +155,19 @@ def analyze_direct_photo(
             "reason": f"Quality Gate Rejection: {q_data.get('recommendation')}"
         }
 
-    # 3. Agent 3: بَصيرة | BASEERAH (damage detection)
+    # 3. Agent 3: بصيرة | BASEERAH (damage detection)
     detection_res = orchestrator.baseerah.process({"privacy_image_path": privacy_path})
     raw_detections = detection_res.get("detections", [])
 
-    # 4. Agent 4: مِيزان | MIZAN (damage severity analysis)
-    analysis_res = orchestrator.mizan.analyze_damage({"detections": raw_detections})
+    # 4. Agent 4: رواق | RIWAQ (damage severity analysis & measurement)
+    analysis_res = orchestrator.riwaq.analyze_damage({"detections": raw_detections})
     analyzed_detections = analysis_res.get("analyzed_detections", [])
 
-    # 5. Agent 5: رِواق | RIWAQ (conservation knowledge)
-    cons_res = orchestrator.riwaq.process({"analyzed_detections": analyzed_detections})
+    # 5. Agent 4: رواق | RIWAQ (conservation knowledge & restoration protocols)
+    cons_res = orchestrator.riwaq.retrieve_protocols({"analyzed_detections": analyzed_detections})
     recommendations = cons_res.get("recommendations", [])
 
-    # 6. Agent 6: إتْقان | ITQAN (facade elevation schematic, mapping capability)
+    # 6. Agent 5: إتقان | ITQAN (facade elevation schematic, mapping capability)
     building = db.query(Building).filter(Building.id == building_id).first() if building_id else None
     building_code = building.code if building else "TURAIF-SALWA-01"
     facade_name = "North Royal Courtyard Wall"

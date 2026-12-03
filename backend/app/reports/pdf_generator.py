@@ -138,8 +138,8 @@ def generate_inspection_pdf(inspection_data: dict, output_filename: str = None) 
             Paragraph("<b>Assigned Specialist:</b>", body_style), Paragraph(specialist, body_style)
         ],
         [
-            Paragraph("<b>Image Quality (رَصْد | RASD):</b>", body_style), Paragraph(f"{quality_score}/100 (Pass)", body_style),
-            Paragraph("<b>Privacy Anonymization (سِتْر | SITR):</b>", body_style), Paragraph(f"Active ({faces_detected} faces blurred - PDPL)", body_style)
+            Paragraph("<b>Field & Privacy (رصد | RASD):</b>", body_style), Paragraph(f"Active ({faces_detected} faces anonymised - PDPL)", body_style),
+            Paragraph("<b>Image Quality (رصد | RASD):</b>", body_style), Paragraph(f"{quality_score}/100 (Pass)", body_style)
         ]
     ]
     meta_table = Table(meta_content, colWidths=[100, 160, 110, 150])
@@ -184,8 +184,8 @@ def generate_inspection_pdf(inspection_data: dict, output_filename: str = None) 
     images_table = Table([
         [p_cell, m_cell],
         [
-            Paragraph("<font size=7 color='#6C757D'><b>Figure A:</b> Privacy-Anonymized Photograph (سِتْر | SITR)</font>", body_style),
-            Paragraph("<font size=7 color='#6C757D'><b>Figure B:</b> AI Damage Segmentation Mask (بَصيرة | BASEERAH)</font>", body_style)
+            Paragraph("<font size=7 color='#6C757D'><b>Figure A:</b> Privacy-Anonymized Photograph (رصد | RASD)</font>", body_style),
+            Paragraph("<font size=7 color='#6C757D'><b>Figure B:</b> AI Damage Segmentation Mask (بصيرة | BASEERAH)</font>", body_style)
         ]
     ], colWidths=[260, 260])
     images_table.setStyle(TableStyle([
@@ -197,7 +197,7 @@ def generate_inspection_pdf(inspection_data: dict, output_filename: str = None) 
     elements.append(Spacer(1, 14))
 
     # 4. Detected Deteriorations Table
-    elements.append(Paragraph("2. QUANTITATIVE DAMAGE INVENTORY &amp; SEVERITY (مِيزان | MIZAN)", h1_style))
+    elements.append(Paragraph("2. QUANTITATIVE DAMAGE INVENTORY &amp; SEVERITY (رواق | RIWAQ)", h1_style))
     elements.append(HRFlowable(width="100%", thickness=0.5, color=DARK_GREEN, spaceBefore=2, spaceAfter=6))
 
     detections = inspection_data.get("detections", [])
@@ -246,7 +246,7 @@ def generate_inspection_pdf(inspection_data: dict, output_filename: str = None) 
     elements.append(Spacer(1, 14))
 
     # 5. Documented Conservation Guidance (RAG Citations)
-    elements.append(Paragraph("3. APPROVED CONSERVATION PROTOCOLS (رِواق | RIWAQ - UNESCO Citations)", h1_style))
+    elements.append(Paragraph("3. APPROVED CONSERVATION PROTOCOLS (رواق | RIWAQ - UNESCO Citations)", h1_style))
     elements.append(HRFlowable(width="100%", thickness=0.5, color=DARK_GREEN, spaceBefore=2, spaceAfter=6))
 
     recommendations = inspection_data.get("recommendations", [])
@@ -293,7 +293,7 @@ def generate_inspection_pdf(inspection_data: dict, output_filename: str = None) 
 
     # 6. Specialist Sign-Off & Legal Conservation Disclaimer
     elements.append(KeepTogether([
-        Paragraph("4. SPECIALIST REVIEW, VERIFICATION &amp; AUDIT APPROVAL", h1_style),
+        Paragraph("4. SPECIALIST REVIEW, VERIFICATION &amp; QUALITY ASSURANCE (إتقان | ITQAN)", h1_style),
         HRFlowable(width="100%", thickness=0.5, color=DARK_GREEN, spaceBefore=2, spaceAfter=6),
         Table([
             [

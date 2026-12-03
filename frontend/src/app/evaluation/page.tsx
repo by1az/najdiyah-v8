@@ -63,7 +63,7 @@ function EvaluationContent() {
     fetchGranular(id);
   };
 
-  const isPending = !metrics || metrics?.evaluation_status === 'pending_specialist_ground_truth' || metrics?.precision === null;
+  const isPending = !metrics || metrics?.evaluation_status === 'pending_specialist_ground_truth' || metrics?.precision == null;
   const hasMetrics = Boolean(metrics && metrics.evaluation_status === 'computed');
 
   return (
@@ -116,7 +116,7 @@ function EvaluationContent() {
         <div className="bg-white p-4 rounded-xl border border-najdi-border shadow-xs">
           <span className="text-[10.5px] font-bold text-najdi-muted uppercase block">Precision</span>
           <span className="text-xl font-extrabold text-najdi-dark mt-1 block">
-            {!hasMetrics || metrics?.precision === null
+            {!hasMetrics || metrics?.precision == null
               ? <span className="text-amber-600 text-sm font-semibold">{isRTL ? 'قيد التقييم' : 'Pending'}</span>
               : `${Math.round(metrics.precision * 100)}%`}
           </span>
@@ -127,7 +127,7 @@ function EvaluationContent() {
         <div className="bg-white p-4 rounded-xl border border-najdi-border shadow-xs">
           <span className="text-[10.5px] font-bold text-najdi-muted uppercase block">Recall</span>
           <span className="text-xl font-extrabold text-najdi-dark mt-1 block">
-            {!hasMetrics || metrics?.recall === null
+            {!hasMetrics || metrics?.recall == null
               ? <span className="text-amber-600 text-sm font-semibold">{isRTL ? 'قيد التقييم' : 'Pending'}</span>
               : `${Math.round(metrics.recall * 100)}%`}
           </span>
@@ -138,7 +138,7 @@ function EvaluationContent() {
         <div className="bg-white p-4 rounded-xl border border-najdi-border shadow-xs">
           <span className="text-[10.5px] font-bold text-najdi-muted uppercase block">F1-Score</span>
           <span className="text-xl font-extrabold text-najdi-dark mt-1 block">
-            {!hasMetrics || metrics?.f1_score === null
+            {!hasMetrics || metrics?.f1_score == null
               ? <span className="text-amber-600 text-sm font-semibold">{isRTL ? 'قيد التقييم' : 'Pending'}</span>
               : `${Math.round(metrics.f1_score * 100)}%`}
           </span>
@@ -149,7 +149,7 @@ function EvaluationContent() {
         <div className="bg-white p-4 rounded-xl border border-najdi-border shadow-xs">
           <span className="text-[10.5px] font-bold text-najdi-muted uppercase block">IoU (تطابق الحدود)</span>
           <span className="text-xl font-extrabold text-najdi-dark mt-1 block">
-            {!hasMetrics || metrics?.mean_iou === null
+            {!hasMetrics || metrics?.mean_iou == null
               ? <span className="text-amber-600 text-sm font-semibold">{isRTL ? 'قيد التقييم' : 'Pending'}</span>
               : `${Math.round(metrics.mean_iou * 100)}%`}
           </span>
@@ -160,7 +160,7 @@ function EvaluationContent() {
         <div className="bg-white p-4 rounded-xl border border-najdi-border shadow-xs">
           <span className="text-[10.5px] font-bold text-najdi-muted uppercase block">{isRTL ? 'نسبة الاتفاق' : 'Agreement %'}</span>
           <span className="text-xl font-extrabold text-emerald-800 mt-1 block">
-            {!hasMetrics || metrics?.specialist_agreement_rate === null
+            {!hasMetrics || metrics?.specialist_agreement_rate == null
               ? <span className="text-amber-600 text-sm font-semibold">{isRTL ? 'قيد التقييم' : 'Pending'}</span>
               : `${Math.round(metrics.specialist_agreement_rate * 100)}%`}
           </span>
@@ -171,7 +171,7 @@ function EvaluationContent() {
         <div className="bg-white p-4 rounded-xl border border-najdi-border shadow-xs">
           <span className="text-[10.5px] font-bold text-najdi-muted uppercase block">{isRTL ? 'قبول التوصيات' : 'Treatment %'}</span>
           <span className="text-xl font-extrabold text-emerald-800 mt-1 block">
-            {!metrics || metrics?.treatment_acceptance_rate === null
+            {!metrics || metrics?.treatment_acceptance_rate == null
               ? <span className="text-amber-600 text-sm font-semibold">{isRTL ? 'قيد التقييم' : 'Pending'}</span>
               : `${Math.round(metrics.treatment_acceptance_rate * 100)}%`}
           </span>

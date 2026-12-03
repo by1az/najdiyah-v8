@@ -1,9 +1,16 @@
 /**
- * AGENT 1: رَصْد | RASD
- * Field Intelligence & Image Quality Gate
- * Evaluates photographic sharpness, illumination, contrast, and exposure extremes directly via HTML5 Canvas.
+ * AGENT 2: رصد | RASD
+ * Field Inspection & Privacy Agent | وكيل الفحص الميداني وحماية الخصوصية
+ *
+ * Responsibilities:
+ * 1. Image Quality Gating: Evaluates photographic sharpness, illumination, contrast, and exposure extremes directly via HTML5 Canvas.
+ * 2. Privacy Protection (merged from former SITR): Locates people with YOLOv8n and native FaceDetector API,
+ *    irreversibly pixelating/blurring faces while preserving masonry textures and defects.
  */
 
+import { runYolo, iou } from '../ai/onnx-infer';
+
+// ---------------------------------------------------------------- Quality Analysis
 export interface QualityAnalysisResult {
   score: number;
   classification: 'Excellent' | 'Acceptable' | 'Poor' | 'Unusable';
@@ -26,8 +33,6 @@ export function analyzeImageQuality(
   img: HTMLImageElement,
   canvas: HTMLCanvasElement
 ): QualityAnalysisResult {
-  // Resolution is judged on the original photo; the pixel statistics are computed on a copy
-  // of at most MAX_SIDE px (a 12 MP phone photo would otherwise block the page).
   const natW = img.naturalWidth || img.width;
   const natH = img.naturalHeight || img.height;
   const k = Math.min(1, MAX_SIDE / Math.max(natW, natH));
@@ -68,7 +73,6 @@ export function analyzeImageQuality(
     const r = data[i * 4];
     const g = data[i * 4 + 1];
     const b = data[i * 4 + 2];
-    // Standard perceptual luminance formula
     const gray = 0.299 * r + 0.587 * g + 0.114 * b;
     grays[i] = gray;
     sumLuminance += gray;
@@ -79,7 +83,6 @@ export function analyzeImageQuality(
 
   const mean_brightness = sumLuminance / totalPixels;
 
-  // Standard Deviation (Contrast)
   let sumSquareDiff = 0;
   for (let i = 0; i < totalPixels; i++) {
     const diff = grays[i] - mean_brightness;
@@ -88,111 +91,226 @@ export function analyzeImageQuality(
   const contrast_std = Math.sqrt(sumSquareDiff / totalPixels);
 
   // 3. Discrete 3x3 Laplacian Variance for Blur
-  // Kernel: [0, 1, 0; 1, -4, 1; 0, 1, 0]
   let sumLap = 0;
   let sumLapSq = 0;
   let lapCount = 0;
-
-  // Stride of 2 or 3 for fast calculation across millions of pixels
   const step = Math.max(1, Math.floor(Math.sqrt(totalPixels / 150000)));
 
   for (let y = 1; y < height - 1; y += step) {
     const rowOffset = y * width;
     for (let x = 1; x < width - 1; x += step) {
-      const center = grays[rowOffset + x];
-      const up = grays[rowOffset - width + x];
-      const down = grays[rowOffset + width + x];
-      const left = grays[rowOffset + x - 1];
-      const right = grays[rowOffset + x + 1];
+      const idx = rowOffset + x;
+      const lap =
+        grays[idx - width] +
+        grays[idx + width] +
+        grays[idx - 1] +
+        grays[idx + 1] -
+        4 * grays[idx];
 
-      const lap = up + down + left + right - 4 * center;
       sumLap += lap;
       sumLapSq += lap * lap;
       lapCount++;
     }
   }
 
-  const meanLap = sumLap / Math.max(lapCount, 1);
-  const laplacian_var = sumLapSq / Math.max(lapCount, 1) - meanLap * meanLap;
+  const meanLap = sumLap / lapCount;
+  const sharpness_laplacian_var = Math.max(0, sumLapSq / lapCount - meanLap * meanLap);
 
-  // Blur penalties
-  if (laplacian_var < 50.0) {
-    score -= 40.0;
-    detected_problems.push(`Severe motion or focus blur detected (sharpness: ${laplacian_var.toFixed(1)} < 50.0)`);
-  } else if (laplacian_var < 120.0) {
+  if (sharpness_laplacian_var < 50.0) {
+    score -= 45.0;
+    detected_problems.push('Severe motion blur or camera defocus detected');
+  } else if (sharpness_laplacian_var < 100.0) {
     score -= 20.0;
-    detected_problems.push(`Mild blur or soft focus (sharpness: ${laplacian_var.toFixed(1)})`);
+    detected_problems.push('Moderate blurriness; finer cracks may be missed');
   }
 
-  // Exposure penalties
-  if (mean_brightness < 45.0) {
-    score -= 30.0;
-    detected_problems.push(`Severe underexposure / heavy shadows (mean: ${mean_brightness.toFixed(1)}/255)`);
-  } else if (mean_brightness < 70.0) {
-    score -= 10.0;
-    detected_problems.push(`Low lighting / shaded façade (mean: ${mean_brightness.toFixed(1)}/255)`);
-  } else if (mean_brightness > 220.0) {
+  if (mean_brightness < 40.0) {
     score -= 35.0;
-    detected_problems.push(`Severe desert glare / blown highlights (mean: ${mean_brightness.toFixed(1)}/255)`);
-  } else if (mean_brightness > 195.0) {
+    detected_problems.push('Severe underexposure; architectural textures obscured');
+  } else if (mean_brightness < 60.0) {
     score -= 15.0;
-    detected_problems.push(`High desert glare / bright sunlight (mean: ${mean_brightness.toFixed(1)}/255)`);
-  }
-
-  if (contrast_std < 25.0) {
-    score -= 25.0;
-    detected_problems.push('Extremely low contrast; earthen texture details washed out');
-  }
-
-  const under_ratio = shadowClipped / totalPixels;
-  const over_ratio = highlightClipped / totalPixels;
-
-  if (under_ratio > 0.25) {
+    detected_problems.push('Low illumination; shadows may impede detection');
+  } else if (mean_brightness > 215.0) {
+    score -= 35.0;
+    detected_problems.push('Severe glare / overexposure; surface details washed out');
+  } else if (mean_brightness > 190.0) {
     score -= 15.0;
-    detected_problems.push(`High shadow clipping (${(under_ratio * 100).toFixed(1)}% of frame)`);
-  }
-  if (over_ratio > 0.25) {
-    score -= 15.0;
-    detected_problems.push(`High highlight clipping (${(over_ratio * 100).toFixed(1)}% of frame)`);
+    detected_problems.push('High exposure; highlights are borderline clipped');
   }
 
-  const final_score = Math.max(0.0, Math.min(100.0, score));
+  if (contrast_std < 22.0) {
+    score -= 20.0;
+    detected_problems.push('Very low dynamic range / flat image');
+  }
+
+  const shadow_clipped_pct = (shadowClipped / totalPixels) * 100;
+  const highlight_clipped_pct = (highlightClipped / totalPixels) * 100;
+
+  if (shadow_clipped_pct > 15.0) {
+    score -= 15.0;
+    detected_problems.push(`Deep shadows cover ${shadow_clipped_pct.toFixed(1)}% of the frame`);
+  }
+  if (highlight_clipped_pct > 15.0) {
+    score -= 15.0;
+    detected_problems.push(`Harsh glare covers ${highlight_clipped_pct.toFixed(1)}% of the frame`);
+  }
+
+  score = Math.max(0, Math.min(100, Math.round(score)));
 
   let classification: 'Excellent' | 'Acceptable' | 'Poor' | 'Unusable';
+  let suitable_for_inference: boolean;
   let recommendation: string;
-  let suitable: boolean;
 
-  if (final_score >= 80.0) {
+  if (score >= 80) {
     classification = 'Excellent';
-    recommendation = 'Image is optimal for automated computer vision damage inspection.';
-    suitable = true;
-  } else if (final_score >= 60.0) {
+    suitable_for_inference = true;
+    recommendation = 'Photo is sharp and well-exposed; ideal for heritage defect segmentation.';
+  } else if (score >= 60) {
     classification = 'Acceptable';
-    recommendation = 'Image is suitable for preliminary inspection, though micro-cracks may require specialist review.';
-    suitable = true;
-  } else if (final_score >= 40.0) {
+    suitable_for_inference = true;
+    recommendation = 'Quality is acceptable for analysis, though higher resolution or softer lighting would improve accuracy.';
+  } else if (score >= 40) {
     classification = 'Poor';
-    recommendation = 'Photograph has significant optical defects. Retaking under diffused daylight is recommended.';
-    suitable = false;
+    suitable_for_inference = false;
+    recommendation = 'Image quality is degraded; retake under better diffuse lighting with steady camera support.';
   } else {
     classification = 'Unusable';
-    recommendation = 'Photograph is unsuitable for reliable structural analysis. Please retake photo with steady framing.';
-    suitable = false;
+    suitable_for_inference = false;
+    recommendation = 'Image is unsuitable for institutional conservation analysis; retake is required.';
   }
 
   return {
-    score: Math.round(final_score * 10) / 10,
+    score,
     classification,
-    suitable_for_inference: suitable,
+    suitable_for_inference,
     metrics: {
-      sharpness_laplacian_var: Math.round(laplacian_var * 10) / 10,
+      sharpness_laplacian_var: Math.round(sharpness_laplacian_var * 10) / 10,
       mean_brightness: Math.round(mean_brightness * 10) / 10,
       contrast_std: Math.round(contrast_std * 10) / 10,
       resolution: `${natW}x${natH}`,
-      clipped_shadow_percentage: Math.round(under_ratio * 1000) / 10,
-      clipped_highlight_percentage: Math.round(over_ratio * 1000) / 10
+      clipped_shadow_percentage: Math.round(shadow_clipped_pct * 10) / 10,
+      clipped_highlight_percentage: Math.round(highlight_clipped_pct * 10) / 10,
     },
     detected_problems,
-    recommendation
+    recommendation,
+  };
+}
+
+
+// ---------------------------------------------------------------- Privacy Protection (PDPL)
+const PERSON_MODEL = { url: '/models/yolov8n-seg.onnx', imgsz: 640, nc: 80, personClass: 0, minScore: 0.35 };
+
+export interface PrivacyRegion {
+  bbox: [number, number, number, number];
+  source: 'person_detector' | 'face_detector';
+  confidence?: number;
+}
+
+export interface PrivacyResult {
+  faces_detected_count: number;
+  regions: PrivacyRegion[];
+  anonymized_data_url: string;
+  verification_passed: boolean;
+  method: string;
+  method_ar: string;
+}
+
+function headRegion(b: [number, number, number, number], W: number, H: number): [number, number, number, number] {
+  const [x, y, w, h] = b;
+  const closeUp = h > H * 0.6;
+  const hh = h * (closeUp ? 0.4 : 0.22);
+  const hw = Math.min(w, Math.max(hh * 0.9, w * 0.6));
+  const cx = x + w / 2;
+  const nx = Math.max(0, cx - hw / 2 - hw * 0.1);
+  const ny = Math.max(0, y - hh * 0.05);
+  return [nx, ny, Math.min(W - nx, hw * 1.2), Math.min(H - ny, hh * 1.1)];
+}
+
+function pixelate(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, r: [number, number, number, number]) {
+  const [x, y, w, h] = r.map(Math.round) as [number, number, number, number];
+  if (w < 2 || h < 2) return;
+  const cells = Math.max(4, Math.min(12, Math.round(Math.min(w, h) / 6)));
+  const tmp = document.createElement('canvas');
+  tmp.width = cells;
+  tmp.height = cells;
+  const t = tmp.getContext('2d');
+  if (!t) return;
+  t.drawImage(canvas, x, y, w, h, 0, 0, cells, cells);
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.filter = 'blur(2px)';
+  ctx.drawImage(tmp, 0, 0, cells, cells, x, y, w, h);
+  ctx.restore();
+}
+
+export async function anonymizeCanvas(
+  sourceCanvas: HTMLCanvasElement,
+  targetCanvas: HTMLCanvasElement
+): Promise<PrivacyResult> {
+  const W = sourceCanvas.width;
+  const H = sourceCanvas.height;
+  targetCanvas.width = W;
+  targetCanvas.height = H;
+  const ctx = targetCanvas.getContext('2d');
+  if (!ctx) throw new Error('Target canvas context not available');
+  ctx.drawImage(sourceCanvas, 0, 0);
+
+  const regions: PrivacyRegion[] = [];
+  const methods: string[] = [];
+  let anyDetectorRan = false;
+
+  // 1) People (YOLOv8n COCO)
+  try {
+    const people = await runYolo(
+      sourceCanvas, PERSON_MODEL.url, PERSON_MODEL.imgsz, PERSON_MODEL.nc,
+      () => PERSON_MODEL.minScore,
+      (c) => c === PERSON_MODEL.personClass
+    );
+    anyDetectorRan = true;
+    methods.push('YOLOv8n person detection');
+    for (const p of people) {
+      regions.push({ bbox: headRegion(p.bbox, W, H), source: 'person_detector', confidence: Math.round(p.score * 100) / 100 });
+    }
+  } catch (err) {
+    console.warn('RASD person detector unavailable:', err);
+  }
+
+  // 2) Faces (native Shape Detection API, when browser supports it)
+  const FD = (window as any).FaceDetector;
+  if (FD) {
+    try {
+      const faces = await new FD({ fastMode: false, maxDetectedFaces: 50 }).detect(sourceCanvas);
+      anyDetectorRan = true;
+      methods.push('Browser FaceDetector');
+      for (const f of faces) {
+        const b = f.boundingBox;
+        const box: [number, number, number, number] = [
+          Math.max(0, b.x - b.width * 0.1),
+          Math.max(0, b.y - b.height * 0.15),
+          Math.min(W, b.width * 1.2),
+          Math.min(H, b.height * 1.3)
+        ];
+        const isDup = regions.some(r => iou(r.bbox, box) > 0.3);
+        if (!isDup) regions.push({ bbox: box, source: 'face_detector' });
+      }
+    } catch (err) {
+      console.warn('RASD FaceDetector error:', err);
+    }
+  }
+
+  // Apply de-identification mosaic to head/face regions
+  for (const r of regions) {
+    pixelate(ctx, sourceCanvas, r.bbox);
+  }
+
+  return {
+    faces_detected_count: regions.length,
+    regions,
+    anonymized_data_url: targetCanvas.toDataURL('image/jpeg', 0.9),
+    verification_passed: anyDetectorRan,
+    method: methods.join(' + ') || 'None (detector unavailable)',
+    method_ar: anyDetectorRan
+      ? 'تم الفحص والتعتيم الآلي لمنطقة الرأس والوجه لحماية الخصوصية (نظام حماية البيانات الشخصية)'
+      : 'تعذر تشغيل كاشف الأشخاص محلياً'
   };
 }

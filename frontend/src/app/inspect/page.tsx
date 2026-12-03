@@ -272,7 +272,7 @@ function InspectContent() {
       formData.append('file', currentPhoto.file);
       if (visibleWidthM && Number(visibleWidthM) > 0) formData.append('visible_width_m', visibleWidthM);
 
-      setPipelineStep('نَواة | NAJDIYAH CORE يشغّل الوكلاء الستة في المتصفح: رَصْد (الجودة) ثم سِتْر (طمس الوجوه) ثم بَصيرة ومِيزان ورِواق وإتْقان...');
+      setPipelineStep('نواة | NAWA ينسق الوكلاء الخمسة: رَصْد (الميدان والخصوصية) ثم بَصيرة (كشف التلف) ثم رِواق (القياس والترميم) ثم إتْقان (المراجعة والاعتماد)...');
       const result = await api.submitInspection(formData);
 
       if (typeof window !== 'undefined') {
@@ -604,7 +604,7 @@ function InspectContent() {
           />
         </div>
 
-        {/* 6. Optional scale reference for MIZAN measurements */}
+        {/* 6. Optional scale reference for RIWAQ measurements */}
         <div>
           <label className="block text-xs font-bold text-najdi-dark uppercase tracking-wider mb-1.5">
             {isRTL ? '6. مرجع القياس: عرض الجزء الظاهر من الجدار في الصورة بالمتر (اختياري)' : '6. Scale reference: real width of the wall visible in the photo, metres (optional)'}
@@ -620,8 +620,8 @@ function InspectContent() {
           />
           <p className="text-[11px] text-najdi-muted mt-1">
             {isRTL
-              ? 'عند إدخاله يحسب مِيزان أطوال الشقوق بالسنتيمتر تقريبياً، وبدونه تظهر الأطوال نسبة إلى أبعاد الصورة'
-              : 'With it, MIZAN converts crack lengths to approximate centimetres; without it, lengths are relative to the photo.'}
+              ? 'عند إدخاله يحسب رِواق أطوال الشقوق بالسنتيمتر تقريبياً، وبدونه تظهر الأطوال نسبة إلى أبعاد الصورة'
+              : 'With it, RIWAQ converts crack lengths to approximate centimetres; without it, lengths are relative to the photo.'}
           </p>
         </div>
 

@@ -214,8 +214,8 @@ header { display: none !important; }
 #nj-tabs .brand { font-size: 24px !important; flex: none; } #nj-tabs .lang { flex: none; }
 @media (max-width: 1100px) { #nj-tabs .tabs > a, #nj-tabs .more { padding: 5px 10px !important; font-size: 13px !important; } }
 
-[data-nj-core]::before { content: ""; display: block; width: 84px; height: 84px; margin: 0 auto 10px; border-radius: 50%; border: 3px solid #D6A24E;
-  background: url(/__theme/robot_core.png) center/cover no-repeat; box-shadow: 0 8px 20px -8px rgba(0,0,0,.6); }
+[data-nj-core]:not(.nj-core-card)::before { content: ""; display: block; width: 84px; height: 84px; margin: 0 auto 10px; border-radius: 50%; border: 3px solid #D6A24E;
+  background: url(/agents/core_face.webp) center/cover no-repeat; box-shadow: 0 8px 20px -8px rgba(0,0,0,.6); }
 
 /* ── grouped tabs + inspection steps bar ── */
 #nj-tabs { position: sticky !important; top: 0 !important; }

@@ -55,10 +55,10 @@ export default function SystemSettingsPage() {
             <Cpu className="w-5 h-5 text-najdi-green" />
             <div>
               <h2 className="text-sm font-bold text-najdi-dark">
-                منظومة نَجْدِيّة الذكية — 9 Specialized Agents &amp; نَواة | NAJDIYAH CORE
+                منظومة نَجْدِيّة الذكية — 4 Specialized Agents &amp; نَواة | NAJDIYAH CORE
               </h2>
               <span className="text-[11px] text-najdi-muted">
-                Central Orchestration Hub: <b>نَواة | NAJDIYAH CORE</b>
+                Central Orchestration Hub: <b>نَواة نجديّة | NAJDIYAH CORE</b>
               </span>
             </div>
           </div>
@@ -76,22 +76,24 @@ export default function SystemSettingsPage() {
                 <span className="bg-najdi-gold text-najdi-dark text-[10px] font-black px-2 py-0.5 rounded uppercase">
                   Central Orchestrator
                 </span>
-                <span className="text-sm font-bold text-white">{agentsData.orchestrator.name}</span>
+                <span className="text-sm font-bold text-white">
+                  {agentsData.orchestrator.full_identity || agentsData.orchestrator.name}
+                </span>
                 <span className="text-xs text-najdi-gold font-medium">({agentsData.orchestrator.arabic_role})</span>
               </div>
               <p className="text-xs text-najdi-border/80 mt-1">
-                {agentsData.orchestrator.role} — Full execution coordinator connecting all 9 specialized intelligence agents.
+                {agentsData.orchestrator.technical_role || agentsData.orchestrator.role} — Full execution coordinator connecting the 4 specialized agents.
               </p>
             </div>
             <div className="text-right flex-shrink-0">
               <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold px-2 py-1 rounded">
-                Status: {agentsData.orchestrator.status}
+                Status: {agentsData.orchestrator.execution_status || agentsData.orchestrator.status}
               </span>
             </div>
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {agentsData?.agents?.map((agent: any) => (
             <div
               key={agent.id}
@@ -102,16 +104,42 @@ export default function SystemSettingsPage() {
                   Agent #{agent.id}
                 </span>
                 <span className="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-1.5 py-0.5 rounded border border-emerald-200">
-                  {agent.status}
+                  {agent.execution_status || agent.status}
                 </span>
               </div>
-              <h3 className="font-bold text-najdi-dark text-sm">{agent.name}</h3>
+              <h3 className="font-bold text-najdi-dark text-sm">{agent.full_identity || agent.name}</h3>
               <span className="text-[11px] text-najdi-brown font-semibold block" style={{ fontFamily: 'Tahoma, Arial, sans-serif' }}>
                 {agent.arabic_role || agent.arabic_name}
               </span>
               <p className="text-[11px] text-gray-600 leading-relaxed pt-1">
                 {agent.technical_role || agent.role}
               </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Technologies used */}
+      <div className="bg-white rounded-xl border border-najdi-border p-5 shadow-sm space-y-3 text-xs" dir="rtl">
+        <div className="flex items-center gap-2 pb-2 border-b border-najdi-border">
+          <Server className="w-4 h-4 text-najdi-brown" />
+          <h3 className="font-bold text-najdi-dark text-sm">التقنيات المستخدمة في نجديّة</h3>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-1">
+          {[
+            { title: 'واجهات برمجة التطبيقات', items: ['Next.js API Routes', 'Netlify Functions'] },
+            { title: 'النماذج اللغوية والذكاء الاصطناعي', items: ['YOLOv8-Seg', 'ONNX Runtime Web', 'OpenCV'] },
+            { title: 'قواعد البيانات', items: ['IndexedDB (Dexie.js)'] },
+            { title: 'البنية السحابية', items: ['Netlify'] },
+            { title: 'الأتمتة والتكامل', items: ['n8n'] }
+          ].map((g) => (
+            <div key={g.title} className="rounded-lg border border-najdi-border bg-najdi-cream/40 p-3 space-y-2">
+              <span className="font-bold text-najdi-dark block">{g.title}</span>
+              <div className="flex flex-wrap gap-1.5">
+                {g.items.map((t) => (
+                  <span key={t} dir="ltr" className="px-2 py-0.5 rounded bg-white border border-najdi-border text-[11px] font-semibold text-najdi-brown">{t}</span>
+                ))}
+              </div>
             </div>
           ))}
         </div>
@@ -129,11 +157,11 @@ export default function SystemSettingsPage() {
           <div className="space-y-3 pt-1">
             <div>
               <span className="font-semibold text-najdi-dark block">Face Anonymization Engine:</span>
-              <span className="text-gray-600">Local OpenCV Haar Cascade / DNN (Executed before cloud/AI calls)</span>
+              <span className="text-gray-600">YOLOv8n person detection in the browser (runs before analysis and storage)</span>
             </div>
             <div>
               <span className="font-semibold text-najdi-dark block">Blurring Algorithm:</span>
-              <span className="text-gray-600">Adaptive Gaussian Blur (ksize: 51x51, sigma: 30)</span>
+              <span className="text-gray-600">Pixelation and blur of each detected head region</span>
             </div>
             <div>
               <span className="font-semibold text-najdi-dark block">Compliance:</span>
